@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/theme/app_text.dart';
+
+class AppTextField extends StatefulWidget {
+  const AppTextField({
+    super.key,
+    required this.hintText,
+    this.focusNode,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.title,
+    this.controller,
+    this.validator,
+    this.obsureText = false,
+  });
+
+  final String? Function(String? input)? validator;
+  final String hintText;
+  final FocusNode? focusNode;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final Widget? title;
+  final TextEditingController? controller;
+  final bool obsureText;
+
+  @override
+  State<AppTextField> createState() => AppTextFieldState();
+}
+
+class AppTextFieldState extends State<AppTextField> {
+  late final FocusNode focusNode;
+  String? errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    focusNode = widget.focusNode ?? FocusNode();
+    focusNode.addListener(_validateFieldAfterUnfocus);
+  }
+
+  @override
+  void dispose() {
+    focusNode.removeListener(_validateFieldAfterUnfocus);
+    if (widget.focusNode == null) {
+      focusNode.dispose();
+    }
+    super.dispose();
+  }
+
+  _validateFieldAfterUnfocus() {
+    if (!focusNode.hasFocus) {
+      if (widget.validator != null) {
+        final errorMessage = widget.validator!(widget.controller?.text);
+        if (errorMessage != null) {
+          this.errorMessage = errorMessage;
+          setState(() {});
+        }
+      }
+    } else {
+      errorMessage = null;
+      setState(() {});
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+  }
+
+  Color getBackgroundColor() {
+    if (focusNode.hasFocus && errorMessage == null) {
+      return AppColors.primaryColor;
+    }
+    if (errorMessage != null) {
+      return AppColors.error;
+    }
+    return Color(0xffD1D5DB);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (widget.title != null) ...[widget.title!, Gap(3)],
+        ListenableBuilder(
+          listenable: focusNode,
+          builder: (context, _) {
+            return Container(
+              height: 46,
+              width: double.infinity,
+              padding: EdgeInsets.all(1.5),
+              decoration: BoxDecoration(
+                color: getBackgroundColor(),
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  if (focusNode.hasFocus)
+                    BoxShadow(
+                      color: AppColors.primaryColor,
+                      offset: Offset(0, 0),
+                      blurRadius: 5,
+                      spreadRadius: 0,
+                    ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8 - 1.5),
+                child: TextFormField(
+                  obscureText: widget.obsureText,
+                  controller: widget.controller,
+                  onTapOutside: (event) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                  },
+                  autovalidateMode: AutovalidateMode.onUnfocus,
+                  focusNode: focusNode,
+                  style: AppText.bodyBase,
+                  decoration: InputDecoration(
+                    prefixIcon: widget.prefixIcon,
+                    suffixIcon: widget.suffixIcon,
+                    hintStyle: AppText.bodyBase.copyWith(
+                      color: Color(0xff9CA3AF),
+                    ),
+                    hintText: widget.hintText,
+                    border: InputBorder.none,
+                    fillColor: Color(0xffF3F4F6),
+                    filled: true,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+        if (errorMessage != null) ...[
+          Gap(7),
+          Row(
+            spacing: 3,
+            children: [
+              Icon(Icons.warning_rounded, color: AppColors.error, size: 16),
+              Text(
+                errorMessage!,
+                style: AppText.tinyText.copyWith(color: AppColors.error),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
