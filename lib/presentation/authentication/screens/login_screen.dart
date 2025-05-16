@@ -8,6 +8,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/core/widgets/apple_button.dart';
 import 'package:muta_app/core/widgets/google_button.dart';
+import 'package:muta_app/presentation/authentication/screens/forgot_password_screen.dart';
 import 'package:muta_app/presentation/authentication/screens/sign_up_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -99,6 +100,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                   InkWell(
+                    onTap: () {
+                      context.pushNamed(ForgotPasswordScreen.name);
+                    },
                     child: Text(
                       'Forgot password?',
                       style: AppText.smallText.copyWith(

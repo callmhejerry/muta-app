@@ -21,7 +21,9 @@ class AppPrimaryButton extends StatelessWidget {
         height: 46,
         width: double.infinity,
         decoration: BoxDecoration(
-          gradient: AppColors.gradient,
+          gradient: LinearGradient(
+            colors: [Color(0xff147DF5), Color(0xff0968D4)],
+          ),
           boxShadow: [
             BoxShadow(
               blurStyle: BlurStyle.inner,

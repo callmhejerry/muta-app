@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/presentation/authentication/screens/login_screen.dart';
 import 'package:muta_app/presentation/authentication/screens/sign_up_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -48,7 +49,9 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                     Gap(23),
                     AppSecondaryButton(
-                      onTap: () {},
+                      onTap: () {
+                        context.goNamed(LoginScreen.name);
+                      },
                       child: Text('Log in', style: AppText.secButtonText),
                     ),
                     Gap(17),
