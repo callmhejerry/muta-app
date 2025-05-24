@@ -1,0 +1,95 @@
+import 'package:bloc/bloc.dart';
+import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/core/utils/state_status.dart';
+import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
+import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
+import 'package:muta_app/features/home/home_screen.dart';
+import 'package:muta_app/router.dart';
+
+class CreateAccountBloc extends Cubit<CreateAccountState> {
+  final AuthRepository authRepository;
+  CreateAccountBloc({required this.authRepository})
+    : super(CreateAccountState());
+
+  Future<void> registerWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    if (state.status == StateStatus.loading) return;
+
+    try {
+      emit(
+        state.copyWith(
+          status: StateStatus.loading,
+          method: 'registerWithEmailAndPassword',
+        ),
+      );
+      await authRepository.registerWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      showSuccessMessage(
+        'We have sent you a verification email. Please check your inbox.',
+        title: 'Account Created',
+      );
+      AppRouter.router.pushNamed(
+        VerifyEmailScreen.name,
+        pathParameters: {'email': email},
+      );
+    } catch (e) {
+      if (e is ApiExceptions) {
+        showErrorMessage(e.message);
+      } else {
+        showErrorMessage(e.toString());
+      }
+    } finally {
+      emit(state.copyWith(status: StateStatus.initial));
+    }
+  }
+
+  Future<void> registerWithApple() async {
+    if (state.status == StateStatus.loading) return;
+    try {
+      emit(
+        state.copyWith(
+          status: StateStatus.loading,
+          method: 'registerWithApple',
+        ),
+      );
+      await authRepository.registerWithApple();
+      AppRouter.router.goNamed(HomeScreen.name);
+    } catch (e) {
+      if (e is ApiExceptions) {
+        showErrorMessage(e.message);
+      } else {
+        showErrorMessage(e.toString());
+      }
+    } finally {
+      emit(state.copyWith(status: StateStatus.initial));
+    }
+  }
+
+  Future<void> registerWithGoogle() async {
+    if (state.status == StateStatus.loading) return;
+    try {
+      emit(
+        state.copyWith(
+          status: StateStatus.loading,
+          method: 'registerWithGoogle',
+        ),
+      );
+      await authRepository.registerWithGoogle();
+      AppRouter.router.goNamed(HomeScreen.name);
+    } catch (e) {
+      if (e is ApiExceptions) {
+        showErrorMessage(e.message);
+      } else {
+        showErrorMessage(e.toString());
+      }
+    } finally {
+      emit(state.copyWith(status: StateStatus.initial));
+    }
+  }
+}

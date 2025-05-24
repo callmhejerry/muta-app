@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:toastification/toastification.dart';
+
+void showErrorMessage(
+  String errorMessage, {
+  String? title,
+  Duration? duration,
+}) {
+  toastification.show(
+    type: ToastificationType.error,
+    style: ToastificationStyle.fillColored,
+    title: title != null ? Text(title) : null,
+    description: Text(errorMessage),
+    alignment: Alignment.bottomCenter,
+    autoCloseDuration: duration ?? const Duration(seconds: 6),
+    borderRadius: BorderRadius.circular(12.0),
+    boxShadow: lowModeShadow,
+    showProgressBar: false,
+  );
+}
+
+void showSuccessMessage(String successMessage, {String? title}) {
+  toastification.show(
+    type: ToastificationType.success,
+    style: ToastificationStyle.fillColored,
+    title: title != null ? Text(title) : null,
+    description: Text(successMessage),
+    alignment: Alignment.bottomCenter,
+    autoCloseDuration: const Duration(seconds: 3),
+    foregroundColor: Colors.white,
+    borderRadius: BorderRadius.circular(12.0),
+    boxShadow: lowModeShadow,
+    showProgressBar: false,
+  );
+}

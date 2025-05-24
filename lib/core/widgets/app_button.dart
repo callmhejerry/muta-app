@@ -1,49 +1,58 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 
 class AppPrimaryButton extends StatelessWidget {
   final bool isDisabled;
   final Widget child;
   final VoidCallback onTap;
+  final bool showLoading;
   const AppPrimaryButton({
     super.key,
     this.isDisabled = false,
     required this.child,
     required this.onTap,
+    this.showLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(63),
-      child: Container(
-        height: 46,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xff147DF5), Color(0xff0968D4)],
+    return Opacity(
+      opacity: isDisabled ? .5 : 1,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(63),
+        child: Container(
+          height: 46,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xff147DF5), Color(0xff0968D4)],
+            ),
+            boxShadow: [
+              BoxShadow(
+                blurStyle: BlurStyle.inner,
+                blurRadius: 1,
+                spreadRadius: 0,
+                offset: Offset(0, -1),
+                color: Color(0xff89BEFA).withValues(alpha: .4),
+              ),
+              BoxShadow(
+                blurStyle: BlurStyle.inner,
+                blurRadius: 4,
+                spreadRadius: 0,
+                offset: Offset(0, 2),
+                color: Color(0xff5FAAFF),
+              ),
+            ],
+            borderRadius: BorderRadius.circular(63),
           ),
-          boxShadow: [
-            BoxShadow(
-              blurStyle: BlurStyle.inner,
-              blurRadius: 1,
-              spreadRadius: 0,
-              offset: Offset(0, -1),
-              color: Color(0xff89BEFA).withValues(alpha: .4),
-            ),
-            BoxShadow(
-              blurStyle: BlurStyle.inner,
-              blurRadius: 4,
-              spreadRadius: 0,
-              offset: Offset(0, 2),
-              color: Color(0xff5FAAFF),
-            ),
-          ],
-          borderRadius: BorderRadius.circular(63),
+          alignment: Alignment.center,
+          child:
+              showLoading
+                  ? SpinKitFadingCircle(color: Colors.white, size: 20)
+                  : child,
         ),
-        alignment: Alignment.center,
-        child: child,
       ),
     );
   }

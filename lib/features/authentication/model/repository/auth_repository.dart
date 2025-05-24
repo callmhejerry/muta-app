@@ -1,0 +1,144 @@
+import 'dart:async';
+
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:logger/web.dart';
+import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/core/utils/auth_key_manager.dart';
+import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
+import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+
+class AuthRepository {
+  final GoogleSignIn googleSignIn = GoogleSignIn(scopes: ['email']);
+  final SignInWithApple appleSignIn = SignInWithApple();
+  final AuthDatasource authDatasource;
+  final AuthKeyManager authKeyManager;
+  AuthRepository({required this.authDatasource, required this.authKeyManager});
+
+  final StreamController<AuthState> _authStateController =
+      StreamController.broadcast();
+
+  Stream<AuthState> get onStateChanged => _authStateController.stream;
+
+  final Logger _log = Logger();
+
+  Future<String?> getUser() async {
+    try {
+      final authToken = await authKeyManager.loadAuthKey();
+      if (authToken == null) {
+        _authStateController.add(AuthState.unauthenticated);
+      } else {
+        _authStateController.add(AuthState.authenticated);
+      }
+      return authToken;
+    } catch (e) {
+      _authStateController.add(AuthState.unauthenticated);
+      return null;
+    }
+  }
+
+  Future<dynamic> signInWithApple() async {
+    final credentials = await SignInWithApple.getAppleIDCredential(
+      scopes: [AppleIDAuthorizationScopes.email],
+    );
+    _log.i("Authorization Code ${credentials.authorizationCode}");
+    _log.i("idToken ${credentials.identityToken}");
+    _log.i("User Identifier ${credentials.userIdentifier}");
+  }
+
+  Future<dynamic> signInWithGoogle() async {
+    final googleAccount = await googleSignIn.signIn();
+    if (googleAccount != null) {
+      final authentication = await googleAccount.authentication;
+      _log.i('idToken: ${authentication.idToken}');
+      _log.i('accessToken: ${authentication.accessToken}');
+      if (authentication.idToken != null) {
+        final response = await authDatasource.signInWithGoogle(
+          idToken: authentication.idToken!,
+        );
+        return response;
+      } else {
+        throw UnknownException("Couldn't get credentials from google");
+      }
+    }
+  }
+
+  Future<dynamic> registerWithGoogle() async {
+    final googleAccount = await googleSignIn.signIn();
+    if (googleAccount != null) {
+      final authentication = await googleAccount.authentication;
+      _log.i('idToken: ${authentication.idToken}');
+      _log.i('accessToken: ${authentication.accessToken}');
+      if (authentication.idToken != null) {
+        final response = await authDatasource.signInWithGoogle(
+          idToken: authentication.idToken!,
+        );
+        return response;
+      } else {
+        throw UnknownException("Couldn't get credentials from google");
+      }
+    }
+  }
+
+  Future<dynamic> registerWithApple() async {
+    final credentials = await SignInWithApple.getAppleIDCredential(
+      scopes: [AppleIDAuthorizationScopes.email],
+    );
+    _log.i("Authorization Code ${credentials.authorizationCode}");
+    _log.i("idToken ${credentials.identityToken}");
+    _log.i("User Identifier ${credentials.userIdentifier}");
+  }
+
+  Future<dynamic> loginWithEmailAndPassord({
+    required String email,
+    required String password,
+  }) async {
+    final response = await authDatasource.loginWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+    final token = response['data']['message'] as String;
+
+    await authKeyManager.setAuthKey(token);
+    _authStateController.add(AuthState.authenticated);
+  }
+
+  Future<dynamic> registerWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    await authDatasource.registerWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+  }
+
+  Future<dynamic> verifyOtp({
+    required String email,
+    required String otp,
+  }) async {
+    await authDatasource.verifyOtp(email: email, otp: otp);
+  }
+
+  Future<dynamic> sendPasswordResetEmail({required String email}) async {
+    await authDatasource.sendPasswordResetEmail(email: email);
+  }
+
+  Future<dynamic> resetPassword({
+    required String email,
+    required String password,
+  }) async {
+    await authDatasource.resetPassword(email: email, password: password);
+  }
+
+  Future<dynamic> verifyResetPassword({
+    required String email,
+    required String otp,
+  }) async {
+    await authDatasource.verifyPasswordOtp(email: email, otp: otp);
+  }
+
+  Future<dynamic> sendVerificationEmail({required String email}) async {
+    await authDatasource.sendAccountVerificationEmail(email: email);
+  }
+}

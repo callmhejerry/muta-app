@@ -4,8 +4,8 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/presentation/authentication/screens/login_screen.dart';
-import 'package:muta_app/presentation/authentication/screens/sign_up_screen.dart';
+import 'package:muta_app/features/authentication/screens/login_screen.dart';
+import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   static const name = 'welcome';

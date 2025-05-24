@@ -1,0 +1,106 @@
+import 'package:dio/dio.dart';
+import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/client/logging_interceptor.dart';
+
+class AppClient {
+  late final Dio _dio;
+
+  AppClient() {
+    _dio = Dio(
+      BaseOptions(
+        baseUrl: 'https://muta-app-backend.onrender.com/api',
+        connectTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 30),
+        sendTimeout: const Duration(seconds: 30),
+      ),
+    );
+    _dio.interceptors.addAll([LoggingInterceptor()]);
+  }
+
+  Future<dynamic> get({
+    required String path,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+  }) async {
+    try {
+      final response = await _dio.get(
+        path,
+        queryParameters: queryParameters,
+        options: options,
+      );
+      return response.data;
+    } on DioException catch (e) {
+      throw ApiExceptions.fromDioError(e);
+    }
+  }
+
+  Future<dynamic> post({
+    required String path,
+    Map<String, dynamic>? data,
+    Options? options,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    try {
+      final response = await _dio.post(
+        path,
+        data: data,
+        options: options,
+        queryParameters: queryParameters,
+      );
+      return response.data;
+    } on DioException catch (e) {
+      throw ApiExceptions.fromDioError(e);
+    }
+  }
+
+  Future<dynamic> put({
+    required String path,
+    Map<String, dynamic>? data,
+    Options? options,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    try {
+      final response = await _dio.put(
+        path,
+        data: data,
+        options: options,
+        queryParameters: queryParameters,
+      );
+      return response.data;
+    } on DioException catch (e) {
+      throw ApiExceptions.fromDioError(e);
+    }
+  }
+
+  Future<dynamic> delete({
+    required String path,
+    Map<String, dynamic>? data,
+    Options? options,
+  }) async {
+    try {
+      final response = await _dio.delete(path, data: data, options: options);
+      return response.data;
+    } on DioException catch (e) {
+      throw ApiExceptions.fromDioError(e);
+    }
+  }
+
+  Future<dynamic> patch({
+    required String path,
+    Map<String, dynamic>? data,
+    Options? options,
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    try {
+      final response = await _dio.patch(
+        path,
+        data: data,
+        options: options,
+        queryParameters: queryParameters,
+      );
+      return response.data;
+    } on DioException catch (e) {
+      throw ApiExceptions.fromDioError(e);
+    }
+  }
+}

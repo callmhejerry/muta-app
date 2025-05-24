@@ -1,12 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/presentation/authentication/screens/forgot_password_screen.dart';
-import 'package:muta_app/presentation/authentication/screens/reset_password_screen.dart';
+import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_bloc.dart';
+import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
+import 'package:muta_app/features/authentication/screens/forgot_password_screen.dart';
 import 'package:pinput/pinput.dart';
 
 class VerifyResetPasswordScreen extends StatefulWidget {
@@ -25,6 +30,51 @@ class VerifyResetPasswordScreen extends StatefulWidget {
 }
 
 class _VerifyResetPasswordScreenState extends State<VerifyResetPasswordScreen> {
+  Timer? _resenOtpTimer;
+  final ValueNotifier<int> _start = ValueNotifier(30);
+  bool _isResendOtp = false;
+  String? _otp;
+
+  VerificationBloc get verificationBloc => context.read<VerificationBloc>();
+
+  @override
+  void initState() {
+    super.initState();
+    _resenOtpTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (_start.value == 0) {
+        _resenOtpTimer?.cancel();
+        if (mounted) {
+          setState(() {
+            _isResendOtp = true;
+          });
+        }
+        _start.value = 30;
+      } else {
+        _start.value = _start.value - 1;
+      }
+    });
+  }
+
+  void startTimer() {
+    _resenOtpTimer?.cancel();
+    _start.value = 30;
+    _isResendOtp = false;
+    _resenOtpTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (_start.value == 0) {
+        _resenOtpTimer?.cancel();
+        if (mounted) {
+          setState(() {
+            _isResendOtp = true;
+          });
+        }
+        _start.value = 30;
+      } else {
+        _start.value = _start.value - 1;
+      }
+    });
+    setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,6 +93,7 @@ class _VerifyResetPasswordScreenState extends State<VerifyResetPasswordScreen> {
                     Gap(12),
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
+                      alignment: WrapAlignment.center,
                       children: [
                         Text(
                           'Please enter the four digit code sent to:',
@@ -77,8 +128,11 @@ class _VerifyResetPasswordScreenState extends State<VerifyResetPasswordScreen> {
                     ),
                     Gap(60),
                     Pinput(
-                      length: 4,
+                      length: 6,
                       mainAxisAlignment: MainAxisAlignment.center,
+                      onCompleted: (value) {
+                        _otp = value;
+                      },
                       defaultPinTheme: PinTheme(
                         textStyle: TextStyle(
                           fontWeight: FontWeight.w600,
@@ -96,22 +150,50 @@ class _VerifyResetPasswordScreenState extends State<VerifyResetPasswordScreen> {
                       ),
                     ),
                     Gap(60),
-                    AppPrimaryButton(
-                      child: Text("Verify", style: AppText.buttonText),
-                      onTap: () {
-                        context.pushNamed(ResetPasswordScreen.name);
+                    BlocBuilder<VerificationBloc, VerificationState>(
+                      builder: (context, state) {
+                        return AppPrimaryButton(
+                          showLoading: state.status == StateStatus.loading,
+                          child: Text("Verify", style: AppText.buttonText),
+                          onTap: () {
+                            if (_otp != null) {
+                              verificationBloc.verifyPasswordResetEmail(
+                                email: widget.email,
+                                otp: _otp!,
+                              );
+                            }
+                          },
+                        );
                       },
                     ),
                     Gap(60),
-                    TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        'Resend code',
-                        style: AppText.bodyBase.copyWith(
-                          color: AppColors.primaryColor,
+                    if (_isResendOtp)
+                      TextButton(
+                        onPressed: () {
+                          startTimer();
+                          verificationBloc.resendPasswordResetEmail(
+                            email: widget.email,
+                          );
+                        },
+                        child: Text(
+                          'Resend code',
+                          style: AppText.bodyBase.copyWith(
+                            color: AppColors.primaryColor,
+                          ),
                         ),
                       ),
-                    ),
+                    if (!_isResendOtp)
+                      ValueListenableBuilder(
+                        valueListenable: _start,
+                        builder: (context, value, child) {
+                          return Text(
+                            'Resend code in $value seconds',
+                            style: AppText.bodyBase.copyWith(
+                              color: AppColors.primaryColor,
+                            ),
+                          );
+                        },
+                      ),
                     Gap(60),
                   ],
                 ),

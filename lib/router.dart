@@ -1,17 +1,35 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:muta_app/presentation/authentication/screens/forgot_password_screen.dart';
-import 'package:muta_app/presentation/authentication/screens/login_screen.dart';
-import 'package:muta_app/presentation/authentication/screens/reset_password_screen.dart';
-import 'package:muta_app/presentation/authentication/screens/sign_up_screen.dart';
-import 'package:muta_app/presentation/authentication/screens/verify_reset_password_screen.dart';
-import 'package:muta_app/presentation/authentication/screens/welcome_screen.dart';
-import 'package:muta_app/presentation/home/home_screen.dart';
-import 'package:muta_app/presentation/onboarding/screens/onboarding_screen.dart';
+import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
+import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc.dart';
+import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
+import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_bloc.dart';
+import 'package:muta_app/features/authentication/screens/forgot_password_screen.dart';
+import 'package:muta_app/features/authentication/screens/login_screen.dart';
+import 'package:muta_app/features/authentication/screens/reset_password_screen.dart';
+import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
+import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
+import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
+import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/home/home_screen.dart';
+import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
+import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
+import 'package:muta_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
+import 'package:bloc/bloc.dart';
+import 'package:muta_app/locator.dart';
 
 abstract class AppRouter {
   static final router = GoRouter(
-    initialLocation: OnboardingScreen.path,
+    initialLocation: GettingStartedScreen.path,
     debugLogDiagnostics: true,
+    redirect: (context, state) {
+      final isFirstTimeUser = OnboardingViewModel.isFirstTimeUser;
+      if (isFirstTimeUser) {
+        return OnboardingScreen.path;
+      }
+      return null;
+    },
     routes: [
       GoRoute(
         path: OnboardingScreen.path,
@@ -40,14 +58,20 @@ abstract class AppRouter {
         path: SignUpScreen.path,
         name: SignUpScreen.name,
         builder: (context, state) {
-          return SignUpScreen();
+          return BlocProvider(
+            create: (context) => CreateAccountBloc(authRepository: sl()),
+            child: SignUpScreen(),
+          );
         },
       ),
       GoRoute(
         path: LoginScreen.path,
         name: LoginScreen.name,
         builder: (context, state) {
-          return LoginScreen();
+          return BlocProvider(
+            create: (context) => LoginBloc(authRepository: sl()),
+            child: LoginScreen(),
+          );
         },
       ),
       GoRoute(
@@ -63,14 +87,47 @@ abstract class AppRouter {
         name: VerifyResetPasswordScreen.name,
         builder: (context, state) {
           final email = state.pathParameters['email'];
-          return VerifyResetPasswordScreen(email: email ?? '');
+          return BlocProvider(
+            create: (context) => VerificationBloc(authRepository: sl()),
+            child: VerifyResetPasswordScreen(email: email ?? ''),
+          );
         },
       ),
       GoRoute(
         path: ResetPasswordScreen.path,
         name: ResetPasswordScreen.name,
         builder: (context, state) {
-          return ResetPasswordScreen();
+          final email = state.pathParameters['email'];
+          return BlocProvider(
+            create: (context) => ResetPasswordBloc(authRepository: sl()),
+            child: ResetPasswordScreen(email: email!),
+          );
+        },
+      ),
+      GoRoute(
+        path: VerifyEmailScreen.path,
+        name: VerifyEmailScreen.name,
+        builder: (context, state) {
+          final email = state.pathParameters['email'];
+          return BlocProvider(
+            create: (context) => VerificationBloc(authRepository: sl()),
+            child: VerifyEmailScreen(email: email ?? ''),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: GettingThingsReadyScreen.path,
+        name: GettingThingsReadyScreen.name,
+        builder: (context, state) {
+          return GettingThingsReadyScreen();
+        },
+      ),
+      GoRoute(
+        path: GettingStartedScreen.path,
+        name: GettingStartedScreen.name,
+        builder: (context, state) {
+          return GettingStartedScreen();
         },
       ),
     ],

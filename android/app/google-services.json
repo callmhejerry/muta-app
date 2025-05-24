@@ -1,0 +1,37 @@
+{
+  "project_info": {
+    "project_number": "754100970756",
+    "project_id": "muta-app",
+    "storage_bucket": "muta-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:754100970756:android:fadf2df57b8bfb0e135c51",
+        "android_client_info": {
+          "package_name": "com.example.muta_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFKClUBumPmcTivZldPjNU-WojrxU43mc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "754100970756-n0opk00p0en7oe66t89gp896h3bntqra.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.mutaApp"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

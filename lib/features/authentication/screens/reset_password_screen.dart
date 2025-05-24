@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/form_validation_mixin.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
-import 'package:muta_app/presentation/authentication/screens/login_screen.dart';
+import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
+import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc_state.dart';
+import 'package:muta_app/features/authentication/screens/login_screen.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   static const name = 'reset-password';
-  static const path = '/auth/reset-password';
-  const ResetPasswordScreen({super.key});
+  static const path = '/auth/reset-password/:email';
+  final String email;
+  const ResetPasswordScreen({super.key, required this.email});
 
   @override
   State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
@@ -26,6 +32,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
 
   final ValueNotifier<bool> _isPasswordVisible = ValueNotifier(false);
   final ValueNotifier<bool> _isConfirmPasswordVisible = ValueNotifier(false);
+
+  ResetPasswordBloc get resetPasswordBloc => context.read<ResetPasswordBloc>();
 
   @override
   void dispose() {
@@ -45,6 +53,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
     }
 
     return null;
+  }
+
+  bool isValid() {
+    final ispasswordValid =
+        validatePassword(_passwordController.text.trim()) == null;
+    final isConfirmPasswordValid =
+        validateConfirmPassword(_confirmPasswordController.text.trim()) == null;
+
+    return isConfirmPasswordValid && ispasswordValid;
   }
 
   @override
@@ -126,65 +143,84 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                       },
                     ),
                     Gap(30),
-                    AppPrimaryButton(
-                      child: Text('Confirm', style: AppText.buttonText),
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          isDismissible: false,
-                          useSafeArea: true,
-                          enableDrag: false,
+                    BlocBuilder<ResetPasswordBloc, ResetPasswordBlocState>(
+                      builder: (context, state) {
+                        return AppPrimaryButton(
+                          showLoading: state.status == StateStatus.loading,
+                          child: Text('Confirm', style: AppText.buttonText),
+                          onTap: () {
+                            if (isValid()) {
+                              resetPasswordBloc.resetPassword(
+                                email: widget.email,
+                                newPassword: _passwordController.text.trim(),
+                                onSuccess: () {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isDismissible: false,
+                                    useSafeArea: true,
+                                    enableDrag: false,
 
-                          builder: (context) {
-                            return BottomSheet(
-                              onClosing: () {},
-                              enableDrag: false,
-
-                              builder: (context) {
-                                return Container(
-                                  padding: EdgeInsets.symmetric(horizontal: 20),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(45),
-                                      topRight: Radius.circular(45),
-                                    ),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      Gap(50),
-                                      Text(
-                                        'Brand new padlock and key 🎉',
-                                        style: AppText.bodyLarge,
-                                      ),
-                                      Gap(12),
-                                      Text(
-                                        'Congrats! Your new password has been\nsuccessfully set.',
-                                        textAlign: TextAlign.center,
-                                        style: AppText.smallText,
-                                      ),
-                                      Gap(39),
-                                      Image.asset(
-                                        'assets/images/reset_password.png',
-                                        height: 162,
-                                        width: 216,
-                                      ),
-                                      Gap(20),
-                                      AppPrimaryButton(
-                                        child: Text(
-                                          'Go to Login',
-                                          style: AppText.buttonText,
-                                        ),
-                                        onTap: () {
-                                          context.goNamed(LoginScreen.name);
+                                    builder: (context) {
+                                      return BottomSheet(
+                                        onClosing: () {},
+                                        enableDrag: false,
+                                        builder: (context) {
+                                          return Container(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 20,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius: BorderRadius.only(
+                                                topLeft: Radius.circular(45),
+                                                topRight: Radius.circular(45),
+                                              ),
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Gap(50),
+                                                Text(
+                                                  'Brand new padlock and key 🎉',
+                                                  style: AppText.bodyLarge,
+                                                ),
+                                                Gap(12),
+                                                Text(
+                                                  'Congrats! Your new password has been\nsuccessfully set.',
+                                                  textAlign: TextAlign.center,
+                                                  style: AppText.smallText,
+                                                ),
+                                                Gap(39),
+                                                Image.asset(
+                                                  'assets/images/reset_password.png',
+                                                  height: 162,
+                                                  width: 216,
+                                                ),
+                                                Gap(20),
+                                                AppPrimaryButton(
+                                                  child: Text(
+                                                    'Go to Login',
+                                                    style: AppText.buttonText,
+                                                  ),
+                                                  onTap: () {
+                                                    context.goNamed(
+                                                      LoginScreen.name,
+                                                    );
+                                                  },
+                                                ),
+                                              ],
+                                            ),
+                                          );
                                         },
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            );
+                                      );
+                                    },
+                                  );
+                                },
+                              );
+                            } else {
+                              showErrorMessage(
+                                'Please validate all the fields',
+                              );
+                            }
                           },
                         );
                       },
