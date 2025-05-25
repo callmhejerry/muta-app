@@ -10,6 +10,7 @@ abstract class AppTheme {
       ),
     ),
     scaffoldBackgroundColor: Colors.white,
-    colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+
+    colorSchemeSeed: AppColors.primaryColor,
   );
 }

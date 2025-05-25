@@ -21,7 +21,7 @@ import 'package:muta_app/locator.dart';
 
 abstract class AppRouter {
   static final router = GoRouter(
-    initialLocation: GettingStartedScreen.path,
+    initialLocation: HomeScreen.path,
     debugLogDiagnostics: true,
     redirect: (context, state) {
       final isFirstTimeUser = OnboardingViewModel.isFirstTimeUser;

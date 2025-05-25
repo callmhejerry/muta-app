@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
+
+class WeeklyChallengeCard extends StatelessWidget {
+  const WeeklyChallengeCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 119,
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.primaryColor40),
+        borderRadius: BorderRadius.circular(7),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.white.withValues(alpha: .45),
+            blurRadius: 4,
+            blurStyle: BlurStyle.inner,
+            offset: Offset(0, 6),
+          ),
+          BoxShadow(
+            color: Colors.white.withValues(alpha: .5),
+            blurRadius: 4,
+            blurStyle: BlurStyle.inner,
+            offset: Offset(0, -6),
+          ),
+        ],
+        color: AppColors.primaryColor30,
+      ),
+
+      child: Stack(
+        children: [
+          Positioned(
+            top: -3,
+            left: 0,
+            right: 0,
+            child: Opacity(
+              opacity: .10,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: List.generate(7, (index) {
+                  if (index.isEven) {
+                    return SvgPicture.asset('assets/svgs/work-week.svg');
+                  }
+                  return SvgPicture.asset('assets/svgs/yoga.svg');
+                }),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: -3,
+            left: 0,
+            right: 0,
+            child: Opacity(
+              opacity: .10,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: List.generate(7, (index) {
+                  if (index.isEven) {
+                    return SvgPicture.asset('assets/svgs/work-week.svg');
+                  }
+                  return SvgPicture.asset('assets/svgs/yoga.svg');
+                }),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset('assets/svgs/calendar.svg'),
+                Gap(10),
+                Text(
+                  'Weekly Challenge',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xff024215),
+                  ),
+                ),
+                Gap(5),
+                Text(
+                  'Week 23, Sun 11 - Sat 17',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xff024215),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
