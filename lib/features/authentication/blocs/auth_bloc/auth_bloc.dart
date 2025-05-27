@@ -5,7 +5,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
-import 'package:muta_app/features/home/home_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/router.dart';
 
 class AuthBloc extends Cubit<AuthBlocState> {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -266,7 +267,12 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                 ),
               if (state.status == StateStatus.loading &&
                   state.method != 'registerWithEmailAndPassword')
-                Center(child: CircularProgressIndicator()),
+                Center(
+                  child: SpinKitFadingCircle(
+                    color: AppColors.primaryColor,
+                    size: 30.0,
+                  ),
+                ),
             ],
           ),
         );

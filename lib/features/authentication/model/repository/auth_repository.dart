@@ -56,6 +56,9 @@ class AuthRepository {
         final response = await authDatasource.signInWithGoogle(
           idToken: authentication.idToken!,
         );
+        final token = response['data']['message'] as String;
+        await authKeyManager.setAuthKey(token);
+        _authStateController.add(AuthState.authenticated);
         return response;
       } else {
         throw UnknownException("Couldn't get credentials from google");
@@ -63,31 +66,31 @@ class AuthRepository {
     }
   }
 
-  Future<dynamic> registerWithGoogle() async {
-    final googleAccount = await googleSignIn.signIn();
-    if (googleAccount != null) {
-      final authentication = await googleAccount.authentication;
-      _log.i('idToken: ${authentication.idToken}');
-      _log.i('accessToken: ${authentication.accessToken}');
-      if (authentication.idToken != null) {
-        final response = await authDatasource.signInWithGoogle(
-          idToken: authentication.idToken!,
-        );
-        return response;
-      } else {
-        throw UnknownException("Couldn't get credentials from google");
-      }
-    }
-  }
+  // Future<dynamic> registerWithGoogle() async {
+  //   final googleAccount = await googleSignIn.signIn();
+  //   if (googleAccount != null) {
+  //     final authentication = await googleAccount.authentication;
+  //     _log.i('idToken: ${authentication.idToken}');
+  //     _log.i('accessToken: ${authentication.accessToken}');
+  //     if (authentication.idToken != null) {
+  //       final response = await authDatasource.signInWithGoogle(
+  //         idToken: authentication.idToken!,
+  //       );
+  //       return response;
+  //     } else {
+  //       throw UnknownException("Couldn't get credentials from google");
+  //     }
+  //   }
+  // }
 
-  Future<dynamic> registerWithApple() async {
-    final credentials = await SignInWithApple.getAppleIDCredential(
-      scopes: [AppleIDAuthorizationScopes.email],
-    );
-    _log.i("Authorization Code ${credentials.authorizationCode}");
-    _log.i("idToken ${credentials.identityToken}");
-    _log.i("User Identifier ${credentials.userIdentifier}");
-  }
+  // Future<dynamic> registerWithApple() async {
+  //   final credentials = await SignInWithApple.getAppleIDCredential(
+  //     scopes: [AppleIDAuthorizationScopes.email],
+  //   );
+  //   _log.i("Authorization Code ${credentials.authorizationCode}");
+  //   _log.i("idToken ${credentials.identityToken}");
+  //   _log.i("User Identifier ${credentials.userIdentifier}");
+  // }
 
   Future<dynamic> loginWithEmailAndPassord({
     required String email,
@@ -140,5 +143,15 @@ class AuthRepository {
 
   Future<dynamic> sendVerificationEmail({required String email}) async {
     await authDatasource.sendAccountVerificationEmail(email: email);
+  }
+
+  Future<void> logout() async {
+    try {
+      await authDatasource.logout();
+      await authKeyManager.clearAuthKey();
+      _authStateController.add(AuthState.unauthenticated);
+    } catch (e) {
+      _log.e("Logout failed: $e");
+    }
   }
 }

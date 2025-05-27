@@ -7,9 +7,12 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_bloc.dart';
+import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
 import 'package:muta_app/features/authentication/screens/login_screen.dart';
+import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:pinput/pinput.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
@@ -66,6 +69,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
         _start.value = _start.value - 1;
       }
     });
+    setState(() {});
   }
 
   @override
@@ -120,7 +124,9 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     Pinput(
                       length: 6,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      onCompleted: (value) {},
+                      onCompleted: (value) {
+                        _otp = value;
+                      },
                       defaultPinTheme: PinTheme(
                         textStyle: TextStyle(
                           fontWeight: FontWeight.w600,
@@ -138,77 +144,85 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                     ),
                     Gap(60),
-                    AppPrimaryButton(
-                      child: Text("Verify account", style: AppText.buttonText),
-                      onTap: () {
-                        if (_otp != null) {
-                          verificationBloc.verifyEmail(
-                            email: widget.email,
-                            otp: _otp!,
-                            onSuccess: () {
-                              showModalBottomSheet(
-                                context: context,
-                                isDismissible: false,
-                                useSafeArea: true,
-                                enableDrag: false,
-
-                                builder: (context) {
-                                  return BottomSheet(
-                                    onClosing: () {},
+                    BlocBuilder<VerificationBloc, VerificationState>(
+                      builder: (context, state) {
+                        return AppPrimaryButton(
+                          showLoading: state.status == StateStatus.loading,
+                          onTap: () {
+                            if (_otp != null) {
+                              verificationBloc.verifyEmail(
+                                email: widget.email,
+                                otp: _otp!,
+                                onSuccess: () {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isDismissible: false,
+                                    useSafeArea: true,
                                     enableDrag: false,
+
                                     builder: (context) {
-                                      return Container(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 20,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.only(
-                                            topLeft: Radius.circular(45),
-                                            topRight: Radius.circular(45),
-                                          ),
-                                        ),
-                                        child: Column(
-                                          children: [
-                                            Gap(50),
-                                            Text(
-                                              'It’s time to get in shape! 🎉',
-                                              style: AppText.bodyLarge,
+                                      return BottomSheet(
+                                        onClosing: () {},
+                                        enableDrag: false,
+                                        builder: (context) {
+                                          return Container(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 20,
                                             ),
-                                            Gap(12),
-                                            Text(
-                                              'Congrats! Your account has been successfully\nverified. ',
-                                              textAlign: TextAlign.center,
-                                              style: AppText.smallText,
-                                            ),
-                                            Gap(39),
-                                            Image.asset(
-                                              'assets/images/verify_account.png',
-                                              height: 162,
-                                              width: 216,
-                                            ),
-                                            Gap(20),
-                                            AppPrimaryButton(
-                                              child: Text(
-                                                'Go to Login',
-                                                style: AppText.buttonText,
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius: BorderRadius.only(
+                                                topLeft: Radius.circular(45),
+                                                topRight: Radius.circular(45),
                                               ),
-                                              onTap: () {
-                                                context.goNamed(
-                                                  LoginScreen.name,
-                                                );
-                                              },
                                             ),
-                                          ],
-                                        ),
+                                            child: Column(
+                                              children: [
+                                                Gap(50),
+                                                Text(
+                                                  'It’s time to get in shape! 🎉',
+                                                  style: AppText.bodyLarge,
+                                                ),
+                                                Gap(12),
+                                                Text(
+                                                  'Congrats! Your account has been successfully\nverified. ',
+                                                  textAlign: TextAlign.center,
+                                                  style: AppText.smallText,
+                                                ),
+                                                Gap(39),
+                                                Image.asset(
+                                                  'assets/images/verify_account.png',
+                                                  height: 162,
+                                                  width: 216,
+                                                ),
+                                                Gap(20),
+                                                AppPrimaryButton(
+                                                  child: Text(
+                                                    'Proceed',
+                                                    style: AppText.buttonText,
+                                                  ),
+                                                  onTap: () {
+                                                    context.goNamed(
+                                                      GettingStartedScreen.name,
+                                                    );
+                                                  },
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        },
                                       );
                                     },
                                   );
                                 },
                               );
-                            },
-                          );
-                        }
+                            }
+                          },
+                          child: Text(
+                            "Verify account",
+                            style: AppText.buttonText,
+                          ),
+                        );
                       },
                     ),
                     Gap(60),

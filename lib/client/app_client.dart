@@ -10,7 +10,7 @@ class AppClient {
       BaseOptions(
         baseUrl: 'https://muta-app-backend.onrender.com/api',
         connectTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
+        receiveTimeout: const Duration(seconds: 40),
         sendTimeout: const Duration(seconds: 30),
       ),
     );

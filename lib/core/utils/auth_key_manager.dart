@@ -32,4 +32,17 @@ class AuthKeyManager {
     _refreshKey = prefs.getString(_refreshTokenCacheKey);
     return _refreshKey;
   }
+
+  Future<bool> clearAuthKey() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    _authKey = null;
+    _refreshKey = null;
+    return await prefs.remove(_accessTokenCacheKey) &&
+        await prefs.remove(_refreshTokenCacheKey);
+  }
+
+  Future<bool> hasAuthKey() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.containsKey(_accessTokenCacheKey);
+  }
 }

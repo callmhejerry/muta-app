@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
@@ -11,16 +12,22 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
-import 'package:muta_app/features/home/home_screen.dart';
+import 'package:muta_app/features/home/app_shell.dart';
+import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/features/notification/screen/notification_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
 import 'package:muta_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
-import 'package:bloc/bloc.dart';
 import 'package:muta_app/locator.dart';
 
 abstract class AppRouter {
+  static GlobalKey<NavigatorState> rootNavigatorKey =
+      GlobalKey<NavigatorState>();
+
   static final router = GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: HomeScreen.path,
     debugLogDiagnostics: true,
     redirect: (context, state) {
@@ -31,18 +38,34 @@ abstract class AppRouter {
       return null;
     },
     routes: [
-      GoRoute(
-        path: OnboardingScreen.path,
-        name: OnboardingScreen.name,
-        builder: (context, state) {
-          return OnboardingScreen();
+      StatefulShellRoute.indexedStack(
+        parentNavigatorKey: rootNavigatorKey,
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: HomeScreen.path,
+                name: HomeScreen.name,
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+        ],
+        builder: (context, state, navigationShell) {
+          return AppShell(navigationShell: navigationShell);
         },
       ),
       GoRoute(
-        path: HomeScreen.path,
-        name: HomeScreen.name,
+        path: DailyChallengeScreen.path,
+        name: DailyChallengeScreen.name,
+        builder: (context, state) => DailyChallengeScreen(),
+      ),
+
+      GoRoute(
+        path: NotificationScreen.path,
+        name: NotificationScreen.name,
         builder: (context, state) {
-          return HomeScreen();
+          return const NotificationScreen();
         },
       ),
 
@@ -116,6 +139,7 @@ abstract class AppRouter {
         },
       ),
 
+      // Onboarding Routes
       GoRoute(
         path: GettingThingsReadyScreen.path,
         name: GettingThingsReadyScreen.name,
@@ -128,6 +152,13 @@ abstract class AppRouter {
         name: GettingStartedScreen.name,
         builder: (context, state) {
           return GettingStartedScreen();
+        },
+      ),
+      GoRoute(
+        path: OnboardingScreen.path,
+        name: OnboardingScreen.name,
+        builder: (context, state) {
+          return OnboardingScreen();
         },
       ),
     ],

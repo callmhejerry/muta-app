@@ -23,10 +23,13 @@ abstract class ApiExceptions implements Exception {
         return NoInternetException('Send timed out, please try again');
       case DioExceptionType.badResponse:
         if (error.response != null) {
-          final errorMessage =
+          var errorMessage =
               error.response!.data['data']['error'] ?? 'An error occurred';
+          errorMessage =
+              errorMessage is String
+                  ? errorMessage
+                  : 'An unexpected error occurred';
           final statusCode = error.response!.statusCode;
-
           if (statusCode == 500) {
             return ServerException(
               'Server error, please try again later',

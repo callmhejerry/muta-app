@@ -15,13 +15,13 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   setupLocator();
   await OnboardingViewModel.getFirstTimeUser();
-  FlutterNativeSplash.remove();
+  // FlutterNativeSplash.remove();
 
   runApp(
     MultiBlocProvider(
       providers: [
         BlocProvider(
-          // lazy: false,
+          lazy: false,
           create: (context) {
             return AuthBloc(authRepository: sl());
           },

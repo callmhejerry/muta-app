@@ -5,7 +5,7 @@ import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
-import 'package:muta_app/features/home/home_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/router.dart';
 
 class CreateAccountBloc extends Cubit<CreateAccountState> {
@@ -58,7 +58,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
           method: 'registerWithApple',
         ),
       );
-      await authRepository.registerWithApple();
+      await authRepository.signInWithApple();
       AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
       if (e is ApiExceptions) {
@@ -80,7 +80,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
           method: 'registerWithGoogle',
         ),
       );
-      await authRepository.registerWithGoogle();
+      await authRepository.signInWithGoogle();
       AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
       if (e is ApiExceptions) {

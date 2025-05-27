@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 
 class GettingThingsReadyScreen extends StatefulWidget {
   static const name = 'getting-things-ready';
@@ -52,11 +54,19 @@ class _GettingThingsReadyScreenState extends State<GettingThingsReadyScreen> {
   late Timer _timer;
   late Timer _quoteTimer;
 
+  // TODO: REMOVE THIS LATER
+  late Timer navigationTimer;
+
   bool move = false;
 
   @override
   void initState() {
     super.initState();
+
+    // TODO: REMOVE THIS LATER
+    navigationTimer = Timer(Duration(seconds: 3), () {
+      context.goNamed(HomeScreen.name);
+    });
     _timer = Timer.periodic(Duration(milliseconds: 550), (timer) {
       final index = timer.tick % 4;
       _indexNotifier.value = index;

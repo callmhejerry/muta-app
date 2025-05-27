@@ -1,20 +1,20 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/home/widgets/current_plan_card.dart';
-import 'package:muta_app/features/home/widgets/daily_challenge_card.dart';
-import 'package:muta_app/features/home/widgets/health_nugget_card.dart';
-import 'package:muta_app/features/home/widgets/home_plan_card.dart';
-import 'package:muta_app/features/home/widgets/quick_stat_card.dart';
-import 'package:muta_app/features/home/widgets/weekly_challenge_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/daily_challenge_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/diet_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/home_plan_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_card.dart';
+import 'package:muta_app/features/notification/screen/notification_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   static const name = 'home';
-  static const path = '/';
+  static const path = '/home';
   const HomeScreen({super.key});
 
   @override
@@ -65,11 +65,16 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     Gap(20),
-                    Badge(
-                      child: Icon(
-                        Icons.notifications_outlined,
-                        color: Color(0xff777777),
-                        size: 24,
+                    InkWell(
+                      onTap: () {
+                        context.pushNamed(NotificationScreen.name);
+                      },
+                      child: Badge(
+                        child: Icon(
+                          Icons.notifications_outlined,
+                          color: Color(0xff777777),
+                          size: 24,
+                        ),
                       ),
                     ),
                   ],
@@ -147,9 +152,34 @@ class HomeScreen extends StatelessWidget {
                             color: AppColors.brandBlack,
                           ),
                         ),
-                        InkWell(
-                          onTap: () {},
+                        Tooltip(
+                          triggerMode: TooltipTriggerMode.tap,
+                          margin: EdgeInsets.symmetric(horizontal: 50),
+                          verticalOffset: 30,
+                          preferBelow: false,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                          waitDuration: Duration(milliseconds: 1500),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(7),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Color(0xff777777).withValues(alpha: .25),
+                                blurRadius: 4,
+                                spreadRadius: 0,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          textStyle: AppText.tinyText.copyWith(
+                            color: Color(0xff4b5563),
+                          ),
 
+                          message:
+                              'The selection of these workout plans are based on the goals you provided when you signed up.',
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Icon(
@@ -200,18 +230,6 @@ class HomeScreen extends StatelessWidget {
                           style: AppText.smallText.copyWith(
                             fontWeight: FontWeight.w600,
                             color: AppColors.brandBlack,
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () {},
-
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(
-                              Icons.info_outline,
-                              color: Color(0xff777777),
-                              size: 18,
-                            ),
                           ),
                         ),
                       ],
@@ -269,121 +287,16 @@ class HomeScreen extends StatelessWidget {
                   separatorBuilder: (context, index) => Gap(24),
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   itemBuilder: (context, index) {
-                    return Container(
-                      width: 280,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: Stack(
-                        children: [
-                          Positioned(
-                            height: 271,
-                            width: 504,
-                            left: -122,
-                            top: -88,
-                            child: Image.asset(
-                              'assets/images/food.jpg',
-                              fit: BoxFit.cover,
-                              color: Colors.black,
-                              colorBlendMode: BlendMode.plus,
-                            ),
-                          ),
-                          Positioned.fill(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Colors.black.withValues(alpha: 1),
-                                    Colors.black.withValues(alpha: 0),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned.fill(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Color(0xff060f48).withValues(alpha: .82),
-                                    Color(0xff060f48).withValues(alpha: 0),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned.fill(
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                top: 16,
-                                left: 20,
-                                right: 20,
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Lean Muscle Meal Plan',
-                                    style: AppText.bodyBase.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Gap(4),
-                                  Text(
-                                    'High-protein, low-carb • 1500 kcal/day',
-                                    style: AppText.tinyText.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Gap(13),
-                                  Flexible(
-                                    child: SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      child: Row(
-                                        spacing: 10,
-                                        children: List.generate(3, (index) {
-                                          return DietCardChip();
-                                        }),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
+                    return DietCard();
                   },
                   itemCount: 6,
                   scrollDirection: Axis.horizontal,
                 ),
               ),
+              Gap(20),
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class DietCardChip extends StatelessWidget {
-  const DietCardChip({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.white),
-        borderRadius: BorderRadius.circular(40),
-      ),
-      child: Text(
-        'Weight Gain',
-        style: AppText.tinyText.copyWith(fontSize: 10, color: Colors.white),
       ),
     );
   }

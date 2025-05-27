@@ -5,7 +5,7 @@ import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
-import 'package:muta_app/features/home/home_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/router.dart';
 
 class LoginBloc extends Cubit<LoginBlocState> {
