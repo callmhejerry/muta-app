@@ -15,6 +15,7 @@ import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
 import 'package:muta_app/features/home/app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
@@ -59,6 +60,11 @@ abstract class AppRouter {
         path: DailyChallengeScreen.path,
         name: DailyChallengeScreen.name,
         builder: (context, state) => DailyChallengeScreen(),
+      ),
+      GoRoute(
+        path: WeeklyChallengeScreen.path,
+        name: WeeklyChallengeScreen.name,
+        builder: (context, state) => WeeklyChallengeScreen(),
       ),
 
       GoRoute(
