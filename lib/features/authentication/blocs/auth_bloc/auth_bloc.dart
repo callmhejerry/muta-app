@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';

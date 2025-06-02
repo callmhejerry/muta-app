@@ -12,7 +12,12 @@
           "package_name": "com.example.muta_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDFKClUBumPmcTivZldPjNU-WojrxU43mc"
@@ -21,6 +26,10 @@
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
+            {
+              "client_id": "754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m.apps.googleusercontent.com",
+              "client_type": 3
+            },
             {
               "client_id": "754100970756-n0opk00p0en7oe66t89gp896h3bntqra.apps.googleusercontent.com",
               "client_type": 2,

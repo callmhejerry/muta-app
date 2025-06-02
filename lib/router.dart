@@ -12,11 +12,15 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
+import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/workout_plan_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
 import 'package:muta_app/features/onboarding/screens/onboarding_screen.dart';
@@ -45,9 +49,40 @@ abstract class AppRouter {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                redirect: (context, state) {
+                  return null;
+
+                  // return null;
+
+                  // return GettingStartedScreen.path;
+                },
                 path: HomeScreen.path,
                 name: HomeScreen.name,
                 builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                redirect: (context, state) {
+                  return null;
+                },
+                path: DietScreen.path,
+                name: DietScreen.name,
+                builder: (context, state) => const DietScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                redirect: (context, state) {
+                  return null;
+                },
+                path: ForumScreen.path,
+                name: ForumScreen.name,
+                builder: (context, state) => const ForumScreen(),
               ),
             ],
           ),
@@ -56,6 +91,14 @@ abstract class AppRouter {
           return AppShell(navigationShell: navigationShell);
         },
       ),
+      GoRoute(
+        path: WorkoutPlanScreen.path,
+        name: WorkoutPlanScreen.name,
+        builder: (context, state) {
+          return WorkoutPlanScreen();
+        },
+      ),
+
       GoRoute(
         path: DailyChallengeScreen.path,
         name: DailyChallengeScreen.name,
@@ -157,7 +200,10 @@ abstract class AppRouter {
         path: GettingStartedScreen.path,
         name: GettingStartedScreen.name,
         builder: (context, state) {
-          return GettingStartedScreen();
+          return BlocProvider(
+            create: (context) => OnboardingBloc(),
+            child: GettingStartedScreen(),
+          );
         },
       ),
       GoRoute(

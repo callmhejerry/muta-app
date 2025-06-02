@@ -102,7 +102,12 @@ flutter:
         - asset: assets/fonts/AlbertSans-SemiBold.ttf
         - asset: assets/fonts/AlbertSans-Light.ttf
         - asset: assets/fonts/AlbertSans-italic.ttf
-        - style: italic
+          style: italic
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-VariableFont_opsz,wght.ttf
+        - asset: assets/fonts/Inter-Italic-VariableFont_opsz,wght.ttf
+          style: italic
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

@@ -4,9 +4,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -153,10 +153,15 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                                 );
                               },
                             ),
-                            Text(
-                              'You’re agreeing to our Terms and Conditions',
-                              style: AppText.smallText,
+                            Expanded(
+                              child: FittedBox(
+                                child: Text(
+                                  'You’re agreeing to our Terms and Conditions',
+                                  style: AppText.smallText,
+                                ),
+                              ),
                             ),
+                            Gap(20),
                           ],
                         ),
                         Gap(30),

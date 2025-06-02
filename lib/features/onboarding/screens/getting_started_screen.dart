@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_state.dart';
 import 'package:muta_app/features/onboarding/screens/fitness_goal_page.dart';
 import 'package:muta_app/features/onboarding/screens/fitness_info_page.dart';
 import 'package:muta_app/features/onboarding/screens/fitness_level_page.dart';
@@ -15,51 +18,12 @@ class GettingStartedScreen extends StatefulWidget {
 }
 
 class _GettingStartedScreenState extends State<GettingStartedScreen> {
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _genderController = TextEditingController();
-  final TextEditingController _ageController = TextEditingController();
-  final TextEditingController _weightController = TextEditingController();
-  final TextEditingController _heightController = TextEditingController();
-  int currentIndex = 0;
   late final List<Widget> pages;
 
   @override
   void initState() {
     super.initState();
-    pages = <Widget>[
-      FitnessInfoPage(
-        onContinue: _continue,
-        ageController: _ageController,
-        genderController: _genderController,
-        heightController: _heightController,
-        nameController: _nameController,
-        weightController: _weightController,
-      ),
-      FitnessGoalPage(
-        onContinue: _continue,
-        onPrevious: () {
-          setState(() {
-            assert(currentIndex > 0);
-            currentIndex -= 1;
-          });
-        },
-      ),
-      FitnessLevelPage(
-        onPrevious: () {
-          setState(() {
-            assert(currentIndex > 0);
-            currentIndex -= 1;
-          });
-        },
-      ),
-    ];
-  }
-
-  void _continue() {
-    setState(() {
-      assert(currentIndex < pages.length - 1);
-      currentIndex += 1;
-    });
+    pages = <Widget>[FitnessInfoPage(), FitnessGoalPage(), FitnessLevelPage()];
   }
 
   @override
@@ -68,37 +32,41 @@ class _GettingStartedScreenState extends State<GettingStartedScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: Column(
-            children: [
-              Gap(23),
-              Row(
-                spacing: 10,
-                children: List.generate(pages.length, (index) {
-                  return Expanded(
-                    child: Container(
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color:
-                            currentIndex == index
-                                ? AppColors.primaryColor
-                                : Color(0xffB9D8FC),
-                        borderRadius: BorderRadius.circular(50),
-                      ),
+          child: BlocBuilder<OnboardingBloc, OnboardingBlocState>(
+            builder: (context, state) {
+              return Column(
+                children: [
+                  Gap(23),
+                  Row(
+                    spacing: 10,
+                    children: List.generate(pages.length, (index) {
+                      return Expanded(
+                        child: Container(
+                          height: 5,
+                          decoration: BoxDecoration(
+                            color:
+                                state.currentPageIndex == index
+                                    ? AppColors.primaryColor
+                                    : Color(0xffB9D8FC),
+                            borderRadius: BorderRadius.circular(50),
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                  Gap(24),
+                  Text(
+                    "${state.currentPageIndex + 1} of ${pages.length}",
+                    style: TextStyle(
+                      color: Color(0xff9CA3AF),
+                      fontWeight: FontWeight.w500,
                     ),
-                  );
-                }),
-              ),
-              Gap(24),
-              Text(
-                "${currentIndex + 1} of ${pages.length}",
-                style: TextStyle(
-                  color: Color(0xff9CA3AF),
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              Gap(35),
-              Expanded(child: pages[currentIndex]),
-            ],
+                  ),
+                  Gap(35),
+                  Expanded(child: pages[state.currentPageIndex]),
+                ],
+              );
+            },
           ),
         ),
       ),

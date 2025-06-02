@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
@@ -29,13 +29,9 @@ class LoginBloc extends Cubit<LoginBlocState> {
         email: email,
         password: password,
       );
-      showSuccessMessage(
-        'We have sent you a verification email. Please check your inbox.',
-        title: 'Account Created',
-      );
       AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
-      if (e is ApiExceptions) {
+      if (e is AppException) {
         if (e.statusCode == 405) {
           authRepository.sendVerificationEmail(email: email);
           AppRouter.router.pushNamed(
@@ -64,7 +60,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
       await authRepository.signInWithApple();
       AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
-      if (e is ApiExceptions) {
+      if (e is AppException) {
         showErrorMessage(e.message);
       } else {
         showErrorMessage(e.toString());
@@ -85,7 +81,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
       );
       await authRepository.signInWithGoogle();
     } catch (e) {
-      if (e is ApiExceptions) {
+      if (e is AppException) {
         showErrorMessage(e.message);
       } else {
         showErrorMessage(e.toString());

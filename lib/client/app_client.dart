@@ -30,7 +30,7 @@ class AppClient {
       );
       return response.data;
     } on DioException catch (e) {
-      throw ApiExceptions.fromDioError(e);
+      throw AppException.fromDioError(e);
     }
   }
 
@@ -49,7 +49,7 @@ class AppClient {
       );
       return response.data;
     } on DioException catch (e) {
-      throw ApiExceptions.fromDioError(e);
+      throw AppException.fromDioError(e);
     }
   }
 
@@ -68,7 +68,7 @@ class AppClient {
       );
       return response.data;
     } on DioException catch (e) {
-      throw ApiExceptions.fromDioError(e);
+      throw AppException.fromDioError(e);
     }
   }
 
@@ -81,7 +81,7 @@ class AppClient {
       final response = await _dio.delete(path, data: data, options: options);
       return response.data;
     } on DioException catch (e) {
-      throw ApiExceptions.fromDioError(e);
+      throw AppException.fromDioError(e);
     }
   }
 
@@ -100,7 +100,7 @@ class AppClient {
       );
       return response.data;
     } on DioException catch (e) {
-      throw ApiExceptions.fromDioError(e);
+      throw AppException.fromDioError(e);
     }
   }
 }

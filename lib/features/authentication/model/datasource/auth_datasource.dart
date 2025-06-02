@@ -24,7 +24,7 @@ class AuthDatasource {
       path: AuthEndpoint.loginWithEmailAndPassword,
       data: data,
     );
-    return response['data'];
+    return response;
   }
 
   Future<dynamic> sendAccountVerificationEmail({required String email}) async {

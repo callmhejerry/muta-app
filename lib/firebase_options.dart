@@ -67,4 +67,5 @@ class DefaultFirebaseOptions {
     iosClientId: '754100970756-n0opk00p0en7oe66t89gp896h3bntqra.apps.googleusercontent.com',
     iosBundleId: 'com.example.mutaApp',
   );
+
 }

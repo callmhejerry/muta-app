@@ -3,13 +3,17 @@ import 'dart:async';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/web.dart';
 import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
-import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRepository {
-  final GoogleSignIn googleSignIn = GoogleSignIn(scopes: ['email']);
+  final GoogleSignIn googleSignIn = GoogleSignIn(
+    scopes: ['email'],
+    serverClientId:
+        '754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m.apps.googleusercontent.com',
+  );
   final SignInWithApple appleSignIn = SignInWithApple();
   final AuthDatasource authDatasource;
   final AuthKeyManager authKeyManager;
@@ -149,6 +153,7 @@ class AuthRepository {
     try {
       await authDatasource.logout();
       await authKeyManager.clearAuthKey();
+      await googleSignIn.signOut();
       _authStateController.add(AuthState.unauthenticated);
     } catch (e) {
       _log.e("Logout failed: $e");

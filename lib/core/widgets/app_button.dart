@@ -7,12 +7,14 @@ class AppPrimaryButton extends StatelessWidget {
   final Widget child;
   final VoidCallback onTap;
   final bool showLoading;
+  final double height;
   const AppPrimaryButton({
     super.key,
     this.isDisabled = false,
     required this.child,
     required this.onTap,
     this.showLoading = false,
+    this.height = 46,
   });
 
   @override
@@ -23,29 +25,49 @@ class AppPrimaryButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(63),
         child: Container(
-          height: 46,
+          height: height,
           width: double.infinity,
+
           decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.white.withValues(alpha: .2),
+              width: 1,
+            ),
             gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
               colors: [Color(0xff147DF5), Color(0xff0968D4)],
             ),
+            borderRadius: BorderRadius.circular(63),
             boxShadow: [
               BoxShadow(
-                blurStyle: BlurStyle.inner,
-                blurRadius: 1,
-                spreadRadius: 0,
-                offset: Offset(0, -1),
-                color: Color(0xff89BEFA).withValues(alpha: .4),
+                color: Colors.black.withValues(alpha: .3),
+                blurRadius: 8,
+                offset: Offset(0, 4),
               ),
               BoxShadow(
-                blurStyle: BlurStyle.inner,
+                color: Colors.white.withValues(alpha: .1),
                 blurRadius: 4,
-                spreadRadius: 0,
-                offset: Offset(0, 2),
-                color: Color(0xff5FAAFF),
+                offset: Offset(0, -2),
               ),
             ],
-            borderRadius: BorderRadius.circular(63),
+
+            // boxShadow: [
+            //   BoxShadow(
+            //     blurStyle: BlurStyle.inner,
+            //     blurRadius: 1,
+            //     spreadRadius: 0,
+            //     offset: Offset(0, -1),
+            //     color: Color(0xff89BEFA).withValues(alpha: .4),
+            //   ),
+            //   BoxShadow(
+            //     blurStyle: BlurStyle.inner,
+            //     blurRadius: 4,
+            //     spreadRadius: 0,
+            //     offset: Offset(0, 2),
+            //     color: Color(0xff5FAAFF),
+            //   ),
+            // ],
           ),
           alignment: Alignment.center,
           child:
@@ -62,11 +84,15 @@ class AppSecondaryButton extends StatelessWidget {
   final bool isDisabled;
   final Widget child;
   final VoidCallback onTap;
+  final double height;
+  final double width;
   const AppSecondaryButton({
     super.key,
     this.isDisabled = false,
     required this.child,
     required this.onTap,
+    this.height = 46,
+    this.width = double.infinity,
   });
 
   @override
@@ -76,8 +102,8 @@ class AppSecondaryButton extends StatelessWidget {
       splashColor: AppColors.primaryColor.withValues(alpha: .05),
       borderRadius: BorderRadius.circular(50),
       child: Container(
-        height: 46,
-        width: double.infinity,
+        height: height,
+        width: width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
           border: Border.all(color: AppColors.primaryColor, width: 2),

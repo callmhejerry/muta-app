@@ -1,4 +1,4 @@
-import 'package:muta_app/core/utils/state_status.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 
 class VerificationState {
   final StateStatus status;

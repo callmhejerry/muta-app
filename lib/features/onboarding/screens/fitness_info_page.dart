@@ -1,33 +1,46 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/widgets/fitness_info_text_field.dart';
 
 class FitnessInfoPage extends StatefulWidget {
-  final VoidCallback onContinue;
-  final TextEditingController nameController;
-  final TextEditingController genderController;
-  final TextEditingController ageController;
-  final TextEditingController weightController;
-  final TextEditingController heightController;
-  const FitnessInfoPage({
-    super.key,
-    required this.onContinue,
-    required this.nameController,
-    required this.genderController,
-    required this.ageController,
-    required this.weightController,
-    required this.heightController,
-  });
+  const FitnessInfoPage({super.key});
 
   @override
   State<FitnessInfoPage> createState() => _FitnessInfoPageState();
 }
 
 class _FitnessInfoPageState extends State<FitnessInfoPage> {
+  late final TextEditingController nameController;
+  late final TextEditingController genderController;
+  late final TextEditingController ageController;
+  late final TextEditingController weightController;
+  late final TextEditingController heightController;
+
+  OnboardingBloc get onboardingBloc => context.read<OnboardingBloc>();
+
+  @override
+  void initState() {
+    super.initState();
+    final state = onboardingBloc.state;
+    nameController = TextEditingController(text: onboardingBloc.state.name);
+    genderController = TextEditingController(text: state.gender);
+    ageController = TextEditingController(text: state.age?.toString());
+    weightController = TextEditingController(text: state.weight?.toString());
+    heightController = TextEditingController(text: state.height?.toString());
+  }
+
   @override
   void dispose() {
+    nameController.dispose();
+    genderController.dispose();
+    ageController.dispose();
+    weightController.dispose();
+    heightController.dispose();
     super.dispose();
   }
 
@@ -45,39 +58,72 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           ),
           Gap(45),
           FitnessInfoTextField(
-            controller: widget.nameController,
+            controller: nameController,
             hintText: "Jerry",
+            isOptional: false,
             title: "Your name",
           ),
           Gap(16),
           FitnessInfoTextField(
-            controller: widget.genderController,
+            controller: genderController,
             hintText: 'Male',
+            isOptional: false,
             title: 'Your gender',
           ),
           Gap(16),
           FitnessInfoTextField(
-            controller: widget.ageController,
+            controller: ageController,
             hintText: "23",
             title: 'Your age',
+            isOptional: false,
           ),
           Gap(16),
           FitnessInfoTextField(
-            controller: widget.weightController,
+            controller: weightController,
             hintText: "63",
             title: 'Your weight (kg)',
+            isOptional: true,
           ),
           Gap(16),
           FitnessInfoTextField(
-            controller: widget.heightController,
+            controller: heightController,
             hintText: "1'6",
             title: 'Your height (ft)',
+            isOptional: true,
           ),
-          Gap(45),
+          Gap(25),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 4,
+            children: [
+              Icon(Icons.info_outline, color: AppColors.neutrals, size: 16),
+              Expanded(
+                child: Text(
+                  'Please note that for a more personalized experience, we recommended that you add your weight and height. This information will help us generate tailored fitness plans and content.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontStyle: FontStyle.italic,
+                    color: AppColors.neutrals,
+                    fontFamily: 'Inter',
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Gap(35),
           AppPrimaryButton(
-            onTap: widget.onContinue,
+            onTap: () {
+              onboardingBloc.addFitnessInfo(
+                name: nameController.text,
+                gender: genderController.text,
+                age: int.tryParse(ageController.text),
+                height: double.tryParse(heightController.text),
+                weight: double.tryParse(weightController.text),
+              );
+            },
             child: Text("Continue", style: AppText.buttonText),
           ),
+          Gap(35),
         ],
       ),
     );

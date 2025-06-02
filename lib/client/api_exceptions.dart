@@ -2,18 +2,18 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 
-abstract class ApiExceptions implements Exception {
+abstract class AppException implements Exception {
   final String message;
   final int? statusCode;
 
-  ApiExceptions(this.message, {this.statusCode});
+  AppException(this.message, {this.statusCode});
 
   @override
   String toString() {
-    return 'ApiException: $message';
+    return message;
   }
 
-  static ApiExceptions fromDioError(DioException error) {
+  static AppException fromDioError(DioException error) {
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
         return NoInternetException('Connection timed out, please try again');
@@ -60,22 +60,22 @@ abstract class ApiExceptions implements Exception {
   }
 }
 
-class NoInternetException extends ApiExceptions {
+class NoInternetException extends AppException {
   NoInternetException(super.message, {super.statusCode});
 }
 
-class ServerException extends ApiExceptions {
+class ServerException extends AppException {
   ServerException(super.message, {super.statusCode});
 }
 
-class UnauthorizedException extends ApiExceptions {
+class UnauthorizedException extends AppException {
   UnauthorizedException(super.message, {super.statusCode});
 }
 
-class UnknownException extends ApiExceptions {
+class UnknownException extends AppException {
   UnknownException(super.message, {super.statusCode});
 }
 
-class BadResponseException extends ApiExceptions {
+class BadResponseException extends AppException {
   BadResponseException(super.message, {super.statusCode});
 }

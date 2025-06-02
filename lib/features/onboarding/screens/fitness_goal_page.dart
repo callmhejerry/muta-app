@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
 
 class FitnessGoalPage extends StatefulWidget {
-  final VoidCallback? onPrevious;
-  final VoidCallback? onContinue;
-  const FitnessGoalPage({super.key, this.onPrevious, required this.onContinue});
+  const FitnessGoalPage({super.key});
 
   @override
   State<FitnessGoalPage> createState() => _FitnessGoalPageState();
 }
 
 class _FitnessGoalPageState extends State<FitnessGoalPage> {
+  OnboardingBloc get onboardingBloc => context.read<OnboardingBloc>();
+
   final List<String> _purposes = [
     'Weight gain',
     'Weight loss',
@@ -29,7 +31,13 @@ class _FitnessGoalPageState extends State<FitnessGoalPage> {
     'Accountability',
   ];
 
-  final List<String> _selectedPurposes = [];
+  late final List<String> _selectedPurposes;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedPurposes = onboardingBloc.state.fitnessGoal;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,22 +94,22 @@ class _FitnessGoalPageState extends State<FitnessGoalPage> {
         Gap(45),
         AppPrimaryButton(
           onTap: () {
-            widget.onContinue!();
+            onboardingBloc.addFitnessGoal(fitnessGoals: _selectedPurposes);
           },
           child: Text("Continue", style: AppText.buttonText),
         ),
         Gap(20),
         TextButton(
           onPressed: () {
-            if (widget.onPrevious != null) {
-              widget.onPrevious!();
-            }
+            onboardingBloc.goBack();
           },
           child: Text(
             'Back',
             style: AppText.bodyBase.copyWith(color: AppColors.primaryColor),
           ),
         ),
+
+        Gap(20),
       ],
     );
   }

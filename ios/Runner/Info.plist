@@ -2,22 +2,22 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
-		
 		<key>CFBundleURLTypes</key>
 		<array>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-			<string>com.googleusercontent.apps.754100970756-n0opk00p0en7oe66t89gp896h3bntqra</string>
-			</array>
-		</dict>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.754100970756-n0opk00p0en7oe66t89gp896h3bntqra</string>
+					<!-- <string>com.googleusercontent.apps.754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m</string> -->
+				</array>
+			</dict>
 		</array>
 		<key>GIDClientID</key>
 		<string>754100970756-n0opk00p0en7oe66t89gp896h3bntqra.apps.googleusercontent.com</string>
-		<key>GIDServerClientID</key>
-		<string>101875659305837925127</string>
+		<!-- <key>GIDServerClientID</key>
+		<string>754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m.apps.googleusercontent.com</string> -->
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>

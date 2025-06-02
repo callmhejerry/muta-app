@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 
@@ -24,7 +24,7 @@ class ResetPasswordBloc extends Cubit<ResetPasswordBlocState> {
         onSuccess();
       }
     } catch (e) {
-      if (e is ApiExceptions) {
+      if (e is AppException) {
         showErrorMessage(e.message);
       } else {
         showErrorMessage(e.toString());

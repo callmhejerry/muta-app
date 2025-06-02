@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/features/home/presentation/widgets/exit_challenge_notice_dialog.dart';
 
 class DailyChallengeScreen extends StatelessWidget {
   static const name = 'Daily-challenge-screen';
@@ -91,7 +93,19 @@ class DailyChallengeScreen extends StatelessWidget {
               backgroundColor: Colors.transparent,
               leading: IconButton(
                 onPressed: () {
-                  context.pop();
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return Dialog(
+                        child: ExitChallengeNoticeDialog(
+                          onAccept: () {
+                            context.goNamed(HomeScreen.name);
+                          },
+                        ),
+                      );
+                    },
+                  );
+                  // context.pop();
                 },
                 icon: Icon(Icons.arrow_back, color: Color(0xff024215)),
               ),

@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/core/utils/state_status.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
@@ -39,7 +39,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         pathParameters: {'email': email},
       );
     } catch (e) {
-      if (e is ApiExceptions) {
+      if (e is AppException) {
         showErrorMessage(e.message);
       } else {
         showErrorMessage(e.toString());
@@ -61,7 +61,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
       await authRepository.signInWithApple();
       AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
-      if (e is ApiExceptions) {
+      if (e is AppException) {
         showErrorMessage(e.message);
       } else {
         showErrorMessage(e.toString());
@@ -83,7 +83,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
       await authRepository.signInWithGoogle();
       AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
-      if (e is ApiExceptions) {
+      if (e is AppException) {
         showErrorMessage(e.message);
       } else {
         showErrorMessage(e.toString());

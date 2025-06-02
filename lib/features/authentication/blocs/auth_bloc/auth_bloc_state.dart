@@ -1,4 +1,4 @@
-enum AuthState { unknown, authenticated, unauthenticated }
+import 'package:muta_app/core/enums/auth_state.dart';
 
 class AuthBlocState {
   final AuthState authState;

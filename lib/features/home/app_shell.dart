@@ -17,6 +17,19 @@ class AppShell extends StatelessWidget {
         initialLocation: index == navigationShell.currentIndex,
       );
     }
+    if (index == 1) {
+      navigationShell.goBranch(
+        index,
+        initialLocation: index == navigationShell.currentIndex,
+      );
+    }
+    if (index == 2) {
+      navigationShell.goBranch(
+        index,
+        initialLocation: index == navigationShell.currentIndex,
+      );
+    }
+
     if (index == 5) {
       sl.get<AuthRepository>().logout();
     }
@@ -43,7 +56,8 @@ class AppShell extends StatelessWidget {
         onTap: _onTap,
         items: [
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/svgs/home-active.svg'),
+            icon: SvgPicture.asset('assets/svgs/home-inactive.svg'),
+            activeIcon: SvgPicture.asset('assets/svgs/home-active.svg'),
             label: 'Home',
           ),
           BottomNavigationBarItem(
@@ -52,10 +66,12 @@ class AppShell extends StatelessWidget {
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset('assets/svgs/plans-inactive.svg'),
+            activeIcon: SvgPicture.asset('assets/svgs/plans-active.svg'),
             label: 'Plans',
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
+            activeIcon: SvgPicture.asset('assets/svgs/Forum-active.svg'),
             label: 'Forum',
           ),
           BottomNavigationBarItem(
