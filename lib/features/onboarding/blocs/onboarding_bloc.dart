@@ -4,12 +4,15 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/fitness_level.dart';
 import 'package:muta_app/core/utils/app_exception.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_state.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
+import 'package:muta_app/features/onboarding/screens/profile_image_screen.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 
 class OnboardingBloc extends Cubit<OnboardingBlocState> {
-  OnboardingBloc()
+  final UserRepository userRepository;
+
+  OnboardingBloc({required this.userRepository})
     : super(
         OnboardingBlocState(
           age: null,
@@ -30,6 +33,9 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
     if (name.length < 3) {
       throw ValidationException(message: 'Name must be more than 3 characters');
     }
+    if (name.split(" ").length < 2) {
+      throw ValidationException(message: 'Please include your last name');
+    }
   }
 
   void validateGender(String? gender) {
@@ -37,7 +43,8 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
       throw ValidationException(message: 'Gender cannot be empty');
     }
 
-    if (!(gender.toLowerCase() == 'female' || gender.toLowerCase() == 'male')) {
+    if (!(gender.trim().toLowerCase() == 'female' ||
+        gender.trim().toLowerCase() == 'male')) {
       throw ValidationException(
         message: 'Gender must be either Female or Male',
       );
@@ -61,10 +68,21 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
     }
   }
 
-  void validateHeight(double? height) {
-    if (height != null && height < 1) {
-      throw ValidationException(message: 'Height cannot be zero');
+  void validateHeight(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return;
     }
+
+    final trimmedValue = value.trim();
+
+    // Match formats like: 6 or 6'1 or 5'11
+    final heightRegex = RegExp(r"^([4-8])(?:'([0-9]|10|11))?$");
+
+    if (!heightRegex.hasMatch(trimmedValue)) {
+      throw ValidationException(message: 'Enter a valid height like 6 or 6\'1');
+    }
+
+    return; // valid
   }
 
   void addFitnessGoal({required List<String> fitnessGoals}) {
@@ -97,7 +115,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
     required String? gender,
     required int? age,
     double? weight,
-    double? height,
+    String? height,
   }) {
     try {
       validateAge(age);
@@ -122,14 +140,41 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
 
   Future<void> submit({required BuildContext context}) async {
     try {
+      validateAge(state.age);
+      validateGender(state.gender);
+      validateHeight(state.height);
+      validateName(state.name);
+      validateWeight(state.weight);
       context.pushNamed(GettingThingsReadyScreen.name);
 
-      // TODO : add the actually function to submit user fitness infomation
-      await Future.delayed(Duration(seconds: 4));
-      if (context.mounted) {
-        context.goNamed(HomeScreen.name);
+      String firstName = '';
+      String lastName = '';
+      final names = state.name!.split(" ");
+
+      if (names.length > 1) {
+        firstName = names[0];
+        lastName = names[1];
+      } else if (names.length == 1) {
+        firstName = names[0];
       }
+
+      await userRepository.completeOnboarding(
+        age: state.age!,
+        name: firstName,
+        lastName: lastName,
+        gender: state.gender!,
+        fitnessLevel: state.fitnessLevel,
+        focusArea: state.fitnessGoal,
+        height: state.height,
+        weight: state.weight.toString(),
+      );
+      if (context.mounted) {
+        context.goNamed(ProfileImageScreen.name);
+      }
+    } on ValidationException catch (e) {
+      showErrorMessage(e.toString(), title: 'Validaton Error');
     } catch (e) {
+      showErrorMessage(e.toString());
       if (context.mounted) {
         context.pop();
       }

@@ -6,6 +6,7 @@ import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRepository {
@@ -17,7 +18,25 @@ class AuthRepository {
   final SignInWithApple appleSignIn = SignInWithApple();
   final AuthDatasource authDatasource;
   final AuthKeyManager authKeyManager;
-  AuthRepository({required this.authDatasource, required this.authKeyManager});
+  final UserRepository userRepository;
+
+  AuthRepository({
+    required this.authDatasource,
+    required this.authKeyManager,
+    required this.userRepository,
+  });
+
+  Future<String?> loadAuthKey() async {
+    return await authKeyManager.loadAuthKey();
+  }
+
+  Future<String?> loadRefreshKey() async {
+    return await authKeyManager.loadAuthKey();
+  }
+
+  Future<void> setAuthKey(String authKey) async {
+    return await authKeyManager.setAuthKey(authKey);
+  }
 
   final StreamController<AuthState> _authStateController =
       StreamController.broadcast();
@@ -29,6 +48,7 @@ class AuthRepository {
   Future<String?> getUser() async {
     try {
       final authToken = await authKeyManager.loadAuthKey();
+      await userRepository.getAccount();
       if (authToken == null) {
         _authStateController.add(AuthState.unauthenticated);
       } else {
@@ -60,8 +80,12 @@ class AuthRepository {
         final response = await authDatasource.signInWithGoogle(
           idToken: authentication.idToken!,
         );
-        final token = response['data']['message'] as String;
+
+        final token = response.token;
+
         await authKeyManager.setAuthKey(token);
+        await userRepository.saveUser(response.user.toUserEntity());
+
         _authStateController.add(AuthState.authenticated);
         return response;
       } else {
@@ -104,9 +128,10 @@ class AuthRepository {
       email: email,
       password: password,
     );
-    final token = response['data']['message'] as String;
+    final token = response.token;
 
     await authKeyManager.setAuthKey(token);
+    await userRepository.saveUser(response.user.toUserEntity());
     _authStateController.add(AuthState.authenticated);
   }
 
@@ -151,7 +176,7 @@ class AuthRepository {
 
   Future<void> logout() async {
     try {
-      await authDatasource.logout();
+      // await authDatasource.logout();
       await authKeyManager.clearAuthKey();
       await googleSignIn.signOut();
       _authStateController.add(AuthState.unauthenticated);

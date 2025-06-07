@@ -5,12 +5,15 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_card.dart';
-import 'package:muta_app/features/home/presentation/widgets/diet_card.dart';
+import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/home_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_card.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/locator.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class HomeScreen extends StatelessWidget {
   static const name = 'home';
@@ -32,52 +35,64 @@ class HomeScreen extends StatelessWidget {
                   left: 20,
                   right: 20,
                 ),
-                child: Row(
-                  children: [
-                    ClipOval(
-                      child: Container(
-                        height: 36,
-                        width: 36,
-                        color: AppColors.primaryColor,
-                      ),
-                    ),
-                    Gap(10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Good morning, Joel",
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              height: 1.6,
-                            ),
+                child: StreamBuilder(
+                  initialData: sl<UserRepository>().user,
+                  stream: sl<UserRepository>().userStream,
+                  builder: (context, asyncSnapshot) {
+                    final user = asyncSnapshot.data;
+
+                    return Row(
+                      children: [
+                        ClipOval(
+                          child: Container(
+                            height: 36,
+                            width: 36,
+                            color: AppColors.primaryColor,
+                            child:
+                                user?.image != null
+                                    ? CachedNetworkImage(imageUrl: user!.image!)
+                                    : null,
                           ),
-                          Text(
-                            'Remember to drink water this morning',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Gap(20),
-                    InkWell(
-                      onTap: () {
-                        context.pushNamed(NotificationScreen.name);
-                      },
-                      child: Badge(
-                        child: Icon(
-                          Icons.notifications_outlined,
-                          color: Color(0xff777777),
-                          size: 24,
                         ),
-                      ),
-                    ),
-                  ],
+                        Gap(10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Good morning, ${user?.firstName ?? ''}",
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.6,
+                                ),
+                              ),
+                              Text(
+                                'Remember to drink water this morning',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Gap(20),
+                        InkWell(
+                          onTap: () {
+                            context.pushNamed(NotificationScreen.name);
+                          },
+                          child: Badge(
+                            child: Icon(
+                              Icons.notifications_outlined,
+                              color: Color(0xff777777),
+                              size: 24,
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ),
               HealthNuggetCard(),
@@ -282,7 +297,7 @@ class HomeScreen extends StatelessWidget {
               ),
               Gap(8),
               SizedBox(
-                height: 122,
+                height: 147,
                 child: ListView.separated(
                   separatorBuilder: (context, index) => Gap(24),
                   padding: EdgeInsets.symmetric(horizontal: 20),

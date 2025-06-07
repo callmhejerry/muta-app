@@ -5,7 +5,7 @@ class OnboardingBlocState {
   final String? gender;
   final int? age;
   final double? weight;
-  final double? height;
+  final String? height;
   final List<String> fitnessGoal;
   final FitnessLevel fitnessLevel;
 
@@ -27,7 +27,7 @@ class OnboardingBlocState {
     String? gender,
     int? age,
     double? weight,
-    double? height,
+    String? height,
     List<String>? fitnessGoal,
     FitnessLevel? fitnessLevel,
     int? currentPageIndex,

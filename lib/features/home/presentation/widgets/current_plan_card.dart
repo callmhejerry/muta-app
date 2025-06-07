@@ -5,7 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/home/presentation/screens/workout_plan_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/workout_details_screen.dart';
 
 class CurrentPlanCard extends StatelessWidget {
   const CurrentPlanCard({super.key});
@@ -14,7 +14,7 @@ class CurrentPlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(WorkoutPlanScreen.name);
+        context.pushNamed(WorkoutDetailsScreen.name);
       },
       child: ClipRRect(
         borderRadius: BorderRadius.circular(7),

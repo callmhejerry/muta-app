@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/client/auth_interceptor.dart';
 import 'package:muta_app/client/logging_interceptor.dart';
+import 'package:muta_app/core/utils/auth_key_manager.dart';
+import 'package:muta_app/locator.dart';
 
 class AppClient {
   late final Dio _dio;
@@ -9,12 +12,15 @@ class AppClient {
     _dio = Dio(
       BaseOptions(
         baseUrl: 'https://muta-app-backend.onrender.com/api',
-        connectTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 40),
-        sendTimeout: const Duration(seconds: 30),
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 20),
+        sendTimeout: const Duration(seconds: 10),
       ),
     );
-    _dio.interceptors.addAll([LoggingInterceptor()]);
+    _dio.interceptors.addAll([
+      AuthInterceptor(_dio, sl<AuthKeyManager>()),
+      LoggingInterceptor(),
+    ]);
   }
 
   Future<dynamic> get({

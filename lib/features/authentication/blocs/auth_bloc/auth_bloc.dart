@@ -28,6 +28,11 @@ class AuthBloc extends Cubit<AuthBlocState> {
     authRepository.getUser();
   }
 
+  void logout() {
+    emit(state.copyWith(authState: AuthState.unauthenticated));
+    AppRouter.router.goNamed(WelcomeScreen.name);
+  }
+
   @override
   Future<void> close() {
     _authStreamSubscription.cancel();

@@ -29,6 +29,12 @@ class AppShell extends StatelessWidget {
         initialLocation: index == navigationShell.currentIndex,
       );
     }
+    if (index == 3) {
+      navigationShell.goBranch(
+        index,
+        initialLocation: index == navigationShell.currentIndex,
+      );
+    }
 
     if (index == 5) {
       sl.get<AuthRepository>().logout();
@@ -62,6 +68,7 @@ class AppShell extends StatelessWidget {
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset('assets/svgs/diet-inactive.svg'),
+            activeIcon: SvgPicture.asset('assets/svgs/diet-active.svg'),
             label: 'Diet',
           ),
           BottomNavigationBarItem(

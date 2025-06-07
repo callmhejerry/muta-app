@@ -8,7 +8,15 @@ abstract class AppTheme {
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.white,
       centerTitle: false,
-      titleTextStyle: AppText.bodyLarge,
+
+      titleTextStyle: TextStyle(
+        fontSize: 18,
+        fontFamily: 'AlbertSans',
+        color: AppColors.brandBlack,
+        fontWeight: FontWeight.bold,
+        height: 1.5,
+        letterSpacing: 0,
+      ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(

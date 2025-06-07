@@ -41,76 +41,82 @@ class _FitnessGoalPageState extends State<FitnessGoalPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text("What’s your main goal?", style: AppText.bodyLarge),
-        Gap(12),
-        Text(
-          "Choose the area(s) you want to focus on first. Select all that apply.",
-          style: AppText.smallText,
-          textAlign: TextAlign.center,
-        ),
-        Gap(49),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 5),
-          child: Wrap(
-            spacing: 20,
-            children:
-                _purposes.map((purpose) {
-                  return FilterChip(
-                    onSelected: (value) {
-                      setState(() {
-                        if (value) {
-                          _selectedPurposes.add(purpose);
-                        } else {
-                          _selectedPurposes.remove(purpose);
-                        }
-                      });
-                    },
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          Text("What’s your main goal?", style: AppText.bodyLarge),
+          Gap(12),
+          Text(
+            "Choose the area(s) you want to focus on first. Select all that apply.",
+            style: AppText.smallText,
+            textAlign: TextAlign.center,
+          ),
+          Gap(49),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 5),
+            child: Wrap(
+              spacing: 10,
+              runSpacing: 0,
+              children:
+                  _purposes.map((purpose) {
+                    return FilterChip(
+                      onSelected: (value) {
+                        setState(() {
+                          if (value) {
+                            _selectedPurposes.add(purpose);
+                          } else {
+                            _selectedPurposes.remove(purpose);
+                          }
+                        });
+                      },
 
-                    checkmarkColor: Colors.white,
-                    label: Text(
-                      purpose,
-                      style: AppText.tinyText.copyWith(
-                        color:
-                            _selectedPurposes.contains(purpose)
-                                ? Colors.white
-                                : Color(0xff4B5563),
+                      checkmarkColor: Colors.white,
+                      label: Text(
+                        purpose,
+                        style: AppText.tinyText.copyWith(
+                          color:
+                              _selectedPurposes.contains(purpose)
+                                  ? Colors.white
+                                  : Color(0xff4B5563),
+                        ),
                       ),
-                    ),
 
-                    backgroundColor: Color(0xffE7F2FE),
-                    selectedColor: AppColors.primaryColor,
-                    side: BorderSide.none,
-                    selected: _selectedPurposes.contains(purpose),
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  );
-                }).toList(),
+                      backgroundColor: Color(0xffE7F2FE),
+                      selectedColor: AppColors.primaryColor,
+                      side: BorderSide.none,
+                      selected: _selectedPurposes.contains(purpose),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    );
+                  }).toList(),
+            ),
           ),
-        ),
-        Gap(45),
-        AppPrimaryButton(
-          onTap: () {
-            onboardingBloc.addFitnessGoal(fitnessGoals: _selectedPurposes);
-          },
-          child: Text("Continue", style: AppText.buttonText),
-        ),
-        Gap(20),
-        TextButton(
-          onPressed: () {
-            onboardingBloc.goBack();
-          },
-          child: Text(
-            'Back',
-            style: AppText.bodyBase.copyWith(color: AppColors.primaryColor),
+          Gap(45),
+          AppPrimaryButton(
+            onTap: () {
+              onboardingBloc.addFitnessGoal(fitnessGoals: _selectedPurposes);
+            },
+            child: Text("Continue", style: AppText.buttonText),
           ),
-        ),
+          Gap(20),
+          TextButton(
+            onPressed: () {
+              onboardingBloc.goBack();
+            },
+            child: Text(
+              'Back',
+              style: AppText.bodyBase.copyWith(color: AppColors.primaryColor),
+            ),
+          ),
 
-        Gap(20),
-      ],
+          Gap(20),
+        ],
+      ),
     );
   }
 }

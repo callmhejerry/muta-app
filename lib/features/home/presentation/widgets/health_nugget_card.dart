@@ -23,6 +23,7 @@ class HealthNuggetCard extends StatelessWidget {
       },
       child: Container(
         width: double.infinity,
+
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
@@ -39,53 +40,55 @@ class HealthNuggetCard extends StatelessWidget {
               right: 0,
               child: SvgPicture.asset('assets/svgs/muta-fit-wave.svg'),
             ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 13),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Gap(17),
-                  Text(
-                    'HEALTH NUGGET',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: Color(0xffD0DCD9),
-                      fontWeight: FontWeight.bold,
+            Positioned(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 13),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Gap(17),
+                    Text(
+                      'HEALTH NUGGET',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Color(0xffD0DCD9),
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  Gap(9),
-                  Text(
-                    'Do you know that regular physical activity helps you feel healthier, more energized, and keeps your blood flowing?',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                    ),
-                  ),
-                  Gap(14),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Container(
-                      decoration: BoxDecoration(
+                    Gap(9),
+                    Text(
+                      'Do you know that regular physical activity helps you feel healthier, more energized, and keeps your blood flowing?',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(75),
                       ),
-                      padding: EdgeInsets.symmetric(
-                        vertical: 7,
-                        horizontal: 31,
-                      ),
-                      child: Text(
-                        'View',
-                        style: TextStyle(
-                          color: AppColors.primaryColor,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                    ),
+                    Gap(14),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(75),
+                        ),
+                        padding: EdgeInsets.symmetric(
+                          vertical: 7,
+                          horizontal: 31,
+                        ),
+                        child: Text(
+                          'View',
+                          style: TextStyle(
+                            color: AppColors.primaryColor,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  Gap(11.45),
-                ],
+                    Gap(11.45),
+                  ],
+                ),
               ),
             ),
           ],

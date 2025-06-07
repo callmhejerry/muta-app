@@ -1,20 +1,21 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_endpoint.dart';
+import 'package:muta_app/features/authentication/model/dto/login_response_dto.dart';
 
 class AuthDatasource {
   final AppClient appClient;
   AuthDatasource({required this.appClient});
 
-  Future<dynamic> signInWithGoogle({required String idToken}) async {
+  Future<LoginResponseDto> signInWithGoogle({required String idToken}) async {
     final data = {'idToken': idToken};
     final response = await appClient.post(
       path: AuthEndpoint.signInWithGoogle,
       data: data,
     );
-    return response;
+    return LoginResponseDto.fromJson(response['data']);
   }
 
-  Future<dynamic> loginWithEmailAndPassword({
+  Future<LoginResponseDto> loginWithEmailAndPassword({
     required String email,
     required String password,
   }) async {
@@ -24,7 +25,7 @@ class AuthDatasource {
       path: AuthEndpoint.loginWithEmailAndPassword,
       data: data,
     );
-    return response;
+    return LoginResponseDto.fromJson(response['data']);
   }
 
   Future<dynamic> sendAccountVerificationEmail({required String email}) async {

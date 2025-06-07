@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/height_input_formatter.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/widgets/fitness_info_text_field.dart';
@@ -59,9 +60,9 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           Gap(45),
           FitnessInfoTextField(
             controller: nameController,
-            hintText: "Jerry",
+            hintText: "Jerry Doe",
             isOptional: false,
-            title: "Your name",
+            title: "Your full name",
           ),
           Gap(16),
           FitnessInfoTextField(
@@ -87,8 +88,9 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           Gap(16),
           FitnessInfoTextField(
             controller: heightController,
-            hintText: "1'6",
+            hintText: "e.g 6'1",
             title: 'Your height (ft)',
+            inputFormatters: [SmartHeightInputFormatter()],
             isOptional: true,
           ),
           Gap(25),
@@ -117,7 +119,7 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
                 name: nameController.text,
                 gender: genderController.text,
                 age: int.tryParse(ageController.text),
-                height: double.tryParse(heightController.text),
+                height: heightController.text,
                 weight: double.tryParse(weightController.text),
               );
             },

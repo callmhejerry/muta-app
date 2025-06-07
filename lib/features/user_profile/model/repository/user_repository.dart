@@ -1,0 +1,73 @@
+import 'dart:async';
+
+import 'package:muta_app/core/enums/fitness_level.dart';
+import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
+import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
+
+class UserRepository {
+  final UserDatasource userDatasource;
+  final UserLocalDatasource userLocalDatasource;
+
+  UserRepository({
+    required this.userDatasource,
+    required this.userLocalDatasource,
+  });
+
+  UserEntity? user;
+
+  StreamController<UserEntity> userStreamController =
+      StreamController.broadcast();
+  Stream<UserEntity> get userStream => userStreamController.stream;
+
+  Future<UserEntity> getAccount() async {
+    if (user != null) {
+      return user!;
+    }
+
+    // get user from local storage
+    final userFromStorage = await userLocalDatasource.getUser();
+    if (userFromStorage != null) {
+      userStreamController.add(userFromStorage);
+      user = userFromStorage;
+      return userFromStorage;
+    }
+
+    // if user from local storage is empty then fetch from api
+    final response = await userDatasource.getUserAccount();
+    await saveUser(response.toUserEntity());
+
+    return user!;
+  }
+
+  Future<UserEntity> completeOnboarding({
+    required int age,
+    required String name,
+    required String lastName,
+    required String gender,
+    required FitnessLevel fitnessLevel,
+    required List<String> focusArea,
+    String? height,
+    String? weight,
+  }) async {
+    await userDatasource.completeOnboarding(
+      name: name,
+      gender: gender,
+      age: age,
+      lastName: lastName,
+      focusArea: focusArea,
+      fitnessLevel: fitnessLevel,
+      height: height,
+      weight: weight,
+    );
+    final userDto = await userDatasource.getUserAccount();
+    return await saveUser(userDto.toUserEntity());
+  }
+
+  Future<UserEntity> saveUser(UserEntity user) async {
+    await userLocalDatasource.saveUser(user);
+    this.user = user;
+    userStreamController.add(user);
+    return user;
+  }
+}

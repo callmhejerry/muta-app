@@ -23,6 +23,7 @@ class AppPrimaryButton extends StatelessWidget {
       opacity: isDisabled ? .5 : 1,
       child: InkWell(
         onTap: onTap,
+
         borderRadius: BorderRadius.circular(63),
         child: Container(
           height: height,

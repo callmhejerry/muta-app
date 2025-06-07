@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
@@ -12,19 +13,25 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
+import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
+import 'package:muta_app/features/forum/presentation/screens/forum_explore_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/workout_plan_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/workout_details_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
 import 'package:muta_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:muta_app/features/onboarding/screens/profile_image_screen.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/workout_plans/presentation/screen/workout_plans_screen.dart';
 import 'package:muta_app/locator.dart';
 
 abstract class AppRouter {
@@ -49,12 +56,25 @@ abstract class AppRouter {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                redirect: (context, state) {
-                  return null;
+                redirect: (context, state) async {
+                  try {
+                    final userRepository = sl.get<UserRepository>();
+                    final user = userRepository.user;
+                    if (user == null) {
+                      return WelcomeScreen.path;
+                    }
+                    if (!user.isRegistrationComplete) {
+                      return GettingStartedScreen.path;
+                    }
 
-                  // return null;
+                    return null;
+                  } catch (e) {
+                    if (context.mounted) {
+                      showErrorMessage(e.toString(), context: context);
+                    }
 
-                  // return GettingStartedScreen.path;
+                    return WelcomeScreen.path;
+                  }
                 },
                 path: HomeScreen.path,
                 name: HomeScreen.name,
@@ -71,18 +91,44 @@ abstract class AppRouter {
                 path: DietScreen.path,
                 name: DietScreen.name,
                 builder: (context, state) => const DietScreen(),
+                routes: [
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: DietCategoryScreen.path,
+                    name: DietCategoryScreen.path,
+                    builder: (context, state) {
+                      final params = state.uri.queryParameters;
+                      final categoryName = params['categoryName']!;
+                      return DietCategoryScreen(categoryName: categoryName);
+                    },
+                  ),
+                ],
               ),
             ],
           ),
+
           StatefulShellBranch(
             routes: [
               GoRoute(
                 redirect: (context, state) {
                   return null;
                 },
-                path: ForumScreen.path,
-                name: ForumScreen.name,
-                builder: (context, state) => const ForumScreen(),
+                path: WorkoutPlansScreen.path,
+                name: WorkoutPlansScreen.name,
+                builder: (context, state) => const WorkoutPlansScreen(),
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                redirect: (context, state) {
+                  return null;
+                },
+                path: ForumExploreScreen.path,
+                name: ForumExploreScreen.name,
+                builder: (context, state) => const ForumExploreScreen(),
               ),
             ],
           ),
@@ -91,11 +137,26 @@ abstract class AppRouter {
           return AppShell(navigationShell: navigationShell);
         },
       ),
+
       GoRoute(
-        path: WorkoutPlanScreen.path,
-        name: WorkoutPlanScreen.name,
+        path: ForumScreen.path,
+        name: ForumScreen.name,
         builder: (context, state) {
-          return WorkoutPlanScreen();
+          return ForumScreen();
+        },
+      ),
+      GoRoute(
+        path: WorkoutDetailsScreen.path,
+        name: WorkoutDetailsScreen.name,
+        builder: (context, state) {
+          return WorkoutDetailsScreen();
+        },
+      ),
+      GoRoute(
+        path: DietDetailsScreen.path,
+        name: DietDetailsScreen.name,
+        builder: (context, state) {
+          return DietDetailsScreen();
         },
       ),
 
@@ -201,7 +262,7 @@ abstract class AppRouter {
         name: GettingStartedScreen.name,
         builder: (context, state) {
           return BlocProvider(
-            create: (context) => OnboardingBloc(),
+            create: (context) => OnboardingBloc(userRepository: sl()),
             child: GettingStartedScreen(),
           );
         },
@@ -211,6 +272,13 @@ abstract class AppRouter {
         name: OnboardingScreen.name,
         builder: (context, state) {
           return OnboardingScreen();
+        },
+      ),
+      GoRoute(
+        path: ProfileImageScreen.path,
+        name: ProfileImageScreen.name,
+        builder: (context, state) {
+          return ProfileImageScreen();
         },
       ),
     ],

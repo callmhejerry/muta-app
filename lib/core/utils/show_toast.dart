@@ -5,8 +5,10 @@ void showErrorMessage(
   String errorMessage, {
   String? title,
   Duration? duration,
+  BuildContext? context,
 }) {
   toastification.show(
+    context: context,
     type: ToastificationType.error,
     style: ToastificationStyle.fillColored,
     title: title != null ? Text(title) : null,

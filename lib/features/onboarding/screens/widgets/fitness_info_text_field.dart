@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 
@@ -7,12 +8,14 @@ class FitnessInfoTextField extends StatelessWidget {
   final String title;
   final String hintText;
   final bool isOptional;
+  final List<TextInputFormatter>? inputFormatters;
   const FitnessInfoTextField({
     super.key,
     required this.controller,
     required this.hintText,
     required this.title,
     required this.isOptional,
+    this.inputFormatters,
   });
 
   @override
@@ -21,6 +24,7 @@ class FitnessInfoTextField extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
+          alignment: Alignment.center,
           padding: EdgeInsets.symmetric(horizontal: 20),
           height: 61,
           decoration: BoxDecoration(
@@ -28,6 +32,7 @@ class FitnessInfoTextField extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
           ),
           child: Row(
+            spacing: 20,
             children: [
               Text(
                 title,
@@ -35,10 +40,10 @@ class FitnessInfoTextField extends StatelessWidget {
               ),
               Expanded(
                 child: TextField(
+                  inputFormatters: inputFormatters,
                   controller: controller,
                   textAlign: TextAlign.right,
                   style: AppText.bodyLarge.copyWith(color: Colors.black),
-
                   decoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: hintText,
