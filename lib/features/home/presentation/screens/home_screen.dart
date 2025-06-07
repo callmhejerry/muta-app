@@ -7,7 +7,7 @@ import 'package:muta_app/features/home/presentation/widgets/current_plan_card.da
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_card.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
-import 'package:muta_app/features/home/presentation/widgets/home_plan_card.dart';
+import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_card.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
@@ -226,7 +226,7 @@ class HomeScreen extends StatelessWidget {
                   separatorBuilder: (context, index) => Gap(24),
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   itemBuilder: (context, index) {
-                    return HomePlanCard();
+                    return WorkoutPlanCard();
                   },
                   itemCount: 6,
                   scrollDirection: Axis.horizontal,
@@ -259,7 +259,7 @@ class HomeScreen extends StatelessWidget {
                   separatorBuilder: (context, index) => Gap(24),
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   itemBuilder: (context, index) {
-                    return HomePlanCard();
+                    return WorkoutPlanCard();
                   },
                   itemCount: 6,
                   scrollDirection: Axis.horizontal,

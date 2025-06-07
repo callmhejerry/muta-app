@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/core/theme/app_text.dart';
 
 abstract class AppTheme {
   static final defaultTheme = ThemeData(

@@ -5,7 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/home/presentation/screens/workout_details_screen.dart';
+import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 
 class CurrentPlanCard extends StatelessWidget {
   const CurrentPlanCard({super.key});

@@ -52,6 +52,7 @@ class DietCategoryScreen extends StatelessWidget {
               child: SvgPicture.asset('assets/svgs/sort.svg'),
             ),
           ),
+          Gap(20),
         ],
       ),
       body: SafeArea(

@@ -22,7 +22,7 @@ import 'package:muta_app/features/home/app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/workout_details_screen.dart';
+import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
@@ -31,6 +31,7 @@ import 'package:muta_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:muta_app/features/onboarding/screens/profile_image_screen.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/workout_plans/presentation/screen/workout_category_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_plans_screen.dart';
 import 'package:muta_app/locator.dart';
 
@@ -94,12 +95,12 @@ abstract class AppRouter {
                 routes: [
                   GoRoute(
                     parentNavigatorKey: rootNavigatorKey,
-                    path: DietCategoryScreen.path,
-                    name: DietCategoryScreen.path,
+                    path: WorkoutCategoryScreen.path,
+                    name: WorkoutCategoryScreen.path,
                     builder: (context, state) {
                       final params = state.uri.queryParameters;
                       final categoryName = params['categoryName']!;
-                      return DietCategoryScreen(categoryName: categoryName);
+                      return WorkoutCategoryScreen(categoryName: categoryName);
                     },
                   ),
                 ],
@@ -116,6 +117,18 @@ abstract class AppRouter {
                 path: WorkoutPlansScreen.path,
                 name: WorkoutPlansScreen.name,
                 builder: (context, state) => const WorkoutPlansScreen(),
+                routes: [
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: DietCategoryScreen.path,
+                    name: DietCategoryScreen.path,
+                    builder: (context, state) {
+                      final params = state.uri.queryParameters;
+                      final categoryName = params['categoryName']!;
+                      return DietCategoryScreen(categoryName: categoryName);
+                    },
+                  ),
+                ],
               ),
             ],
           ),

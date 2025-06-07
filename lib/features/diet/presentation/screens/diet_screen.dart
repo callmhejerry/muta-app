@@ -7,8 +7,10 @@ import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
+import 'package:muta_app/features/diet/presentation/widgets/diet_category_pop_up.dart';
 import 'package:muta_app/features/forum/presentation/widgets/sort_popup_menu.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
+import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 
 class DietScreen extends StatelessWidget {
   static const name = 'diet-screen';
@@ -115,6 +117,25 @@ class DietScreen extends StatelessWidget {
                       },
                     ),
                   ),
+                  SliverGap(20),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 8,
+                        children: [
+                          Text(
+                            "Continue Plan",
+                            style: AppText.bodyBase.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          CurrentPlanCard(),
+                        ],
+                      ),
+                    ),
+                  ),
                   SliverGap(25),
                   SliverToBoxAdapter(
                     child: Padding(
@@ -122,17 +143,33 @@ class DietScreen extends StatelessWidget {
                       child: Row(
                         spacing: 2,
                         children: [
-                          Row(
-                            spacing: 2,
-                            children: [
-                              Text(
-                                'Recommended For you',
-                                style: AppText.smallText.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                ),
+                          CustomPopupMenu(
+                            relativePosition: Offset(20, 35), // Fixed position
+                            width: 198,
+                            height: 172,
+                            backgroundColor: Colors.white,
+                            borderRadius: 7,
+                            border: Border.all(color: Color(0xffD1D5DB)),
+                            boxShadow: [
+                              BoxShadow(
+                                offset: Offset(0, 4),
+                                color: Colors.black.withValues(alpha: .16),
+                                blurRadius: 4,
                               ),
-                              Icon(Icons.keyboard_arrow_down),
                             ],
+                            content: DietCategoryPopUp(),
+                            child: Row(
+                              spacing: 2,
+                              children: [
+                                Text(
+                                  'Recommended For you',
+                                  style: AppText.smallText.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Icon(Icons.keyboard_arrow_down),
+                              ],
+                            ),
                           ),
                           Tooltip(
                             triggerMode: TooltipTriggerMode.tap,

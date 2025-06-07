@@ -177,7 +177,78 @@ class DietDetailsScreen extends StatelessWidget {
             separatorBuilder: (context, index) => Gap(16),
             itemCount: 7,
           ),
-          Gap(40),
+          SliverGap(30),
+          SliverToBoxAdapter(
+            child: Container(
+              height: 38,
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              margin: EdgeInsets.symmetric(horizontal: 20),
+              decoration: BoxDecoration(
+                color: Color(0xffDCDCDC),
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      size: 16,
+                      color: Colors.black45,
+                    ),
+                  ),
+                  Text(
+                    'Week 1',
+                    style: AppText.smallText.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black45,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Icon(
+                      Icons.arrow_forward_ios,
+                      size: 16,
+                      color: Colors.black45,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverGap(16),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                spacing: 10,
+                children: List.generate(4, (index) {
+                  return Expanded(
+                    child: Container(
+                      height: 5,
+                      decoration: BoxDecoration(
+                        color:
+                            index == 0 ? Color(0xff5BA4F8) : Color(0xffE5E7EB),
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+          ),
+          SliverGap(30),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: AppPrimaryButton(
+                onTap: () {},
+                child: Text('Start Plan', style: AppText.buttonText),
+              ),
+            ),
+          ),
+          SliverGap(30),
         ],
       ),
     );
