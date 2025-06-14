@@ -23,6 +23,11 @@ import 'package:muta_app/features/home/app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
@@ -168,6 +173,39 @@ abstract class AppRouter {
                 path: UserProfileScreen.path,
                 name: UserProfileScreen.name,
                 builder: (context, state) => const UserProfileScreen(),
+                routes: [
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: PersonalOverviewScreen.path,
+                    name: PersonalOverviewScreen.name,
+                    builder: (context, state) => const PersonalOverviewScreen(),
+                  ),
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: AccountSettingScreen.path,
+                    name: AccountSettingScreen.name,
+                    builder: (context, state) => const AccountSettingScreen(),
+                  ),
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: SupportScreen.path,
+                    name: SupportScreen.name,
+                    builder: (context, state) => const SupportScreen(),
+                  ),
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: ChangePasswordScreen.path,
+                    name: ChangePasswordScreen.name,
+                    builder: (context, state) => const ChangePasswordScreen(),
+                  ),
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: UpdatePhoneNumberScreen.path,
+                    name: UpdatePhoneNumberScreen.name,
+                    builder:
+                        (context, state) => const UpdatePhoneNumberScreen(),
+                  ),
+                ],
               ),
             ],
           ),

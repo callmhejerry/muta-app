@@ -196,3 +196,81 @@ class AppPrimaryErrorButton extends StatelessWidget {
     );
   }
 }
+
+class AppPremiumButton extends StatelessWidget {
+  final bool isDisabled;
+  final Widget child;
+  final VoidCallback onTap;
+  final bool showLoading;
+  final double height;
+
+  const AppPremiumButton({
+    super.key,
+    this.isDisabled = false,
+    required this.child,
+    required this.onTap,
+    this.showLoading = false,
+    this.height = 46,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: isDisabled ? .5 : 1,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(63),
+        child: Container(
+          height: height,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Colors.white.withValues(alpha: .2),
+              width: 1,
+            ),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xffFF6B35), Color(0xffDF3E03)],
+            ),
+            borderRadius: BorderRadius.circular(63),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: .3),
+                blurRadius: 8,
+                offset: Offset(0, 4),
+              ),
+              BoxShadow(
+                color: Colors.white.withValues(alpha: .1),
+                blurRadius: 4,
+                offset: Offset(0, -2),
+              ),
+            ],
+
+            // boxShadow: [
+            //   BoxShadow(
+            //     blurStyle: BlurStyle.inner,
+            //     blurRadius: 1,
+            //     spreadRadius: 0,
+            //     offset: Offset(0, -1),
+            //     color: Color(0xff89BEFA).withValues(alpha: .4),
+            //   ),
+            //   BoxShadow(
+            //     blurStyle: BlurStyle.inner,
+            //     blurRadius: 4,
+            //     spreadRadius: 0,
+            //     offset: Offset(0, 2),
+            //     color: Color(0xff5FAAFF),
+            //   ),
+            // ],
+          ),
+          alignment: Alignment.center,
+          child:
+              showLoading
+                  ? SpinKitFadingCircle(color: Colors.white, size: 20)
+                  : child,
+        ),
+      ),
+    );
+  }
+}

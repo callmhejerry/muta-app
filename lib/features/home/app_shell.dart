@@ -1,7 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/locator.dart';
 
 class AppShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -61,7 +64,53 @@ class AppShell extends StatelessWidget {
             activeIcon: SvgPicture.asset('assets/svgs/analysis-active.svg'),
             label: 'Analysis',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(
+            activeIcon: StreamBuilder(
+              initialData: sl<UserRepository>().user,
+              stream: sl<UserRepository>().userStream,
+              builder: (context, snapshot) {
+                final image = snapshot.data?.image;
+
+                if (image == null) {
+                  return SvgPicture.asset('assets/svgs/profile-inactive.svg');
+                }
+                return Container(
+                  height: 22,
+                  width: 22,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: AppColors.primaryColor),
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: CachedNetworkImageProvider(image),
+                    ),
+                  ),
+                );
+              },
+            ),
+            icon: StreamBuilder(
+              initialData: sl<UserRepository>().user,
+              stream: sl<UserRepository>().userStream,
+              builder: (context, snapshot) {
+                final image = snapshot.data?.image;
+
+                if (image == null) {
+                  return SvgPicture.asset('assets/svgs/profile-inactive.svg');
+                }
+                return Container(
+                  height: 22,
+                  width: 22,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Color(0xff777777)),
+                    shape: BoxShape.circle,
+                  ),
+                  child: CachedNetworkImage(imageUrl: image),
+                );
+              },
+            ),
+            label: 'Profile',
+          ),
         ],
       ),
     );

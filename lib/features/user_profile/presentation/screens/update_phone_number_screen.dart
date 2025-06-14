@@ -1,0 +1,12 @@
+import 'package:flutter/material.dart';
+
+class UpdatePhoneNumberScreen extends StatelessWidget {
+  static const name = 'update-phone-number';
+  static const path = 'update-phone-number';
+  const UpdatePhoneNumberScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(appBar: AppBar(title: Text('Phone Number')));
+  }
+}
