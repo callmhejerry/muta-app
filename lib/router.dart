@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
@@ -22,6 +23,7 @@ import 'package:muta_app/features/home/app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
@@ -142,6 +144,30 @@ abstract class AppRouter {
                 path: ForumExploreScreen.path,
                 name: ForumExploreScreen.name,
                 builder: (context, state) => const ForumExploreScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                redirect: (context, state) {
+                  return null;
+                },
+                path: AnalysisScreen.path,
+                name: AnalysisScreen.name,
+                builder: (context, state) => const AnalysisScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                redirect: (context, state) {
+                  return null;
+                },
+                path: UserProfileScreen.path,
+                name: UserProfileScreen.name,
+                builder: (context, state) => const UserProfileScreen(),
               ),
             ],
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_members_bottom_sheet.dart';
+import 'package:muta_app/features/forum/presentation/widgets/leave_forum_bottom_sheet.dart';
 import 'package:muta_app/features/forum/presentation/widgets/report_forum_bottom_sheet.dart';
 
 class ForumMenuBottomSheet extends StatefulWidget {
@@ -99,6 +100,17 @@ class _ForumMenuBottomSheetState extends State<ForumMenuBottomSheet>
             ),
             Divider(color: Color(0xffD1D5DB), height: 0),
             InkWell(
+              onTap: () {
+                context.pop();
+                showModalBottomSheet(
+                  context: context,
+                  useSafeArea: true,
+                  isScrollControlled: true,
+                  builder: (context) {
+                    return LeaveForumBottomSheet();
+                  },
+                );
+              },
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 30, vertical: 14),
                 child: Text('Leave Forum', style: AppText.bodyBase),

@@ -2,7 +2,7 @@
     
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="muta_app"
+        android:label="MutaFit"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

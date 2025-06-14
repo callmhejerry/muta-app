@@ -5,7 +5,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 
 class FitnessInfoTextField extends StatelessWidget {
   final TextEditingController controller;
-  final String title;
+  final String? title;
   final String hintText;
   final bool isOptional;
   final List<TextInputFormatter>? inputFormatters;
@@ -34,10 +34,11 @@ class FitnessInfoTextField extends StatelessWidget {
           child: Row(
             spacing: 20,
             children: [
-              Text(
-                title,
-                style: AppText.bodyBase.copyWith(color: Color(0xff4B5563)),
-              ),
+              if (title != null)
+                Text(
+                  title!,
+                  style: AppText.bodyBase.copyWith(color: Color(0xff4B5563)),
+                ),
               Expanded(
                 child: TextField(
                   inputFormatters: inputFormatters,
@@ -48,7 +49,6 @@ class FitnessInfoTextField extends StatelessWidget {
                     border: InputBorder.none,
                     hintText: hintText,
                     hintTextDirection: TextDirection.rtl,
-
                     hintStyle: AppText.bodyLarge.copyWith(
                       color: Colors.black.withValues(alpha: .16),
                     ),

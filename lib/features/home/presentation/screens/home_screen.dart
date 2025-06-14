@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
@@ -67,15 +69,37 @@ class HomeScreen extends StatelessWidget {
                                   height: 1.6,
                                 ),
                               ),
-                              Text(
-                                'Remember to drink water this morning',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
+                              SizedBox(
+                                height: 19,
+                                child: Marquee(
+                                  text: 'Remember to drink water this morning',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  scrollAxis: Axis.horizontal,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  blankSpace: 10.0,
+                                  velocity: 100.0,
+                                  pauseAfterRound: Duration(seconds: 1),
+                                  startPadding: 0.0,
+                                  accelerationDuration: Duration(seconds: 3),
+                                  accelerationCurve: Curves.linear,
+                                  decelerationDuration: Duration(
+                                    milliseconds: 500,
+                                  ),
+                                  decelerationCurve: Curves.easeOut,
                                 ),
                               ),
                             ],
                           ),
+                        ),
+                        Gap(20),
+                        InkWell(
+                          onTap: () {
+                            context.pushNamed(NotificationScreen.name);
+                          },
+                          child: SvgPicture.asset('assets/svgs/store.svg'),
                         ),
                         Gap(20),
                         InkWell(
