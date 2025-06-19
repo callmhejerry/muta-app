@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/forum/presentation/pages/forum_annoucement_page.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
 import 'package:muta_app/features/forum/presentation/pages/forum_chat_room_page.dart';
-import 'package:muta_app/features/forum/presentation/pages/forum_event_page.dart';
-import 'package:muta_app/features/forum/presentation/widgets/forum_menu_bottom_sheet.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_tab.dart';
-import 'package:muta_app/features/forum/presentation/widgets/forum_tab_controller.dart';
-import 'package:muta_app/features/forum/presentation/widgets/forum_tabbar_view.dart';
-import 'package:readmore/readmore.dart';
 
 class ForumScreen extends StatefulWidget {
   static const name = 'forum';
@@ -23,197 +17,186 @@ class ForumScreen extends StatefulWidget {
 }
 
 class _ForumScreenState extends State<ForumScreen> {
-  late final ForumTabController forumTabController;
+  late final FocusNode messageFocusNode;
+  late final TextEditingController messageController;
 
   @override
   void initState() {
     super.initState();
-    forumTabController = ForumTabController();
+    messageController = TextEditingController();
+    messageFocusNode = FocusNode();
+    messageFocusNode.addListener(() {
+      print("MessageBox has focus ${messageFocusNode.hasPrimaryFocus}");
+    });
   }
 
   @override
   void dispose() {
+    messageFocusNode.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Forum')),
-      body: NestedScrollView(
-        headerSliverBuilder: (context, innerBoxIsScrolled) {
-          return [
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: 160 + 26,
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      child: Image.asset(
-                        'assets/images/yoga-woman.jpg',
-                        fit: BoxFit.cover,
-                        height: 160,
+      bottomNavigationBar: ListenableBuilder(
+        listenable: messageFocusNode,
+        builder: (context, child) {
+          if (messageFocusNode.hasFocus) {
+            return child!;
+          }
+          return SizedBox.shrink();
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(vertical: 19, horizontal: 20),
+          child: Row(
+            spacing: 10,
+            children: [
+              Expanded(
+                child: TextField(
+                  style: TextStyle(
+                    color: AppColors.brandBlack,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: 11,
+                      horizontal: 12,
+                    ),
+                    hintText: 'Write a message...',
+                    hintStyle: TextStyle(
+                      color: Color(0xffC7C7C7),
+                      fontWeight: FontWeight.w500,
+                    ),
+                    fillColor: Color(0xffF2F7FE),
+                    filled: true,
+                    constraints: BoxConstraints(maxHeight: 41),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(25),
+                      borderSide: BorderSide(
+                        color: Color(0xffC7C7C7),
+                        width: .8,
                       ),
                     ),
-                    Positioned(
-                      left: 20,
-                      top: 111,
-                      child: Container(
-                        height: 75,
-                        width: 75,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(
-                            image: AssetImage('assets/images/forum-bg.jpg'),
-                          ),
-                          border: Border.all(width: 2, color: Colors.white),
-                        ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(25),
+                      borderSide: BorderSide(
+                        color: Color(0xffC7C7C7),
+                        width: .8,
                       ),
                     ),
-                  ],
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(25),
+                      borderSide: BorderSide(
+                        color: Color(0xffC7C7C7),
+                        width: .8,
+                      ),
+                    ),
+                  ),
+                  focusNode: messageFocusNode,
+                  onTapOutside: (_) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                  },
                 ),
               ),
-            ),
-            SliverGap(10),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          useSafeArea: true,
-                          builder: (context) {
-                            return ForumMenuBottomSheet();
-                          },
-                        );
-                      },
-                      child: Row(
-                        children: [
-                          Text(
-                            'Beginner Strength Club',
-                            style: AppText.bodyBase.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Icon(Icons.keyboard_arrow_down),
-                          Icon(
-                            Icons.verified,
-                            color: Color(0xff05B037),
-                            size: 16,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Gap(5),
-                    ReadMoreText(
-                      'A supportive space for new lifters to build strength and confidence. Share routines, ask questions, and get daily motivation. Weekly challenges + progress shoutout,and get daily motivation. Weekly challenges + progress shoutout,',
-                      trimMode: TrimMode.Line,
-                      trimLines: 3,
-                      delimiter: '...',
-                      style: AppText.tinyText.copyWith(
-                        color: AppColors.neutrals,
-                      ),
-                      colorClickableText: AppColors.primaryColor,
-                      trimCollapsedText: 'See more',
-                      trimExpandedText: 'See less',
-                      moreStyle: AppText.tinyText.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primaryColor,
-                      ),
-                    ),
-                    Gap(9),
-                    Row(
-                      spacing: 7,
+              Container(
+                height: 40,
+                width: 40,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.primaryColor,
+                ),
+                child: Center(child: SvgPicture.asset('assets/svgs/send.svg')),
+              ),
+            ],
+          ),
+        ),
+      ),
+      floatingActionButton: ListenableBuilder(
+        listenable: messageFocusNode,
+        builder: (context, _) {
+          if (messageFocusNode.hasPrimaryFocus) {
+            return SizedBox.shrink();
+          }
+          return FloatingActionButton(
+            shape: CircleBorder(),
+            backgroundColor: AppColors.primaryColor,
+            onPressed: () {
+              if (!messageFocusNode.hasFocus) {
+                FocusManager.instance.primaryFocus?.requestFocus(
+                  messageFocusNode,
+                );
+              }
+            },
+            child: Icon(Icons.keyboard_outlined, color: Color(0xffD0E5FD)),
+          );
+        },
+      ),
+      appBar: AppBar(
+        title: Text('Forum'),
+        actions: [
+          // TODO: ONLY SHOW THIS FOR PREMUIM USERS
+          InkWell(
+            onTap: () {
+              context.pushNamed(CoachExploreScreen.name);
+            },
+            child: SvgPicture.asset('assets/svgs/people-group.svg'),
+          ),
+          Gap(20),
+          SvgPicture.asset('assets/svgs/search.svg'),
+          Gap(20),
+        ],
+      ),
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 69 + 27,
+              child: Stack(
+                children: [
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    height: 69,
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        SvgPicture.asset(
-                          'assets/svgs/people.svg',
-                          height: 15,
-                          width: 15,
+                        Image.asset(
+                          'assets/images/store-image.jpg',
+                          fit: BoxFit.cover,
                         ),
-                        Expanded(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              '51.6K members • Public Forum ',
-                              maxLines: 1,
-                              style: AppText.tinyText,
-                            ),
-                          ),
+                        ColoredBox(
+                          color: Color(0xff00397b).withValues(alpha: .5),
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Divider(
-                height: 40,
-                color: Color(0xffD1D5DB),
-                indent: 20,
-                endIndent: 20,
-              ),
-            ),
-            SliverOverlapAbsorber(
-              sliver: SliverPersistentHeader(
-                pinned: true,
-                delegate: ForumTabBarPersitentHeaderDelegate(
-                  forumTabBar: ForumTabBar(
-                    forumTabController: forumTabController,
-                    forumTabs: [
-                      ForumTab(
-                        icon: 'assets/svgs/forum-annoucement.svg',
-                        title: 'Annoucements',
-                        count: 12,
-                      ),
-                      ForumTab(
-                        icon: 'assets/svgs/forum-feed.svg',
-                        title: 'Feeds',
-                        count: 1,
-                      ),
-                      ForumTab(
-                        icon: 'assets/svgs/forum-chat.svg',
-                        title: 'Chat Room',
-                        count: 0,
-                      ),
-                      ForumTab(
-                        icon: 'assets/svgs/forum-event.svg',
-                        title: 'Events',
-                        count: null,
-                      ),
-                    ],
                   ),
-                ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 21,
+                    child: Container(
+                      height: 75,
+                      width: 75,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image: AssetImage('assets/images/muta-bg.png'),
+                        ),
+                        border: Border.all(width: 2, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
             ),
-          ];
-        },
-        body: ForumTabbarView(
-          controller: forumTabController,
-          pages: [
-            ForumAnnoucementPage(),
-            ForumAnnoucementPage(),
-            ForumChatRoomPage(),
-            ForumEventPage(),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        top: false,
-        child: Container(
-          padding: EdgeInsets.only(left: 20, right: 20, top: 19, bottom: 17),
-          child: AppPrimaryButton(
-            child: Text("Join Forum", style: AppText.buttonText),
-            onTap: () {},
           ),
-        ),
+
+          SliverPadding(
+            padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
+            sliver: ForumChatRoomPage(),
+          ),
+        ],
       ),
     );
   }

@@ -5,8 +5,8 @@ import 'package:muta_app/core/enums/fitness_level.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
-import 'package:muta_app/features/onboarding/blocs/onboarding_state.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_state.dart';
 import 'package:muta_app/features/onboarding/screens/widgets/fitness_level_card.dart';
 
 class FitnessLevelPage extends StatefulWidget {

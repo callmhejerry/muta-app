@@ -3,6 +3,7 @@ import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
@@ -26,6 +27,9 @@ void registerDataSources() {
     () => UserDatasource(appClient: sl()),
   );
   sl.registerLazySingleton<UserLocalDatasource>(() => UserLocalDatasource());
+  sl.registerLazySingleton<FileUploadDatasource>(
+    () => FileUploadDatasource(client: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -38,6 +42,10 @@ void registerRepositories() {
   );
 
   sl.registerLazySingleton<UserRepository>(
-    () => UserRepository(userDatasource: sl(), userLocalDatasource: sl()),
+    () => UserRepository(
+      userDatasource: sl(),
+      userLocalDatasource: sl(),
+      fileUploadDatasource: sl(),
+    ),
   );
 }

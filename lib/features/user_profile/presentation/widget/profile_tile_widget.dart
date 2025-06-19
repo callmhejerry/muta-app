@@ -6,12 +6,19 @@ class ProfileTile extends StatelessWidget {
   final Widget icon;
   final String title;
   final VoidCallback onTap;
+  final bool showTrailingIcon;
+  final Widget trailingIcon;
 
   const ProfileTile({
     super.key,
     required this.icon,
     required this.title,
     required this.onTap,
+    this.showTrailingIcon = true,
+    this.trailingIcon = const Icon(
+      Icons.arrow_forward_ios_rounded,
+      color: Color(0xff737373),
+    ),
   });
 
   @override
@@ -27,7 +34,7 @@ class ProfileTile extends StatelessWidget {
             Gap(12),
             Text(title, style: AppText.bodyBase.copyWith(fontSize: 15)),
             Spacer(),
-            Icon(Icons.arrow_forward_ios_rounded, color: Color(0xff737373)),
+            if (showTrailingIcon) trailingIcon,
           ],
         ),
       ),

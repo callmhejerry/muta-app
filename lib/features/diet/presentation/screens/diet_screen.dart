@@ -117,6 +117,7 @@ class DietScreen extends StatelessWidget {
                       },
                     ),
                   ),
+
                   SliverGap(20),
                   SliverToBoxAdapter(
                     child: Padding(

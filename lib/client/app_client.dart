@@ -42,7 +42,7 @@ class AppClient {
 
   Future<dynamic> post({
     required String path,
-    Map<String, dynamic>? data,
+    Object? data,
     Options? options,
     Map<String, dynamic>? queryParameters,
   }) async {

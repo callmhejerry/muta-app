@@ -14,15 +14,18 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
-import 'package:muta_app/features/forum/presentation/screens/forum_explore_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
@@ -31,7 +34,7 @@ import 'package:muta_app/features/user_profile/presentation/screens/update_phone
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
-import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
 import 'package:muta_app/features/onboarding/screens/onboarding_screen.dart';
@@ -65,6 +68,7 @@ abstract class AppRouter {
             routes: [
               GoRoute(
                 redirect: (context, state) async {
+                  // return ProfileImageScreen.path;
                   try {
                     final userRepository = sl.get<UserRepository>();
                     final user = userRepository.user;
@@ -146,9 +150,9 @@ abstract class AppRouter {
                 redirect: (context, state) {
                   return null;
                 },
-                path: ForumExploreScreen.path,
-                name: ForumExploreScreen.name,
-                builder: (context, state) => const ForumExploreScreen(),
+                path: ForumScreen.path,
+                name: ForumScreen.name,
+                builder: (context, state) => const ForumScreen(),
               ),
             ],
           ),
@@ -215,13 +219,6 @@ abstract class AppRouter {
         },
       ),
 
-      GoRoute(
-        path: ForumScreen.path,
-        name: ForumScreen.name,
-        builder: (context, state) {
-          return ForumScreen();
-        },
-      ),
       GoRoute(
         path: WorkoutDetailsScreen.path,
         name: WorkoutDetailsScreen.name,
@@ -358,6 +355,42 @@ abstract class AppRouter {
           return ProfileImageScreen();
         },
       ),
+
+      /// MUTA STORE ROUTEs
+      GoRoute(
+        path: MutaStoreScreen.path,
+        name: MutaStoreScreen.name,
+        builder: (context, state) {
+          return MutaStoreScreen();
+        },
+        routes: [
+          GoRoute(
+            path: FavoriteProductScreen.path,
+            name: FavoriteProductScreen.name,
+            builder: (context, state) {
+              return FavoriteProductScreen();
+            },
+          ),
+        ],
+      ),
+      GoRoute(
+        path: ProductScreen.path,
+        name: ProductScreen.name,
+        builder: (context, state) {
+          return ProductScreen();
+        },
+      ),
+
+      /// COACHES
+      GoRoute(
+        path: CoachExploreScreen.path,
+        name: CoachExploreScreen.name,
+        builder: (context, state) {
+          return CoachExploreScreen();
+        },
+      ),
+
+      /// CHATS
     ],
   );
 }

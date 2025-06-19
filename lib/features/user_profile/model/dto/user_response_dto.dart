@@ -10,7 +10,7 @@ class UserResponseDto {
   final bool isVerified;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final String firstName;
+  final String? firstName;
   final String? lastName;
 
   UserResponseDto({
@@ -31,7 +31,7 @@ class UserResponseDto {
     return UserResponseDto(
       createdAt: DateTime.tryParse(json['createdAt']),
       email: json['email'],
-      firstName: json['firstName'] as String,
+      firstName: json['firstName'] as String?,
       lastName: json['lastName'],
       focusArea: List<String>.from(json['focusArea']),
       id: json['_id'],
@@ -50,8 +50,8 @@ class UserResponseDto {
       image: image,
       isRegistrationComplete: isRegistrationComplete,
       isVerified: isVerified,
-      firstName: firstName,
-      lastName: lastName,
+      firstName: firstName ?? '',
+      lastName: lastName ?? '',
     );
   }
 }

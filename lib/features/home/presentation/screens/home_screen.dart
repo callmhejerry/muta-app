@@ -9,6 +9,7 @@ import 'package:muta_app/features/home/presentation/widgets/current_plan_card.da
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_card.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_card.dart';
@@ -97,7 +98,7 @@ class HomeScreen extends StatelessWidget {
                         Gap(20),
                         InkWell(
                           onTap: () {
-                            context.pushNamed(NotificationScreen.name);
+                            context.pushNamed(MutaStoreScreen.name);
                           },
                           child: SvgPicture.asset('assets/svgs/store.svg'),
                         ),

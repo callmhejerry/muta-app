@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
@@ -166,24 +167,29 @@ class UserProfileScreen extends StatelessWidget {
               onTap: () {},
             ),
             Gap(45),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 25, vertical: 20),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Color(0xffEDEDED)),
-              ),
-              child: Row(
-                spacing: 12,
-                children: [
-                  Icon(Icons.logout, color: AppColors.error),
-                  Text(
-                    'Logout',
-                    style: AppText.smallText.copyWith(
-                      fontWeight: FontWeight.normal,
-                      color: AppColors.error,
+            InkWell(
+              onTap: () {
+                sl<AuthRepository>().logout();
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 25, vertical: 20),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Color(0xffEDEDED)),
+                ),
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    Icon(Icons.logout, color: AppColors.error),
+                    Text(
+                      'Logout',
+                      style: AppText.smallText.copyWith(
+                        fontWeight: FontWeight.normal,
+                        color: AppColors.error,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             Gap(20),

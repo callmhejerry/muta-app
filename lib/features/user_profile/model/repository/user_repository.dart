@@ -1,17 +1,20 @@
 import 'dart:async';
 
 import 'package:muta_app/core/enums/fitness_level.dart';
+import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
 
 class UserRepository {
   final UserDatasource userDatasource;
+  final FileUploadDatasource fileUploadDatasource;
   final UserLocalDatasource userLocalDatasource;
 
   UserRepository({
     required this.userDatasource,
     required this.userLocalDatasource,
+    required this.fileUploadDatasource,
   });
 
   UserEntity? user;
@@ -19,6 +22,12 @@ class UserRepository {
   StreamController<UserEntity> userStreamController =
       StreamController.broadcast();
   Stream<UserEntity> get userStream => userStreamController.stream;
+
+  Future<void> updateProfileImage({required String imageUrl}) async {
+    final image = await fileUploadDatasource.uploadSingleImage(
+      imageUrl: imageUrl,
+    );
+  }
 
   Future<UserEntity> getAccount() async {
     if (user != null) {

@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 class SmartHeightInputFormatter extends TextInputFormatter {
-  static final _digitsOnly = RegExp(r'\d');
+  // static final _digitsOnly = RegExp(r'\d');
 
   @override
   TextEditingValue formatEditUpdate(

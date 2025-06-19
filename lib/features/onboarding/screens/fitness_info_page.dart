@@ -5,7 +5,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/height_input_formatter.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/widgets/fitness_info_text_field.dart';
 
 class FitnessInfoPage extends StatefulWidget {

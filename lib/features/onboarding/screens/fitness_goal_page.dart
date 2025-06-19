@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/onboarding/blocs/onboarding_bloc.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
 
 class FitnessGoalPage extends StatefulWidget {
   const FitnessGoalPage({super.key});

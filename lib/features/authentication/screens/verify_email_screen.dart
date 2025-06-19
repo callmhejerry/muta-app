@@ -11,6 +11,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
+import 'package:muta_app/features/authentication/screens/login_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:pinput/pinput.dart';
 
@@ -202,7 +203,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                                                   ),
                                                   onTap: () {
                                                     context.goNamed(
-                                                      GettingStartedScreen.name,
+                                                      LoginScreen.name,
                                                     );
                                                   },
                                                 ),

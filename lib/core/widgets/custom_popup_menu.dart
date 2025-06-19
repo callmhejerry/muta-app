@@ -221,7 +221,7 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
                           widget.boxShadow ??
                           [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
+                              color: Colors.black.withValues(alpha: 0.15),
                               blurRadius: 10,
                               offset: Offset(0, 4),
                             ),
@@ -418,7 +418,7 @@ class _AutoPositionedPopupMenuState extends State<AutoPositionedPopupMenu>
                           widget.boxShadow ??
                           [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
+                              color: Colors.black.withValues(alpha: 0.15),
                               blurRadius: 10,
                               offset: Offset(0, 4),
                             ),

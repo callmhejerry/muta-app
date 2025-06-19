@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/fitness_level.dart';
 import 'package:muta_app/core/utils/app_exception.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/onboarding/blocs/onboarding_state.dart';
+import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_state.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
 import 'package:muta_app/features/onboarding/screens/profile_image_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
