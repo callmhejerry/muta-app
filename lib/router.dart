@@ -14,6 +14,8 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
@@ -391,6 +393,20 @@ abstract class AppRouter {
       ),
 
       /// CHATS
+      GoRoute(
+        path: ChatListScreen.path,
+        name: ChatListScreen.name,
+        builder: (context, state) {
+          return ChatListScreen();
+        },
+      ),
+      GoRoute(
+        path: ChatScreen.path,
+        name: ChatScreen.name,
+        builder: (context, state) {
+          return ChatScreen();
+        },
+      ),
     ],
   );
 }

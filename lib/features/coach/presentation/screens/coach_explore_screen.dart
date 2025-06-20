@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/coach/presentation/widgets/coach_fliter_popup_menu.dart';
 import 'package:muta_app/features/forum/presentation/widgets/filter_popup_menu.dart';
 
@@ -20,6 +22,16 @@ class CoachExploreScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text('Coaches'),
         actions: [
+          InkWell(
+            onTap: () {
+              context.pushNamed(ChatListScreen.name);
+            },
+            child: Padding(
+              padding: EdgeInsets.all(4),
+              child: SvgPicture.asset('assets/svgs/chats.svg'),
+            ),
+          ),
+          Gap(20),
           CustomPopupMenu(
             relativePosition: Offset(-150, 35), // Fixed position
             width: 176,
