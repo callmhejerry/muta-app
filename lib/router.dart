@@ -14,9 +14,13 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/video_call_answered_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
@@ -391,6 +395,13 @@ abstract class AppRouter {
           return CoachExploreScreen();
         },
       ),
+      GoRoute(
+        path: CoachProfileScreen.path,
+        name: CoachProfileScreen.name,
+        builder: (context, state) {
+          return CoachProfileScreen();
+        },
+      ),
 
       /// CHATS
       GoRoute(
@@ -405,6 +416,29 @@ abstract class AppRouter {
         name: ChatScreen.name,
         builder: (context, state) {
           return ChatScreen();
+        },
+      ),
+
+      /// CALLS
+      GoRoute(
+        path: VoiceCallScreen.path,
+        name: VoiceCallScreen.name,
+        builder: (context, state) {
+          return VoiceCallScreen();
+        },
+      ),
+      GoRoute(
+        path: VideoCallScreen.path,
+        name: VideoCallScreen.name,
+        builder: (context, state) {
+          return VideoCallScreen();
+        },
+      ),
+      GoRoute(
+        path: VideoCallAnsweredScreen.path,
+        name: VideoCallAnsweredScreen.name,
+        builder: (context, state) {
+          return VideoCallAnsweredScreen();
         },
       ),
     ],

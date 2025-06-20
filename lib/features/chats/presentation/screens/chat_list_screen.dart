@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/chats/entities/chat_list_tile_entity.dart';
 import 'package:muta_app/features/chats/presentation/widgets/chat_list_tile.dart';
 
@@ -11,7 +12,15 @@ class ChatListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Chats')),
+      appBar: AppBar(
+        title: Text('Chats'),
+        leading: IconButton(
+          onPressed: () {
+            context.pop();
+          },
+          icon: Icon(Icons.arrow_back),
+        ),
+      ),
       body: ListView.separated(
         itemBuilder: (context, index) {
           final chat = ChatListTileEntity.sampleData()[index];

@@ -9,7 +9,6 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/coach/presentation/widgets/coach_fliter_popup_menu.dart';
-import 'package:muta_app/features/forum/presentation/widgets/filter_popup_menu.dart';
 
 class CoachExploreScreen extends StatelessWidget {
   static const name = 'coach-explore';
@@ -20,6 +19,12 @@ class CoachExploreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          onPressed: () {
+            context.pop();
+          },
+          icon: Icon(Icons.arrow_back),
+        ),
         title: Text('Coaches'),
         actions: [
           InkWell(
