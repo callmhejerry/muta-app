@@ -15,6 +15,8 @@ abstract class AppColors {
   static const brandBlack = Color(0xff10121F);
   static const brandWhite = Color(0xffF9FFFC);
   static const error = Color(0xffFF5252);
+
+  static const accent = Color(0xffFF6B35);
   static const neutrals = Color(0xff4B5563);
 
   static final gradient = LinearGradient(

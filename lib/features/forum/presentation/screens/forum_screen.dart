@@ -8,6 +8,8 @@ import 'package:muta_app/features/forum/presentation/pages/forum_chat_room_page.
 import 'package:muta_app/features/forum/presentation/widgets/forum_tab.dart';
 
 class ForumScreen extends StatefulWidget {
+  static const coachName = 'coach-forum';
+  static const coachPath = '/coach-forum';
   static const name = 'forum';
   static const path = '/forum';
   const ForumScreen({super.key});
@@ -26,7 +28,7 @@ class _ForumScreenState extends State<ForumScreen> {
     messageController = TextEditingController();
     messageFocusNode = FocusNode();
     messageFocusNode.addListener(() {
-      print("MessageBox has focus ${messageFocusNode.hasPrimaryFocus}");
+      debugPrint("MessageBox has focus ${messageFocusNode.hasPrimaryFocus}");
     });
   }
 

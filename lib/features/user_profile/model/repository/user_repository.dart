@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:muta_app/core/enums/fitness_level.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
@@ -24,9 +25,17 @@ class UserRepository {
   Stream<UserEntity> get userStream => userStreamController.stream;
 
   Future<void> updateProfileImage({required String imageUrl}) async {
-    final image = await fileUploadDatasource.uploadSingleImage(
+    final (image, publicId) = await fileUploadDatasource.uploadSingleImage(
       imageUrl: imageUrl,
     );
+    await userDatasource.updateProfileImage(
+      imageUrl: image,
+      publicId: publicId,
+    );
+    final updatedUser = user?.copyWith(imageUrl: image);
+    if (updatedUser != null) {
+      saveUser(updatedUser);
+    }
   }
 
   Future<UserEntity> getAccount() async {
@@ -47,6 +56,26 @@ class UserRepository {
     await saveUser(response.toUserEntity());
 
     return user!;
+  }
+
+  Future<UserEntity> completeCoachOnboarding({
+    required String firstName,
+    required String lastName,
+    required String location,
+    required String gender,
+    required int yearsOfExperience,
+    required List<String> specialty,
+  }) async {
+    await userDatasource.completeCoachOnboarding(
+      firstName: firstName,
+      lastName: lastName,
+      gender: gender,
+      yearsOfExperience: yearsOfExperience,
+      specialty: specialty,
+      location: location,
+    );
+    final userDto = await userDatasource.getUserAccount();
+    return await saveUser(userDto.toUserEntity());
   }
 
   Future<UserEntity> completeOnboarding({
@@ -75,6 +104,7 @@ class UserRepository {
 
   Future<UserEntity> saveUser(UserEntity user) async {
     await userLocalDatasource.saveUser(user);
+    await AppConfig.setUserType(user.userType);
     this.user = user;
     userStreamController.add(user);
     return user;

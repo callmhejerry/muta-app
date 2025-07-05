@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
 import 'package:muta_app/features/home/presentation/screens/health_nugget_screen.dart';
 import 'package:muta_app/router.dart';
 
 class HealthNuggetCard extends StatelessWidget {
-  const HealthNuggetCard({super.key});
+  final HealthNuggetEntity healthNuggetEntity;
+  const HealthNuggetCard({super.key, required this.healthNuggetEntity});
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +59,7 @@ class HealthNuggetCard extends StatelessWidget {
                     ),
                     Gap(9),
                     Text(
-                      'Do you know that regular physical activity helps you feel healthier, more energized, and keeps your blood flowing?',
+                      healthNuggetEntity.healthNugget,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,

@@ -48,6 +48,7 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: Column(
         children: [
           Text('Getting started', style: AppText.bodyLarge),

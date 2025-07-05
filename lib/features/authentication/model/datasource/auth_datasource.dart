@@ -6,8 +6,11 @@ class AuthDatasource {
   final AppClient appClient;
   AuthDatasource({required this.appClient});
 
-  Future<LoginResponseDto> signInWithGoogle({required String idToken}) async {
-    final data = {'idToken': idToken};
+  Future<LoginResponseDto> signInWithGoogle({
+    required String idToken,
+    required String user,
+  }) async {
+    final data = {'idToken': idToken, 'userType': user};
     final response = await appClient.post(
       path: AuthEndpoint.signInWithGoogle,
       data: data,
@@ -40,8 +43,9 @@ class AuthDatasource {
   Future<dynamic> registerWithEmailAndPassword({
     required String email,
     required String password,
+    required String user,
   }) async {
-    final data = {'email': email, 'password': password};
+    final data = {'email': email, 'password': password, 'userType': user};
     final response = await appClient.post(
       path: AuthEndpoint.registerWithEmailAndPassword,
       data: data,

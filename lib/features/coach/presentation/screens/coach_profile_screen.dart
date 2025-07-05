@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 
 class CoachProfileScreen extends StatelessWidget {
   static const name = 'coach-profile';
@@ -100,6 +102,18 @@ class CoachProfileScreen extends StatelessWidget {
                             ),
                           ),
                         ],
+                      ),
+                      Container(
+                        height: 17,
+                        width: 1,
+                        color: Color(0xffD1D5DB),
+                        margin: EdgeInsets.symmetric(horizontal: 13),
+                      ),
+                      InkWell(
+                        onTap: () {
+                          context.pushNamed(ChatScreen.name);
+                        },
+                        child: SvgPicture.asset('assets/svgs/chats.svg'),
                       ),
                     ],
                   ),

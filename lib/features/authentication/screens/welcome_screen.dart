@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/authentication/screens/login_screen.dart';
-import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   static const name = 'welcome';
@@ -32,29 +32,44 @@ class WelcomeScreen extends StatelessWidget {
                     Gap(93),
                     SvgPicture.asset('assets/logo/app_logo.svg'),
                     SvgPicture.asset('assets/logo/app_logo_long.svg'),
-                    Gap(85),
-                    Text('Ready to Get in Shape?', style: AppText.bodyLarge),
-                    Gap(19),
-                    Text(
-                      'Create a profile and start tracking your progress today!',
-                      textAlign: TextAlign.center,
-                      style: AppText.bodyBase,
-                    ),
+
                     Spacer(),
+                    Text('Continue as', style: AppText.bodyLarge),
+                    Gap(35),
                     AppPrimaryButton(
                       onTap: () {
-                        context.goNamed(SignUpScreen.name);
+                        AppConfig.setUserType(UserType.user);
+                        context.pushNamed(LoginScreen.name);
                       },
-                      child: Text('Get Started', style: AppText.buttonText),
+                      child: Text('User', style: AppText.buttonText),
+                    ),
+                    Gap(9),
+                    SizedBox(
+                      width: 274 / 390 * MediaQuery.sizeOf(context).width,
+                      child: Text(
+                        'Get fit with personalized plans and expert guidance',
+                        textAlign: TextAlign.center,
+                        style: AppText.smallText,
+                      ),
                     ),
                     Gap(23),
-                    AppSecondaryButton(
+                    AppPrimaryButton(
                       onTap: () {
-                        context.goNamed(LoginScreen.name);
+                        AppConfig.setUserType(UserType.coach);
+                        context.pushNamed(LoginScreen.name);
                       },
-                      child: Text('Log in', style: AppText.secButtonText),
+                      child: Text('Coach', style: AppText.buttonText),
                     ),
-                    Gap(17),
+                    Gap(9),
+                    SizedBox(
+                      width: 274 / 390 * MediaQuery.sizeOf(context).width,
+                      child: Text(
+                        'Share your expertise, mentor clients, and help them achieve their fitness goals',
+                        textAlign: TextAlign.center,
+                        style: AppText.smallText,
+                      ),
+                    ),
+                    Gap(23),
                   ],
                 ),
               ),

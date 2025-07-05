@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
+import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
+import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
+import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
+import 'package:muta_app/features/home/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_card.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
@@ -18,10 +25,29 @@ import 'package:muta_app/features/user_profile/model/repository/user_repository.
 import 'package:muta_app/locator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   static const name = 'home';
   static const path = '/home';
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final WeeklyChallengeBloc weeklyChallengeBloc =
+        context.read<WeeklyChallengeBloc>();
+    final DailyChallengeBloc dailyChallengeBloc =
+        context.read<DailyChallengeBloc>();
+    final HealthNuggetBloc healthNuggetBloc = context.read<HealthNuggetBloc>();
+
+    healthNuggetBloc.getHealthNugget();
+    weeklyChallengeBloc.getWeeklyChallenge();
+    dailyChallengeBloc.getDailyChallenge();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +78,10 @@ class HomeScreen extends StatelessWidget {
                             width: 36,
                             color: AppColors.primaryColor,
                             child:
-                                user?.image != null
-                                    ? CachedNetworkImage(imageUrl: user!.image!)
+                                user?.image?.imageUrl != null
+                                    ? CachedNetworkImage(
+                                      imageUrl: user!.image!.imageUrl!,
+                                    )
                                     : null,
                           ),
                         ),
@@ -120,20 +148,29 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
               ),
-              HealthNuggetCard(),
-              Gap(20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Row(
-                  spacing: 19,
-                  children: [
-                    Expanded(child: DailyChallengeCard()),
-
-                    Expanded(child: WeeklyChallengeCard()),
-                  ],
-                ),
+              BlocBuilder<HealthNuggetBloc, HealthNuggetBlocState>(
+                builder: (context, state) {
+                  if (state.healthNuggetEntity != null) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 20.0),
+                      child: HealthNuggetCard(
+                        healthNuggetEntity: state.healthNuggetEntity!,
+                      ),
+                    );
+                  }
+                  return SizedBox.shrink();
+                },
               ),
-              Gap(20),
+
+              Padding(
+                padding: const EdgeInsets.only(
+                  left: 20.0,
+                  right: 20,
+                  bottom: 20,
+                ),
+                child: ChallengeRow(),
+              ),
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0),
                 child: Text(
@@ -338,6 +375,37 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class ChallengeRow extends StatelessWidget {
+  const ChallengeRow({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final dailyChallenge = context
+        .select<DailyChallengeBloc, DailyChallengeEntity?>(
+          (bloc) => bloc.state.dailyChallengeEntity,
+        );
+
+    final weeklyChallenge = context
+        .select<WeeklyChallengeBloc, WeeklyChallengeEntity?>(
+          (bloc) => bloc.state.weeklyChallengeEntity,
+        );
+    return Row(
+      children: [
+        if (dailyChallenge != null)
+          Expanded(
+            child: DailyChallengeCard(dailyChallengeEntity: dailyChallenge),
+          ),
+        if (dailyChallenge != null && weeklyChallenge != null)
+          const SizedBox(width: 19),
+        if (weeklyChallenge != null)
+          Expanded(
+            child: WeeklyChallengeCard(weeklyChallengeEntity: weeklyChallenge),
+          ),
+      ],
     );
   }
 }

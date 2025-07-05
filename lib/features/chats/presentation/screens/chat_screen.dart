@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/features/chats/presentation/screens/empty_chat_screen.dart';
+import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/chats/presentation/widgets/chat_screen_header.dart';
 
 class ChatScreen extends StatelessWidget {
@@ -24,7 +25,14 @@ class ChatScreen extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
-                child: EmptyChatScreen(),
+                child: ListView(
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  children: [
+                    SenderChatMessageBox(),
+                    Gap(12),
+                    ReceiverChatMessageBox(),
+                  ],
+                ),
               ),
             ),
             Container(
@@ -97,6 +105,104 @@ class ChatScreen extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SenderChatMessageBox extends StatelessWidget {
+  const SenderChatMessageBox({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerRight,
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * (327 / 390),
+        ),
+        padding: EdgeInsets.only(top: 8, bottom: 13, left: 13, right: 13),
+        decoration: BoxDecoration(
+          color: AppColors.primaryColor,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(8),
+            topRight: Radius.circular(8),
+            bottomLeft: Radius.circular(8),
+          ),
+        ),
+        child: Column(
+          spacing: 6,
+          children: [
+            Text(
+              'Hi Coach Parker! I just joined the Lean Muscle Meal Plan. Not sure if I’m eating enough though',
+              style: AppText.smallText.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  '12:30 PM, Jan 16th',
+                  style: AppText.tinyText.copyWith(
+                    color: Color(0xffB9D8FC),
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ReceiverChatMessageBox extends StatelessWidget {
+  const ReceiverChatMessageBox({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * (327 / 390),
+        ),
+        padding: EdgeInsets.only(top: 8, bottom: 13, left: 13, right: 13),
+        decoration: BoxDecoration(
+          color: Color(0xff2D4561),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(8),
+            topRight: Radius.circular(8),
+            bottomRight: Radius.circular(8),
+          ),
+        ),
+        child: Column(
+          spacing: 6,
+          children: [
+            Text(
+              'Hi Coach Parker! I just joined the Lean Muscle Meal Plan. Not sure if I’m eating enough though',
+              style: AppText.smallText.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  '12:30 PM, Jan 16th',
+                  style: AppText.tinyText.copyWith(
+                    color: Color(0xffB9D8FC),
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

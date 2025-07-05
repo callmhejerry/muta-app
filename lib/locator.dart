@@ -3,6 +3,12 @@ import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
+import 'package:muta_app/features/home/data/data_source/challenge_datasource/challenge_remote_datasource.dart';
+import 'package:muta_app/features/home/data/data_source/challenge_datasource/local_challenge_datasource.dart';
+import 'package:muta_app/features/home/data/data_source/health_nugget_datasource/health_remote_datasource.dart';
+import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
+import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
 import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
@@ -30,6 +36,18 @@ void registerDataSources() {
   sl.registerLazySingleton<FileUploadDatasource>(
     () => FileUploadDatasource(client: sl()),
   );
+  sl.registerLazySingleton<LocalChallengeDatasource>(
+    () => LocalChallengeDatasource(),
+  );
+  sl.registerLazySingleton<HealthNuggetRemoteDatasource>(
+    () => HealthNuggetRemoteDatasource(appClient: sl()),
+  );
+  sl.registerLazySingleton<ChallengeRemoteDatasource>(
+    () => ChallengeRemoteDatasource(appClient: sl()),
+  );
+  sl.registerLazySingleton<DietRemoteDatasource>(
+    () => DietRemoteDatasource(appClient: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -47,5 +65,16 @@ void registerRepositories() {
       userLocalDatasource: sl(),
       fileUploadDatasource: sl(),
     ),
+  );
+
+  sl.registerLazySingleton(
+    () => ChallengeRepository(
+      localChallengeDatasource: sl(),
+      remoteChallengeDatasource: sl(),
+    ),
+  );
+
+  sl.registerLazySingleton<HealthNuggetRepository>(
+    () => HealthNuggetRepository(healthNuggetRemoteDatasource: sl()),
   );
 }

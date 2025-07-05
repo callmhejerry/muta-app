@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/fitness_level.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/app_exception.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_state.dart';
@@ -23,6 +24,9 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
           name: null,
           currentPageIndex: 0,
           weight: null,
+          location: null,
+          specialty: [],
+          yearsOfExperience: null,
         ),
       );
 
@@ -68,6 +72,18 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
     }
   }
 
+  void validateLocation(String? location) {
+    if (location == null || location.isEmpty) {
+      throw ValidationException(message: 'Location cannot be empty');
+    }
+  }
+
+  void validateYearsOfExperience(int? yoe) {
+    if (yoe == null) {
+      throw ValidationException(message: 'Years of experience cannot be empty');
+    }
+  }
+
   void validateHeight(String? value) {
     if (value == null || value.trim().isEmpty) {
       return;
@@ -96,6 +112,14 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
         currentPageIndex: state.currentPageIndex + 1,
       ),
     );
+  }
+
+  void addSpecialty({required List<String> specialty}) {
+    if (specialty.isEmpty) {
+      showErrorMessage('Please select specialties');
+      return;
+    }
+    emit(state.copyWith(specialty: specialty));
   }
 
   void addFitnessLevel({required FitnessLevel fitnessLevel}) {
@@ -138,36 +162,82 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
     }
   }
 
+  void addCoachInfo({
+    required String? name,
+    required String? gender,
+    required int? yearsOfExperience,
+    required String? location,
+  }) {
+    try {
+      validateGender(gender);
+      validateName(name);
+      validateLocation(location);
+      validateYearsOfExperience(yearsOfExperience);
+      emit(
+        state.copyWith(
+          name: name,
+          location: location,
+          gender: gender,
+          yearsOfExperience: yearsOfExperience,
+        ),
+      );
+      goForward();
+    } catch (e) {
+      showErrorMessage(e.toString(), title: 'Validaton Error');
+    }
+  }
+
+  (String firstName, String lastName) getFirstAndLastName() {
+    String firstName = '';
+    String lastName = '';
+    final names = state.name!.split(" ");
+
+    if (names.length > 1) {
+      firstName = names[0];
+      lastName = names[1];
+    } else if (names.length == 1) {
+      firstName = names[0];
+    }
+
+    return (firstName, lastName);
+  }
+
   Future<void> submit({required BuildContext context}) async {
     try {
-      validateAge(state.age);
       validateGender(state.gender);
-      validateHeight(state.height);
       validateName(state.name);
-      validateWeight(state.weight);
+
       context.pushNamed(GettingThingsReadyScreen.name);
 
-      String firstName = '';
-      String lastName = '';
-      final names = state.name!.split(" ");
+      final (firstName, lastName) = getFirstAndLastName();
 
-      if (names.length > 1) {
-        firstName = names[0];
-        lastName = names[1];
-      } else if (names.length == 1) {
-        firstName = names[0];
+      if (AppConfig.userType == UserType.coach) {
+        validateLocation(state.location);
+        validateYearsOfExperience(state.yearsOfExperience);
+        await userRepository.completeCoachOnboarding(
+          firstName: firstName,
+          lastName: lastName,
+          location: state.location!,
+          gender: state.gender!,
+          yearsOfExperience: state.yearsOfExperience!,
+          specialty: state.specialty,
+        );
+      } else {
+        validateAge(state.age);
+        validateWeight(state.weight);
+        validateHeight(state.height);
+        await userRepository.completeOnboarding(
+          age: state.age!,
+          name: firstName,
+          lastName: lastName,
+          gender: state.gender!,
+          fitnessLevel: state.fitnessLevel,
+          focusArea: state.fitnessGoal,
+          height: state.height,
+          weight: state.weight.toString(),
+        );
       }
 
-      await userRepository.completeOnboarding(
-        age: state.age!,
-        name: firstName,
-        lastName: lastName,
-        gender: state.gender!,
-        fitnessLevel: state.fitnessLevel,
-        focusArea: state.fitnessGoal,
-        height: state.height,
-        weight: state.weight.toString(),
-      );
       if (context.mounted) {
         context.goNamed(ProfileImageScreen.name);
       }

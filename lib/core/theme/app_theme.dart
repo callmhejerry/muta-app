@@ -7,7 +7,6 @@ abstract class AppTheme {
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.white,
       centerTitle: false,
-
       titleTextStyle: TextStyle(
         fontSize: 18,
         fontFamily: 'AlbertSans',
@@ -23,7 +22,6 @@ abstract class AppTheme {
       ),
     ),
     scaffoldBackgroundColor: Colors.white,
-
     colorSchemeSeed: AppColors.primaryColor,
   );
 }

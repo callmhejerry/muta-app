@@ -63,5 +63,9 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>This app needs access to your photo library to save screenshots.</string>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>This app needs access to your photo library to save screenshots.</string>
 	</dict>
 </plist>

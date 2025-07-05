@@ -217,7 +217,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text("Don't have an account already?"),
                           InkWell(
                             onTap: () {
-                              context.goNamed(SignUpScreen.name);
+                              context.pushReplacementNamed(SignUpScreen.name);
                             },
                             child: Text(
                               'Signup',

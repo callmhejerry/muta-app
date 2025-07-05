@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/theme/app_theme.dart';
+import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
+import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 
 import 'package:muta_app/router.dart';
+import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 
 class MutaApp extends StatefulWidget {
@@ -11,10 +17,41 @@ class MutaApp extends StatefulWidget {
   State<MutaApp> createState() => _MutaAppState();
 }
 
-class _MutaAppState extends State<MutaApp> {
+class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        getDailyAndWeeklyChallenge();
+        break;
+      default:
+    }
+  }
+
+  void getDailyAndWeeklyChallenge() {
+    final authState = context.read<AuthBloc>().state.authState;
+    if (authState == AuthState.authenticated) {
+      if (AppConfig.userType == UserType.user) {
+        final WeeklyChallengeBloc weeklyChallengeBloc =
+            context.read<WeeklyChallengeBloc>();
+        final DailyChallengeBloc dailyChallengeBloc =
+            context.read<DailyChallengeBloc>();
+        weeklyChallengeBloc.getWeeklyChallenge();
+        dailyChallengeBloc.getDailyChallenge();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   @override
@@ -23,7 +60,7 @@ class _MutaAppState extends State<MutaApp> {
       child: MaterialApp.router(
         routerConfig: AppRouter.router,
         theme: AppTheme.defaultTheme,
-        title: 'Muta Fit',
+        title: 'MutaFit',
         debugShowCheckedModeBanner: false,
       ),
     );

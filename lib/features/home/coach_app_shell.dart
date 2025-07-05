@@ -3,27 +3,52 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
+import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
+import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
 import 'package:muta_app/locator.dart';
 
-class AppShell extends StatelessWidget {
-  final StatefulNavigationShell navigationShell;
+class CoachAppShell extends StatefulWidget {
+  final Widget child;
+  const CoachAppShell({super.key, required this.child});
 
-  const AppShell({super.key, required this.navigationShell});
+  @override
+  State<CoachAppShell> createState() => _CoachAppShellState();
+}
+
+class _CoachAppShellState extends State<CoachAppShell> {
+  int currentIndex = 0;
 
   void _onTap(int index) {
-    navigationShell.goBranch(
-      index,
-      initialLocation: index == navigationShell.currentIndex,
-    );
+    switch (index) {
+      case 0:
+        context.goNamed(CoachOverviewScreen.name);
+        break;
+      case 1:
+        context.goNamed(ChatListScreen.coachName);
+        break;
+      case 2:
+        context.goNamed(ForumScreen.coachName);
+        break;
+      case 3:
+        context.goNamed(UserProfileScreen.coachName);
+        break;
+      default:
+    }
+
+    setState(() {
+      currentIndex = index;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: navigationShell,
+      body: widget.child,
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: navigationShell.currentIndex,
+        currentIndex: currentIndex,
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
         unselectedItemColor: Color(0xff777777),
@@ -40,19 +65,14 @@ class AppShell extends StatelessWidget {
         onTap: _onTap,
         items: [
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/svgs/home-inactive.svg'),
-            activeIcon: SvgPicture.asset('assets/svgs/home-active.svg'),
-            label: 'Home',
+            icon: SvgPicture.asset('assets/svgs/overview-inactive.svg'),
+            activeIcon: SvgPicture.asset('assets/svgs/overview-active.svg'),
+            label: 'Overview',
           ),
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/svgs/diet-inactive.svg'),
-            activeIcon: SvgPicture.asset('assets/svgs/diet-active.svg'),
-            label: 'Diet',
-          ),
-          BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/svgs/plans-inactive.svg'),
-            activeIcon: SvgPicture.asset('assets/svgs/plans-active.svg'),
-            label: 'Plans',
+            icon: SvgPicture.asset('assets/svgs/chat-inactive.svg'),
+            activeIcon: SvgPicture.asset('assets/svgs/chat-active.svg'),
+            label: 'Chats',
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
@@ -60,16 +80,11 @@ class AppShell extends StatelessWidget {
             label: 'Forum',
           ),
           BottomNavigationBarItem(
-            icon: SvgPicture.asset('assets/svgs/analysis-inactive.svg'),
-            activeIcon: SvgPicture.asset('assets/svgs/analysis-active.svg'),
-            label: 'Analysis',
-          ),
-          BottomNavigationBarItem(
             activeIcon: StreamBuilder(
               initialData: sl<UserRepository>().user,
               stream: sl<UserRepository>().userStream,
               builder: (context, snapshot) {
-                final image = snapshot.data?.image;
+                final image = snapshot.data?.image?.imageUrl;
 
                 if (image == null) {
                   return SvgPicture.asset('assets/svgs/profile-inactive.svg');
@@ -92,11 +107,8 @@ class AppShell extends StatelessWidget {
               initialData: sl<UserRepository>().user,
               stream: sl<UserRepository>().userStream,
               builder: (context, snapshot) {
-                final image = snapshot.data?.image;
+                final image = snapshot.data?.image?.imageUrl;
 
-                if (image == null) {
-                  return SvgPicture.asset('assets/svgs/profile-inactive.svg');
-                }
                 return Container(
                   height: 22,
                   width: 22,
@@ -105,7 +117,16 @@ class AppShell extends StatelessWidget {
                     border: Border.all(color: Color(0xff777777)),
                     shape: BoxShape.circle,
                   ),
-                  child: CachedNetworkImage(imageUrl: image),
+                  child:
+                      image == null
+                          ? SvgPicture.asset(
+                            'assets/svgs/profile-inactive.svg',
+                            fit: BoxFit.cover,
+                          )
+                          : CachedNetworkImage(
+                            imageUrl: image,
+                            fit: BoxFit.cover,
+                          ),
                 );
               },
             ),

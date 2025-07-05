@@ -45,8 +45,8 @@ class PersonalOverviewScreen extends StatelessWidget {
                   CircleAvatar(
                     radius: 100 / 2,
                     backgroundImage:
-                        user.image != null
-                            ? CachedNetworkImageProvider(user.image!)
+                        user.image?.imageUrl != null
+                            ? CachedNetworkImageProvider(user.image!.imageUrl!)
                             : AssetImage('assets/images/avatar.png'),
                   ),
                   Gap(12),

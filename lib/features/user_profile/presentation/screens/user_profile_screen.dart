@@ -5,8 +5,10 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
@@ -16,6 +18,8 @@ import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_
 import 'package:muta_app/locator.dart';
 
 class UserProfileScreen extends StatelessWidget {
+  static const coachName = 'coach-user-profile';
+  static const coachPath = '/coach-user-profile';
   static const name = 'user-profile';
   static const path = '/user-profile';
   const UserProfileScreen({super.key});
@@ -68,9 +72,9 @@ class UserProfileScreen extends StatelessWidget {
                                       alpha: .3,
                                     ),
                                     foregroundImage:
-                                        user.image != null
+                                        user.image?.imageUrl != null
                                             ? CachedNetworkImageProvider(
-                                              user.image!,
+                                              user.image!.imageUrl!,
                                             )
                                             : null,
                                     child: Center(
@@ -102,14 +106,24 @@ class UserProfileScreen extends StatelessWidget {
                                         maxLines: 1,
                                       ),
                                     ),
-                                    Text(
-                                      'BMI: 22.8 (Normal)',
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        color: Color(0xff737373),
-                                        fontWeight: FontWeight.w500,
+                                    switch (AppConfig.userType) {
+                                      UserType.user => Text(
+                                        'BMI: 22.8 (Normal)',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          color: Color(0xff737373),
+                                          fontWeight: FontWeight.w500,
+                                        ),
                                       ),
-                                    ),
+                                      UserType.coach => Text(
+                                        'Coach',
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          color: Color(0xff737373),
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    },
                                   ],
                                 ),
                               ),
@@ -162,10 +176,24 @@ class UserProfileScreen extends StatelessWidget {
               ),
             ),
             Gap(80),
-            AppPremiumButton(
-              child: Text('Upgrade to Muta Premium', style: AppText.buttonText),
-              onTap: () {},
-            ),
+            switch (AppConfig.userType) {
+              UserType.user => AppPremiumButton(
+                child: Text(
+                  'Upgrade to Muta Premium',
+                  style: AppText.buttonText,
+                ),
+                onTap: () {
+                  context.pushNamed(PremuimNoticeScreen.name);
+                },
+              ),
+              UserType.coach => AppPrimaryButton(
+                child: Text(
+                  'Add a verification badge',
+                  style: AppText.buttonText,
+                ),
+                onTap: () {},
+              ),
+            },
             Gap(45),
             InkWell(
               onTap: () {

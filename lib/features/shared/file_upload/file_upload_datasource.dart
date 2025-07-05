@@ -5,7 +5,9 @@ class FileUploadDatasource {
   final AppClient client;
   FileUploadDatasource({required this.client});
 
-  Future<String> uploadSingleImage({required String imageUrl}) async {
+  Future<(String imageUrl, String publicId)> uploadSingleImage({
+    required String imageUrl,
+  }) async {
     final headers = {'Content-Type': Headers.multipartFormDataContentType};
 
     final data = {'file': await MultipartFile.fromFile(imageUrl)};
@@ -16,6 +18,9 @@ class FileUploadDatasource {
       options: Options(headers: headers),
     );
 
-    return response['imageUrl'];
+    return (
+      response['data']['imageUrl'] as String,
+      response['data']['publicId'] as String,
+    );
   }
 }

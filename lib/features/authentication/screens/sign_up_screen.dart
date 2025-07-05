@@ -246,7 +246,7 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                             Text('Have an account already?'),
                             InkWell(
                               onTap: () {
-                                context.goNamed(LoginScreen.name);
+                                context.pushReplacementNamed(LoginScreen.name);
                               },
                               child: Text(
                                 'Login',

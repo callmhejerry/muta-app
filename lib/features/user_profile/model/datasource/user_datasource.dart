@@ -12,6 +12,35 @@ class UserDatasource {
     return UserResponseDto.fromJson(response['data']['message']);
   }
 
+  Future<void> updateProfileImage({
+    required String imageUrl,
+    required String publicId,
+  }) async {
+    final data = {
+      'image': {"imageUrl": imageUrl, "publicId": publicId},
+    };
+    await appClient.put(path: UserEndpoint.updateProfileImage, data: data);
+  }
+
+  Future<dynamic> completeCoachOnboarding({
+    required String firstName,
+    required String lastName,
+    required String gender,
+    required int yearsOfExperience,
+    required List<String> specialty,
+    required String location,
+  }) async {
+    final data = {
+      'firstName': firstName,
+      'lastName': lastName,
+      'gender': gender,
+      'specialty': specialty,
+      'location': location,
+      'yearsOfExperience': yearsOfExperience,
+    };
+    await appClient.put(path: UserEndpoint.completeOnboarding, data: data);
+  }
+
   Future<dynamic> completeOnboarding({
     required String name,
     required String lastName,

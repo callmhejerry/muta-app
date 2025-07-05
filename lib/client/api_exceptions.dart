@@ -23,12 +23,16 @@ abstract class AppException implements Exception {
         return NoInternetException('Send timed out, please try again');
       case DioExceptionType.badResponse:
         if (error.response != null) {
-          var errorMessage =
-              error.response!.data['data']['error'] ?? 'An error occurred';
-          errorMessage =
-              errorMessage is String
-                  ? errorMessage
-                  : 'An unexpected error occurred';
+          final response = error.response!.data as Map<String, dynamic>;
+          String errorMessage = "An error occured";
+          if (response.containsKey('message')) {
+            errorMessage = response['message'];
+          } else if (response.containsKey('data')) {
+            final data = response['data'];
+            if (data is Map && data.containsKey('error')) {
+              errorMessage = data['error'];
+            }
+          }
           final statusCode = error.response!.statusCode;
           if (statusCode == 500) {
             return ServerException(

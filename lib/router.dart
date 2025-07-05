@@ -25,13 +25,18 @@ import 'package:muta_app/features/diet/presentation/screens/diet_category_screen
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
-import 'package:muta_app/features/home/app_shell.dart';
+import 'package:muta_app/features/home/coach_app_shell.dart';
+import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
+import 'package:muta_app/features/home/user_app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
+import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
@@ -67,6 +72,63 @@ abstract class AppRouter {
       return null;
     },
     routes: [
+      ShellRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state, child) {
+          return CoachAppShell(child: child);
+        },
+        routes: [
+          GoRoute(
+            path: CoachOverviewScreen.path,
+            name: CoachOverviewScreen.name,
+            redirect: (context, state) {
+              try {
+                final userRepository = sl.get<UserRepository>();
+                final user = userRepository.user;
+                if (user == null) {
+                  return WelcomeScreen.path;
+                }
+                if (!user.isRegistrationComplete) {
+                  return GettingStartedScreen.path;
+                }
+
+                return null;
+              } catch (e) {
+                if (context.mounted) {
+                  showErrorMessage(e.toString(), context: context);
+                }
+
+                return WelcomeScreen.path;
+              }
+            },
+            builder: (context, state) {
+              return CoachOverviewScreen();
+            },
+          ),
+          GoRoute(
+            path: ChatListScreen.coachPath,
+            name: ChatListScreen.coachName,
+            builder: (context, state) {
+              return ChatListScreen(showBackArrow: false);
+            },
+          ),
+          GoRoute(
+            path: ForumScreen.coachPath,
+            name: ForumScreen.coachName,
+            builder: (context, state) {
+              return ForumScreen();
+            },
+          ),
+          GoRoute(
+            path: UserProfileScreen.coachPath,
+            name: UserProfileScreen.coachName,
+            builder: (context, state) {
+              return UserProfileScreen();
+            },
+          ),
+        ],
+      ),
+
       StatefulShellRoute.indexedStack(
         parentNavigatorKey: rootNavigatorKey,
         branches: [
@@ -221,7 +283,7 @@ abstract class AppRouter {
           ),
         ],
         builder: (context, state, navigationShell) {
-          return AppShell(navigationShell: navigationShell);
+          return UserAppShell(navigationShell: navigationShell);
         },
       ),
 
@@ -440,6 +502,31 @@ abstract class AppRouter {
         builder: (context, state) {
           return VideoCallAnsweredScreen();
         },
+      ),
+
+      /// SUBSCRIBTIONS
+      GoRoute(
+        path: PremuimNoticeScreen.path,
+        name: PremuimNoticeScreen.name,
+        builder: (context, state) {
+          return PremuimNoticeScreen();
+        },
+        routes: [
+          GoRoute(
+            path: MutaFeaturesScreens.path,
+            name: MutaFeaturesScreens.name,
+            builder: (context, state) {
+              return MutaFeaturesScreens();
+            },
+          ),
+          GoRoute(
+            path: GiftSubscriptionScreen.path,
+            name: GiftSubscriptionScreen.name,
+            builder: (context, state) {
+              return GiftSubscriptionScreen();
+            },
+          ),
+        ],
       ),
     ],
   );
