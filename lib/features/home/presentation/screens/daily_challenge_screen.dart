@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
-import 'package:muta_app/features/home/entities/challenge_task_state.dart';
+import 'package:muta_app/features/home/entities/daily_challenge.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/widgets/challenge_task_widget.dart';
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_big_card.dart';
@@ -168,17 +169,17 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                                   ChallengeStatus.completed ||
                               state.challengeStatus ==
                                   ChallengeStatus.notStarted)
-                            AppPrimaryButton(
-                              isDisabled:
-                                  state.challengeStatus ==
-                                  ChallengeStatus.completed,
-                              child: Text(
-                                'Start challenge',
-                                style: AppText.buttonText,
-                              ),
-                              onTap: () {
-                                if (state.challengeStatus ==
-                                    ChallengeStatus.notStarted) {
+                            BlocListener<
+                              DailyChallengeBloc,
+                              DailyChallengeBlocState
+                            >(
+                              listenWhen: (prev, current) {
+                                return prev.startChallengeStatus !=
+                                    current.startChallengeStatus;
+                              },
+                              listener: (context, state) {
+                                if (state.startChallengeStatus ==
+                                    StateStatus.success) {
                                   timer = Timer.periodic(Duration(seconds: 1), (
                                     t,
                                   ) {
@@ -193,11 +194,30 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                                           t.tick;
                                     }
                                   });
-                                  dailyChallengeBloc.startChallenge();
                                 }
                               },
+                              child: AppPrimaryButton(
+                                showLoading:
+                                    state.startChallengeStatus ==
+                                    StateStatus.loading,
+                                isDisabled:
+                                    state.challengeStatus ==
+                                    ChallengeStatus.completed,
+                                child: Text(
+                                  'Start challenge',
+                                  style: AppText.buttonText,
+                                ),
+                                onTap: () {
+                                  if (state.challengeStatus ==
+                                      ChallengeStatus.notStarted) {
+                                    dailyChallengeBloc.startChallenge();
+                                  }
+                                },
+                              ),
                             ),
                           Gap(16),
+
+                          //  if (state.challengeStatus == ChallengeStatus.started)
                         ],
                       ),
                     ),
@@ -243,7 +263,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
     );
   }
 
-  Widget buildTasks(List<ChallengeTaskState> tasks) {
+  Widget buildTasks(List<ChallengeTaskEntity> tasks) {
     return Column(
       children: [
         Text(
@@ -260,6 +280,9 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
             child: ChallengeTaskWidget(
               challengeTaskEntity: tasks[index],
               index: index + 1,
+              onComplete: (taskId) {
+                dailyChallengeBloc.markTaskAsCompleted(task: tasks[index]);
+              },
             ),
           );
         }),

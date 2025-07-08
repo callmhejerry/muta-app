@@ -6,6 +6,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_category_pop_up.dart';
 import 'package:muta_app/features/forum/presentation/widgets/sort_popup_menu.dart';
@@ -219,9 +220,13 @@ class DietScreen extends StatelessWidget {
                   SliverPadding(
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     sliver: SliverList.separated(
-                      itemCount: 4,
+                      itemCount: DietPlanEntity.sampleLists.take(4).length,
                       itemBuilder: (context, index) {
-                        return SizedBox(height: 147, child: DietCard());
+                        final diet = DietPlanEntity.sampleLists[index];
+                        return SizedBox(
+                          height: 147,
+                          child: DietCard(dietPlanEntity: diet),
+                        );
                       },
                       separatorBuilder: (context, index) => Gap(20),
                     ),

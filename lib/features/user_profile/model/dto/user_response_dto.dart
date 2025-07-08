@@ -66,7 +66,10 @@ class UserResponseDto {
       email: json['email'],
       firstName: json['firstName'] as String?,
       lastName: json['lastName'],
-      focusArea: List<String>.from(json['focusArea']),
+      focusArea:
+          json['focusArea'] == null
+              ? null
+              : List<String>.from(json['focusArea']),
       id: json['_id'],
       image:
           json['image'] == null
@@ -78,7 +81,10 @@ class UserResponseDto {
       fitnessLevel: json['fitnessLevel'],
       gender: json['gender'],
       height: json['height'],
-      specialty: List<String>.from(json['specialty']),
+      specialty:
+          json['specialty'] == null
+              ? null
+              : List<String>.from(json['specialty']),
       userType: json['userType'],
       location: json['location'],
       weight: json['weight'],

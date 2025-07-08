@@ -1,37 +1,36 @@
-import 'dart:async';
-
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
-import 'package:muta_app/features/home/entities/challenge_task_state.dart';
+import 'package:muta_app/features/home/entities/daily_challenge.dart';
+
 import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
 
 class WeeklyChallengeBlocState {
   final WeeklyChallengeEntity? weeklyChallengeEntity;
   final StateStatus stateStatus;
   final ChallengeStatus? challengeStatus;
-  final Timer? timer;
-  final List<ChallengeTaskState>? tasks;
+  final List<ChallengeTaskEntity>? tasks;
+  final StateStatus startChallengeStatus;
 
   WeeklyChallengeBlocState({
     required this.challengeStatus,
     required this.tasks,
-    required this.timer,
+    required this.startChallengeStatus,
     required this.stateStatus,
     required this.weeklyChallengeEntity,
   });
 
   WeeklyChallengeBlocState copyWith({
-    WeeklyChallengeEntity? weeklyChallengeEntity,
     ChallengeStatus? challengeStatus,
-    Timer? timer,
-    List<ChallengeTaskState>? tasks,
+    WeeklyChallengeEntity? weeklyChallengeEntity,
+    List<ChallengeTaskEntity>? tasks,
     StateStatus? stateStatus,
+    StateStatus? startChallengeStatus,
   }) {
     return WeeklyChallengeBlocState(
       challengeStatus: challengeStatus ?? this.challengeStatus,
       tasks: tasks ?? this.tasks,
+      startChallengeStatus: startChallengeStatus ?? this.startChallengeStatus,
       stateStatus: stateStatus ?? this.stateStatus,
-      timer: timer ?? this.timer,
       weeklyChallengeEntity:
           weeklyChallengeEntity ?? this.weeklyChallengeEntity,
     );

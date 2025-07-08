@@ -4,6 +4,7 @@ import 'package:muta_app/features/home/entities/daily_challenge.dart';
 class WeeklyChallengeEntity {
   final String title;
   final int streak;
+  final String id;
   final String difficulty;
   final int week;
   final DateTime startDay;
@@ -21,6 +22,7 @@ class WeeklyChallengeEntity {
     required this.title,
     required this.week,
     required this.difficulty,
+    required this.id,
     required this.durationInMinutes,
     required this.tasks,
     required this.challengeStatus,
@@ -32,6 +34,7 @@ class WeeklyChallengeEntity {
   Map<String, dynamic> toJson() {
     return {
       'title': title,
+      'id': id,
       'streak': streak,
       'week': week,
       'startDay': startDay.toIso8601String(),
@@ -50,6 +53,7 @@ class WeeklyChallengeEntity {
   /// into DateTime objects.
   factory WeeklyChallengeEntity.fromJson(Map<String, dynamic> json) {
     return WeeklyChallengeEntity(
+      id: json['id'] ?? "",
       title: json['title'] as String,
       streak: json['streak'] as int,
       week: json['week'] as int,
@@ -58,18 +62,38 @@ class WeeklyChallengeEntity {
       endDay: DateTime.parse(json['endDay'] as String),
       goal: json['goal'] as String,
       durationInMinutes: json['durationInMinutes'],
-      tasks: json['tasks'],
+      tasks: ChallengeTaskEntity.toList(json['tasks']),
       challengeStatus: ChallengeStatus.fromJson(json['challengeStatus']),
+    );
+  }
+
+  WeeklyChallengeEntity copyWith({
+    int? streak,
+    List<ChallengeTaskEntity>? tasks,
+  }) {
+    return WeeklyChallengeEntity(
+      endDay: endDay,
+      goal: goal,
+      startDay: startDay,
+      streak: streak ?? this.streak,
+      title: title,
+      week: week,
+      difficulty: difficulty,
+      id: id,
+      durationInMinutes: durationInMinutes,
+      tasks: tasks ?? this.tasks,
+      challengeStatus: challengeStatus,
     );
   }
 
   // Optional: Override toString for better debugging
   @override
   String toString() {
-    return 'WeeklyChallengeEntity(title: $title, streak: $streak, week: $week, startDay: $startDay, endDay: $endDay, goal: $goal, challengeStatus: $challengeStatus)';
+    return 'WeeklyChallengeEntity(title: $title, streak: $streak, week: $week, startDay: $startDay, endDay: $endDay, goal: $goal, challengeStatus: $challengeStatus, id: $id)';
   }
 
   static WeeklyChallengeEntity sample = WeeklyChallengeEntity(
+    id: '12345666',
     endDay: DateTime.now().add(Duration(days: 7)),
     goal:
         "Complete The Workout Hebdomadaire 1 challenge + send a message on forum",
@@ -81,12 +105,16 @@ class WeeklyChallengeEntity {
     durationInMinutes: 30,
     tasks: [
       ChallengeTaskEntity(
+        id: '1234',
         buttonTitle: "Mark as done",
         title: 'Drink water for 10 mins',
+        status: ChallengeTaskEntityStatus.none,
       ),
       ChallengeTaskEntity(
+        id: '11234',
         buttonTitle: "Mark as done",
         title: 'Take 5 mins nap',
+        status: ChallengeTaskEntityStatus.none,
       ),
     ],
     challengeStatus: ChallengeStatus.notStarted,

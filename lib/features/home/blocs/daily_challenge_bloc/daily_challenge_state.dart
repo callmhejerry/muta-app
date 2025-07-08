@@ -1,5 +1,4 @@
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/features/home/entities/challenge_task_state.dart';
 import 'package:muta_app/features/home/entities/daily_challenge.dart';
 
 enum ChallengeStatus {
@@ -27,12 +26,13 @@ class DailyChallengeBlocState {
   final DailyChallengeEntity? dailyChallengeEntity;
   final StateStatus stateStatus;
   final ChallengeStatus? challengeStatus;
-  final List<ChallengeTaskState>? tasks;
+  final List<ChallengeTaskEntity>? tasks;
+  final StateStatus startChallengeStatus;
 
   DailyChallengeBlocState({
     required this.challengeStatus,
     required this.tasks,
-
+    required this.startChallengeStatus,
     required this.stateStatus,
     required this.dailyChallengeEntity,
   });
@@ -41,13 +41,14 @@ class DailyChallengeBlocState {
     ChallengeStatus? challengeStatus,
     DailyChallengeEntity? dailyChallengeEntity,
 
-    List<ChallengeTaskState>? tasks,
+    List<ChallengeTaskEntity>? tasks,
     StateStatus? stateStatus,
+    StateStatus? startChallengeStatus,
   }) {
     return DailyChallengeBlocState(
       challengeStatus: challengeStatus ?? this.challengeStatus,
       tasks: tasks ?? this.tasks,
-
+      startChallengeStatus: startChallengeStatus ?? this.startChallengeStatus,
       stateStatus: stateStatus ?? this.stateStatus,
       dailyChallengeEntity: dailyChallengeEntity ?? this.dailyChallengeEntity,
     );

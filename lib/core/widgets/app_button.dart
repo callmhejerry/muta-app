@@ -88,12 +88,14 @@ class AppSecondaryButton extends StatelessWidget {
   final VoidCallback onTap;
   final double height;
   final double width;
+  final bool showLoading;
   const AppSecondaryButton({
     super.key,
     this.isDisabled = false,
     required this.child,
     required this.onTap,
     this.height = 46,
+    this.showLoading = false,
     this.width = double.infinity,
   });
 
@@ -111,7 +113,10 @@ class AppSecondaryButton extends StatelessWidget {
           border: Border.all(color: AppColors.primaryColor, width: 2),
         ),
         alignment: Alignment.center,
-        child: child,
+        child:
+            showLoading
+                ? SpinKitFadingCircle(color: AppColors.primaryColor, size: 20)
+                : child,
       ),
     );
   }

@@ -1,3 +1,5 @@
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+
 class DietResponseDto {
   final String id;
   final String title;
@@ -49,6 +51,20 @@ class DietResponseDto {
 
   static List<DietResponseDto> toList(List json) {
     return json.map((diet) => DietResponseDto.fromJson(diet)).toList();
+  }
+
+  DietPlanEntity toDietPlanEntity() {
+    return DietPlanEntity(
+      id: id,
+      calories: calories,
+      category: category.title,
+      image: image.imageUrl,
+      planDescription: description,
+      planTitle: title,
+      rating: 2500,
+      tags: tags,
+      users: 12440,
+    );
   }
 }
 

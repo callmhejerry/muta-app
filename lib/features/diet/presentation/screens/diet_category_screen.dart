@@ -6,6 +6,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/forum/presentation/widgets/sort_popup_menu.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 
@@ -69,7 +70,7 @@ class DietCategoryScreen extends StatelessWidget {
                   slivers: [
                     SliverList.separated(
                       itemBuilder: (context, index) {
-                        return DietCard();
+                        return DietCard(dietPlanEntity: DietPlanEntity.sample);
                       },
                       separatorBuilder: (context, index) => Gap(20),
                       itemCount: 4,

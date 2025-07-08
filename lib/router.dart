@@ -129,162 +129,136 @@ abstract class AppRouter {
         ],
       ),
 
-      StatefulShellRoute.indexedStack(
+      ShellRoute(
         parentNavigatorKey: rootNavigatorKey,
-        branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                redirect: (context, state) async {
-                  // return ProfileImageScreen.path;
-                  try {
-                    final userRepository = sl.get<UserRepository>();
-                    final user = userRepository.user;
-                    if (user == null) {
-                      return WelcomeScreen.path;
-                    }
-                    if (!user.isRegistrationComplete) {
-                      return GettingStartedScreen.path;
-                    }
+        builder: (context, state, child) {
+          return UserAppShell(child: child);
+        },
+        routes: [
+          GoRoute(
+            redirect: (context, state) async {
+              // return ProfileImageScreen.path;
+              try {
+                final userRepository = sl.get<UserRepository>();
+                final user = userRepository.user;
+                if (user == null) {
+                  return WelcomeScreen.path;
+                }
+                if (!user.isRegistrationComplete) {
+                  return GettingStartedScreen.path;
+                }
 
-                    return null;
-                  } catch (e) {
-                    if (context.mounted) {
-                      showErrorMessage(e.toString(), context: context);
-                    }
+                return null;
+              } catch (e) {
+                if (context.mounted) {
+                  showErrorMessage(e.toString(), context: context);
+                }
 
-                    return WelcomeScreen.path;
-                  }
-                },
-                path: HomeScreen.path,
-                name: HomeScreen.name,
-                builder: (context, state) => const HomeScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                redirect: (context, state) {
-                  return null;
-                },
-                path: DietScreen.path,
-                name: DietScreen.name,
-                builder: (context, state) => const DietScreen(),
-                routes: [
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: WorkoutCategoryScreen.path,
-                    name: WorkoutCategoryScreen.path,
-                    builder: (context, state) {
-                      final params = state.uri.queryParameters;
-                      final categoryName = params['categoryName']!;
-                      return WorkoutCategoryScreen(categoryName: categoryName);
-                    },
-                  ),
-                ],
-              ),
-            ],
+                return WelcomeScreen.path;
+              }
+            },
+            path: HomeScreen.path,
+            name: HomeScreen.name,
+            builder: (context, state) => const HomeScreen(),
           ),
 
-          StatefulShellBranch(
+          GoRoute(
+            redirect: (context, state) {
+              return null;
+            },
+            path: DietScreen.path,
+            name: DietScreen.name,
+            builder: (context, state) => const DietScreen(),
             routes: [
               GoRoute(
-                redirect: (context, state) {
-                  return null;
+                parentNavigatorKey: rootNavigatorKey,
+                path: WorkoutCategoryScreen.path,
+                name: WorkoutCategoryScreen.path,
+                builder: (context, state) {
+                  final params = state.uri.queryParameters;
+                  final categoryName = params['categoryName']!;
+                  return WorkoutCategoryScreen(categoryName: categoryName);
                 },
-                path: WorkoutPlansScreen.path,
-                name: WorkoutPlansScreen.name,
-                builder: (context, state) => const WorkoutPlansScreen(),
-                routes: [
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: DietCategoryScreen.path,
-                    name: DietCategoryScreen.path,
-                    builder: (context, state) {
-                      final params = state.uri.queryParameters;
-                      final categoryName = params['categoryName']!;
-                      return DietCategoryScreen(categoryName: categoryName);
-                    },
-                  ),
-                ],
               ),
             ],
           ),
-
-          StatefulShellBranch(
+          GoRoute(
+            redirect: (context, state) {
+              return null;
+            },
+            path: WorkoutPlansScreen.path,
+            name: WorkoutPlansScreen.name,
+            builder: (context, state) => const WorkoutPlansScreen(),
             routes: [
               GoRoute(
-                redirect: (context, state) {
-                  return null;
+                parentNavigatorKey: rootNavigatorKey,
+                path: DietCategoryScreen.path,
+                name: DietCategoryScreen.path,
+                builder: (context, state) {
+                  final params = state.uri.queryParameters;
+                  final categoryName = params['categoryName']!;
+                  return DietCategoryScreen(categoryName: categoryName);
                 },
-                path: ForumScreen.path,
-                name: ForumScreen.name,
-                builder: (context, state) => const ForumScreen(),
               ),
             ],
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                redirect: (context, state) {
-                  return null;
-                },
-                path: AnalysisScreen.path,
-                name: AnalysisScreen.name,
-                builder: (context, state) => const AnalysisScreen(),
-              ),
-            ],
+          GoRoute(
+            redirect: (context, state) {
+              return null;
+            },
+            path: ForumScreen.path,
+            name: ForumScreen.name,
+            builder: (context, state) => const ForumScreen(),
           ),
-          StatefulShellBranch(
+          GoRoute(
+            redirect: (context, state) {
+              return null;
+            },
+            path: AnalysisScreen.path,
+            name: AnalysisScreen.name,
+            builder: (context, state) => const AnalysisScreen(),
+          ),
+          GoRoute(
+            redirect: (context, state) {
+              return null;
+            },
+            path: UserProfileScreen.path,
+            name: UserProfileScreen.name,
+            builder: (context, state) => const UserProfileScreen(),
             routes: [
               GoRoute(
-                redirect: (context, state) {
-                  return null;
-                },
-                path: UserProfileScreen.path,
-                name: UserProfileScreen.name,
-                builder: (context, state) => const UserProfileScreen(),
-                routes: [
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: PersonalOverviewScreen.path,
-                    name: PersonalOverviewScreen.name,
-                    builder: (context, state) => const PersonalOverviewScreen(),
-                  ),
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: AccountSettingScreen.path,
-                    name: AccountSettingScreen.name,
-                    builder: (context, state) => const AccountSettingScreen(),
-                  ),
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: SupportScreen.path,
-                    name: SupportScreen.name,
-                    builder: (context, state) => const SupportScreen(),
-                  ),
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: ChangePasswordScreen.path,
-                    name: ChangePasswordScreen.name,
-                    builder: (context, state) => const ChangePasswordScreen(),
-                  ),
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: UpdatePhoneNumberScreen.path,
-                    name: UpdatePhoneNumberScreen.name,
-                    builder:
-                        (context, state) => const UpdatePhoneNumberScreen(),
-                  ),
-                ],
+                parentNavigatorKey: rootNavigatorKey,
+                path: PersonalOverviewScreen.path,
+                name: PersonalOverviewScreen.name,
+                builder: (context, state) => const PersonalOverviewScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: AccountSettingScreen.path,
+                name: AccountSettingScreen.name,
+                builder: (context, state) => const AccountSettingScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: SupportScreen.path,
+                name: SupportScreen.name,
+                builder: (context, state) => const SupportScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: ChangePasswordScreen.path,
+                name: ChangePasswordScreen.name,
+                builder: (context, state) => const ChangePasswordScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: UpdatePhoneNumberScreen.path,
+                name: UpdatePhoneNumberScreen.name,
+                builder: (context, state) => const UpdatePhoneNumberScreen(),
               ),
             ],
           ),
         ],
-        builder: (context, state, navigationShell) {
-          return UserAppShell(navigationShell: navigationShell);
-        },
       ),
 
       GoRoute(

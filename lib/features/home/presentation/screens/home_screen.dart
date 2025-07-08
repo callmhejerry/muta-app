@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
@@ -364,9 +365,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   separatorBuilder: (context, index) => Gap(24),
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   itemBuilder: (context, index) {
-                    return DietCard();
+                    final diet = DietPlanEntity.sampleLists[index];
+                    return DietCard(dietPlanEntity: diet);
                   },
-                  itemCount: 6,
+                  itemCount: DietPlanEntity.sampleLists.take(4).length,
                   scrollDirection: Axis.horizontal,
                 ),
               ),

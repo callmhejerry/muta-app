@@ -13,11 +13,17 @@ class ChallengeDto {
   final List<TaskDto> tasks;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final String status;
+  final int streak;
   final int v;
+  final int? weekCount;
 
   ChallengeDto({
     required this.id,
     required this.title,
+    required this.weekCount,
     required this.goal,
     required this.duration,
     required this.durationUnit,
@@ -27,15 +33,34 @@ class ChallengeDto {
     required this.createdAt,
     required this.updatedAt,
     required this.v,
+    required this.endDate,
+    required this.startDate,
+    required this.status,
+    required this.streak,
   });
 
   factory ChallengeDto.fromJson(Map<String, dynamic> json) {
+    DateTime? endDate;
+    DateTime? startDate;
+
+    if (json['startDate'] != null) {
+      startDate = DateTime.tryParse(json['startDate']);
+    }
+    if (json['endDate'] != null) {
+      endDate = DateTime.tryParse(json['endDate']);
+    }
+
     return ChallengeDto(
       id: json['_id'],
       title: json['title'],
+      weekCount: json['weeklyCount'],
       goal: json['goal'],
       duration: json['duration'],
       durationUnit: json['durationUnit'],
+      endDate: endDate,
+      startDate: startDate,
+      status: json['status'] ?? "in_progress",
+      streak: json['streak'] ?? 5,
       type: json['type'],
       difficulty: json['difficulty'],
       tasks: (json['tasks'] as List).map((e) => TaskDto.fromJson(e)).toList(),
@@ -52,10 +77,11 @@ class ChallengeDto {
   DailyChallengeEntity toDailyChallengeEntity() {
     return DailyChallengeEntity(
       date: updatedAt,
+      id: id,
       difficulty: difficulty,
       durationInMinutes: duration,
       goal: goal,
-      streak: 5,
+      streak: streak,
       title: title,
       tasks:
           tasks
@@ -63,6 +89,11 @@ class ChallengeDto {
                 (t) => ChallengeTaskEntity(
                   buttonTitle: t.buttonLabel,
                   title: t.title,
+                  id: t.id,
+                  status:
+                      t.status == "completed"
+                          ? ChallengeTaskEntityStatus.done
+                          : ChallengeTaskEntityStatus.none,
                 ),
               )
               .toList(),
@@ -74,18 +105,24 @@ class ChallengeDto {
     return WeeklyChallengeEntity(
       durationInMinutes: duration,
       difficulty: difficulty,
-      endDay: DateTime.now().add(Duration(days: 7)),
-      startDay: DateTime.now(),
-      week: 2,
+      endDay: endDate ?? DateTime.now().add(Duration(days: 7)),
+      startDay: startDate ?? DateTime.now(),
+      week: weekCount ?? 0,
       goal: goal,
-      streak: 5,
+      streak: streak,
       title: title,
+      id: id,
       tasks:
           tasks
               .map(
                 (t) => ChallengeTaskEntity(
                   buttonTitle: t.buttonLabel,
                   title: t.title,
+                  id: t.id,
+                  status:
+                      t.status == "completed"
+                          ? ChallengeTaskEntityStatus.done
+                          : ChallengeTaskEntityStatus.none,
                 ),
               )
               .toList(),
@@ -98,12 +135,19 @@ class TaskDto {
   final String id;
   final String buttonLabel;
   final String title;
+  final String status;
 
-  TaskDto({required this.id, required this.buttonLabel, required this.title});
+  TaskDto({
+    required this.id,
+    required this.buttonLabel,
+    required this.title,
+    required this.status,
+  });
 
   factory TaskDto.fromJson(Map<String, dynamic> json) {
     return TaskDto(
       id: json['_id'],
+      status: json['status'],
       buttonLabel: json['buttonLabel'],
       title: json['title'],
     );

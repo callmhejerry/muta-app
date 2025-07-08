@@ -11,7 +11,6 @@ import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
-import 'package:muta_app/core/utils/request_permission.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
 import 'package:muta_app/features/home/entities/health_nugget_entity.dart';

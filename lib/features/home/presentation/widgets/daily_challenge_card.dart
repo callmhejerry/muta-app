@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/datetime_extention.dart';
+import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/entities/daily_challenge.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 
@@ -15,6 +17,9 @@ class DailyChallengeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
+        context.read<DailyChallengeBloc>().getChallengeResult(
+          challengeId: dailyChallengeEntity.id,
+        );
         context.pushNamed(DailyChallengeScreen.name);
       },
       child: LayoutBuilder(

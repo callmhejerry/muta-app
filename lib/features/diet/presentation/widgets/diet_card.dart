@@ -1,11 +1,15 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/int_extention.dart';
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 
 class DietCard extends StatelessWidget {
-  const DietCard({super.key});
+  final DietPlanEntity dietPlanEntity;
+  const DietCard({super.key, required this.dietPlanEntity});
 
   @override
   Widget build(BuildContext context) {
@@ -26,12 +30,20 @@ class DietCard extends StatelessWidget {
               width: 504,
               left: -122,
               top: -88,
-              child: Image.asset(
-                'assets/images/food.jpg',
-                fit: BoxFit.cover,
-                color: Colors.black,
-                colorBlendMode: BlendMode.plus,
-              ),
+              child:
+                  dietPlanEntity.image == null
+                      ? Image.asset(
+                        'assets/images/food.jpg',
+                        fit: BoxFit.cover,
+                        color: Colors.black,
+                        colorBlendMode: BlendMode.plus,
+                      )
+                      : CachedNetworkImage(
+                        imageUrl: dietPlanEntity.image!,
+                        fit: BoxFit.cover,
+                        color: Colors.black,
+                        colorBlendMode: BlendMode.plus,
+                      ),
             ),
             Positioned.fill(
               child: Container(
@@ -64,7 +76,7 @@ class DietCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Lean Muscle Meal Plan',
+                      dietPlanEntity.planTitle,
                       style: AppText.bodyBase.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,
@@ -84,8 +96,11 @@ class DietCard extends StatelessWidget {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           spacing: 10,
-                          children: List.generate(3, (index) {
-                            return DietCardChip();
+                          children: List.generate(dietPlanEntity.tags.length, (
+                            index,
+                          ) {
+                            final tag = dietPlanEntity.tags[index];
+                            return DietCardChip(tag: tag);
                           }),
                         ),
                       ),
@@ -99,7 +114,7 @@ class DietCard extends StatelessWidget {
                           children: [
                             SvgPicture.asset('assets/svgs/users.svg'),
                             Text(
-                              '2.5M users',
+                              '${dietPlanEntity.users.formatNumber()} users',
                               style: AppText.tinyText.copyWith(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w400,
@@ -116,7 +131,7 @@ class DietCard extends StatelessWidget {
                               size: 18,
                             ),
                             Text(
-                              '994K rated',
+                              '${dietPlanEntity.rating} rated',
                               style: AppText.tinyText.copyWith(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w400,
@@ -138,7 +153,8 @@ class DietCard extends StatelessWidget {
 }
 
 class DietCardChip extends StatelessWidget {
-  const DietCardChip({super.key});
+  final String tag;
+  const DietCardChip({super.key, required this.tag});
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +167,7 @@ class DietCardChip extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          'Weight Gain',
+          tag,
           style: AppText.tinyText.copyWith(fontSize: 10, color: Colors.white),
         ),
       ),
