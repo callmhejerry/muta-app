@@ -14,6 +14,8 @@ class AppTextField extends StatefulWidget {
     this.controller,
     this.validator,
     this.obsureText = false,
+    this.maxLines,
+    this.minLines,
   });
 
   final String? Function(String? input)? validator;
@@ -22,6 +24,8 @@ class AppTextField extends StatefulWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final Widget? title;
+  final int? minLines;
+  final int? maxLines;
   final TextEditingController? controller;
   final bool obsureText;
 
@@ -108,6 +112,8 @@ class AppTextFieldState extends State<AppTextField> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8 - 1.5),
                 child: TextFormField(
+                  minLines: widget.minLines,
+                  maxLines: widget.maxLines,
                   obscureText: widget.obsureText,
                   controller: widget.controller,
                   onTapOutside: (event) {

@@ -6,21 +6,20 @@ import 'package:go_router/go_router.dart';
 import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
+import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommend_diet_bloc.dart';
+import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommended_diet_bloc_state.dart';
+import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/home/presentation/widgets/challenge_row.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
-import 'package:muta_app/features/home/presentation/widgets/daily_challenge_card.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
-import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_card.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
@@ -44,10 +43,13 @@ class _HomeScreenState extends State<HomeScreen> {
     final DailyChallengeBloc dailyChallengeBloc =
         context.read<DailyChallengeBloc>();
     final HealthNuggetBloc healthNuggetBloc = context.read<HealthNuggetBloc>();
+    final RecommendDietBloc recommendDietBloc =
+        context.read<RecommendDietBloc>();
 
     healthNuggetBloc.getHealthNugget();
     weeklyChallengeBloc.getWeeklyChallenge();
     dailyChallengeBloc.getDailyChallenge();
+    recommendDietBloc.getRecommendedDietPlans();
   }
 
   @override
@@ -329,85 +331,72 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               Gap(20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
+
+              BlocBuilder<RecommendDietBloc, RecommendedDietBlocState>(
+                builder: (context, state) {
+                  if (state.recommendedDietPlans.isNotEmpty) {
+                    final recommendedDiets = state.recommendedDietPlans;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Recommended Diet Plans',
-                          style: AppText.smallText.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.brandBlack,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    'Recommended Diet Plans',
+                                    style: AppText.smallText.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.brandBlack,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  context
+                                      .read<UserBottomNavigationBloc>()
+                                      .onTap(context: context, index: 1);
+                                },
+                                child: Text(
+                                  'View all',
+                                  style: AppText.smallText.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.primaryColor,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
-                    InkWell(
-                      onTap: () {},
-                      child: Text(
-                        'View all',
-                        style: AppText.smallText.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primaryColor,
+                        Gap(8),
+                        SizedBox(
+                          height: 147,
+                          child: ListView.separated(
+                            separatorBuilder: (context, index) => Gap(24),
+                            padding: EdgeInsets.symmetric(horizontal: 20),
+                            itemBuilder: (context, index) {
+                              final diet = recommendedDiets[index];
+                              return DietCard(dietPlanEntity: diet);
+                            },
+                            itemCount: recommendedDiets.take(4).length,
+                            scrollDirection: Axis.horizontal,
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
+                        Gap(20),
+                      ],
+                    );
+                  }
+                  return SizedBox.shrink();
+                },
               ),
-              Gap(8),
-              SizedBox(
-                height: 147,
-                child: ListView.separated(
-                  separatorBuilder: (context, index) => Gap(24),
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  itemBuilder: (context, index) {
-                    final diet = DietPlanEntity.sampleLists[index];
-                    return DietCard(dietPlanEntity: diet);
-                  },
-                  itemCount: DietPlanEntity.sampleLists.take(4).length,
-                  scrollDirection: Axis.horizontal,
-                ),
-              ),
-              Gap(20),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class ChallengeRow extends StatelessWidget {
-  const ChallengeRow({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final dailyChallenge = context
-        .select<DailyChallengeBloc, DailyChallengeEntity?>(
-          (bloc) => bloc.state.dailyChallengeEntity,
-        );
-
-    final weeklyChallenge = context
-        .select<WeeklyChallengeBloc, WeeklyChallengeEntity?>(
-          (bloc) => bloc.state.weeklyChallengeEntity,
-        );
-    return Row(
-      children: [
-        if (dailyChallenge != null)
-          Expanded(
-            child: DailyChallengeCard(dailyChallengeEntity: dailyChallenge),
-          ),
-        if (dailyChallenge != null && weeklyChallenge != null)
-          const SizedBox(width: 19),
-        if (weeklyChallenge != null)
-          Expanded(
-            child: WeeklyChallengeCard(weeklyChallengeEntity: weeklyChallenge),
-          ),
-      ],
     );
   }
 }

@@ -1,6 +1,10 @@
 import 'package:muta_app/core/enums/fitness_level.dart';
+import 'package:muta_app/core/utils/calculate_bmi.dart';
 
 abstract class ProfileEntity {
+  final String gender;
+
+  ProfileEntity({required this.gender});
   static ProfileEntity get sample {
     throw UnimplementedError(
       'Concrete subclasses must provide their own static "identifier"',
@@ -11,7 +15,6 @@ abstract class ProfileEntity {
 }
 
 class UserProfileEntity extends ProfileEntity {
-  final String gender;
   final String age;
   final String? weight;
   final String? height;
@@ -19,11 +22,15 @@ class UserProfileEntity extends ProfileEntity {
   final List<String> fitnessGoal;
   final FitnessLevel fitnessLevel;
 
+  String? bmi() {
+    return calculateBMI(height, weight);
+  }
+
   UserProfileEntity({
     required this.age,
     required this.fitnessGoal,
     required this.fitnessLevel,
-    required this.gender,
+    required super.gender,
     required this.height,
     required this.weight,
   });
@@ -62,13 +69,12 @@ class UserProfileEntity extends ProfileEntity {
 }
 
 class CoachProfileEntity extends ProfileEntity {
-  final String gender;
   final String yearsOfExperience;
   final String location;
   final List<String> specialty;
 
   CoachProfileEntity({
-    required this.gender,
+    required super.gender,
     required this.location,
     required this.specialty,
     required this.yearsOfExperience,

@@ -65,7 +65,9 @@ dependencies:
   device_info_plus: ^11.5.0
   path_provider: ^2.1.5
   share_plus: ^11.0.0
-  image_gallery_saver: ^2.0.3
+  saver_gallery: ^4.0.1
+  flutter_rating_bar: ^4.0.1
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter

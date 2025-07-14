@@ -42,6 +42,13 @@ class DietCard extends StatelessWidget {
                         imageUrl: dietPlanEntity.image!,
                         fit: BoxFit.cover,
                         color: Colors.black,
+                        errorWidget:
+                            (context, url, error) => Image.asset(
+                              'assets/images/food.jpg',
+                              fit: BoxFit.cover,
+                              color: Colors.black,
+                              colorBlendMode: BlendMode.plus,
+                            ),
                         colorBlendMode: BlendMode.plus,
                       ),
             ),
@@ -84,7 +91,7 @@ class DietCard extends StatelessWidget {
                     ),
                     Gap(4),
                     Text(
-                      'High-protein, low-carb • 1500 kcal/day',
+                      '${dietPlanEntity.category} • ${dietPlanEntity.calories} kcal/day', //todo: find something for this
                       style: AppText.tinyText.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,

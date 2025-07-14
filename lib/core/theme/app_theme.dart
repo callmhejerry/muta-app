@@ -5,6 +5,7 @@ abstract class AppTheme {
   static final defaultTheme = ThemeData(
     fontFamily: 'AlbertSans',
     appBarTheme: AppBarTheme(
+      surfaceTintColor: Colors.white,
       backgroundColor: Colors.white,
       centerTitle: false,
       titleTextStyle: TextStyle(

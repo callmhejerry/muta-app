@@ -21,6 +21,7 @@ import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.da
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
+import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
@@ -31,12 +32,17 @@ import 'package:muta_app/features/home/user_app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/features/muta_store/entities/product_entity.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
@@ -197,7 +203,10 @@ abstract class AppRouter {
                 builder: (context, state) {
                   final params = state.uri.queryParameters;
                   final categoryName = params['categoryName']!;
-                  return DietCategoryScreen(categoryName: categoryName);
+                  return BlocProvider(
+                    create: (context) => DietCategoryBloc(dietRepository: sl()),
+                    child: DietCategoryScreen(categoryName: categoryName),
+                  );
                 },
               ),
             ],
@@ -230,7 +239,13 @@ abstract class AppRouter {
                 parentNavigatorKey: rootNavigatorKey,
                 path: PersonalOverviewScreen.path,
                 name: PersonalOverviewScreen.name,
-                builder: (context, state) => const PersonalOverviewScreen(),
+                builder:
+                    (context, state) => BlocProvider(
+                      create:
+                          (context) =>
+                              PersonalOverviewBloc(userRepository: sl()),
+                      child: const PersonalOverviewScreen(),
+                    ),
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
@@ -413,13 +428,35 @@ abstract class AppRouter {
               return FavoriteProductScreen();
             },
           ),
+          GoRoute(
+            path: CartScreen.path,
+            name: CartScreen.name,
+            builder: (context, state) {
+              return CartScreen();
+            },
+          ),
+          GoRoute(
+            path: OrderHistoryScreen.path,
+            name: OrderHistoryScreen.name,
+            builder: (context, state) {
+              return OrderHistoryScreen();
+            },
+          ),
+          GoRoute(
+            path: SelectPaymentScreen.path,
+            name: SelectPaymentScreen.name,
+            builder: (context, state) {
+              return SelectPaymentScreen();
+            },
+          ),
         ],
       ),
       GoRoute(
         path: ProductScreen.path,
         name: ProductScreen.name,
         builder: (context, state) {
-          return ProductScreen();
+          final product = state.extra as Map<String, dynamic>;
+          return ProductScreen(product: ProductEntity.fromJson(product));
         },
       ),
 

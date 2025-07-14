@@ -42,6 +42,7 @@ class _ForumExploreScreenState extends State<ForumExploreScreen> {
                         child: SvgPicture.asset('assets/svgs/add.svg'),
                       ),
                       CustomPopupMenu(
+                        popupMenuController: CustomPopupMenuController(),
                         relativePosition: Offset(-150, 35), // Fixed position
                         width: 176,
                         height: 275,
@@ -62,6 +63,7 @@ class _ForumExploreScreenState extends State<ForumExploreScreen> {
                         ),
                       ),
                       CustomPopupMenu(
+                        popupMenuController: CustomPopupMenuController(),
                         relativePosition: Offset(-150, 35), // Fixed position
                         width: 176,
                         height: 275,
@@ -123,6 +125,7 @@ class _ForumExploreScreenState extends State<ForumExploreScreen> {
                   SliverGap(16),
                   SliverToBoxAdapter(
                     child: CustomPopupMenu(
+                      popupMenuController: CustomPopupMenuController(),
                       relativePosition: Offset(20, 35), // Fixed position
                       width: 176,
                       height: 246,

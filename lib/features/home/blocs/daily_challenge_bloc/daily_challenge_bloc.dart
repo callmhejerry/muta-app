@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
@@ -53,7 +54,7 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
           ),
         ),
       );
-      checkIfAllTaskIsCompleted();
+      checkIfAllTaskIsCompleted(() {});
     } catch (_) {
       emit(state.copyWith(stateStatus: StateStatus.initial));
     }
@@ -105,7 +106,7 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
                   ),
         ),
       );
-      checkIfAllTaskIsCompleted();
+      checkIfAllTaskIsCompleted(() {});
     } catch (e) {
       showErrorMessage(e.toString());
       emit(state.copyWith(stateStatus: StateStatus.error));
@@ -144,7 +145,7 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
     }
   }
 
-  void checkIfAllTaskIsCompleted() {
+  void checkIfAllTaskIsCompleted(VoidCallback onCompleted) {
     if (state.tasks == null) return;
     bool isAllTaskComplete = true;
     for (var task in state.tasks!) {
@@ -153,10 +154,14 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
     }
     if (isAllTaskComplete) {
       completeChallenge();
+      onCompleted();
     }
   }
 
-  void markTaskAsCompleted({required ChallengeTaskEntity task}) async {
+  void markTaskAsCompleted({
+    required ChallengeTaskEntity task,
+    required VoidCallback onCompleted,
+  }) async {
     if (task.status == ChallengeTaskEntityStatus.loading) return;
     try {
       task.changeStatus(ChallengeTaskEntityStatus.loading);
@@ -176,7 +181,7 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
 
       task.changeStatus(ChallengeTaskEntityStatus.done);
       emit(state);
-      checkIfAllTaskIsCompleted();
+      checkIfAllTaskIsCompleted(onCompleted);
     } catch (e) {
       showErrorMessage(e.toString());
       task.changeStatus(ChallengeTaskEntityStatus.none);
@@ -185,12 +190,16 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
   }
 
   void completeChallenge() {
-    emit(state.copyWith(challengeStatus: ChallengeStatus.completed, dailyChallengeEntity: state.dailyChallengeEntity?.copyWith(
-      streak: (state.dailyChallengeEntity?.streak?? 0) + 1,
-    )));
+    emit(
+      state.copyWith(
+        challengeStatus: ChallengeStatus.completed,
+        dailyChallengeEntity: state.dailyChallengeEntity?.copyWith(
+          streak: (state.dailyChallengeEntity?.streak ?? 0) + 1,
+        ),
+      ),
+    );
     if (state.dailyChallengeEntity != null) {
       challengeRepository.saveDailyChallengeToLocalStorage(
-
         dailyChallenge: state.dailyChallengeEntity!.copyWith(
           tasks: state.tasks,
           streak: (state.dailyChallengeEntity?.streak ?? 0) + 1,

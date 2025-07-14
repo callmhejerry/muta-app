@@ -7,13 +7,68 @@ class DietRemoteDatasource {
 
   DietRemoteDatasource({required this.appClient});
 
-  Future<List<DietResponseDto>> getAllDiets() async {
-    final response = await appClient.get(path: DietEndpoint.getAllDiets);
-    return DietResponseDto.toList(response['data']['message']);
+  Future<List<DietResponseDto>> getAllDiets({
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final query = {'page': page, 'limit': limit};
+    final response = await appClient.get(
+      path: DietEndpoint.getAllDiets,
+      queryParameters: query,
+    );
+    return DietResponseDto.toList(response['data']['data']['diets']);
   }
 
   Future<DietResponseDto> getDiet() async {
     final response = await appClient.get(path: DietEndpoint.getDiet);
     return DietResponseDto.fromJson(response['data']['message']);
+  }
+
+  Future<List<DietResponseDto>> getRecommendedDiets({
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final query = {'page': page, 'limit': limit};
+    final response = await appClient.get(
+      path: DietEndpoint.getAllDiets,
+      queryParameters: query,
+    );
+    return DietResponseDto.toList(response['data']['data']['diets']);
+  }
+
+  Future<List<DietResponseDto>> getPopularDiets({
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final query = {'page': page, 'limit': limit};
+    final response = await appClient.get(
+      path: DietEndpoint.getAllDiets,
+      queryParameters: query,
+    );
+    return DietResponseDto.toList(response['data']['data']['diets']);
+  }
+
+  Future<List<DietResponseDto>> getCompletedDiets({
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final query = {'page': page, 'limit': limit};
+    final response = await appClient.get(
+      path: DietEndpoint.getAllDiets,
+      queryParameters: query,
+    );
+    return DietResponseDto.toList(response['data']['data']['diets']);
+  }
+
+  Future<List<DietResponseDto>> getActiveDiets({
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final query = {'page': page, 'limit': limit};
+    final response = await appClient.get(
+      path: DietEndpoint.activeDiets,
+      queryParameters: query,
+    );
+    return DietResponseDto.toList(response['data']['data']['diets']);
   }
 }

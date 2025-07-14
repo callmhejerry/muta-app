@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
+import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/sort_products_popup_menu.dart';
 
@@ -15,11 +16,13 @@ class FavoriteProductScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final popupMenuController = CustomPopupMenuController();
     return Scaffold(
       appBar: AppBar(
         title: Text('Favorites'),
         actions: [
           CustomPopupMenu(
+            popupMenuController: popupMenuController,
             relativePosition: Offset(-150, 35), // Fixed position
             width: 176,
             height: 246,
@@ -54,9 +57,10 @@ class FavoriteProductScreen extends StatelessWidget {
                   mainAxisExtent: 304,
                   mainAxisSpacing: 20,
                 ),
-                itemCount: 6,
+                itemCount: ProductEntity.samples.length,
                 itemBuilder: (context, index) {
-                  return MutaStoreItemCardWidget();
+                  final product = ProductEntity.samples[index];
+                  return MutaStoreItemCardWidget(productEntity: product);
                 },
               ),
               SliverGap(30),

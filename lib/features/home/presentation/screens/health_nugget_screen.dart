@@ -7,14 +7,16 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
+
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
+import 'package:muta_app/core/utils/request_permission.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
 import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:saver_gallery/saver_gallery.dart';
 import 'package:share_plus/share_plus.dart';
 
 class HealthNuggetScreen extends StatefulWidget {
@@ -66,24 +68,30 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
     //   setState(() {
     //     _isSaving = false;
     //   });
-    //   return; // Exit if permission is not granted
+    //   return false; // Exit if permission is not granted
     // }
     final Uint8List? pngBytes = await _capturePng();
     if (pngBytes != null) {
       try {
-        // Save the image to the gallery using image_gallery_saver package.
-        final result = await ImageGallerySaver.saveImage(
+        // Save
+        //the image to the gallery using image_gallery_saver package.
+
+        final imageName =
+            "Health_Nugget_screenshot_${DateTime.now().millisecondsSinceEpoch}";
+
+        final result = await SaverGallery.saveImage(
           pngBytes,
-          quality: 90, // Adjust image quality (0-100)
-          name:
-              "Health_Nugget_screenshot_${DateTime.now().millisecondsSinceEpoch}",
+          quality: 90,
+          fileName: imageName,
+          skipIfExists: false,
         );
+
         debugPrint("Image saved: $result");
-        if (result['isSuccess']) {
+        if (result.isSuccess) {
           _showSnackBar('Screenshot saved to gallery!');
           return true;
         } else {
-          _showSnackBar('Failed to save screenshot: ${result['errorMessage']}');
+          _showSnackBar('Failed to save screenshot: ${result.errorMessage}');
         }
       } catch (e) {
         debugPrint("Error saving image: $e");

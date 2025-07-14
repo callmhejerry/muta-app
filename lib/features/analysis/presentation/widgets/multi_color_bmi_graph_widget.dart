@@ -33,7 +33,7 @@ class MultiColoredBMIGraph extends StatelessWidget {
             top: -5,
             bottom: -5,
             left:
-                getBMIPointerPosition(20) *
+                getBMIPointerPosition(20).position *
                 min(261, MediaQuery.sizeOf(context).width * (261 / 390)),
             child: Row(
               mainAxisSize: MainAxisSize.min,

@@ -1,17 +1,20 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 
 class MutaStoreItemCardWidget extends StatelessWidget {
-  const MutaStoreItemCardWidget({super.key});
+  final ProductEntity productEntity;
+  const MutaStoreItemCardWidget({super.key, required this.productEntity});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(ProductScreen.name);
+        context.pushNamed(ProductScreen.name, extra: productEntity.toJson());
       },
       child: Container(
         height: 304,
@@ -25,13 +28,29 @@ class MutaStoreItemCardWidget extends StatelessWidget {
           children: [
             Positioned.fill(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Image.asset(
-                    'assets/images/shoe.jpg',
-                    height: 115,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+                  if (productEntity.productImage == null)
+                    Image.asset(
+                      'assets/images/shoe.jpg',
+                      height: 115,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                    )
+                  else
+                    CachedNetworkImage(
+                      imageUrl: productEntity.productImage!,
+                      height: 115,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorWidget:
+                          (context, url, error) => Image.asset(
+                            'assets/images/shoe.jpg',
+                            height: 115,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
+                    ),
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -41,9 +60,10 @@ class MutaStoreItemCardWidget extends StatelessWidget {
                         bottom: 13,
                       ),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Nike Joyride Run Flyknit',
+                            productEntity.name,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: AppText.smallText.copyWith(
@@ -53,7 +73,7 @@ class MutaStoreItemCardWidget extends StatelessWidget {
                           Gap(8),
                           Expanded(
                             child: Text(
-                              'These sleek kicks feature a breathable mesh upper, responsive cushioning, and a durable rubber outsole. Perfect for running, training, or everyday wear, the Air Max Pulse delivers comfort and support with every step.',
+                              productEntity.description,
                               maxLines: 5,
                               overflow: TextOverflow.ellipsis,
                               style: AppText.tinyText.copyWith(
@@ -69,7 +89,7 @@ class MutaStoreItemCardWidget extends StatelessWidget {
                                   alignment: Alignment.centerLeft,
                                   fit: BoxFit.scaleDown,
                                   child: Text(
-                                    '₦25,000',
+                                    '₦${productEntity.price}',
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,

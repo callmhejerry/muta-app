@@ -2,10 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:muta_app/core/enums/challenge_type.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -14,12 +13,12 @@ import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challeng
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc_state.dart';
 import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/widgets/challenge_task_widget.dart';
+import 'package:muta_app/features/home/presentation/widgets/completed_challenge_notice_dialog.dart';
 import 'package:muta_app/features/home/presentation/widgets/exit_challenge_notice_dialog.dart';
+import 'package:muta_app/features/home/presentation/widgets/failed_challenge_notice_dialog.dart';
 import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_big_card.dart';
-import 'package:provider/provider.dart';
 
 class WeeklyChallengeScreen extends StatefulWidget {
   static const name = 'weekly-challenge-screen';
@@ -191,6 +190,23 @@ class _WeeklyChallengeScreenState extends State<WeeklyChallengeScreen> {
                                                 60) {
                                           weeklyChallengeBloc.endChallege();
                                           timer?.cancel();
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) {
+                                              return Dialog(
+                                                child:
+                                                    FailedChallengeNoticeDialog(
+                                                      challengeType:
+                                                          ChallengeType.weekly,
+                                                      onAccept: () {
+                                                        context.goNamed(
+                                                          HomeScreen.name,
+                                                        );
+                                                      },
+                                                    ),
+                                              );
+                                            },
+                                          );
                                         } else {
                                           timeCounter.value =
                                               (weeklyChallenge
@@ -325,7 +341,24 @@ class _WeeklyChallengeScreenState extends State<WeeklyChallengeScreen> {
               challengeTaskEntity: tasks[index],
               index: index + 1,
               onComplete: (taskId) {
-                weeklyChallengeBloc.markTaskAsCompleted(task: tasks[index]);
+                weeklyChallengeBloc.markTaskAsCompleted(
+                  task: tasks[index],
+                  onCompleted: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return Dialog(
+                          child: CompletedChallengeNoticeDialog(
+                            challengeType: ChallengeType.weekly,
+                            onAccept: () {
+                              context.goNamed(HomeScreen.name);
+                            },
+                          ),
+                        );
+                      },
+                    );
+                  },
+                );
               },
             ),
           );

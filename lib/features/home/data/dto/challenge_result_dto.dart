@@ -1,4 +1,4 @@
-import 'package:muta_app/features/home/data/dto/challenge_dto.dart';
+import 'package:muta_app/features/home/data/dto/daily_challenge_response_dto.dart';
 
 class ChallengeResultDto {
   final String status;

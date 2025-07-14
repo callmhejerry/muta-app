@@ -11,10 +11,23 @@ import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.da
 import 'package:muta_app/features/coach/presentation/widgets/coach_card.dart';
 import 'package:muta_app/features/coach/presentation/widgets/coach_fliter_popup_menu.dart';
 
-class CoachExploreScreen extends StatelessWidget {
+class CoachExploreScreen extends StatefulWidget {
   static const name = 'coach-explore';
   static const path = '/coach-explore';
   const CoachExploreScreen({super.key});
+
+  @override
+  State<CoachExploreScreen> createState() => _CoachExploreScreenState();
+}
+
+class _CoachExploreScreenState extends State<CoachExploreScreen> {
+  late CustomPopupMenuController popupMenuController;
+
+  @override
+  void initState() {
+    super.initState();
+    popupMenuController = CustomPopupMenuController();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +52,7 @@ class CoachExploreScreen extends StatelessWidget {
           ),
           Gap(20),
           CustomPopupMenu(
+            popupMenuController: popupMenuController,
             relativePosition: Offset(-150, 35), // Fixed position
             width: 176,
             height: 275,

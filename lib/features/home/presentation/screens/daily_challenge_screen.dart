@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/enums/challenge_type.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -13,8 +14,10 @@ import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challeng
 import 'package:muta_app/features/home/entities/daily_challenge.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/widgets/challenge_task_widget.dart';
+import 'package:muta_app/features/home/presentation/widgets/completed_challenge_notice_dialog.dart';
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_big_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/exit_challenge_notice_dialog.dart';
+import 'package:muta_app/features/home/presentation/widgets/failed_challenge_notice_dialog.dart';
 
 class DailyChallengeScreen extends StatefulWidget {
   static const name = 'Daily-challenge-screen';
@@ -187,6 +190,22 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                                         dailyChallenge.durationInMinutes * 60) {
                                       dailyChallengeBloc.endChallege();
                                       timer?.cancel();
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) {
+                                          return Dialog(
+                                            child: FailedChallengeNoticeDialog(
+                                              challengeType:
+                                                  ChallengeType.daily,
+                                              onAccept: () {
+                                                context.goNamed(
+                                                  HomeScreen.name,
+                                                );
+                                              },
+                                            ),
+                                          );
+                                        },
+                                      );
                                     } else {
                                       timeCounter.value =
                                           (dailyChallenge.durationInMinutes *
@@ -281,7 +300,24 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
               challengeTaskEntity: tasks[index],
               index: index + 1,
               onComplete: (taskId) {
-                dailyChallengeBloc.markTaskAsCompleted(task: tasks[index]);
+                dailyChallengeBloc.markTaskAsCompleted(
+                  task: tasks[index],
+                  onCompleted: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return Dialog(
+                          child: CompletedChallengeNoticeDialog(
+                            challengeType: ChallengeType.daily,
+                            onAccept: () {
+                              context.goNamed(HomeScreen.name);
+                            },
+                          ),
+                        );
+                      },
+                    );
+                  },
+                );
               },
             ),
           );

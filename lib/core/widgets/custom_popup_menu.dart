@@ -1,5 +1,18 @@
 import 'package:flutter/material.dart';
 
+class CustomPopupMenuController {
+  OverlayEntry? _overlayEntry;
+
+  void removeOverlay() {
+    _overlayEntry?.remove();
+    _overlayEntry = null;
+  }
+
+  void setOverlay(OverlayEntry overlay) {
+    _overlayEntry = overlay;
+  }
+}
+
 class CustomPopupMenu extends StatefulWidget {
   final Widget child;
   final Widget content;
@@ -13,6 +26,7 @@ class CustomPopupMenu extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
   final Duration animationDuration;
   final BoxBorder? border;
+  final CustomPopupMenuController popupMenuController;
 
   const CustomPopupMenu({
     super.key,
@@ -27,6 +41,7 @@ class CustomPopupMenu extends StatefulWidget {
     this.boxShadow,
     this.padding,
     this.border,
+    required this.popupMenuController,
     this.animationDuration = const Duration(milliseconds: 200),
   });
 
@@ -37,10 +52,11 @@ class CustomPopupMenu extends StatefulWidget {
 class _CustomPopupMenuState extends State<CustomPopupMenu>
     with SingleTickerProviderStateMixin {
   final GlobalKey _childKey = GlobalKey();
-  OverlayEntry? _overlayEntry;
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
   late Animation<double> _opacityAnimation;
+
+  late CustomPopupMenuController controller;
 
   @override
   void initState() {
@@ -57,28 +73,29 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
     _opacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
     );
+    controller = widget.popupMenuController;
   }
 
   @override
   void dispose() {
     _animationController.dispose();
-    _removeOverlay();
+    controller.removeOverlay();
     super.dispose();
   }
 
   void _showPopup() {
-    if (_overlayEntry != null) return;
+    if (controller._overlayEntry != null) return;
 
-    _overlayEntry = _createOverlayEntry();
-    Overlay.of(context).insert(_overlayEntry!);
+    controller._overlayEntry = _createOverlayEntry();
+    Overlay.of(context).insert(controller._overlayEntry!);
     _animationController.forward();
   }
 
   void _hidePopup() {
-    if (_overlayEntry == null) return;
+    if (controller._overlayEntry == null) return;
 
     _animationController.reverse().then((_) {
-      _removeOverlay();
+      controller.removeOverlay();
     });
   }
 
@@ -185,11 +202,6 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
             ),
           ),
     );
-  }
-
-  void _removeOverlay() {
-    _overlayEntry?.remove();
-    _overlayEntry = null;
   }
 
   Widget _buildPopupContent() {

@@ -1,16 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.dart';
-import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
-import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/workout_plans_screen.dart';
 import 'package:muta_app/locator.dart';
 
 class UserAppShell extends StatefulWidget {
@@ -23,42 +18,22 @@ class UserAppShell extends StatefulWidget {
 }
 
 class _UserAppShellState extends State<UserAppShell> {
-  ValueNotifier<int> currentIndex = ValueNotifier(0);
+  late UserBottomNavigationBloc userBottomNavigationBloc;
 
-  void _onTap(int index) {
-    switch (index) {
-      case 0:
-        context.goNamed(HomeScreen.name);
-        break;
-      case 1:
-        context.goNamed(DietScreen.name);
-        break;
-      case 2:
-        context.goNamed(WorkoutPlansScreen.name);
-        break;
-      case 3:
-        context.goNamed(ForumScreen.name);
-        break;
-      case 4:
-        context.goNamed(AnalysisScreen.name);
-        break;
-      case 5:
-        context.goNamed(UserProfileScreen.name);
-        break;
-      default:
-    }
-    currentIndex.value = index;
+  @override
+  void initState() {
+    super.initState();
+    userBottomNavigationBloc = context.read<UserBottomNavigationBloc>();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: widget.child,
-      bottomNavigationBar: ValueListenableBuilder(
-        valueListenable: currentIndex,
-        builder: (context, value, child) {
+      bottomNavigationBar: BlocBuilder<UserBottomNavigationBloc, int>(
+        builder: (context, state) {
           return BottomNavigationBar(
-            currentIndex: value,
+            currentIndex: state,
             type: BottomNavigationBarType.fixed,
             backgroundColor: Colors.white,
             unselectedItemColor: Color(0xff777777),
@@ -72,7 +47,9 @@ class _UserAppShellState extends State<UserAppShell> {
               fontWeight: FontWeight.w600,
             ),
             selectedItemColor: AppColors.primaryColor,
-            onTap: _onTap,
+            onTap: (index) {
+              userBottomNavigationBloc.onTap(context: context, index: index);
+            },
             items: [
               BottomNavigationBarItem(
                 icon: SvgPicture.asset('assets/svgs/home-inactive.svg'),

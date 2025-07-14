@@ -13,13 +13,20 @@ import 'package:muta_app/features/workout_plans/presentation/screen/workout_cate
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_category_popup.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 
-class WorkoutPlansScreen extends StatelessWidget {
+class WorkoutPlansScreen extends StatefulWidget {
   static const name = 'workout-plan';
   static const path = '/workout-plan';
   const WorkoutPlansScreen({super.key});
 
   @override
+  State<WorkoutPlansScreen> createState() => _WorkoutPlansScreenState();
+}
+
+class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
+  @override
   Widget build(BuildContext context) {
+    final sortPopupMenuController = CustomPopupMenuController();
+    final workoutCategoryPopupMenuController = CustomPopupMenuController();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -32,6 +39,7 @@ class WorkoutPlansScreen extends StatelessWidget {
                   Text('Workout Plans', style: AppText.bodyLarge),
                   Spacer(),
                   CustomPopupMenu(
+                    popupMenuController: sortPopupMenuController,
                     relativePosition: Offset(-150, 35), // Fixed position
                     width: 176,
                     height: 275,
@@ -146,6 +154,8 @@ class WorkoutPlansScreen extends StatelessWidget {
                         spacing: 2,
                         children: [
                           CustomPopupMenu(
+                            popupMenuController:
+                                workoutCategoryPopupMenuController,
                             relativePosition: Offset(20, 35), // Fixed position
                             width: 198,
                             height: 172,

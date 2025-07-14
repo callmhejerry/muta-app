@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
@@ -55,7 +56,7 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
           ),
         ),
       );
-      checkIfAllTaskIsCompleted();
+      checkIfAllTaskIsCompleted(() {});
     } catch (_) {
       emit(state.copyWith(stateStatus: StateStatus.initial));
     }
@@ -94,7 +95,7 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
           tasks: weeklyChallengeFromBackend?.tasks,
         ),
       );
-      checkIfAllTaskIsCompleted();
+      checkIfAllTaskIsCompleted(() {});
     } catch (e) {
       showErrorMessage(e.toString());
       emit(state.copyWith(stateStatus: StateStatus.error));
@@ -133,7 +134,7 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
     }
   }
 
-  void checkIfAllTaskIsCompleted() {
+  void checkIfAllTaskIsCompleted(VoidCallback onCompleted) {
     if (state.tasks == null) return;
     bool isAllTaskComplete = true;
     for (var task in state.tasks!) {
@@ -142,10 +143,14 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
     }
     if (isAllTaskComplete) {
       completeChallenge();
+      onCompleted();
     }
   }
 
-  void markTaskAsCompleted({required ChallengeTaskEntity task}) async {
+  void markTaskAsCompleted({
+    required ChallengeTaskEntity task,
+    required VoidCallback onCompleted,
+  }) async {
     if (task.status == ChallengeTaskEntityStatus.loading) return;
     try {
       task.changeStatus(ChallengeTaskEntityStatus.loading);
@@ -165,7 +170,7 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
 
       task.changeStatus(ChallengeTaskEntityStatus.done);
       emit(state);
-      checkIfAllTaskIsCompleted();
+      checkIfAllTaskIsCompleted(onCompleted);
     } catch (e) {
       showErrorMessage(e.toString());
       task.changeStatus(ChallengeTaskEntityStatus.none);

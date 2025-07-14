@@ -1,0 +1,105 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/enums/sort_order.dart';
+import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc_state.dart';
+import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+
+class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
+  final IDietRepository dietRepository;
+
+  DietCategoryBloc({required this.dietRepository})
+    : super(
+        DietCategoryBlocState(
+          dietPlans: [],
+          hasMore: true,
+          error: null,
+          errorMessage: null,
+          status: StateStatus.initial,
+        ),
+      );
+
+  int page = 1;
+
+  void sortDietByRating(SortOrder order) {
+    if (state.status == StateStatus.success) {
+      final diets = List<DietPlanEntity>.from(state.dietPlans);
+      diets.sort((a, b) {
+        return switch (order) {
+          SortOrder.asc => a.rating.compareTo(b.rating),
+          SortOrder.des => b.rating.compareTo(a.rating),
+        };
+      });
+      emit(state.copyWith(dietPlans: diets));
+    }
+  }
+
+  void sortDietByUsers(SortOrder order) {
+    if (state.status == StateStatus.success) {
+      final diets = List<DietPlanEntity>.from(state.dietPlans);
+      diets.sort((a, b) {
+        return switch (order) {
+          SortOrder.asc => a.users.compareTo(b.users),
+          SortOrder.des => b.users.compareTo(a.users),
+        };
+      });
+
+      emit(state.copyWith(dietPlans: diets));
+    }
+  }
+
+  Future<void> getDietsByCategory({required String category}) async {
+    if (state.status == StateStatus.loading ||
+        state.status == StateStatus.success) {
+      return;
+    }
+    try {
+      emit(state.copyWith(status: StateStatus.loading));
+      page = 1;
+      final dietPlans = await dietRepository.getDietPlanByCategory(
+        category: category,
+        limit: 6,
+        page: page,
+      );
+      page++;
+      emit(
+        state.copyWith(
+          dietPlans: dietPlans,
+          status: StateStatus.success,
+          hasMore: dietPlans.isNotEmpty,
+        ),
+      );
+    } catch (e) {
+      emit(state.copyWith(error: e, errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> getMoreDietByCategory({required String category}) async {
+    if (state.status == StateStatus.loading) {
+      return;
+    }
+    try {
+      emit(state.copyWith(status: StateStatus.loading));
+
+      final dietPlans = await dietRepository.getDietPlanByCategory(
+        category: category,
+        limit: 6,
+        page: page,
+      );
+
+      page++;
+
+      final allDietPlans = [...state.dietPlans, ...dietPlans];
+
+      emit(
+        state.copyWith(
+          dietPlans: allDietPlans,
+          status: StateStatus.success,
+          hasMore: dietPlans.isNotEmpty,
+        ),
+      );
+    } catch (e) {
+      emit(state.copyWith(error: e, errorMessage: e.toString()));
+    }
+  }
+}

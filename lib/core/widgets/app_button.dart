@@ -89,6 +89,7 @@ class AppSecondaryButton extends StatelessWidget {
   final double height;
   final double width;
   final bool showLoading;
+  final Color color;
   const AppSecondaryButton({
     super.key,
     this.isDisabled = false,
@@ -97,26 +98,25 @@ class AppSecondaryButton extends StatelessWidget {
     this.height = 46,
     this.showLoading = false,
     this.width = double.infinity,
+    this.color = AppColors.primaryColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      splashColor: AppColors.primaryColor.withValues(alpha: .05),
+      splashColor: color.withValues(alpha: .05),
       borderRadius: BorderRadius.circular(50),
       child: Container(
         height: height,
         width: width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
-          border: Border.all(color: AppColors.primaryColor, width: 2),
+          border: Border.all(color: color, width: 2),
         ),
         alignment: Alignment.center,
         child:
-            showLoading
-                ? SpinKitFadingCircle(color: AppColors.primaryColor, size: 20)
-                : child,
+            showLoading ? SpinKitFadingCircle(color: color, size: 20) : child,
       ),
     );
   }

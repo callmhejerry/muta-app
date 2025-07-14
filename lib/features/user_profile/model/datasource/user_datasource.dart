@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/core/enums/fitness_level.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_endpoint.dart';
@@ -8,7 +9,13 @@ class UserDatasource {
   UserDatasource({required this.appClient});
 
   Future<UserResponseDto> getUserAccount() async {
-    final response = await appClient.get(path: UserEndpoint.getAccount);
+    final response = await appClient.get(
+      path: UserEndpoint.getAccount,
+      options: Options(
+        receiveTimeout: Duration(seconds: 10),
+        sendTimeout: Duration(seconds: 10),
+      ),
+    );
     return UserResponseDto.fromJson(response['data']['message']);
   }
 

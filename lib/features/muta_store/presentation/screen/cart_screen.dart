@@ -1,25 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
+import 'package:muta_app/features/muta_store/entities/product_entity.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/sort_products_popup_menu.dart';
 
-class CartScreen extends StatelessWidget {
+class CartScreen extends StatefulWidget {
   static const name = 'cart';
   static const path = 'cart';
 
   const CartScreen({super.key});
 
   @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
+class _CartScreenState extends State<CartScreen> {
+  final popupMenuController = CustomPopupMenuController();
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: Padding(
+        padding: EdgeInsetsGeometry.symmetric(horizontal: 20, vertical: 10),
+        child: SafeArea(
+          top: false,
+          child: AppPrimaryButton(
+            child: Text('Checkout (₦100,000)', style: AppText.buttonText),
+            onTap: () {
+              context.pushNamed(SelectPaymentScreen.name);
+            },
+          ),
+        ),
+      ),
       appBar: AppBar(
         title: Text('Cart'),
         actions: [
           CustomPopupMenu(
+            popupMenuController: popupMenuController,
             relativePosition: Offset(-150, 35), // Fixed position
             width: 176,
             height: 246,
@@ -54,9 +78,10 @@ class CartScreen extends StatelessWidget {
                   mainAxisExtent: 304,
                   mainAxisSpacing: 20,
                 ),
-                itemCount: 6,
+                itemCount: ProductEntity.samples.length,
                 itemBuilder: (context, index) {
-                  return MutaStoreItemCardWidget();
+                  final product = ProductEntity.samples[index];
+                  return MutaStoreItemCardWidget(productEntity: product);
                 },
               ),
               SliverGap(30),

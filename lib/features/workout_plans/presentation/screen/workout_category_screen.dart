@@ -33,6 +33,7 @@ class WorkoutCategoryScreen extends StatelessWidget {
         title: Text(categoryName),
         actions: [
           CustomPopupMenu(
+            popupMenuController: CustomPopupMenuController(),
             relativePosition: Offset(-150, 35), // Fixed position
             width: 176,
             height: 275,

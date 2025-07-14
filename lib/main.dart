@@ -4,9 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
+import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
+import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommend_diet_bloc.dart';
+import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
@@ -33,9 +38,7 @@ Future<void> main() async {
         ),
         BlocProvider(
           create: (context) {
-            return HealthNuggetBloc(
-              healthNuggetRepository: sl(),
-            );
+            return HealthNuggetBloc(healthNuggetRepository: sl());
           },
         ),
         BlocProvider(
@@ -46,6 +49,26 @@ Future<void> main() async {
         BlocProvider(
           create: (context) {
             return DailyChallengeBloc(challengeRepository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return UserBottomNavigationBloc();
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return MutaStoreBloc(productRepository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return DietScreenBloc(dietRepository: sl());
           },
         ),
       ],

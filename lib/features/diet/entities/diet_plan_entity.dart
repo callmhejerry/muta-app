@@ -1,3 +1,5 @@
+import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
+
 class DietPlanEntity {
   final String id;
   final String planTitle;
@@ -8,6 +10,8 @@ class DietPlanEntity {
   final String? image;
   final List<String> tags;
   final String category;
+  final int days;
+  final List<DailyMealBreakdownEntity> mealPlans;
 
   const DietPlanEntity({
     required this.id,
@@ -19,9 +23,12 @@ class DietPlanEntity {
     required this.rating,
     required this.tags,
     required this.users,
+    required this.days,
+    required this.mealPlans,
   });
 
   static DietPlanEntity sample = DietPlanEntity(
+    days: 30,
     calories: 200,
     category: "Weight gain",
     id: '12345555',
@@ -32,6 +39,9 @@ class DietPlanEntity {
     rating: 20,
     tags: ["weight gain", "fat loss", "health", 'ulcer patient'],
     users: 1000000000,
+    mealPlans: List.generate(30, (index) {
+      return DailyMealBreakdownEntity.sample;
+    }),
   );
 
   static List<DietPlanEntity> sampleLists = List.generate(

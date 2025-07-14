@@ -6,13 +6,31 @@ import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
 abstract interface class IDietRepository {
   Future<List<DietCategoryEntity>> getDietCategories();
+
   Future<List<DietPlanEntity>> getDietPlanByCategory({
     required String category,
+    int page = 1,
+    int limit = 6,
   });
-  Future<List<DietPlanEntity>> getRecommendedDietPlans();
-  Future<List<DietCategoryEntity>> getAllDietPlans();
-  Future<List<DietCategoryEntity>> getPopularDietPlans();
-  Future<List<DietCategoryEntity>> getActiveDietPlans();
+
+  Future<List<DietPlanEntity>> getRecommendedDietPlans({
+    int page = 1,
+    int limit = 6,
+  });
+
+  Future<List<DietPlanEntity>> getAllDietPlans({int page = 1, int limit = 6});
+  Future<List<DietPlanEntity>> getPopularDietPlans({
+    int page = 1,
+    int limit = 6,
+  });
+  Future<List<DietPlanEntity>> getActiveDietPlans({
+    int page = 1,
+    int limit = 6,
+  });
+  Future<List<DietPlanEntity>> getCompletedDietPlans({
+    int page = 1,
+    int limit = 6,
+  });
   Future<List<Map<int, List<DailyMealBreakdownEntity>>>> getMealPlans({
     required String dietPlanId,
   });
