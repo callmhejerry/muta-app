@@ -1,0 +1,27 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+
+class CountdownController {
+  final ValueNotifier<Duration> timeLeft = ValueNotifier(Duration(seconds: 60));
+  Timer? _timer;
+
+  void start() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (timeLeft.value.inSeconds <= 0) {
+        _timer?.cancel();
+      } else {
+        timeLeft.value = Duration(seconds: timeLeft.value.inSeconds - 1);
+      }
+    });
+  }
+
+  void addExtraTime(Duration extra) {
+    timeLeft.value += extra;
+  }
+
+  void dispose() {
+    _timer?.cancel();
+    timeLeft.dispose();
+  }
+}

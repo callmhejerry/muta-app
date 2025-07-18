@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/core/widgets/app_text_field.dart';
+import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cancel_order_dialog.dart';
-import 'package:muta_app/features/muta_store/presentation/widgets/rate_order_bottom_sheet.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   const OrderDetailScreen({super.key});
@@ -218,7 +214,7 @@ class OrderDetailScreen extends StatelessWidget {
                       ),
                     ),
                     builder: (context) {
-                      return RateOrderBottomSheet();
+                      return RateBottomSheet(onSubmit: () {}, type: 'order');
                     },
                   );
                 },

@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/home/presentation/widgets/workout_program_widge.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/presentation/screen/workout_display_screen.dart';
 
 class WorkoutDetailsScreen extends StatelessWidget {
   static const name = 'workout-details';
@@ -167,17 +172,44 @@ class WorkoutDetailsScreen extends StatelessWidget {
             ),
             SliverGap(16),
             SliverList.separated(
-              itemCount: 10,
+              itemCount: WorkoutPlanEntity.sample.exercises.length,
               itemBuilder: (context, index) {
                 return Padding(
                   key: ValueKey(index),
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: WorkoutProgramWidget(),
+                  child: WorkoutProgramWidget(
+                    index: index,
+                    workoutPlanEntity: WorkoutPlanEntity.sample,
+                  ),
                 );
               },
               separatorBuilder: (context, index) => Gap(16),
             ),
             SliverGap(16),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: AppPrimaryButton(
+                  child: Text("Start workout", style: AppText.buttonText),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return BlocProvider(
+                            create:
+                                (context) => WorkoutSessionBloc(
+                                  workoutPlan: WorkoutPlanEntity.sample,
+                                ),
+                            child: WorkoutDisplayScreen(),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
           ],
         ),
       ),

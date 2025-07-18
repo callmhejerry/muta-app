@@ -48,13 +48,17 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
         state.copyWith(
           stateStatus: StateStatus.success,
           tasks: tasks,
+          challengeStatus:
+              result.status == 'completed'
+                  ? ChallengeStatus.completed
+                  : ChallengeStatus.notStarted,
           dailyChallengeEntity: state.dailyChallengeEntity!.copyWith(
-            streak: result.streak,
+            streak: result.dailyStreak,
             tasks: tasks,
           ),
         ),
       );
-      checkIfAllTaskIsCompleted(() {});
+      checkIfAllTaskIsCompleted(() {}, updateStreak: false);
     } catch (_) {
       emit(state.copyWith(stateStatus: StateStatus.initial));
     }
@@ -72,25 +76,8 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
 
   Future<void> getDailyChallenge() async {
     if (state.stateStatus == StateStatus.loading) return;
-    DailyChallengeEntity? dailyChallengeFromLocal;
-
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      // get from the local storage
-      dailyChallengeFromLocal =
-          await challengeRepository.getDailyChallengeFromLocalStorage();
-
-      if (dailyChallengeFromLocal != null) {
-        // convert to tasks state
-
-        emit(
-          state.copyWith(
-            dailyChallengeEntity: dailyChallengeFromLocal,
-            challengeStatus: dailyChallengeFromLocal.challengeStatus,
-            tasks: dailyChallengeFromLocal.tasks,
-          ),
-        );
-      }
       final dailyChallengeFromBackend =
           await challengeRepository.getDailyChallengeEntity();
       emit(
@@ -98,15 +85,9 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
           dailyChallengeEntity: dailyChallengeFromBackend,
           challengeStatus: dailyChallengeFromBackend?.challengeStatus,
           stateStatus: StateStatus.success,
-          tasks:
-              dailyChallengeFromBackend == null
-                  ? null
-                  : convertTasksToChallengeTaskEntity(
-                    dailyChallengeFromBackend,
-                  ),
+          tasks: state.tasks,
         ),
       );
-      checkIfAllTaskIsCompleted(() {});
     } catch (e) {
       showErrorMessage(e.toString());
       emit(state.copyWith(stateStatus: StateStatus.error));
@@ -127,11 +108,11 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
     if (state.dailyChallengeEntity == null) return;
     if (state.challengeStatus != ChallengeStatus.notStarted) return;
     try {
-      emit(state.copyWith(startChallengeStatus: StateStatus.loading));
+      // emit(state.copyWith(startChallengeStatus: StateStatus.loading));
 
-      await challengeRepository.joinChallenge(
-        challengeId: state.dailyChallengeEntity!.id,
-      );
+      // await challengeRepository.joinChallenge(
+      //   challengeId: state.dailyChallengeEntity!.id,
+      // );
 
       emit(
         state.copyWith(
@@ -145,7 +126,10 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
     }
   }
 
-  void checkIfAllTaskIsCompleted(VoidCallback onCompleted) {
+  void checkIfAllTaskIsCompleted(
+    VoidCallback onCompleted, {
+    bool updateStreak = true,
+  }) {
     if (state.tasks == null) return;
     bool isAllTaskComplete = true;
     for (var task in state.tasks!) {
@@ -153,7 +137,7 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
           isAllTaskComplete && (task.status == ChallengeTaskEntityStatus.done);
     }
     if (isAllTaskComplete) {
-      completeChallenge();
+      if (updateStreak) completeChallenge();
       onCompleted();
     }
   }

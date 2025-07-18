@@ -45,8 +45,8 @@ class DietRepository implements IDietRepository {
     int page = 1,
     int limit = 6,
   }) {
-  //  final response = await dietRemoteDatasource.g
-      throw UnimplementedError();
+    //  final response = await dietRemoteDatasource.g
+    throw UnimplementedError();
   }
 
   @override
@@ -106,5 +106,11 @@ class DietRepository implements IDietRepository {
       limit: limit,
     );
     return response.map((dto) => dto.toDietEntity()).toList();
+  }
+
+  @override
+  Future stopADietPlan({required String dietPlanId}) {
+    // TODO: implement stopADietPlan
+    throw UnimplementedError();
   }
 }

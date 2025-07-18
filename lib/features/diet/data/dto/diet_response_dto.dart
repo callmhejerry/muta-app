@@ -84,6 +84,9 @@ class DietResponseDto {
 
   DietPlanEntity toDietEntity() {
     return DietPlanEntity(
+      organizedMealPlans: List.generate(30, (index) {
+        return List.generate(4, (index) => DailyMealBreakdownEntity.sample);
+      }),
       id: id,
       calories: calories,
       category: category ?? "nill",
@@ -173,7 +176,7 @@ class DailyMealBreakdownDto {
       carbs: crabs,
       id: id,
       fats: fats,
-      mealType: "Break fast", // todo: dont forget this
+      mealType: MealType.breakfast, // todo: dont forget this
       missedBy: DateTime.tryParse(missedBy) ?? DateTime.now(),
       protein: protein,
       recommendedTime: DateTime.tryParse(recommendedTime) ?? DateTime.now(),

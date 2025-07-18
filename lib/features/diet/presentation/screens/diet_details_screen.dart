@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
+import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
+import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
 import 'package:muta_app/features/diet/presentation/widgets/meal_plan_widget.dart';
 
-class DietDetailsScreen extends StatelessWidget {
+class DietDetailsScreen extends StatefulWidget {
   static const name = 'diet-details';
   static const path = '/diet-details';
   const DietDetailsScreen({super.key});
@@ -17,273 +21,454 @@ class DietDetailsScreen extends StatelessWidget {
   }
 
   @override
+  State<DietDetailsScreen> createState() => _DietDetailsScreenState();
+}
+
+class _DietDetailsScreenState extends State<DietDetailsScreen> {
+  late final DietPlanBloc dietPlanBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    dietPlanBloc = context.read<DietPlanBloc>();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 257,
-              width: double.infinity,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    left: 0,
-                    right: 0,
-                    child: Image.asset(
-                      'assets/images/food.jpg',
-                      fit: BoxFit.cover,
-                    ),
+      body: BlocBuilder<DietPlanBloc, DietPlanBlocState>(
+        builder: (context, state) {
+          final diet = state.dietPlanEntity;
+
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 257,
+                  width: double.infinity,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        left: 0,
+                        right: 0,
+                        child: Image.asset(
+                          'assets/images/food.jpg',
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Positioned.fill(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              end: Alignment.bottomCenter,
+                              begin: Alignment.topCenter,
+                              stops: [0, 0.9],
+                              colors: [
+                                Colors.white.withValues(alpha: 0),
+                                Colors.white,
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        top: 23,
+                        left: 20,
+                        right: 20,
+                        child: SafeArea(
+                          bottom: false,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  context.pop();
+                                },
+                                child: Icon(
+                                  Icons.arrow_back,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SvgPicture.asset(
+                                'assets/logo/app_logo.svg',
+                                colorFilter: ColorFilter.mode(
+                                  Colors.white,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  Positioned.fill(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          end: Alignment.bottomCenter,
-                          begin: Alignment.topCenter,
-                          stops: [0, 0.9],
-                          colors: [
-                            Colors.white.withValues(alpha: 0),
-                            Colors.white,
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 14,
+                    children: [
+                      Row(
+                        spacing: 20,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              spacing: 10,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(diet.planTitle, style: AppText.bodyLarge),
+                                Row(
+                                  spacing: 4,
+                                  children: [
+                                    Icon(
+                                      Icons.play_circle_outline_rounded,
+                                      color: AppColors.neutrals,
+                                      size: 16,
+                                    ),
+                                    Text(
+                                      '5 days completed (5/12)',
+                                      style: AppText.smallText.copyWith(
+                                        color: AppColors.neutrals,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (state is DietPlanBlocWithMealPlanState &&
+                              state.status != DietPlanStatus.completed)
+                            InkWell(
+                              onTap: () {
+                                dietPlanBloc.stopPlan(context: context);
+                                // if (state.status == DietPlanStatus.notStarted) {
+                                //   dietPlanBloc.startPlan();
+                                // } else {
+                                //   dietPlanBloc.stopPlan(context: context);
+                                // }
+                              },
+                              child: ClipOval(
+                                child: Container(
+                                  height: 40,
+                                  width: 40,
+                                  decoration: BoxDecoration(
+                                    color:
+                                        state.status ==
+                                                DietPlanStatus.notStarted
+                                            ? AppColors.primaryColor
+                                            : Colors.red,
+                                  ),
+                                  child: Center(
+                                    child: Icon(
+                                      state.status == DietPlanStatus.notStarted
+                                          ? Icons.play_arrow
+                                          : Icons.stop,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      Text(
+                        diet.planDescription,
+                        style: AppText.smallText.copyWith(
+                          fontWeight: FontWeight.normal,
+                          color: AppColors.neutrals,
+                        ),
+                      ),
+                      Divider(height: 24 + 24, color: Color(0xffD1D5DB)),
+                    ],
+                  ),
+                ),
+              ),
+
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '${diet.days}-Day Meal Plan',
+                        style: AppText.bodyLarge.copyWith(
+                          color: AppColors.neutrals,
+                        ),
+                      ),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: '2', style: AppText.bodyBase),
+                            TextSpan(text: '/12', style: AppText.tinyText),
                           ],
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                  Positioned(
-                    top: 23,
-                    left: 20,
-                    right: 20,
-                    child: SafeArea(
-                      bottom: false,
+                ),
+              ),
+              SliverGap(16),
+              if (state is DietPlanBlocWithMealPlanState) ...[
+                SliverList.separated(
+                  itemBuilder: (context, index) {
+                    final meals =
+                        state
+                            .mealPlans[state.currentWeekIndex]
+                            .mealPlans[index];
+                    return DayMealPlanWidget(day: index + 1, meals: meals);
+                  },
+                  separatorBuilder: (context, index) => Gap(16),
+                  itemCount:
+                      state.mealPlans[state.currentWeekIndex].mealPlans.length,
+                ),
+                SliverGap(30),
+                SliverToBoxAdapter(
+                  child: Opacity(
+                    opacity: state.status == DietPlanStatus.notStarted ? .5 : 1,
+                    child: Container(
+                      height: 38,
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      margin: EdgeInsets.symmetric(horizontal: 20),
+                      decoration: BoxDecoration(
+                        color: Color(0xffDCDCDC),
+                        borderRadius: BorderRadius.circular(50),
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           InkWell(
                             onTap: () {
-                              context.pop();
+                              dietPlanBloc.previousWeek();
                             },
-                            child: Icon(Icons.arrow_back, color: Colors.white),
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                Icons.arrow_back_ios,
+                                size: 16,
+                                color: Colors.black45,
+                              ),
+                            ),
                           ),
-                          SvgPicture.asset(
-                            'assets/logo/app_logo.svg',
-                            colorFilter: ColorFilter.mode(
-                              Colors.white,
-                              BlendMode.srcIn,
+                          Text(
+                            'Week ${state.currentWeekIndex + 1}',
+                            style: AppText.smallText.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black45,
+                            ),
+                          ),
+                          InkWell(
+                            onTap: () {
+                              dietPlanBloc.nextWeek();
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(4),
+                              child: Icon(
+                                Icons.arrow_forward_ios,
+                                size: 16,
+                                color: Colors.black45,
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 14,
-                children: [
-                  Row(
-                    spacing: 20,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          spacing: 10,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "Lean Muscle Meal Plan",
-                              style: AppText.bodyLarge,
+                ),
+                SliverGap(16),
+                SliverToBoxAdapter(
+                  child: Opacity(
+                    opacity: state.status == DietPlanStatus.notStarted ? .5 : 1,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16),
+                      child: Row(
+                        spacing: 10,
+                        children: List.generate(state.mealPlans.length, (
+                          index,
+                        ) {
+                          return Expanded(
+                            child: Container(
+                              height: 5,
+                              decoration: BoxDecoration(
+                                color:
+                                    index == state.currentWeekIndex
+                                        ? Color(0xff5BA4F8)
+                                        : Color(0xffE5E7EB),
+                                borderRadius: BorderRadius.circular(50),
+                              ),
                             ),
-                            Row(
-                              spacing: 4,
-                              children: [
-                                Icon(
-                                  Icons.play_circle_outline_rounded,
-                                  color: AppColors.neutrals,
-                                  size: 16,
-                                ),
-                                Text(
-                                  '5 rounds completed (5/12)',
-                                  style: AppText.smallText.copyWith(
-                                    color: AppColors.neutrals,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+                          );
+                        }),
                       ),
-                      ClipOval(
-                        child: Container(
-                          height: 40,
-                          width: 40,
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryColor,
-                          ),
-                          child: Center(
-                            child: Icon(Icons.play_arrow, color: Colors.white),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Text(
-                    "Fuel your gains with clean, high-protein meals designed to build lean muscle without excess fat. Perfect for strength training and toning goals.",
-                    style: AppText.smallText.copyWith(
-                      fontWeight: FontWeight.normal,
-                      color: AppColors.neutrals,
                     ),
                   ),
-                  Divider(height: 24 + 24, color: Color(0xffD1D5DB)),
-                ],
-              ),
-            ),
-          ),
+                ),
+                SliverGap(30),
 
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    '30-Day Meal Plan',
-                    style: AppText.bodyLarge.copyWith(
-                      color: AppColors.neutrals,
-                    ),
-                  ),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: '2', style: AppText.bodyBase),
-                        TextSpan(text: '/12', style: AppText.tinyText),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SliverGap(16),
-          SliverList.separated(
-            itemBuilder: (context, index) {
-              return DayMealPlanWidget(day: index + 1);
-            },
-            separatorBuilder: (context, index) => Gap(16),
-            itemCount: 7,
-          ),
-          SliverGap(30),
-          SliverToBoxAdapter(
-            child: Container(
-              height: 38,
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              margin: EdgeInsets.symmetric(horizontal: 20),
-              decoration: BoxDecoration(
-                color: Color(0xffDCDCDC),
-                borderRadius: BorderRadius.circular(50),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Icon(
-                      Icons.arrow_back_ios,
-                      size: 16,
-                      color: Colors.black45,
-                    ),
-                  ),
-                  Text(
-                    'Week 1',
-                    style: AppText.smallText.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black45,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Icon(
-                      Icons.arrow_forward_ios,
-                      size: 16,
-                      color: Colors.black45,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SliverGap(16),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                spacing: 10,
-                children: List.generate(4, (index) {
-                  return Expanded(
-                    child: Container(
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color:
-                            index == 0 ? Color(0xff5BA4F8) : Color(0xffE5E7EB),
-                        borderRadius: BorderRadius.circular(50),
+                if (state.status != DietPlanStatus.started)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      child: AppPrimaryButton(
+                        isDisabled: state.status == DietPlanStatus.completed,
+                        onTap: () {
+                          dietPlanBloc.startPlan();
+                        },
+                        child: Text(switch (state.status) {
+                          DietPlanStatus.completed => 'Completed',
+                          DietPlanStatus.started => 'Started',
+                          DietPlanStatus.notStarted => 'Start plan',
+                        }, style: AppText.buttonText),
                       ),
                     ),
-                  );
-                }),
-              ),
-            ),
-          ),
-          SliverGap(30),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: AppPrimaryButton(
-                onTap: () {},
-                child: Text('Start Plan', style: AppText.buttonText),
-              ),
-            ),
-          ),
-          SliverGap(30),
-        ],
+                  ),
+                SliverGap(30),
+              ],
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-class DayMealPlanWidget extends StatelessWidget {
+class DayMealPlanWidget extends StatefulWidget {
   final int day;
-  const DayMealPlanWidget({super.key, required this.day});
+  final List<DailyMealBreakdownEntity> meals;
+  const DayMealPlanWidget({super.key, required this.day, required this.meals});
+
+  @override
+  State<DayMealPlanWidget> createState() => _DayMealPlanWidgetState();
+}
+
+class _DayMealPlanWidgetState extends State<DayMealPlanWidget> {
+  late final PageController _pageController;
+  late final ValueNotifier<double> _pageIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageIndex = ValueNotifier(0);
+    _pageController = PageController();
+
+    _pageController.addListener(() {
+      if (_pageController.page != null) {
+        _pageIndex.value = _pageController.page!;
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _pageIndex.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20),
-      child: Column(
-        spacing: 8,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Day $day (June 1)',
+    return Column(
+      spacing: 8,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Text(
+            'Day ${widget.day} (June 1)',
             style: AppText.bodyBase.copyWith(color: AppColors.neutrals),
           ),
-          SizedBox(
-            height: 228,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) {
-                return MealPlanWidget();
-              },
-              separatorBuilder: (context, index) => Gap(10),
-              itemCount: 4,
+        ),
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              constraints: BoxConstraints(maxHeight: 226),
+              child: PageView.builder(
+                controller: _pageController,
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) {
+                  final meal = widget.meals[index];
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                    child: MealPlanWidget(
+                      meal: meal,
+                      markAsEaten: () {
+                        final DietPlanBloc dietPlanBloc =
+                            context.read<DietPlanBloc>();
+                        dietPlanBloc.markMealPlanAsEaten(mealPlan: meal);
+                      },
+                    ),
+                  );
+                },
+
+                itemCount: widget.meals.length,
+              ),
             ),
-          ),
-        ],
-      ),
+            Positioned(
+              left: 10,
+              right: 10,
+              top: 0,
+              bottom: 0,
+              child: ValueListenableBuilder(
+                valueListenable: _pageIndex,
+                builder: (context, value, _) {
+                  return Row(
+                    children: [
+                      if (value > 0)
+                        InkWell(
+                          onTap: () {
+                            _pageController.previousPage(
+                              duration: Duration(milliseconds: 400),
+                              curve: Curves.easeInOut,
+                            );
+                          },
+                          child: Container(
+                            height: 35,
+                            width: 35,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Color(0xffD4D4D4)),
+                              color: Colors.black.withValues(alpha: .1),
+                            ),
+                            child: Center(
+                              child: Icon(Icons.arrow_back, size: 16),
+                            ),
+                          ),
+                        ),
+                      Spacer(),
+                      if (value < widget.meals.length - 1)
+                        InkWell(
+                          onTap: () {
+                            _pageController.nextPage(
+                              duration: Duration(milliseconds: 400),
+                              curve: Curves.easeInOut,
+                            );
+                          },
+                          child: Container(
+                            height: 35,
+                            width: 35,
+
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Color(0xffD4D4D4)),
+                              color: Colors.black.withValues(alpha: .1),
+                            ),
+                            child: Center(
+                              child: Icon(Icons.arrow_forward, size: 16),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

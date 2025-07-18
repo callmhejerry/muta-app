@@ -13,6 +13,8 @@ class DietPlanEntity {
   final int days;
   final List<DailyMealBreakdownEntity> mealPlans;
 
+  final List<List<DailyMealBreakdownEntity>> organizedMealPlans;
+
   const DietPlanEntity({
     required this.id,
     required this.calories,
@@ -25,6 +27,7 @@ class DietPlanEntity {
     required this.users,
     required this.days,
     required this.mealPlans,
+    required this.organizedMealPlans,
   });
 
   static DietPlanEntity sample = DietPlanEntity(
@@ -39,6 +42,9 @@ class DietPlanEntity {
     rating: 20,
     tags: ["weight gain", "fat loss", "health", 'ulcer patient'],
     users: 1000000000,
+    organizedMealPlans: List.generate(30, (index) {
+      return List.generate(4, (index) => DailyMealBreakdownEntity.sample);
+    }),
     mealPlans: List.generate(30, (index) {
       return DailyMealBreakdownEntity.sample;
     }),

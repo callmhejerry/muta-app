@@ -3,19 +3,28 @@ import 'package:muta_app/features/home/data/dto/daily_challenge_response_dto.dar
 class ChallengeResultDto {
   final String status;
   final int streak;
+  final int weeklyStreak;
+  final int dailyStreak;
   final List<TaskDto> tasks;
 
   ChallengeResultDto({
     required this.status,
     required this.streak,
     required this.tasks,
+    required this.dailyStreak,
+    required this.weeklyStreak,
   });
 
   factory ChallengeResultDto.fromJson(Map<String, dynamic> json) {
+    final challenge = json['challengeAction'];
     return ChallengeResultDto(
-      status: json['status'],
-      streak: json['streak'],
-      tasks: (json['tasks'] as List).map((e) => TaskDto.fromJson(e)).toList(),
+      status: challenge['status'],
+      streak: challenge['streak'],
+      dailyStreak: json['dailyStreak'],
+      weeklyStreak: json['weeklyStreak'],
+
+      tasks:
+          (challenge['tasks'] as List).map((e) => TaskDto.fromJson(e)).toList(),
     );
   }
 }

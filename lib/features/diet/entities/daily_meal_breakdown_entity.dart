@@ -1,11 +1,27 @@
 import 'package:flutter/widgets.dart';
 
-enum MealPlanStatus { none, missed, eaten }
+enum MealPlanStatus { initial, none, missed, eaten, loading }
+
+enum MealType {
+  breakfast,
+  snack,
+  lunch,
+  dinner;
+
+  static MealType fromJson(String mealType) {
+    if (mealType.toLowerCase() == 'breakfast') return MealType.breakfast;
+    if (mealType.toLowerCase() == 'snack') return MealType.snack;
+    if (mealType.toLowerCase() == 'lunch') return MealType.lunch;
+    if (mealType.toLowerCase() == 'dinner') return MealType.dinner;
+
+    return MealType.breakfast;
+  }
+}
 
 class DailyMealBreakdownEntity extends ChangeNotifier {
   final String id;
   final String title;
-  final String mealType;
+  final MealType mealType;
   final num carbs;
   final num protein;
   final num fats;
@@ -33,7 +49,7 @@ class DailyMealBreakdownEntity extends ChangeNotifier {
     carbs: 230,
     id: "123456",
     fats: 200,
-    mealType: "Break fast",
+    mealType: MealType.breakfast,
     missedBy: DateTime.now(),
     protein: 100,
     recommendedTime: DateTime.now(),

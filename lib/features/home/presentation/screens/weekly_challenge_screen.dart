@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/challenge_type.dart';
@@ -59,6 +60,13 @@ class _WeeklyChallengeScreenState extends State<WeeklyChallengeScreen> {
         body: BlocBuilder<WeeklyChallengeBloc, WeeklyChallengeBlocState>(
           builder: (context, state) {
             final weeklyChallenge = state.weeklyChallengeEntity!;
+            if (state.stateStatus == StateStatus.loading) {
+              return SpinKitFadingCircle(
+                color: AppColors.primaryColor,
+                size: 30,
+              );
+            }
+
             return Stack(
               children: [
                 Positioned(

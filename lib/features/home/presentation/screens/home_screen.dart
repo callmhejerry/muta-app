@@ -56,345 +56,358 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: EdgeInsets.only(
-                  top: 15.63,
-                  bottom: 15.63,
-                  left: 20,
-                  right: 20,
-                ),
-                child: StreamBuilder(
-                  initialData: sl<UserRepository>().user,
-                  stream: sl<UserRepository>().userStream,
-                  builder: (context, asyncSnapshot) {
-                    final user = asyncSnapshot.data;
+        child: Column(
+          children: [
+            Container(
+              padding: EdgeInsets.only(
+                top: 15.63,
+                bottom: 15.63,
+                left: 20,
+                right: 20,
+              ),
+              child: StreamBuilder(
+                initialData: sl<UserRepository>().user,
+                stream: sl<UserRepository>().userStream,
+                builder: (context, asyncSnapshot) {
+                  final user = asyncSnapshot.data;
 
-                    return Row(
-                      children: [
-                        ClipOval(
-                          child: Container(
-                            height: 36,
-                            width: 36,
-                            color: AppColors.primaryColor,
-                            child:
-                                user?.image?.imageUrl != null
-                                    ? CachedNetworkImage(
-                                      imageUrl: user!.image!.imageUrl!,
-                                    )
-                                    : null,
+                  return Row(
+                    children: [
+                      ClipOval(
+                        child: Container(
+                          height: 36,
+                          width: 36,
+                          color: AppColors.primaryColor,
+                          child:
+                              user?.image?.imageUrl != null
+                                  ? CachedNetworkImage(
+                                    imageUrl: user!.image!.imageUrl!,
+                                  )
+                                  : null,
+                        ),
+                      ),
+                      Gap(10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Good morning, ${user?.firstName ?? ''}",
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                height: 1.6,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 19,
+                              child: Marquee(
+                                text: 'Remember to drink water this morning',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                scrollAxis: Axis.horizontal,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                blankSpace: 10.0,
+                                velocity: 100.0,
+                                pauseAfterRound: Duration(seconds: 1),
+                                startPadding: 0.0,
+                                accelerationDuration: Duration(seconds: 3),
+                                accelerationCurve: Curves.linear,
+                                decelerationDuration: Duration(
+                                  milliseconds: 500,
+                                ),
+                                decelerationCurve: Curves.easeOut,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Gap(20),
+                      InkWell(
+                        onTap: () {
+                          context.pushNamed(MutaStoreScreen.name);
+                        },
+                        child: SvgPicture.asset('assets/svgs/store.svg'),
+                      ),
+                      Gap(20),
+                      InkWell(
+                        onTap: () {
+                          context.pushNamed(NotificationScreen.name);
+                        },
+                        child: Badge(
+                          child: Icon(
+                            Icons.notifications_outlined,
+                            color: Color(0xff777777),
+                            size: 24,
                           ),
                         ),
-                        Gap(10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    BlocBuilder<HealthNuggetBloc, HealthNuggetBlocState>(
+                      builder: (context, state) {
+                        if (state.healthNuggetEntity != null) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 20.0),
+                            child: HealthNuggetCard(
+                              healthNuggetEntity: state.healthNuggetEntity!,
+                            ),
+                          );
+                        }
+                        return SizedBox.shrink();
+                      },
+                    ),
+
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: 20.0,
+                        right: 20,
+                        bottom: 20,
+                      ),
+                      child: ChallengeRow(),
+                    ),
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Text(
+                        "Continue Plan",
+                        style: AppText.bodyBase.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Gap(8),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: CurrentPlanCard(),
+                    ),
+                    Gap(20),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Quick Stats (Last 7 days)',
+                            style: AppText.smallText.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.brandBlack,
+                            ),
+                          ),
+                          InkWell(
+                            onTap: () {},
+                            child: Text(
+                              'Go to Analysis',
+                              style: AppText.smallText.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Gap(8),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: QuickStatCard(),
+                    ),
+                    Gap(20),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
                             children: [
                               Text(
-                                "Good morning, ${user?.firstName ?? ''}",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  height: 1.6,
+                                'Recommended Plans',
+                                style: AppText.smallText.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.brandBlack,
                                 ),
                               ),
-                              SizedBox(
-                                height: 19,
-                                child: Marquee(
-                                  text: 'Remember to drink water this morning',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  scrollAxis: Axis.horizontal,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  blankSpace: 10.0,
-                                  velocity: 100.0,
-                                  pauseAfterRound: Duration(seconds: 1),
-                                  startPadding: 0.0,
-                                  accelerationDuration: Duration(seconds: 3),
-                                  accelerationCurve: Curves.linear,
-                                  decelerationDuration: Duration(
-                                    milliseconds: 500,
-                                  ),
-                                  decelerationCurve: Curves.easeOut,
+                              Tooltip(
+                                triggerMode: TooltipTriggerMode.tap,
+                                margin: EdgeInsets.symmetric(horizontal: 50),
+                                verticalOffset: 30,
+                                preferBelow: false,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 10,
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Gap(20),
-                        InkWell(
-                          onTap: () {
-                            context.pushNamed(MutaStoreScreen.name);
-                          },
-                          child: SvgPicture.asset('assets/svgs/store.svg'),
-                        ),
-                        Gap(20),
-                        InkWell(
-                          onTap: () {
-                            context.pushNamed(NotificationScreen.name);
-                          },
-                          child: Badge(
-                            child: Icon(
-                              Icons.notifications_outlined,
-                              color: Color(0xff777777),
-                              size: 24,
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-              BlocBuilder<HealthNuggetBloc, HealthNuggetBlocState>(
-                builder: (context, state) {
-                  if (state.healthNuggetEntity != null) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 20.0),
-                      child: HealthNuggetCard(
-                        healthNuggetEntity: state.healthNuggetEntity!,
-                      ),
-                    );
-                  }
-                  return SizedBox.shrink();
-                },
-              ),
-
-              Padding(
-                padding: const EdgeInsets.only(
-                  left: 20.0,
-                  right: 20,
-                  bottom: 20,
-                ),
-                child: ChallengeRow(),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Text(
-                  "Continue Plan",
-                  style: AppText.bodyBase.copyWith(fontWeight: FontWeight.w600),
-                ),
-              ),
-              Gap(8),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: CurrentPlanCard(),
-              ),
-              Gap(20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Quick Stats (Last 7 days)',
-                      style: AppText.smallText.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.brandBlack,
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {},
-                      child: Text(
-                        'Go to Analysis',
-                        style: AppText.smallText.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primaryColor,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Gap(8),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: QuickStatCard(),
-              ),
-              Gap(20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Recommended Plans',
-                          style: AppText.smallText.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.brandBlack,
-                          ),
-                        ),
-                        Tooltip(
-                          triggerMode: TooltipTriggerMode.tap,
-                          margin: EdgeInsets.symmetric(horizontal: 50),
-                          verticalOffset: 30,
-                          preferBelow: false,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 10,
-                          ),
-                          waitDuration: Duration(milliseconds: 1500),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(7),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Color(0xff777777).withValues(alpha: .25),
-                                blurRadius: 4,
-                                spreadRadius: 0,
-                                offset: Offset(0, 4),
-                              ),
-                            ],
-                          ),
-                          textStyle: AppText.tinyText.copyWith(
-                            color: Color(0xff4b5563),
-                          ),
-
-                          message:
-                              'The selection of these workout plans are based on the goals you provided when you signed up.',
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Icon(
-                              Icons.info_outline,
-                              color: Color(0xff777777),
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    InkWell(
-                      onTap: () {},
-                      child: Text(
-                        'View all',
-                        style: AppText.smallText.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primaryColor,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Gap(8),
-              SizedBox(
-                height: 151,
-                child: ListView.separated(
-                  separatorBuilder: (context, index) => Gap(24),
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  itemBuilder: (context, index) {
-                    return WorkoutPlanCard();
-                  },
-                  itemCount: 6,
-                  scrollDirection: Axis.horizontal,
-                ),
-              ),
-              Gap(20),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          'Popular Plans',
-                          style: AppText.smallText.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.brandBlack,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Gap(8),
-              SizedBox(
-                height: 151,
-                child: ListView.separated(
-                  separatorBuilder: (context, index) => Gap(24),
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  itemBuilder: (context, index) {
-                    return WorkoutPlanCard();
-                  },
-                  itemCount: 6,
-                  scrollDirection: Axis.horizontal,
-                ),
-              ),
-              Gap(20),
-
-              BlocBuilder<RecommendDietBloc, RecommendedDietBlocState>(
-                builder: (context, state) {
-                  if (state.recommendedDietPlans.isNotEmpty) {
-                    final recommendedDiets = state.recommendedDietPlans;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    'Recommended Diet Plans',
-                                    style: AppText.smallText.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.brandBlack,
+                                waitDuration: Duration(milliseconds: 1500),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(7),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Color(
+                                        0xff777777,
+                                      ).withValues(alpha: .25),
+                                      blurRadius: 4,
+                                      spreadRadius: 0,
+                                      offset: Offset(0, 4),
                                     ),
-                                  ),
-                                ],
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  context
-                                      .read<UserBottomNavigationBloc>()
-                                      .onTap(context: context, index: 1);
-                                },
-                                child: Text(
-                                  'View all',
-                                  style: AppText.smallText.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.primaryColor,
+                                  ],
+                                ),
+                                textStyle: AppText.tinyText.copyWith(
+                                  color: Color(0xff4b5563),
+                                ),
+
+                                message:
+                                    'The selection of these workout plans are based on the goals you provided when you signed up.',
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Icon(
+                                    Icons.info_outline,
+                                    color: Color(0xff777777),
+                                    size: 18,
                                   ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        Gap(8),
-                        SizedBox(
-                          height: 147,
-                          child: ListView.separated(
-                            separatorBuilder: (context, index) => Gap(24),
-                            padding: EdgeInsets.symmetric(horizontal: 20),
-                            itemBuilder: (context, index) {
-                              final diet = recommendedDiets[index];
-                              return DietCard(dietPlanEntity: diet);
-                            },
-                            itemCount: recommendedDiets.take(4).length,
-                            scrollDirection: Axis.horizontal,
+                          InkWell(
+                            onTap: () {},
+                            child: Text(
+                              'View all',
+                              style: AppText.smallText.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
                           ),
-                        ),
-                        Gap(20),
-                      ],
-                    );
-                  }
-                  return SizedBox.shrink();
-                },
+                        ],
+                      ),
+                    ),
+                    Gap(8),
+                    SizedBox(
+                      height: 151,
+                      child: ListView.separated(
+                        separatorBuilder: (context, index) => Gap(24),
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        itemBuilder: (context, index) {
+                          return WorkoutPlanCard();
+                        },
+                        itemCount: 6,
+                        scrollDirection: Axis.horizontal,
+                      ),
+                    ),
+                    Gap(20),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                'Popular Plans',
+                                style: AppText.smallText.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.brandBlack,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    Gap(8),
+                    SizedBox(
+                      height: 151,
+                      child: ListView.separated(
+                        separatorBuilder: (context, index) => Gap(24),
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        itemBuilder: (context, index) {
+                          return WorkoutPlanCard();
+                        },
+                        itemCount: 6,
+                        scrollDirection: Axis.horizontal,
+                      ),
+                    ),
+                    Gap(20),
+
+                    BlocBuilder<RecommendDietBloc, RecommendedDietBlocState>(
+                      builder: (context, state) {
+                        if (state.recommendedDietPlans.isNotEmpty) {
+                          final recommendedDiets = state.recommendedDietPlans;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20.0,
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Text(
+                                          'Recommended Diet Plans',
+                                          style: AppText.smallText.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.brandBlack,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    InkWell(
+                                      onTap: () {
+                                        context
+                                            .read<UserBottomNavigationBloc>()
+                                            .onTap(context: context, index: 1);
+                                      },
+                                      child: Text(
+                                        'View all',
+                                        style: AppText.smallText.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.primaryColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Gap(8),
+                              SizedBox(
+                                height: 147,
+                                child: ListView.separated(
+                                  separatorBuilder: (context, index) => Gap(24),
+                                  padding: EdgeInsets.symmetric(horizontal: 20),
+                                  itemBuilder: (context, index) {
+                                    final diet = recommendedDiets[index];
+                                    return DietCard(dietPlanEntity: diet);
+                                  },
+                                  itemCount: recommendedDiets.take(4).length,
+                                  scrollDirection: Axis.horizontal,
+                                ),
+                              ),
+                              Gap(20),
+                            ],
+                          );
+                        }
+                        return SizedBox.shrink();
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 
 class SortDietPopupMenu extends StatelessWidget {
   final VoidCallback usersDes;

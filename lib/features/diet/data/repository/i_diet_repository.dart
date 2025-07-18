@@ -36,6 +36,7 @@ abstract interface class IDietRepository {
   });
 
   Future<dynamic> startADietPlan({required String dietPlanId});
+  Future<dynamic> stopADietPlan({required String dietPlanId});
   Future<dynamic> markMealPlanAsEaten({
     required String mealPlanId,
     required String dietPlanId,

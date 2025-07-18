@@ -6,8 +6,16 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 
-class RateOrderBottomSheet extends StatelessWidget {
-  const RateOrderBottomSheet({super.key});
+class RateBottomSheet extends StatelessWidget {
+  final String type;
+  final VoidCallback onSubmit;
+  final TextEditingController? controller;
+  const RateBottomSheet({
+    super.key,
+    required this.type,
+    this.controller,
+    required this.onSubmit,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,14 +34,14 @@ class RateOrderBottomSheet extends StatelessWidget {
           children: [
             Gap(42),
             Text(
-              'Rate order',
+              'Rate $type',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             Gap(11),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Text(
-                'Please let\'s know yout honest review about this order',
+                'Please let\'s know yout honest review about this $type',
                 textAlign: TextAlign.center,
                 style: AppText.bodyBase.copyWith(color: AppColors.neutrals),
               ),
@@ -61,6 +69,7 @@ class RateOrderBottomSheet extends StatelessWidget {
               child: TextFormField(
                 minLines: 3,
                 maxLines: 3,
+                controller: controller,
                 onTapOutside: (event) {
                   FocusManager.instance.primaryFocus?.unfocus();
                 },
@@ -78,8 +87,8 @@ class RateOrderBottomSheet extends StatelessWidget {
             ),
             Gap(41),
             AppPrimaryButton(
+              onTap: onSubmit,
               child: Text("Submit", style: AppText.buttonText),
-              onTap: () {},
             ),
             Gap(4),
           ],

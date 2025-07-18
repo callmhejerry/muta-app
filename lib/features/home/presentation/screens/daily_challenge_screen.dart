@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:gap/gap.dart' show Gap;
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/challenge_type.dart';
@@ -58,6 +59,14 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
         body: BlocBuilder<DailyChallengeBloc, DailyChallengeBlocState>(
           builder: (context, state) {
             final dailyChallenge = state.dailyChallengeEntity!;
+            if (state.stateStatus == StateStatus.loading) {
+              return Center(
+                child: SpinKitFadingCircle(
+                  size: 30,
+                  color: AppColors.primaryColor,
+                ),
+              );
+            }
             return Stack(
               children: [
                 Positioned(
@@ -79,6 +88,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                     ),
                   ),
                 ),
+
                 Positioned.fill(
                   child: SafeArea(
                     child: SingleChildScrollView(
@@ -91,7 +101,6 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                             dailyChallengeEntity: dailyChallenge,
                           ),
                           Gap(22),
-
                           Row(
                             children: [
                               Expanded(
@@ -152,6 +161,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                                   ChallengeStatus.started ||
                               state.challengeStatus == ChallengeStatus.ended)
                             buildTasks(state.tasks!),
+
                           if (state.challengeStatus ==
                                   ChallengeStatus.notStarted ||
                               state.challengeStatus ==

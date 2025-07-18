@@ -38,6 +38,7 @@ class ChallengeRepository {
   Future<ChallengeResultDto> getChallengeResult({
     required String challengeId,
   }) async {
+    await joinChallenge(challengeId: challengeId);
     final result = await remoteChallengeDatasource.getChallengeInfo(
       id: challengeId,
     );

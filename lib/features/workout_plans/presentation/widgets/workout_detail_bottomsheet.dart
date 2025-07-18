@@ -1,0 +1,439 @@
+import 'dart:ui';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:provider/provider.dart';
+
+class WorkoutDetailBottomSheet extends StatefulWidget {
+  final WorkoutPlanEntity workoutPlanEntity;
+  final WorkoutExerciseInstructionType workoutExerciseInstructionType;
+  final int index;
+  final WorkoutSessionBloc? workoutSessionBloc;
+  const WorkoutDetailBottomSheet({
+    super.key,
+    required this.workoutExerciseInstructionType,
+    required this.workoutPlanEntity,
+    required this.index,
+    required this.workoutSessionBloc,
+  });
+
+  @override
+  State<WorkoutDetailBottomSheet> createState() =>
+      _WorkoutDetailBottomSheetState();
+}
+
+class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
+  late WorkoutExerciseInstructionType? selectedValue;
+  late WorkoutPlanEntity workoutPlanEntity;
+  late int index;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedValue = widget.workoutExerciseInstructionType;
+    workoutPlanEntity = widget.workoutPlanEntity;
+    index = widget.index;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: EdgeInsetsGeometry.symmetric(horizontal: 29, vertical: 20),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(workoutPlanEntity.title, style: AppText.bodyLarge),
+              InkWell(
+                onTap: () {
+                  context.pop();
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(6.0),
+                  child: Icon(Icons.close),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  height: 225,
+                  child:
+                      selectedValue == WorkoutExerciseInstructionType.animation
+                          ? Stack(
+                            children: [
+                              Positioned.fill(
+                                child: Image.asset(
+                                  'assets/images/chat-bg.png',
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Center(
+                                child: SvgPicture.asset(
+                                  'assets/svgs/workout.svg',
+                                ),
+                              ),
+                            ],
+                          )
+                          : Stack(
+                            children: [
+                              Positioned.fill(
+                                child: Image.asset(
+                                  'assets/images/premium-1.jpg',
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Positioned.fill(
+                                child: BackdropFilter(
+                                  filter: ImageFilter.blur(
+                                    sigmaX: 5,
+                                    sigmaY: 5,
+                                  ),
+                                  child: ColoredBox(
+                                    color: Colors.black.withValues(alpha: .5),
+                                  ),
+                                ),
+                              ),
+
+                              Center(
+                                child: Text(
+                                  'Upgrade to Premium to use feature',
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                ),
+                Gap(35),
+                CupertinoSlidingSegmentedControl(
+                  groupValue: selectedValue,
+                  thumbColor:
+                      selectedValue == WorkoutExerciseInstructionType.coachGuide
+                          ? AppColors.accent
+                          : AppColors.primaryColor,
+                  backgroundColor: Color(0xffEFEDED),
+                  children: {
+                    WorkoutExerciseInstructionType.animation: Padding(
+                      padding: EdgeInsetsGeometry.symmetric(
+                        horizontal: 16,
+                        vertical: 9,
+                      ),
+                      child: Text(
+                        "Animation",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color:
+                              selectedValue ==
+                                      WorkoutExerciseInstructionType.animation
+                                  ? Colors.white
+                                  : Color(0xff8D929A),
+                        ),
+                      ),
+                    ),
+                    WorkoutExerciseInstructionType.coachGuide: Padding(
+                      padding: EdgeInsetsGeometry.symmetric(
+                        horizontal: 16,
+                        vertical: 9,
+                      ),
+                      child: Text(
+                        "Coach Guide",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color:
+                              selectedValue ==
+                                      WorkoutExerciseInstructionType.coachGuide
+                                  ? Colors.white
+                                  : Color(0xff8D929A),
+                        ),
+                      ),
+                    ),
+                  },
+                  onValueChanged: (value) {
+                    if (value == null) return;
+                    setState(() {
+                      selectedValue = value;
+                    });
+
+                    widget.workoutSessionBloc?.switchInstructionType(value);
+                  },
+                ),
+                Gap(30),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'DURATION',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            '20s',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.neutrals,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Gap(30),
+                      Text(
+                        'INSTRUCTIONS',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      Gap(16),
+                      Text(
+                        workoutPlanEntity.exercises[index].instruction,
+                        style: AppText.tinyText.copyWith(
+                          color: AppColors.neutrals,
+                        ),
+                      ),
+                      Gap(30),
+                      Text(
+                        'FOCUS AREA',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      Gap(16),
+                      Wrap(
+                        spacing: 16,
+                        runSpacing: 16,
+                        children:
+                            workoutPlanEntity.exercises[index].focusArea.map((
+                              fa,
+                            ) {
+                              return Container(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 6,
+                                  horizontal: 20,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  color: AppColors.primaryColor10,
+                                ),
+                                child: Row(
+                                  spacing: 5,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      fa.title,
+                                      style: AppText.tinyText.copyWith(
+                                        color: AppColors.neutrals,
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 6,
+                                      width: 6,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color:
+                                            fa.isSelected
+                                                ? AppColors.primaryColor
+                                                : Color(0xff89BEFA),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }).toList(),
+                      ),
+                      Gap(30),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 269,
+                        child: Image.asset(
+                          'assets/images/diagram.png',
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Gap(30),
+                      Text(
+                        'COMMON MISTAKES TO AVOID',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Gap(16),
+                      Column(
+                        spacing: 25,
+                        children: List.generate(
+                          workoutPlanEntity
+                              .exercises[index]
+                              .mistakesToAvoid
+                              .length,
+                          (index) {
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: 14,
+                              children: [
+                                Container(
+                                  height: 20,
+                                  width: 20,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(0xffE7F2FE),
+                                  ),
+                                  child: Text(
+                                    (index + 1).toString(),
+                                    style: AppText.tinyText.copyWith(
+                                      color: AppColors.primaryColor,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    workoutPlanEntity
+                                        .exercises[index]
+                                        .mistakesToAvoid[index],
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                      Gap(30),
+                      Text(
+                        'BREATHING TIPS',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Gap(16),
+                      Column(
+                        spacing: 25,
+                        children: List.generate(
+                          workoutPlanEntity
+                              .exercises[index]
+                              .breathingTips
+                              .length,
+                          (index) {
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              spacing: 14,
+                              children: [
+                                Container(
+                                  height: 20,
+                                  alignment: Alignment.center,
+                                  width: 20,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(0xffE7F2FE),
+                                  ),
+                                  child: Text(
+                                    (index + 1).toString(),
+                                    style: AppText.tinyText.copyWith(
+                                      color: AppColors.primaryColor,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    workoutPlanEntity
+                                        .exercises[index]
+                                        .breathingTips[index],
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                      Gap(16),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Container(
+          padding: EdgeInsets.only(
+            top: 28,
+            left: 29,
+            right: 20,
+            bottom: MediaQuery.paddingOf(context).bottom + 16,
+          ),
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: Color(0xffF2F2F2))),
+          ),
+          child:
+              selectedValue == WorkoutExerciseInstructionType.animation
+                  ? Row(
+                    children: [
+                      Row(
+                        spacing: 15,
+                        children: [
+                          InkWell(child: Icon(Icons.arrow_back_ios)),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: '2',
+                                  style: TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: '/12',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          InkWell(child: Icon(Icons.arrow_forward_ios)),
+                        ],
+                      ),
+                      Gap(35),
+                      Expanded(
+                        child: AppPrimaryButton(
+                          child: Text('Close', style: AppText.buttonText),
+                          onTap: () {},
+                        ),
+                      ),
+                    ],
+                  )
+                  : AppPremiumButton(
+                    child: Text(
+                      'Upgrade to Premium',
+                      style: AppText.buttonText,
+                    ),
+                    onTap: () {},
+                  ),
+        ),
+      ],
+    );
+  }
+}

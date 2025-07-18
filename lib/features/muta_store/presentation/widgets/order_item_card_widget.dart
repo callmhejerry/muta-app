@@ -1,15 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/muta_store/entities/order_item_entity.dart';
 import 'package:muta_app/features/muta_store/entities/order_status.dart';
-import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_detail_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 
 class OrderItemCardWidget extends StatelessWidget {
   final OrderItemEntity orderItem;

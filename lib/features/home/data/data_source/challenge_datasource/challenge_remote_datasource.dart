@@ -35,9 +35,7 @@ class ChallengeRemoteDatasource {
     final response = await appClient.get(
       path: ChallengeEndpoint.getChallengeInfo(id),
     );
-    return ChallengeResultDto.fromJson(
-      response['data']['message']['challengeAction'],
-    );
+    return ChallengeResultDto.fromJson(response['data']['message']);
   }
 
   Future<bool> markChallengeTaskAsComplete({
