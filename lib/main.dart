@@ -6,6 +6,7 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommend_diet_bloc.dart';
@@ -69,6 +70,11 @@ Future<void> main() async {
         BlocProvider(
           create: (context) {
             return DietScreenBloc(dietRepository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return ForumBloc(repository: sl());
           },
         ),
       ],

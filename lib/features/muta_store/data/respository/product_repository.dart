@@ -16,4 +16,10 @@ class ProductRepository {
     );
     return response.toProductEntity();
   }
+
+  Future<dynamic> addProductToFavorite({required String productId}) async {}
+
+  Future<dynamic> removeProductFromFavorite({
+    required String productId,
+  }) async {}
 }

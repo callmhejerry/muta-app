@@ -3,4 +3,6 @@ abstract class DietEndpoint {
   static const getDiet = '/diet/get-diet';
   static const recommendedDiets = '/diet/recommended-diets';
   static const activeDiets = '/diet/active-diets';
+  static const resetDietPlan = '/diet/recommended-diets';
+  static const joinDietPlan = '/diet/join-diet';
 }

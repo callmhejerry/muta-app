@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_time_header.dart';
@@ -21,7 +22,9 @@ class ForumEventPage extends StatelessWidget {
           sliver: SliverList.separated(
             itemBuilder: (context, index) {
               if (index % 2 == 0) {
-                return ForumTimeHeader();
+                return ForumTimeHeader(
+                  date: DateFormat('MMMM d, yyyy').format(DateTime.now()),
+                );
               }
               return SizedBox(
                 height: 108,

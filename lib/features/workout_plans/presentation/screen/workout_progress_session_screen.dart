@@ -27,20 +27,23 @@ class WorkoutSessionProgressScreen extends StatelessWidget {
               children: [
                 Row(
                   spacing: 8,
-                  children: List.generate(12, (index) {
-                    return Expanded(
-                      child: Container(
-                        height: 5,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
-                          color:
-                              index <= state.currentIndex
-                                  ? AppColors.primaryColor
-                                  : Color(0xffDBDEE3),
+                  children: List.generate(
+                    state.workoutPlanEntity.exercises.length,
+                    (index) {
+                      return Expanded(
+                        child: Container(
+                          height: 5,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(50),
+                            color:
+                                index <= state.currentIndex
+                                    ? AppColors.primaryColor
+                                    : Color(0xffDBDEE3),
+                          ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    },
+                  ),
                 ),
                 Gap(21),
                 Row(

@@ -7,8 +7,6 @@ class CartDatasource {
 
   CartDatasource({required this.appClient});
 
-
-
   Future<CartResponseDto> getCart() async {
     final response = await appClient.get(path: CartEndpoint.getCart);
     return CartResponseDto.fromJson(response);

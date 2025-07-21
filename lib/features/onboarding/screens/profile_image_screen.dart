@@ -4,7 +4,9 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 
 class ProfileImageScreen extends StatefulWidget {
@@ -136,7 +138,11 @@ class _ProfileImageScreenState extends State<ProfileImageScreen>
                               Gap(25),
                               InkWell(
                                 onTap: () {
-                                  context.goNamed(HomeScreen.name);
+                                  if (AppConfig.userType == UserType.user) {
+                                    context.goNamed(HomeScreen.name);
+                                  } else {
+                                    context.goNamed(CoachOverviewScreen.name);
+                                  }
                                 },
                                 child: Text(
                                   'Add later',

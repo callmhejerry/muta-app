@@ -71,4 +71,24 @@ class DietRemoteDatasource {
     );
     return DietResponseDto.toList(response['data']['data']['diets']);
   }
+
+  Future<dynamic> joinDietPlan({required String dietPlanId}) async {
+    final data = {'dietId': dietPlanId};
+    final response = await appClient.put(
+      path: DietEndpoint.joinDietPlan,
+      data: data,
+    );
+
+    return response;
+  }
+
+  Future<dynamic> resetDietPlan({required String dietPlanId}) async {
+    final data = {'dietId': dietPlanId};
+    final response = await appClient.put(
+      path: DietEndpoint.resetDietPlan,
+      data: data,
+    );
+
+    return response;
+  }
 }

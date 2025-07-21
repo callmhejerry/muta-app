@@ -1,5 +1,6 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/muta_store/data/datasource/product_endpoint.dart';
+import 'package:muta_app/features/muta_store/data/dto/product_category_response_dto.dart';
 import 'package:muta_app/features/muta_store/data/dto/product_response_dto.dart';
 
 class ProductDatasource {
@@ -18,5 +19,33 @@ class ProductDatasource {
       path: ProductEndpoint.getProductById(productId),
     );
     return ProductResponseDto.fromJson(response['data']['message']);
+  }
+
+  Future<dynamic> addProductToFavorites({required String productId}) async {
+    final data = {'productId': productId};
+    final response = await appClient.put(
+      path: ProductEndpoint.addProductToFavorite,
+      data: data,
+    );
+    return response;
+  }
+
+  Future<dynamic> removeProductFromFavorites({
+    required String productId,
+  }) async {
+    final data = {'productId': productId};
+    final response = await appClient.put(
+      path: ProductEndpoint.removeProductFromFavorite,
+      data: data,
+    );
+    return response;
+  }
+
+  Future<List<ProductCategoryResponseDto>> getAllProductCategories() async {
+    final response = await appClient.get(
+      path: ProductEndpoint.getProductCategories,
+    );
+
+    return ProductCategoryResponseDto.toList(response);
   }
 }

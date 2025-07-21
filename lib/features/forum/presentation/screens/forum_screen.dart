@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
+import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
+import 'package:muta_app/features/forum/bloc/forum_event.dart';
+import 'package:muta_app/features/forum/bloc/forum_state.dart';
 import 'package:muta_app/features/forum/presentation/pages/forum_chat_room_page.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_tab.dart';
+import 'package:muta_app/features/forum/presentation/widgets/message_group_widget.dart';
+import 'package:muta_app/features/forum/presentation/widgets/message_input_widget.dart';
 
 class ForumScreen extends StatefulWidget {
   static const coachName = 'coach-forum';
@@ -21,6 +28,9 @@ class ForumScreen extends StatefulWidget {
 class _ForumScreenState extends State<ForumScreen> {
   late final FocusNode messageFocusNode;
   late final TextEditingController messageController;
+  late final ScrollController scrollController;
+  final bool _isNearBottom = true;
+  double _previousOffset = 0;
 
   @override
   void initState() {
@@ -30,110 +40,87 @@ class _ForumScreenState extends State<ForumScreen> {
     messageFocusNode.addListener(() {
       debugPrint("MessageBox has focus ${messageFocusNode.hasPrimaryFocus}");
     });
+    scrollController = ScrollController();
+    scrollController.addListener(_onScroll);
+    context.read<ForumBloc>().add(ForumInitialLoad());
   }
 
   @override
   void dispose() {
     messageFocusNode.dispose();
+    scrollController.dispose();
     super.dispose();
+  }
+
+  // void _onScroll() {
+  //   if (scrollController.hasClients) {
+  //     final isNearBottom = scrollController.offset <= 100;
+  //     if (_isNearBottom != isNearBottom) {
+  //       setState(() {
+  //         _isNearBottom = isNearBottom;
+  //       });
+  //     }
+
+  //     // Load older messages when scrolled to top
+  //     if (scrollController.position.pixels ==
+  //         scrollController.position.maxScrollExtent) {
+  //       context.read<ForumBloc>().add(ForumLoadOlderMessages());
+  //     }
+  //   }
+  // }
+
+  void _onScroll() {
+    final currentOffset = scrollController.offset;
+    final maxScroll = scrollController.position.maxScrollExtent;
+
+    // Scroll direction check: only continue if scrolling **down**
+    final isScrollingDown = currentOffset > _previousOffset;
+    _previousOffset = currentOffset;
+
+    // Scroll percentage
+    final scrollPercentage = currentOffset / maxScroll;
+
+    if (isScrollingDown && scrollPercentage >= 0.75) {
+      _onReachedEightyFivePercent();
+    }
+  }
+
+  void _onReachedEightyFivePercent() {
+    context.read<ForumBloc>().add(ForumLoadOlderMessages());
+  }
+
+  void _sendMessage() {
+    if (messageController.text.trim().isNotEmpty) {
+      context.read<ForumBloc>().add(
+        ForumSendMessage(content: messageController.text.trim()),
+      );
+      messageController.clear();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: ListenableBuilder(
-        listenable: messageFocusNode,
-        builder: (context, child) {
-          if (messageFocusNode.hasFocus) {
-            return child!;
-          }
-          return SizedBox.shrink();
-        },
-        child: Container(
-          padding: EdgeInsets.symmetric(vertical: 19, horizontal: 20),
-          child: Row(
-            spacing: 10,
-            children: [
-              Expanded(
-                child: TextField(
-                  style: TextStyle(
-                    color: AppColors.brandBlack,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  decoration: InputDecoration(
-                    contentPadding: EdgeInsets.symmetric(
-                      vertical: 11,
-                      horizontal: 12,
-                    ),
-                    hintText: 'Write a message...',
-                    hintStyle: TextStyle(
-                      color: Color(0xffC7C7C7),
-                      fontWeight: FontWeight.w500,
-                    ),
-                    fillColor: Color(0xffF2F7FE),
-                    filled: true,
-                    constraints: BoxConstraints(maxHeight: 41),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(25),
-                      borderSide: BorderSide(
-                        color: Color(0xffC7C7C7),
-                        width: .8,
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(25),
-                      borderSide: BorderSide(
-                        color: Color(0xffC7C7C7),
-                        width: .8,
-                      ),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(25),
-                      borderSide: BorderSide(
-                        color: Color(0xffC7C7C7),
-                        width: .8,
-                      ),
-                    ),
-                  ),
-                  focusNode: messageFocusNode,
-                  onTapOutside: (_) {
-                    FocusManager.instance.primaryFocus?.unfocus();
-                  },
-                ),
-              ),
-              Container(
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.primaryColor,
-                ),
-                child: Center(child: SvgPicture.asset('assets/svgs/send.svg')),
-              ),
-            ],
-          ),
-        ),
-      ),
-      floatingActionButton: ListenableBuilder(
-        listenable: messageFocusNode,
-        builder: (context, _) {
-          if (messageFocusNode.hasPrimaryFocus) {
-            return SizedBox.shrink();
-          }
-          return FloatingActionButton(
-            shape: CircleBorder(),
-            backgroundColor: AppColors.primaryColor,
-            onPressed: () {
-              if (!messageFocusNode.hasFocus) {
-                FocusManager.instance.primaryFocus?.requestFocus(
-                  messageFocusNode,
-                );
-              }
-            },
-            child: Icon(Icons.keyboard_outlined, color: Color(0xffD0E5FD)),
-          );
-        },
-      ),
+      // floatingActionButton: ListenableBuilder(
+      //   listenable: messageFocusNode,
+      //   builder: (context, _) {
+      //     if (messageFocusNode.hasPrimaryFocus) {
+      //       return SizedBox.shrink();
+      //     }
+      //     return FloatingActionButton(
+      //       shape: CircleBorder(),
+      //       backgroundColor: AppColors.primaryColor,
+      //       onPressed: () {
+      //         if (!messageFocusNode.hasFocus) {
+      //           FocusManager.instance.primaryFocus?.requestFocus(
+      //             messageFocusNode,
+      //           );
+      //         }
+      //       },
+      //       child: Icon(Icons.keyboard_outlined, color: Color(0xffD0E5FD)),
+      //     );
+      //   },
+      // ),
       appBar: AppBar(
         title: Text('Forum'),
         actions: [
@@ -149,54 +136,131 @@ class _ForumScreenState extends State<ForumScreen> {
           Gap(20),
         ],
       ),
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 69 + 27,
-              child: Stack(
-                children: [
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    height: 69,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.asset(
-                          'assets/images/store-image.jpg',
-                          fit: BoxFit.cover,
-                        ),
-                        ColoredBox(
-                          color: Color(0xff00397b).withValues(alpha: .5),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    top: 21,
-                    child: Container(
-                      height: 75,
-                      width: 75,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: AssetImage('assets/images/muta-bg.png'),
-                        ),
-                        border: Border.all(width: 2, color: Colors.white),
+      body: Column(
+        children: [
+          SizedBox(
+            height: 69 + 27,
+            child: Stack(
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  height: 69,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        'assets/images/store-image.jpg',
+                        fit: BoxFit.cover,
                       ),
+                      ColoredBox(
+                        color: Color(0xff00397b).withValues(alpha: .5),
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 21,
+                  child: Container(
+                    height: 75,
+                    width: 75,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(
+                        image: AssetImage('assets/images/muta-bg.png'),
+                      ),
+                      border: Border.all(width: 2, color: Colors.white),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
 
-          SliverPadding(
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-            sliver: ForumChatRoomPage(),
+          Expanded(
+            child: BlocBuilder<ForumBloc, ForumState>(
+              builder: (context, state) {
+                if (state is ForumLoading) {
+                  return Center(child: CircularProgressIndicator());
+                }
+                if (state is ForumError) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(state.message),
+                        ElevatedButton(
+                          onPressed:
+                              () =>
+                                  context.read<ForumBloc>().add(ForumRefresh()),
+                          child: const Text('Retry'),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                if (state is ForumLoaded) {
+                  return Padding(
+                    padding: EdgeInsetsGeometry.only(left: 20, right: 20),
+                    child: GestureDetector(
+                      onTap: () {
+                        FocusManager.instance.primaryFocus?.unfocus();
+                      },
+                      child: ListView.separated(
+                        controller: scrollController,
+                        reverse: true,
+                        itemBuilder: (context, index) {
+                          if (index < state.groupedMessages.length) {
+                            final group = state.groupedMessages.toList()[index];
+                            return MessageGroup(
+                              groupedMessages: group,
+                              onLike:
+                                  (messageId) => context.read<ForumBloc>().add(
+                                    ForumToggleLike(messageId: messageId),
+                                  ),
+                            );
+                          }
+
+                          if (state.isLoadingOlder) {
+                            return Padding(
+                              padding: EdgeInsets.all(16.0),
+                              child: Center(
+                                child: SpinKitFadingCircle(
+                                  color: AppColors.primaryColor,
+                                  size: 24,
+                                ),
+                              ),
+                            );
+                          }
+
+                          return null;
+                        },
+                        separatorBuilder: (context, index) => Gap(24),
+                        itemCount:
+                            state.groupedMessages.length +
+                            (state.isLoadingOlder ? 1 : 0),
+                      ),
+                    ),
+                  );
+                }
+
+                return const SizedBox.shrink();
+              },
+            ),
+          ),
+
+          MessageInput(
+            messageController: messageController,
+            messageFocusNode: messageFocusNode,
+            onSend: _sendMessage,
+            isLoading: context.select<ForumBloc, bool>(
+              (bloc) =>
+                  bloc.state is ForumLoaded &&
+                  (bloc.state as ForumLoaded).isSendingMessage,
+            ),
           ),
         ],
       ),
