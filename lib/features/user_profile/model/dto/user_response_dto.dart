@@ -34,11 +34,13 @@ class UserResponseDto {
   final ImageResponseDto? image;
   final String? fitnessLevel;
   final String? gender;
-  final String? height;
-  final String? weight;
+  final Map<String, dynamic>? height;
+  final Map<String, dynamic>? weight;
   final String? location;
+  final int? age;
 
   UserResponseDto({
+    required this.age,
     required this.createdAt,
     required this.email,
     required this.focusArea,
@@ -62,6 +64,7 @@ class UserResponseDto {
 
   factory UserResponseDto.fromJson(Map<String, dynamic> json) {
     return UserResponseDto(
+      age: json['age'],
       createdAt: DateTime.tryParse(json['createdAt']),
       email: json['email'],
       firstName: json['firstName'] as String?,
@@ -104,7 +107,7 @@ class UserResponseDto {
     switch (userType) {
       case UserType.user:
         profileEntity = UserProfileEntity(
-          age: "nill",
+          age: age?.toString() ?? 'nil',
           fitnessGoal: focusArea ?? [],
           fitnessLevel:
               fitnessLevel != null

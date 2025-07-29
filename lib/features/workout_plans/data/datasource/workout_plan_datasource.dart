@@ -1,0 +1,87 @@
+import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_endpoint.dart';
+import 'package:muta_app/features/workout_plans/data/dto/workoutplan_response_dto.dart';
+
+class WorkoutPlanDatasource {
+  final AppClient appClient;
+  WorkoutPlanDatasource({required this.appClient});
+
+  Future<List<WorkoutplanResponseDto>> getAllWorkoutplans({
+    int limit = 6,
+    int page = 1,
+  }) async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.getAllWorkoutPlan,
+    );
+    return WorkoutplanResponseDto.toist(response['data']['message']);
+  }
+
+  Future<WorkoutplanResponseDto> joinWorkoutPlan({
+    required String workoutPlanId,
+  }) async {
+    final data = {'workoutplanId': workoutPlanId};
+    final response = await appClient.put(
+      path: WorkoutPlanEndpoint.joinWorkoutPlan,
+      data: data,
+    );
+
+    return WorkoutplanResponseDto.fromJson(response['data']['message']);
+  }
+
+  Future<WorkoutplanResponseDto> getWorkoutPlanAction({
+    required String workoutPlanId,
+  }) async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.getWorkoutPlanAction(workoutPlanId),
+    );
+
+    return WorkoutplanResponseDto.fromJson(response['data']['message']);
+  }
+
+  Future<List<WorkoutplanResponseDto>> getRecommendedWorkoutPlans() async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.getRecommendedWorkoutPlans,
+    );
+    return WorkoutplanResponseDto.toist(response['data']['message']);
+  }
+
+  Future<List<WorkoutplanResponseDto>> getActiveWorkoutPlans({
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.getActiveWorkoutplan,
+    );
+    return WorkoutplanResponseDto.toist(response['data']['message']);
+  }
+
+  Future<dynamic> rateWorkoutPlan({
+    required String workoutplanId,
+    required int rating,
+    String? review,
+  }) async {
+    final data = {'rating': rating, if (review != null) 'review': review};
+
+    final response = await appClient.post(
+      path: WorkoutPlanEndpoint.rateWorkoutPlan(workoutplanId),
+      data: data,
+    );
+    return response;
+  }
+
+  Future<dynamic> markWorkoutAsCompleted({
+    required String workoutplanRoundId,
+    required String workoutPlanId,
+  }) async {
+    final data = {
+      'workoutplanRoundId': workoutplanRoundId,
+      'workoutPlanId': workoutPlanId,
+    };
+
+    final response = await appClient.put(
+      path: WorkoutPlanEndpoint.markWorkoutPlanAsDone,
+      data: data,
+    );
+    return response;
+  }
+}

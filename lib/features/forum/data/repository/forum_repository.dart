@@ -82,7 +82,7 @@ class ForumRepositoryImpl implements ForumRepository {
   }
 
   List<ForumMessageEntity> _generateMockMessages() {
-    final now = DateTime.now();
+    // final now = DateTime.now();
     return ForumMessageEntity.sampleList;
   }
 

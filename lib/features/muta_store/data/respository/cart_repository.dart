@@ -1,4 +1,4 @@
-import 'package:muta_app/features/muta_store/data/datasource/cart_datasource.dart';
+import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasource.dart';
 import 'package:muta_app/features/muta_store/entities/cart_item_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_details_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/constants.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/stop_plan_dialog.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
@@ -7,6 +8,7 @@ import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/shared/service/notification_service.dart';
 
 class DietPlanBloc extends Cubit<DietPlanBlocState> {
   final IDietRepository dietRepository;
@@ -14,14 +16,92 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
     : super(
         DietPlanBlocWithMealPlanState(
           dietPlanEntity: dietPlan,
-          mealPlans: convertWeeklyMealBreakdown(dietPlan.organizedMealPlans),
           status: DietPlanStatus.notStarted,
           currentWeekIndex: 0,
+          mealPlans: convertWeeklyMealBreakdown(dietPlan.organizedMealPlans),
         ),
       );
 
+  Future<void> getDietMealPlans({required String dietPlanId}) async {
+    if (state is DietPlanBlocLoadingState) return;
+    try {
+      emit(
+        DietPlanBlocLoadingState(
+          dietPlanEntity: state.dietPlanEntity,
+          status: state.status,
+          currentWeekIndex: state.currentWeekIndex,
+          mealPlans: state.mealPlans,
+        ),
+      );
+
+      final mealPlans = await dietRepository.getMealPlans(
+        dietPlanId: dietPlanId,
+      );
+
+      final meals = List<DailyMealBreakdownEntity>.generate(
+        mealPlans.dailyMealBreakdownDto.length,
+        (index) {
+          return mealPlans.dailyMealBreakdownDto[index]
+              .toDailyMealBreakdownEntity(dayNumber: index + 1);
+        },
+      );
+
+      await scheduleNotificationReminderForDietPlan(
+        meals,
+        state.dietPlanEntity.planTitle,
+      );
+
+      emit(
+        DietPlanBlocWithMealPlanState(
+          dietPlanEntity: state.dietPlanEntity,
+          mealPlans: convertWeeklyMealBreakdown(meals),
+          status: convertfromSeverStatus(mealPlans.status),
+          currentWeekIndex: getWeekNumberWithinPlan(
+            mealPlans.startDate,
+            mealPlans.endDate,
+            DateTime.now(),
+          ),
+        ),
+      );
+    } catch (e) {
+      emit(
+        DietPlanBlocFailedState(
+          dietPlanEntity: state.dietPlanEntity,
+          status: state.status,
+          currentWeekIndex: state.currentWeekIndex,
+          mealPlans: state.mealPlans,
+          error: e,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
+  }
+
+  int getWeekNumberWithinPlan(
+    DateTime startDate,
+    DateTime endDate,
+    DateTime currentDate,
+  ) {
+    if (currentDate.isBefore(startDate) || currentDate.isAfter(endDate)) {
+      return 0; // or return 0, or throw an error, depending on your app logic
+    }
+
+    final daysDifference = currentDate.difference(startDate).inDays;
+    return (daysDifference ~/ 7);
+  }
+
+  DietPlanStatus convertfromSeverStatus(String status) {
+    if (status.toLowerCase() == 'in-progress') {
+      return DietPlanStatus.started;
+    }
+    if (status.toLowerCase() == 'completed') {
+      return DietPlanStatus.completed;
+    }
+    return DietPlanStatus.started;
+  }
+
   static List<WeeklyBreakDown> convertWeeklyMealBreakdown(
-    List<List<DailyMealBreakdownEntity>> meals,
+    List<DailyMealBreakdownEntity> meals,
   ) {
     if (meals.length > 7) {
       final weeklyBreakdown = <WeeklyBreakDown>[];
@@ -38,12 +118,10 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
     return [WeeklyBreakDown(mealPlans: meals, weekNumber: 1)];
   }
 
-  Future<void> markMealPlanAsEaten({
-    required DailyMealBreakdownEntity mealPlan,
-  }) async {
+  Future<void> markMealPlanAsEaten({required MealEntity mealPlan}) async {
     if (state is DietPlanBlocWithMealPlanState) {
       try {
-        if (mealPlan.status != MealPlanStatus.initial) return;
+        // if (mealPlan.status != MealPlanStatus.initial) return;
 
         mealPlan.updateStatus(MealPlanStatus.loading);
         await dietRepository.markMealPlanAsEaten(
@@ -82,18 +160,37 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
     if (state is DietPlanBlocLoadingState) return;
     final previousState = state;
     try {
-      final shouldStop = await showDialog<bool>(
+      final shouldStop = await showDialog<(bool, double?)>(
         context: context,
         builder: (context) {
           return StopPlanDialog(plan: 'diet');
         },
       );
-      if (shouldStop == false) return;
-      emit(DietPlanBlocLoadingState(dietPlanEntity: state.dietPlanEntity));
-      await dietRepository.stopADietPlan(dietPlanId: state.dietPlanEntity.id);
+
+      if (shouldStop == null) return;
+      if (shouldStop.$1 == false) return;
+
+      emit(
+        DietPlanBlocLoadingState(
+          currentWeekIndex: state.currentWeekIndex,
+          mealPlans: state.mealPlans,
+          dietPlanEntity: state.dietPlanEntity,
+          status: state.status,
+        ),
+      );
+
+      await Future.wait([
+        dietRepository.resetADietPlan(dietPlanId: state.dietPlanEntity.id),
+        if (shouldStop.$2 != null)
+          dietRepository.rateDietPlan(
+            dietPlanId: state.dietPlanEntity.id,
+            rating: shouldStop.$2!,
+          ),
+      ]);
+
       emit(
         DietPlanBlocWithMealPlanState(
-          status: DietPlanStatus.started,
+          status: DietPlanStatus.notStarted,
           dietPlanEntity: state.dietPlanEntity,
           currentWeekIndex: 0,
           mealPlans: convertWeeklyMealBreakdown(
@@ -111,21 +208,99 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
     if (state is DietPlanBlocLoadingState) return;
     final previousState = state;
     try {
-      emit(DietPlanBlocLoadingState(dietPlanEntity: state.dietPlanEntity));
-      await dietRepository.startADietPlan(dietPlanId: state.dietPlanEntity.id);
+      emit(
+        DietPlanBlocStartingPlanState(
+          currentWeekIndex: state.currentWeekIndex,
+          mealPlans: state.mealPlans,
+          dietPlanEntity: state.dietPlanEntity,
+          status: state.status,
+        ),
+      );
+      final mealPlans = await dietRepository.startADietPlan(
+        dietPlanId: state.dietPlanEntity.id,
+      );
+
+      final meals = List<DailyMealBreakdownEntity>.generate(
+        mealPlans.dailyMealBreakdownDto.length,
+        (index) {
+          return mealPlans.dailyMealBreakdownDto[index]
+              .toDailyMealBreakdownEntity(dayNumber: index + 1);
+        },
+      );
+
+      await scheduleNotificationReminderForDietPlan(
+        meals,
+        state.dietPlanEntity.planTitle,
+      );
+
       emit(
         DietPlanBlocWithMealPlanState(
-          status: DietPlanStatus.started,
           dietPlanEntity: state.dietPlanEntity,
-          currentWeekIndex: 0,
-          mealPlans: convertWeeklyMealBreakdown(
-            state.dietPlanEntity.organizedMealPlans,
+          mealPlans: convertWeeklyMealBreakdown(meals),
+          status: convertfromSeverStatus(mealPlans.status),
+          currentWeekIndex: getWeekNumberWithinPlan(
+            mealPlans.startDate,
+            mealPlans.endDate,
+            DateTime.now(),
           ),
         ),
       );
     } catch (e) {
       showErrorMessage(e.toString());
       emit(previousState);
+    }
+  }
+
+  Future scheduleNotificationReminderForDietPlan(
+    List<DailyMealBreakdownEntity> dailyPlans,
+    String dietPlanName,
+  ) async {
+    try {
+      for (var dayMeal in dailyPlans) {
+        final day = dayMeal.date;
+        if (day == null) continue;
+        for (var meal in dayMeal.meals) {
+          final recommendedTime = day.copyWith(
+            hour: meal.recommendedTime.hour,
+            minute: meal.recommendedTime.minute,
+          );
+
+          final missedTime = day.copyWith(
+            hour: meal.missedBy.hour,
+            minute: meal.missedBy.minute,
+          );
+
+          await Future.wait([
+            NotificationService.scheduleNotification(
+              id: recommendedTime.hour,
+              date: recommendedTime,
+              title: "$dietPlanName Diet Plan",
+              body:
+                  "It's time to eat ${meal.title} and mark your meal as eaten on the diet plan",
+              androidNotificationChannelId:
+                  Constants.dietPlanAndroidNotificationChannelId,
+              androidNotificationChannelDescription:
+                  Constants.dietPlanAndroidNotificationChannelDescription,
+              isDaily: false,
+            ),
+
+            NotificationService.scheduleNotification(
+              id: missedTime.hour,
+              date: missedTime.subtract(Duration(minutes: 10)),
+              title: "$dietPlanName Diet Plan",
+              body:
+                  "You have 10 minutes to eat ${meal.title} and mark your meal as eaten on the diet plan",
+              androidNotificationChannelId:
+                  Constants.dietPlanAndroidNotificationChannelId,
+              androidNotificationChannelDescription:
+                  Constants.dietPlanAndroidNotificationChannelDescription,
+              isDaily: false,
+            ),
+          ]);
+        }
+      }
+    } catch (e) {
+      print("DEBUG: $e");
     }
   }
 }

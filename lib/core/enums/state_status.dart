@@ -1,1 +1,1 @@
-enum StateStatus { initial, loading, success, error }
+enum StateStatus { initial, loading, success, error, empty }

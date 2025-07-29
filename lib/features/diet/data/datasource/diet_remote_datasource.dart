@@ -1,6 +1,9 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_endpoint.dart';
+import 'package:muta_app/features/diet/data/dto/active_diet_response_dto.dart';
 import 'package:muta_app/features/diet/data/dto/diet_response_dto.dart';
+
+import '../dto/diet_category_response_dto.dart';
 
 class DietRemoteDatasource {
   final AppClient appClient;
@@ -30,10 +33,10 @@ class DietRemoteDatasource {
   }) async {
     final query = {'page': page, 'limit': limit};
     final response = await appClient.get(
-      path: DietEndpoint.getAllDiets,
+      path: DietEndpoint.recommendedDiets,
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['data']['diets']);
+    return DietResponseDto.toList(response['data']['message']);
   }
 
   Future<List<DietResponseDto>> getPopularDiets({
@@ -45,7 +48,7 @@ class DietRemoteDatasource {
       path: DietEndpoint.getAllDiets,
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['data']['diets']);
+    return DietResponseDto.toList(response['data']['message']);
   }
 
   Future<List<DietResponseDto>> getCompletedDiets({
@@ -57,7 +60,7 @@ class DietRemoteDatasource {
       path: DietEndpoint.getAllDiets,
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['data']['diets']);
+    return DietResponseDto.toList(response['data']['message']);
   }
 
   Future<List<DietResponseDto>> getActiveDiets({
@@ -69,17 +72,19 @@ class DietRemoteDatasource {
       path: DietEndpoint.activeDiets,
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['data']['diets']);
+    return DietResponseDto.toList(response['data']['message']);
   }
 
-  Future<dynamic> joinDietPlan({required String dietPlanId}) async {
+  Future<ActiveDietResponseDto> joinDietPlan({
+    required String dietPlanId,
+  }) async {
     final data = {'dietId': dietPlanId};
     final response = await appClient.put(
       path: DietEndpoint.joinDietPlan,
       data: data,
     );
 
-    return response;
+    return ActiveDietResponseDto.fromJson(response['data']['message']);
   }
 
   Future<dynamic> resetDietPlan({required String dietPlanId}) async {
@@ -89,6 +94,80 @@ class DietRemoteDatasource {
       data: data,
     );
 
+    return response;
+  }
+
+  Future<List<DietCategoryResponseDto>> getDietCategories() async {
+    final response = await appClient.get(path: DietEndpoint.getDietCategories);
+    return DietCategoryResponseDto.toList(response['data']['message']);
+  }
+
+  Future<dynamic> searchDietByTitle({
+    required String title,
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final query = {'title': title};
+    final response = await appClient.get(
+      path: DietEndpoint.getDietByTitle,
+      queryParameters: query,
+    );
+    return DietResponseDto.toList(response['data']['message']);
+  }
+
+  Future<List<DietResponseDto>> getDietByCategory({
+    required String id,
+    required String title,
+    int page = 1,
+    int limit = 6,
+  }) async {
+    final query = {'id': id, 'page': page, 'limit': limit};
+    final response = await appClient.get(
+      path: DietEndpoint.getDietByCategory,
+      queryParameters: query,
+    );
+    return DietResponseDto.toList(response['data']['diets']);
+  }
+
+  Future<dynamic> rateDietPlan({
+    required String dietId,
+    required int rating,
+    String? review,
+  }) async {
+    final data = {
+      'dietId': dietId,
+      'rating': rating,
+      if (review != null) 'review': review,
+    };
+
+    final response = await appClient.post(
+      path: DietEndpoint.rateDietPlan,
+      data: data,
+    );
+    return response;
+  }
+
+  Future<ActiveDietResponseDto> getDietMealPlans({
+    required String dietId,
+  }) async {
+    final response = await appClient.get(
+      path: DietEndpoint.getDietMealPlans(dietId),
+    );
+
+    return ActiveDietResponseDto.fromJson(response['data']['message']);
+  }
+
+  Future<dynamic> markMealAsEaten({
+    required String dietPlanId,
+    required String mealId,
+    String status = "completed",
+  }) async {
+    final data = {'dietId': dietPlanId, 'dietTaskId': mealId, 'status': status};
+
+    final response = await appClient.put(
+      path: DietEndpoint.markMealAsEaten,
+      data: data,
+    );
     return response;
   }
 }

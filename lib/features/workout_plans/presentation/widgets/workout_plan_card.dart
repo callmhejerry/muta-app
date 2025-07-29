@@ -4,16 +4,18 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 
 class WorkoutPlanCard extends StatelessWidget {
-  const WorkoutPlanCard({super.key});
+  final WorkoutPlanEntity workoutPlanEntity;
+  const WorkoutPlanCard({super.key, required this.workoutPlanEntity});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(WorkoutDetailsScreen.name);
+        context.pushNamed(WorkoutDetailsScreen.name, extra: workoutPlanEntity);
       },
       child: Container(
         width: 280,

@@ -20,10 +20,22 @@ class DietCategoryScreen extends StatefulWidget {
   static const path = 'diet-category';
 
   final String categoryName;
-  const DietCategoryScreen({super.key, required this.categoryName});
+  final String categoryId;
+  const DietCategoryScreen({
+    super.key,
+    required this.categoryName,
+    required this.categoryId,
+  });
 
-  static goTo(BuildContext context, {required String categoryName}) {
-    context.pushNamed(name, queryParameters: {'categoryName': categoryName});
+  static goTo(
+    BuildContext context, {
+    required String categoryName,
+    required String categoryId,
+  }) {
+    context.pushNamed(
+      name,
+      queryParameters: {'categoryName': categoryName, 'categoryId': categoryId},
+    );
   }
 
   @override
@@ -32,12 +44,23 @@ class DietCategoryScreen extends StatefulWidget {
 
 class _DietCategoryScreenState extends State<DietCategoryScreen> {
   late final DietCategoryBloc dietCategoryBloc;
+  late final TextEditingController searchController;
 
   @override
   void initState() {
     super.initState();
+    searchController = TextEditingController();
     dietCategoryBloc = context.read<DietCategoryBloc>();
-    dietCategoryBloc.getDietsByCategory(category: widget.categoryName);
+    dietCategoryBloc.getDietsByCategory(
+      category: widget.categoryName,
+      categoryId: widget.categoryId,
+    );
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -107,6 +130,10 @@ class _DietCategoryScreenState extends State<DietCategoryScreen> {
               TextField(
                 decoration: searchInputDecoration(hintText: 'Search meal'),
                 textInputAction: TextInputAction.search,
+                controller: searchController,
+                onSubmitted: (value) {
+                  // dietCategoryBloc.searchForADietPlanByName(name: value);
+                },
               ),
               Gap(20),
               Expanded(
@@ -129,6 +156,30 @@ class _DietCategoryScreenState extends State<DietCategoryScreen> {
                           ),
                           SliverGap(20),
                         ],
+
+                        if (state.status == StateStatus.loading &&
+                            state.dietPlans.isEmpty) ...[
+                          SliverFillRemaining(
+                            child: Center(
+                              child: SpinKitFadingCircle(
+                                size: 24,
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                        ],
+
+                        if (state.status == StateStatus.error &&
+                            state.dietPlans.isEmpty) ...[
+                          SliverFillRemaining(
+                            child: Center(
+                              child: Text(
+                                'An error occurred while fetching diets',
+                                style: TextStyle(color: Colors.red),
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     );
                   },
@@ -147,7 +198,10 @@ class _DietCategoryScreenState extends State<DietCategoryScreen> {
         height: 41,
         width: 102,
         onTap: () {
-          dietCategoryBloc.getMoreDietByCategory(category: widget.categoryName);
+          dietCategoryBloc.getMoreDietByCategory(
+            category: widget.categoryName,
+            categoryId: widget.categoryId,
+          );
         },
         child: Text(
           'Load more',

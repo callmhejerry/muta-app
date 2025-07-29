@@ -3,6 +3,15 @@ abstract class DietEndpoint {
   static const getDiet = '/diet/get-diet';
   static const recommendedDiets = '/diet/recommended-diets';
   static const activeDiets = '/diet/active-diets';
-  static const resetDietPlan = '/diet/recommended-diets';
+  static const resetDietPlan = '/diet/reset-diet-action';
   static const joinDietPlan = '/diet/join-diet';
+
+  static const getDietCategories = '/diet/get-diet-categories';
+
+  static const getDietByTitle = '/diet/search-diet-title';
+  static const getDietByCategory = '/diet/search-diet-by-category';
+  static const rateDietPlan = '/diet/rate-diet-plan';
+  static String getDietMealPlans(String id) => '/diet/get-diet-action/$id';
+
+  static String markMealAsEaten = '/diet/diet-task';
 }

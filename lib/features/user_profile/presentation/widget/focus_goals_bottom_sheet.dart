@@ -6,7 +6,8 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 
 class FocusGoalsBottomSheet extends StatefulWidget {
-  const FocusGoalsBottomSheet({super.key});
+  final List<String> initialFitnessGoals;
+  const FocusGoalsBottomSheet({super.key, required this.initialFitnessGoals});
 
   @override
   State<FocusGoalsBottomSheet> createState() => _FocusGoalsBottomSheetState();
@@ -27,8 +28,13 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
     'Increasing motivation',
     'Accountability',
   ];
+  late List<String> selectedFitnessGoals = [];
 
-  final List<String> selectedPurposes = [];
+  @override
+  void initState() {
+    super.initState();
+    selectedFitnessGoals = widget.initialFitnessGoals;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +48,7 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
             alignment: Alignment.centerRight,
             child: InkWell(
               onTap: () {
-                context.pop();
+                context.pop(null);
               },
               child: Padding(
                 padding: const EdgeInsets.all(4.0),
@@ -68,9 +74,9 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
                     onSelected: (value) {
                       setState(() {
                         if (value) {
-                          selectedPurposes.add(purpose);
+                          selectedFitnessGoals.add(purpose);
                         } else {
-                          selectedPurposes.remove(purpose);
+                          selectedFitnessGoals.remove(purpose);
                         }
                       });
                     },
@@ -80,7 +86,7 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
                       purpose,
                       style: AppText.tinyText.copyWith(
                         color:
-                            selectedPurposes.contains(purpose)
+                            selectedFitnessGoals.contains(purpose)
                                 ? Colors.white
                                 : Color(0xff4B5563),
                       ),
@@ -89,7 +95,7 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
                     backgroundColor: Color(0xffE7F2FE),
                     selectedColor: AppColors.primaryColor,
                     side: BorderSide.none,
-                    selected: selectedPurposes.contains(purpose),
+                    selected: selectedFitnessGoals.contains(purpose),
                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -100,7 +106,9 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
           Gap(55),
           AppPrimaryButton(
             child: Text('Save', style: AppText.buttonText),
-            onTap: () {},
+            onTap: () {
+              context.pop(selectedFitnessGoals);
+            },
           ),
           Gap(24),
         ],

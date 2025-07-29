@@ -12,12 +12,15 @@ import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bl
 import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommend_diet_bloc.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
+import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
 // import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/muta.dart';
+import 'package:muta_app/features/shared/service/remote_config_service.dart';
 
 Future<void> main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -26,8 +29,9 @@ Future<void> main() async {
   setupLocator();
   await OnboardingViewModel.getFirstTimeUser();
   await AppConfig.getUserType();
+  sl.get<RemoteConfigService>().initialize();
+  await NotificationService.initialize();
   // FlutterNativeSplash.remove();
-
   runApp(
     MultiBlocProvider(
       providers: [
@@ -65,6 +69,11 @@ Future<void> main() async {
         BlocProvider(
           create: (context) {
             return MutaStoreBloc(productRepository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return CartBloc(cartRepository: sl());
           },
         ),
         BlocProvider(

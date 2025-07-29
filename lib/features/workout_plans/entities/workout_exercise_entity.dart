@@ -3,12 +3,17 @@ enum WorkoutExerciseType { timeBased, repsBased }
 class WorkoutExerciseEntity {
   final String name;
   final WorkoutExerciseType type;
+  final String? animation;
+  final String? ytLink;
   final int? durationInSecs;
   final int? reps;
   final String instruction;
   final List<WorkoutExerciseFocusArea> focusArea;
   final List<String> mistakesToAvoid;
   final List<String> breathingTips;
+  final String status;
+  final int? restBetweenSet;
+  final int? set;
 
   WorkoutExerciseEntity({
     required this.breathingTips,
@@ -19,9 +24,19 @@ class WorkoutExerciseEntity {
     required this.name,
     required this.reps,
     required this.type,
+    required this.status,
+    required this.animation,
+    required this.ytLink,
+    required this.set,
+    required this.restBetweenSet,
   });
 
   static WorkoutExerciseEntity sample = WorkoutExerciseEntity(
+    animation: 'plank.gif',
+    restBetweenSet: 30,
+    set: 3,
+    ytLink: '',
+    status: 'in-progress',
     breathingTips: [
       'Inhale as you lower into the squat.',
       'Exhale as you push through your heels to stand back up.',

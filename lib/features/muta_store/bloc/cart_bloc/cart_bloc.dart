@@ -15,6 +15,10 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<RemoveFromCart>(_onRemoveFromCart);
     on<UpdateCartItemQuantity>(_onUpdateCartItemQuantity);
     on<ClearCart>(_onClearCart);
+    on<ResetCart>((event, emit) {
+      _cartItems.clear();
+      emit(CartInitial());
+    });
   }
 
   Future<void> _onLoadCart(LoadCart event, Emitter<CartState> emit) async {

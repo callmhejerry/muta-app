@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
 import 'package:muta_app/router.dart';
 
 class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
-  WorkoutSessionBloc({required WorkoutPlanEntity workoutPlan})
+  WorkoutSessionBloc({required DailyWorkoutPlanEntity dailyWorkoutPlan})
     : super(
         WorkoutSessionInitialState(
           currentIndex: 0,
           instructionType: WorkoutExerciseInstructionType.animation,
-          workoutPlanEntity: workoutPlan,
+          workoutPlanEntity: dailyWorkoutPlan,
         ),
       );
 

@@ -12,19 +12,27 @@ import 'package:muta_app/features/home/data/data_source/challenge_datasource/loc
 import 'package:muta_app/features/home/data/data_source/health_nugget_datasource/health_remote_datasource.dart';
 import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
-import 'package:muta_app/features/muta_store/data/datasource/cart_datasource.dart';
-import 'package:muta_app/features/muta_store/data/datasource/product_datasource.dart';
+import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasource.dart';
+import 'package:muta_app/features/muta_store/data/datasource/products/product_datasource.dart';
+import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
 import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
+import 'package:muta_app/features/shared/service/image_service.dart';
+import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/shared/service/remote_config_service.dart';
+import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
+import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/data/repository/workout_plan_repository.dart';
 
 final sl = GetIt.instance;
 
 void setupLocator() {
   registerDataSources();
   registerRepositories();
+  registerServices();
 }
 
 void registerDataSources() {
@@ -61,6 +69,9 @@ void registerDataSources() {
 
   sl.registerLazySingleton<ProductDatasource>(
     () => ProductDatasource(appClient: sl()),
+  );
+  sl.registerLazySingleton<WorkoutPlanDatasource>(
+    () => WorkoutPlanDatasource(appClient: sl()),
   );
 }
 
@@ -99,4 +110,16 @@ void registerRepositories() {
     () => ProductRepository(productDatasource: sl()),
   );
   sl.registerLazySingleton<ForumRepository>(() => ForumRepositoryImpl());
+  sl.registerLazySingleton<CartRepository>(
+    () => CartRepository(cartDatasource: sl()),
+  );
+  sl.registerLazySingleton<IWorkoutPlanRepository>(
+    () => WorkoutPlanRepository(workoutPlanDatasource: sl()),
+  );
+}
+
+void registerServices() {
+  sl.registerLazySingleton<RemoteConfigService>(() => RemoteConfigService());
+  sl.registerLazySingleton<ImageService>(() => ImageService());
+  sl.registerLazySingleton<NotificationService>(() => NotificationService());
 }

@@ -2,25 +2,32 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 
 class CurrentPlanCard extends StatelessWidget {
-  const CurrentPlanCard({super.key});
+  final VoidCallback onTap;
+  final String title;
+  final String subTitle;
+  final String? image;
+  const CurrentPlanCard({
+    super.key,
+    required this.onTap,
+    required this.subTitle,
+    required this.title,
+    required this.image,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        context.pushNamed(WorkoutDetailsScreen.name);
-      },
+      onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(7),
         child: SizedBox(
           height: 106,
-          width: double.infinity,
+
+          width: MediaQuery.sizeOf(context).width - 40,
           child: Stack(
             children: [
               Positioned(
@@ -50,7 +57,7 @@ class CurrentPlanCard extends StatelessWidget {
                                 spacing: 3,
                                 children: [
                                   Text(
-                                    'Lower Body Training',
+                                    title,
                                     style: AppText.bodyLarge.copyWith(
                                       color: AppColors.brandWhite,
                                       fontSize: 16,
@@ -64,7 +71,7 @@ class CurrentPlanCard extends StatelessWidget {
                                         color: AppColors.brandWhite,
                                       ),
                                       Text(
-                                        '5 rounds completed (5/12)',
+                                        subTitle,
                                         style: AppText.smallText.copyWith(
                                           color: AppColors.brandWhite,
                                         ),

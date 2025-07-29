@@ -4,7 +4,7 @@ import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 enum DietPlanStatus { notStarted, started, completed }
 
 class WeeklyBreakDown {
-  final List<List<DailyMealBreakdownEntity>> mealPlans;
+  final List<DailyMealBreakdownEntity> mealPlans;
   final int weekNumber;
 
   WeeklyBreakDown({required this.mealPlans, required this.weekNumber});
@@ -12,23 +12,32 @@ class WeeklyBreakDown {
 
 sealed class DietPlanBlocState {
   final DietPlanEntity dietPlanEntity;
-  const DietPlanBlocState({required this.dietPlanEntity});
+  final DietPlanStatus status;
+  final List<WeeklyBreakDown> mealPlans;
+  final int currentWeekIndex;
+  const DietPlanBlocState({
+    required this.dietPlanEntity,
+    required this.status,
+    required this.currentWeekIndex,
+    required this.mealPlans,
+  });
 }
 
 class DietPlanBlocInitialState extends DietPlanBlocState {
-  DietPlanBlocInitialState({required super.dietPlanEntity});
+  DietPlanBlocInitialState({
+    required super.dietPlanEntity,
+    required super.status,
+    required super.currentWeekIndex,
+    required super.mealPlans,
+  });
 }
 
 class DietPlanBlocWithMealPlanState extends DietPlanBlocState {
-  List<WeeklyBreakDown> mealPlans;
-  final DietPlanStatus status;
-  final int currentWeekIndex;
-
   DietPlanBlocWithMealPlanState({
     required super.dietPlanEntity,
-    required this.mealPlans,
-    required this.status,
-    required this.currentWeekIndex,
+    required super.mealPlans,
+    required super.currentWeekIndex,
+    required super.status,
   });
 
   DietPlanBlocWithMealPlanState copyWith({
@@ -46,5 +55,33 @@ class DietPlanBlocWithMealPlanState extends DietPlanBlocState {
 }
 
 class DietPlanBlocLoadingState extends DietPlanBlocState {
-  DietPlanBlocLoadingState({required super.dietPlanEntity});
+  DietPlanBlocLoadingState({
+    required super.dietPlanEntity,
+    required super.status,
+    required super.currentWeekIndex,
+    required super.mealPlans,
+  });
+}
+
+class DietPlanBlocStartingPlanState extends DietPlanBlocState {
+  DietPlanBlocStartingPlanState({
+    required super.dietPlanEntity,
+    required super.status,
+    required super.currentWeekIndex,
+    required super.mealPlans,
+  });
+}
+
+class DietPlanBlocFailedState extends DietPlanBlocState {
+  final dynamic error;
+  final String errorMessage;
+
+  DietPlanBlocFailedState({
+    required this.error,
+    required this.errorMessage,
+    required super.dietPlanEntity,
+    required super.status,
+    required super.currentWeekIndex,
+    required super.mealPlans,
+  });
 }

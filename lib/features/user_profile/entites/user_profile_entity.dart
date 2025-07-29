@@ -16,14 +16,18 @@ abstract class ProfileEntity {
 
 class UserProfileEntity extends ProfileEntity {
   final String age;
-  final String? weight;
-  final String? height;
+  final Map<String, dynamic>? weight;
+  final Map<String, dynamic>? height;
 
   final List<String> fitnessGoal;
   final FitnessLevel fitnessLevel;
 
   String? bmi() {
-    return calculateBMI(height, weight);
+    if (weight == null) return null;
+    if (height == null) return null;
+    if (weight!['value'] == null) return null;
+    if (height!['value'] == null) return null;
+    return calculateBMI(height!['height'], weight!["value"]);
   }
 
   UserProfileEntity({
@@ -63,8 +67,8 @@ class UserProfileEntity extends ProfileEntity {
     fitnessGoal: ["Body Building"],
     fitnessLevel: FitnessLevel.advance,
     gender: "male",
-    height: '67',
-    weight: '80',
+    height: {'value': "6'1", 'unit': 'ft'},
+    weight: {"value": "70", "unit": "kg"},
   );
 }
 

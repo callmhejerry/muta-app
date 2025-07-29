@@ -26,9 +26,11 @@ class UpdateCartItemQuantity extends CartEvent {
   final String cartItemId;
   final int quantity;
 
-  UpdateCartItemQuantity(this.cartItemId, this.quantity);
+  UpdateCartItemQuantity({required this.cartItemId, required this.quantity});
 }
 
 class ClearCart extends CartEvent {}
 
 class LoadCart extends CartEvent {}
+
+class ResetCart extends CartEvent {}

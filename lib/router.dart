@@ -41,16 +41,19 @@ import 'package:muta_app/features/muta_store/presentation/screen/muta_store_scre
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
+import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/bloc/personal_overview_bloc/personal_overview_bloc.dart';
+import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
@@ -205,9 +208,13 @@ abstract class AppRouter {
                 builder: (context, state) {
                   final params = state.uri.queryParameters;
                   final categoryName = params['categoryName']!;
+                  final categoryId = params['categoryId']!;
                   return BlocProvider(
                     create: (context) => DietCategoryBloc(dietRepository: sl()),
-                    child: DietCategoryScreen(categoryName: categoryName),
+                    child: DietCategoryScreen(
+                      categoryName: categoryName,
+                      categoryId: categoryId,
+                    ),
                   );
                 },
               ),
@@ -244,8 +251,10 @@ abstract class AppRouter {
                 builder:
                     (context, state) => BlocProvider(
                       create:
-                          (context) =>
-                              PersonalOverviewBloc(userRepository: sl()),
+                          (context) => PersonalOverviewBloc(
+                            userRepository: sl(),
+                            imageService: sl<ImageService>(),
+                          ),
                       child: const PersonalOverviewScreen(),
                     ),
               ),
@@ -282,19 +291,23 @@ abstract class AppRouter {
         path: WorkoutDetailsScreen.path,
         name: WorkoutDetailsScreen.name,
         builder: (context, state) {
-          return WorkoutDetailsScreen();
+          final workoutPlan = state.extra as WorkoutPlanEntity;
+          return BlocProvider(
+            create: (context) => WorkoutDetailsBloc(workoutPlan: workoutPlan),
+            child: WorkoutDetailsScreen(),
+          );
         },
       ),
       GoRoute(
         path: DietDetailsScreen.path,
         name: DietDetailsScreen.name,
         builder: (context, state) {
+          final dietPlan = state.extra as DietPlanEntity?;
           return BlocProvider(
             create:
-                (context) => DietPlanBloc(
-                  dietPlan: DietPlanEntity.sample,
-                  dietRepository: sl(),
-                ),
+                (context) =>
+                    DietPlanBloc(dietPlan: dietPlan!, dietRepository: sl())
+                      ..getDietMealPlans(dietPlanId: dietPlan.id),
             child: DietDetailsScreen(),
           );
         },

@@ -8,19 +8,45 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
-import 'package:muta_app/features/user_profile/presentation/bloc/personal_overview_bloc/personal_overview_bloc.dart';
-import 'package:muta_app/features/user_profile/presentation/bloc/personal_overview_bloc/personal_overview_bloc_state.dart';
+import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
+import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc_state.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/focus_goals_bottom_sheet.dart';
 
-class PersonalOverviewScreen extends StatelessWidget {
+class PersonalOverviewScreen extends StatefulWidget {
   static const name = 'personal-overview';
   static const path = 'personal-overview';
   const PersonalOverviewScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final personalOverviewBloc = context.read<PersonalOverviewBloc>();
+  State<PersonalOverviewScreen> createState() => _PersonalOverviewScreenState();
+}
 
+class _PersonalOverviewScreenState extends State<PersonalOverviewScreen> {
+  late String? fullName;
+  late String? gender;
+  late String? age;
+  late String? weight;
+  late String? height;
+  late List<String> fitnessGoals;
+  late final PersonalOverviewBloc personalOverviewBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    personalOverviewBloc = context.read<PersonalOverviewBloc>();
+
+    final user = personalOverviewBloc.state.userEntity;
+
+    fullName = '${user?.firstName} ${user?.lastName}';
+    gender = (user?.profileEntity as UserProfileEntity).gender;
+    age = (user?.profileEntity as UserProfileEntity).age;
+    weight = (user?.profileEntity as UserProfileEntity).weight?['value'];
+    height = (user?.profileEntity as UserProfileEntity).height?['value'];
+    fitnessGoals = (user?.profileEntity as UserProfileEntity).fitnessGoal;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Personal Overview')),
       body: SingleChildScrollView(
@@ -45,7 +71,9 @@ class PersonalOverviewScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            personalOverviewBloc.uploadImage();
+                          },
                           child: Text(
                             'Update photo',
                             style: AppText.bodyBase.copyWith(
@@ -53,14 +81,29 @@ class PersonalOverviewScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        CircleAvatar(
-                          radius: 100 / 2,
-                          backgroundImage:
-                              user.image?.imageUrl != null
-                                  ? CachedNetworkImageProvider(
-                                    user.image!.imageUrl!,
-                                  )
-                                  : AssetImage('assets/images/avatar.png'),
+                        ValueListenableBuilder(
+                          valueListenable:
+                              personalOverviewBloc.selectedImageNotifier,
+                          builder: (context, value, child) {
+                            ImageProvider<Object>? image;
+
+                            if (value != null) {
+                              image = FileImage(value);
+                            } else {
+                              if (user.image?.imageUrl != null) {
+                                image = CachedNetworkImageProvider(
+                                  user.image!.imageUrl!,
+                                );
+                              } else {
+                                image = AssetImage('assets/images/avatar.png');
+                              }
+                            }
+
+                            return CircleAvatar(
+                              radius: 100 / 2,
+                              backgroundImage: image,
+                            );
+                          },
                         ),
                         Gap(12),
                         Text(
@@ -83,6 +126,9 @@ class PersonalOverviewScreen extends StatelessWidget {
                   ),
                   Gap(24),
                   PersonalTile(
+                    onChanged: (value) {
+                      fullName = value;
+                    },
                     title: 'Name',
                     isInEditMode: state.inEditMode,
                     toggleEdit: personalOverviewBloc.toggleEditMode,
@@ -94,11 +140,17 @@ class PersonalOverviewScreen extends StatelessWidget {
                     isInEditMode: state.inEditMode,
                     toggleEdit: personalOverviewBloc.toggleEditMode,
                     value: user.profileEntity.gender,
+                    onChanged: (value) {
+                      gender = value;
+                    },
                   ),
                   if (user.userType == UserType.user) ...[
                     Gap(24),
                     PersonalTile(
                       title: 'Age',
+                      onChanged: (value) {
+                        age = age;
+                      },
                       toggleEdit: personalOverviewBloc.toggleEditMode,
                       isInEditMode: state.inEditMode,
                       value: (user.profileEntity as UserProfileEntity).age,
@@ -106,21 +158,29 @@ class PersonalOverviewScreen extends StatelessWidget {
                     Gap(24),
                     PersonalTile(
                       title: 'Weight(kg)',
+                      onChanged: (value) {
+                        weight = value;
+                      },
                       isInEditMode: state.inEditMode,
                       toggleEdit: personalOverviewBloc.toggleEditMode,
                       value:
-                          (user.profileEntity as UserProfileEntity).weight ??
-                          "nill",
+                          (user.profileEntity as UserProfileEntity)
+                              .weight?['value'] ??
+                          "nil",
                     ),
                     Gap(24),
                     PersonalTile(
+                      onChanged: (value) {
+                        height = value;
+                      },
                       toggleEdit: personalOverviewBloc.toggleEditMode,
                       title: 'Height(ft • in)',
                       isInEditMode: state.inEditMode,
                       value:
-                          (user.profileEntity as UserProfileEntity).height
+                          (user.profileEntity as UserProfileEntity)
+                              .height?['value']
                               ?.replaceAll("\"", "") ??
-                          "nill",
+                          "nil",
                     ),
                     Gap(24),
                     Text(
@@ -138,8 +198,7 @@ class PersonalOverviewScreen extends StatelessWidget {
                             runSpacing: 16,
                             spacing: 21,
                             children:
-                                (user.profileEntity as UserProfileEntity)
-                                    .fitnessGoal
+                                fitnessGoals
                                     .map(
                                       (goals) => Container(
                                         padding: EdgeInsets.symmetric(
@@ -164,28 +223,41 @@ class PersonalOverviewScreen extends StatelessWidget {
                           ),
                         ),
                         InkWell(
-                          onTap: () {
+                          onTap: () async {
                             personalOverviewBloc.toggleEditMode();
-                            showModalBottomSheet(
-                              context: context,
-                              backgroundColor: Colors.white,
-                              useSafeArea: true,
-                              isScrollControlled: true,
-                              constraints: BoxConstraints(
-                                maxHeight:
-                                    MediaQuery.sizeOf(context).height * .8,
-                                maxWidth: MediaQuery.sizeOf(context).width,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(45),
-                                  topRight: Radius.circular(45),
-                                ),
-                              ),
-                              builder: (context) {
-                                return FocusGoalsBottomSheet();
-                              },
-                            );
+                            final selectedFitnessGoals =
+                                await showModalBottomSheet<List<String>?>(
+                                  context: context,
+                                  backgroundColor: Colors.white,
+                                  useSafeArea: true,
+                                  isScrollControlled: true,
+                                  constraints: BoxConstraints(
+                                    maxHeight:
+                                        MediaQuery.sizeOf(context).height * .8,
+                                    maxWidth: MediaQuery.sizeOf(context).width,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(45),
+                                      topRight: Radius.circular(45),
+                                    ),
+                                  ),
+                                  builder: (context) {
+                                    return FocusGoalsBottomSheet(
+                                      initialFitnessGoals:
+                                          (state.userEntity?.profileEntity
+                                                  as UserProfileEntity?)
+                                              ?.fitnessGoal ??
+                                          [],
+                                    );
+                                  },
+                                );
+
+                            if (selectedFitnessGoals != null) {
+                              setState(() {
+                                fitnessGoals = selectedFitnessGoals;
+                              });
+                            }
                           },
                           child: SvgPicture.asset('assets/svgs/pencil.svg'),
                         ),
@@ -196,19 +268,31 @@ class PersonalOverviewScreen extends StatelessWidget {
                   if (state.inEditMode) ...[
                     Gap(41),
                     Align(
-                      child: Container(
-                        height: 38,
-                        width: 207,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: Color(0xffC2DBF8).withValues(alpha: .5),
-                          borderRadius: BorderRadius.circular(43),
-                        ),
-                        child: Text(
-                          'Save',
-                          style: AppText.smallText.copyWith(
-                            color: Color(0xff0753AC),
-                            fontWeight: FontWeight.w500,
+                      child: InkWell(
+                        onTap: () {
+                          personalOverviewBloc.save(
+                            name: fullName,
+                            gender: gender,
+                            age: age,
+                            weight: weight,
+                            height: height,
+                            fitnessGoals: fitnessGoals,
+                          );
+                        },
+                        child: Container(
+                          height: 38,
+                          width: 207,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: Color(0xffC2DBF8).withValues(alpha: .5),
+                            borderRadius: BorderRadius.circular(43),
+                          ),
+                          child: Text(
+                            'Save',
+                            style: AppText.smallText.copyWith(
+                              color: Color(0xff0753AC),
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                       ),
@@ -229,12 +313,15 @@ class PersonalTile extends StatefulWidget {
   final bool isInEditMode;
   final String value;
   final VoidCallback toggleEdit;
+  final Function(String) onChanged;
+
   const PersonalTile({
     super.key,
     required this.isInEditMode,
     required this.title,
     required this.value,
     required this.toggleEdit,
+    required this.onChanged,
   });
 
   @override
@@ -270,6 +357,7 @@ class _PersonalTileState extends State<PersonalTile> {
           TextField(
             style: AppText.bodyBase.copyWith(color: Color(0xff262626)),
             controller: textEditingController,
+            onChanged: widget.onChanged,
             decoration: InputDecoration(
               // constraints: BoxConstraints(maxHeight: 30),
               // contentPadding: EdgeInsets.symmetric(vertical: 0),

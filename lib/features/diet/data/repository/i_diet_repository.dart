@@ -1,6 +1,6 @@
 import 'dart:core';
 
-import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
+import 'package:muta_app/features/diet/data/dto/active_diet_response_dto.dart';
 import 'package:muta_app/features/diet/entities/diet_category_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
@@ -9,6 +9,7 @@ abstract interface class IDietRepository {
 
   Future<List<DietPlanEntity>> getDietPlanByCategory({
     required String category,
+    required String id,
     int page = 1,
     int limit = 6,
   });
@@ -31,14 +32,19 @@ abstract interface class IDietRepository {
     int page = 1,
     int limit = 6,
   });
-  Future<List<Map<int, List<DailyMealBreakdownEntity>>>> getMealPlans({
-    required String dietPlanId,
-  });
+  Future<ActiveDietResponseDto> getMealPlans({required String dietPlanId});
 
-  Future<dynamic> startADietPlan({required String dietPlanId});
-  Future<dynamic> stopADietPlan({required String dietPlanId});
+  Future<ActiveDietResponseDto> startADietPlan({required String dietPlanId});
+  Future<dynamic> resetADietPlan({required String dietPlanId});
+  Future<List<DietPlanEntity>> searchDietPlanByName(String name);
   Future<dynamic> markMealPlanAsEaten({
     required String mealPlanId,
     required String dietPlanId,
+  });
+
+  Future<dynamic> rateDietPlan({
+    required String dietPlanId,
+    required num rating,
+    String? review,
   });
 }

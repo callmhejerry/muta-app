@@ -10,19 +10,17 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
-import 'package:provider/provider.dart';
+
+import '../../entities/workout_exercise_entity.dart';
 
 class WorkoutDetailBottomSheet extends StatefulWidget {
-  final WorkoutPlanEntity workoutPlanEntity;
   final WorkoutExerciseInstructionType workoutExerciseInstructionType;
-  final int index;
   final WorkoutSessionBloc? workoutSessionBloc;
+  final WorkoutExerciseEntity workoutExerciseEntity;
   const WorkoutDetailBottomSheet({
     super.key,
     required this.workoutExerciseInstructionType,
-    required this.workoutPlanEntity,
-    required this.index,
+    required this.workoutExerciseEntity,
     required this.workoutSessionBloc,
   });
 
@@ -33,15 +31,13 @@ class WorkoutDetailBottomSheet extends StatefulWidget {
 
 class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
   late WorkoutExerciseInstructionType? selectedValue;
-  late WorkoutPlanEntity workoutPlanEntity;
-  late int index;
+  late WorkoutExerciseEntity workoutExerciseEntity;
 
   @override
   void initState() {
     super.initState();
     selectedValue = widget.workoutExerciseInstructionType;
-    workoutPlanEntity = widget.workoutPlanEntity;
-    index = widget.index;
+    workoutExerciseEntity = widget.workoutExerciseEntity;
   }
 
   @override
@@ -53,7 +49,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(workoutPlanEntity.title, style: AppText.bodyLarge),
+              Text(workoutExerciseEntity.name, style: AppText.bodyLarge),
               InkWell(
                 onTap: () {
                   context.pop();
@@ -207,7 +203,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                       ),
                       Gap(16),
                       Text(
-                        workoutPlanEntity.exercises[index].instruction,
+                        workoutExerciseEntity.instruction,
                         style: AppText.tinyText.copyWith(
                           color: AppColors.neutrals,
                         ),
@@ -222,9 +218,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                         spacing: 16,
                         runSpacing: 16,
                         children:
-                            workoutPlanEntity.exercises[index].focusArea.map((
-                              fa,
-                            ) {
+                            workoutExerciseEntity.focusArea.map((fa) {
                               return Container(
                                 padding: EdgeInsets.symmetric(
                                   vertical: 6,
@@ -278,10 +272,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                       Column(
                         spacing: 25,
                         children: List.generate(
-                          workoutPlanEntity
-                              .exercises[index]
-                              .mistakesToAvoid
-                              .length,
+                          workoutExerciseEntity.mistakesToAvoid.length,
                           (index) {
                             return Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -304,8 +295,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                                 ),
                                 Expanded(
                                   child: Text(
-                                    workoutPlanEntity
-                                        .exercises[index]
+                                    workoutExerciseEntity
                                         .mistakesToAvoid[index],
                                     style: TextStyle(
                                       fontSize: 13,
@@ -327,10 +317,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                       Column(
                         spacing: 25,
                         children: List.generate(
-                          workoutPlanEntity
-                              .exercises[index]
-                              .breathingTips
-                              .length,
+                          workoutExerciseEntity.breathingTips.length,
                           (index) {
                             return Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -353,9 +340,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                                 ),
                                 Expanded(
                                   child: Text(
-                                    workoutPlanEntity
-                                        .exercises[index]
-                                        .breathingTips[index],
+                                    workoutExerciseEntity.breathingTips[index],
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w500,

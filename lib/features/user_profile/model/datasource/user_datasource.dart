@@ -1,12 +1,32 @@
 import 'package:dio/dio.dart';
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/core/enums/fitness_level.dart';
+import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_endpoint.dart';
+import 'package:muta_app/features/user_profile/model/dto/log_weight_response_dto.dart';
 import 'package:muta_app/features/user_profile/model/dto/user_response_dto.dart';
 
 class UserDatasource {
   final AppClient appClient;
   UserDatasource({required this.appClient});
+
+  Future<LogWeightAndHeightResponseDto> logWeight({required num weight}) async {
+    final data = {'value': weight, 'unit': "kg"};
+    final response = await appClient.post(
+      path: UserEndpoint.logWeight,
+      data: data,
+    );
+    return LogWeightAndHeightResponseDto.fromJson(response['data']);
+  }
+
+  Future<LogWeightAndHeightResponseDto> logHeight({required num height}) async {
+    final data = {'value': height, 'unit': 'ft'};
+    final response = await appClient.post(
+      path: UserEndpoint.logHeight,
+      data: data,
+    );
+    return LogWeightAndHeightResponseDto.fromJson(response['data']);
+  }
 
   Future<UserResponseDto> getUserAccount() async {
     final response = await appClient.get(
@@ -69,8 +89,10 @@ class UserDatasource {
         FitnessLevel.beginner => 'beginner',
         FitnessLevel.intermediate => 'intermediate',
       },
-      if (weight != null) 'weight': weight,
-      if (height != null && height.isNotEmpty) 'height': '"$height"',
+      if (weight != null)
+        'weight': {'value': 'kg', 'unit': double.parse(weight)},
+      if (height != null && height.isNotEmpty)
+        'height': {'value': 'ft', 'unit': feetInchesToFeet(height)},
     };
     await appClient.put(path: UserEndpoint.completeOnboarding, data: data);
   }

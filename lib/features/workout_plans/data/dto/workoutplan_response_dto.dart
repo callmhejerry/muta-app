@@ -1,0 +1,183 @@
+import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+
+import '../../entities/workout_exercise_entity.dart';
+
+class WorkoutplanResponseDto {
+  final String id;
+  final String? image;
+  final String title;
+  final String description;
+  final String status;
+  final String categoryId;
+  final int calories;
+  final int roundsCount;
+  final int duration;
+  final String level;
+  final dynamic averageRating;
+  final dynamic totalRatings;
+  final List<WorkoutPlanProgramDto> planRounds;
+
+  WorkoutplanResponseDto({
+    required this.averageRating,
+    required this.calories,
+    required this.categoryId,
+    required this.description,
+    required this.duration,
+    required this.id,
+    required this.image,
+    required this.level,
+    required this.planRounds,
+    required this.roundsCount,
+    required this.status,
+    required this.title,
+    required this.totalRatings,
+  });
+
+  factory WorkoutplanResponseDto.fromJson(Map<String, dynamic> json) {
+    return WorkoutplanResponseDto(
+      averageRating: json['averageRating'],
+      calories: json['calories'],
+      categoryId: json['category'],
+      description: json['description'],
+      duration: json['duration'],
+      id: json['_id'],
+      image: json['image']['imageUrl'],
+      level: json['level'],
+      planRounds: WorkoutPlanProgramDto.toList(json['planRounds']),
+      roundsCount: json['roundsCount'],
+      status: json['status'],
+      title: json['title'],
+      totalRatings: json['totalRatings'],
+    );
+  }
+
+  static List<WorkoutplanResponseDto> toist(List workouts) {
+    return workouts.map((w) => WorkoutplanResponseDto.fromJson(w)).toList();
+  }
+
+  WorkoutPlanEntity toWorkoutPlanEntity() {
+    return WorkoutPlanEntity(
+      description: description,
+      dailyWorkoutPlan: List<DailyWorkoutPlanEntity>.generate(
+        planRounds.length,
+        (index) {
+          return planRounds[index].toDailyWorkoutPlan(index + 1);
+        },
+      ),
+      title: title,
+      averageTimeInMinutes: duration,
+      caloriesToBurn: calories,
+      category: categoryId,
+      rating: averageRating,
+      users: 10000, // TODO: replace this with the actual number of users
+    );
+  }
+}
+
+class WorkoutPlanProgramDto {
+  final String id;
+  final List<WorkoutExerciseDto> workoutExercise;
+
+  WorkoutPlanProgramDto({required this.id, required this.workoutExercise});
+
+  factory WorkoutPlanProgramDto.fromJson(Map<String, dynamic> json) {
+    return WorkoutPlanProgramDto(
+      id: json['_id'],
+      workoutExercise: WorkoutExerciseDto.toList(json['rounds']),
+    );
+  }
+
+  static List<WorkoutPlanProgramDto> toList(List workoutPrograms) {
+    return workoutPrograms
+        .map((p) => WorkoutPlanProgramDto.fromJson(p))
+        .toList();
+  }
+
+  DailyWorkoutPlanEntity toDailyWorkoutPlan(int dayNumber) {
+    return DailyWorkoutPlanEntity(
+      dayNumber: dayNumber,
+      id: id,
+      exercises:
+          workoutExercise.map((ex) => ex.toWorkoutExerciseEntity()).toList(),
+      date: DateTime.now(), //todo: replace this with the actual date
+      isCompleted: false,
+    );
+  }
+}
+
+class WorkoutExerciseDto {
+  final String title;
+  final int duration;
+  final int set;
+  final String? animation;
+  final int reps;
+  final int restBetweenSet;
+  final String instruction;
+  final List<String> commonMistakesToAvoid;
+  final List<String> breathingTips;
+  final List<String> focusArea;
+  final String status;
+  final String id;
+
+  WorkoutExerciseDto({
+    required this.animation,
+    required this.breathingTips,
+    required this.commonMistakesToAvoid,
+    required this.duration,
+    required this.focusArea,
+    required this.id,
+    required this.instruction,
+    required this.reps,
+    required this.restBetweenSet,
+    required this.set,
+    required this.status,
+    required this.title,
+  });
+
+  factory WorkoutExerciseDto.fromJson(Map<String, dynamic> json) {
+    return WorkoutExerciseDto(
+      animation: json['animation'],
+      breathingTips: json['breathingTips'],
+      commonMistakesToAvoid: json['commonMistakesToAvoid'],
+      duration: json['duration'],
+      focusArea: json['focusArea'],
+      id: json['_id'],
+      instruction: json['instruction'],
+      reps: json['reps'],
+      restBetweenSet: json['restBetweenSet'],
+      set: json['set'],
+      status: json['status'],
+      title: json['title'],
+    );
+  }
+
+  static List<WorkoutExerciseDto> toList(List workouts) {
+    return workouts.map((w) => WorkoutExerciseDto.fromJson(w)).toList();
+  }
+
+  WorkoutExerciseEntity toWorkoutExerciseEntity() {
+    return WorkoutExerciseEntity(
+      animation: animation,
+      restBetweenSet: restBetweenSet,
+      set: set,
+      status: status,
+      ytLink: '', // Todo: replace this with the actual ytlink
+      breathingTips: breathingTips,
+      durationInSecs: duration,
+      focusArea:
+          focusArea
+              .map(
+                (fa) => WorkoutExerciseFocusArea(isSelected: true, title: fa),
+              )
+              .toList(),
+      instruction: instruction,
+      mistakesToAvoid: commonMistakesToAvoid,
+      name: title,
+      reps: reps,
+      type:
+          WorkoutExerciseType
+              .repsBased, // todo: replace this with the actual data
+    );
+  }
+}

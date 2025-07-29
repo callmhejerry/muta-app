@@ -10,9 +10,12 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
+import 'package:muta_app/core/widgets/error_screen.dart';
+import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
+import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_category_pop_up.dart';
 import 'package:muta_app/features/diet/presentation/widgets/sort_diet_popup_menu.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
@@ -29,13 +32,20 @@ class DietScreen extends StatefulWidget {
 
 class _DietScreenState extends State<DietScreen> {
   late final DietScreenBloc dietScreenBloc;
+  late final TextEditingController searchController;
 
   @override
   void initState() {
     super.initState();
-
+    searchController = TextEditingController();
     dietScreenBloc = context.read<DietScreenBloc>();
     dietScreenBloc.loadDietScreen();
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -115,33 +125,120 @@ class _DietScreenState extends State<DietScreen> {
                         child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 20),
                           child: TextField(
+                            controller: searchController,
+                            textInputAction: TextInputAction.search,
+                            onSubmitted: (value) {
+                              dietScreenBloc.searchForADietPlanByName(
+                                name: value,
+                              );
+                            },
                             decoration: searchInputDecoration(
                               hintText: 'Search diet plans',
+                              suffixIcon:
+                                  state is DietScreenSearchState
+                                      ? IconButton(
+                                        icon: Icon(Icons.clear),
+                                        onPressed: () {
+                                          searchController.clear();
+                                          dietScreenBloc.clearSearchResult();
+                                        },
+                                      )
+                                      : null,
                             ),
                           ),
                         ),
                       ),
                       SliverGap(20),
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 8,
-                            children: [
-                              Text(
-                                "Continue Plan",
+                      if (state is DietScreenSearchState) ...[
+                        switch (state.state) {
+                          StateStatus.loading => SliverFillRemaining(
+                            child: Center(
+                              child: SpinKitFadingCircle(
+                                size: 24,
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                          ),
+                          StateStatus.success => SliverList.separated(
+                            itemBuilder: (context, index) {
+                              return DietCard(
+                                dietPlanEntity: state.searchResults[index],
+                              );
+                            },
+                            separatorBuilder: (context, index) => Gap(20),
+                            itemCount: state.searchResults.length,
+                          ),
+                          StateStatus.empty => SliverFillRemaining(
+                            child: Center(
+                              child: Text(
+                                'No results found for "${state.searchQuery}"',
+                                textAlign: TextAlign.center,
                                 style: AppText.bodyBase.copyWith(
-                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey,
                                 ),
                               ),
-                              CurrentPlanCard(),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
+                          StateStatus.error => SliverFillRemaining(
+                            child: Center(
+                              child: Text(
+                                'An error occurred while searching for\n"${state.searchQuery}"',
+                                textAlign: TextAlign.center,
+                                style: AppText.bodyBase.copyWith(
+                                  color: Colors.red,
+                                ),
+                              ),
+                            ),
+                          ),
+                          _ => SliverToBoxAdapter(),
+                        },
+                      ],
 
                       if (state is DietScreenStateLoadedState) ...[
+                        if (state.onGoingDietPlans.isNotEmpty)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20.0,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 8,
+                                children: [
+                                  Text(
+                                    "Continue Plan",
+                                    style: AppText.bodyBase.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 107,
+                                    child: ListView.separated(
+                                      scrollDirection: Axis.horizontal,
+                                      itemBuilder: (context, index) {
+                                        final dietPlanEntity =
+                                            state.onGoingDietPlans[index];
+                                        return CurrentPlanCard(
+                                          image: '',
+                                          subTitle: '5 days completed (5/30)',
+                                          title: dietPlanEntity.planTitle,
+                                          onTap: () {
+                                            DietDetailsScreen.goTo(
+                                              context,
+                                              dietPlan: dietPlanEntity,
+                                            );
+                                          },
+                                        );
+                                      },
+                                      separatorBuilder:
+                                          (context, index) => Gap(10),
+                                      itemCount: state.onGoingDietPlans.length,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         SliverGap(20),
                         SliverToBoxAdapter(
                           child: Padding(
@@ -174,7 +271,8 @@ class _DietScreenState extends State<DietScreen> {
                                 onTap: () {
                                   DietCategoryScreen.goTo(
                                     context,
-                                    categoryName: category,
+                                    categoryName: category.title,
+                                    categoryId: category.id,
                                   );
                                 },
                                 child: Container(
@@ -190,7 +288,7 @@ class _DietScreenState extends State<DietScreen> {
                                   padding: EdgeInsets.symmetric(vertical: 11),
                                   child: FittedBox(
                                     child: Text(
-                                      category,
+                                      category.title,
                                       style: AppText.tinyText,
                                     ),
                                   ),
@@ -314,6 +412,30 @@ class _DietScreenState extends State<DietScreen> {
                         ),
 
                         SliverGap(20),
+                      ],
+
+                      if (state is DietScreenStateErrorState) ...[
+                        SliverFillRemaining(
+                          child: ErrorScreen(
+                            onRetry: () {
+                              dietScreenBloc.loadDietScreen();
+                            },
+                            errorMessage: state.errorMessage,
+                            showBackButton: false,
+                            showHomeButton: false,
+                          ),
+                        ),
+                      ],
+
+                      if (state is DietPlanBlocLoadingState) ...[
+                        SliverFillRemaining(
+                          child: Center(
+                            child: SpinKitFadingCircle(
+                              color: AppColors.primaryColor,
+                              size: 25,
+                            ),
+                          ),
+                        ),
                       ],
                     ],
                   );

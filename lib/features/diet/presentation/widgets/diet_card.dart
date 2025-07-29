@@ -16,7 +16,7 @@ class DietCard extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(7),
       onTap: () {
-        DietDetailsScreen.goTo(context);
+        DietDetailsScreen.goTo(context, dietPlan: dietPlanEntity);
       },
       child: Container(
         width: 280,
@@ -91,7 +91,7 @@ class DietCard extends StatelessWidget {
                     ),
                     Gap(4),
                     Text(
-                      '${dietPlanEntity.category} • ${dietPlanEntity.calories} kcal/day', //todo: find something for this
+                      '${dietPlanEntity.category.title} • ${dietPlanEntity.calories} kcal/day', //todo: find something for this
                       style: AppText.tinyText.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,

@@ -1,10 +1,9 @@
-import 'package:muta_app/features/workout_plans/entities/workout_exercise_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
 
 enum WorkoutExerciseInstructionType { animation, coachGuide }
 
 sealed class WorkoutSessionState {
-  final WorkoutPlanEntity workoutPlanEntity;
+  final DailyWorkoutPlanEntity workoutPlanEntity;
   final WorkoutExerciseInstructionType instructionType;
   int currentIndex;
 

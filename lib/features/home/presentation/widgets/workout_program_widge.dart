@@ -2,17 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_exercise_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottomsheet.dart';
 
 class WorkoutProgramWidget extends StatelessWidget {
-  final int index;
-  final WorkoutPlanEntity workoutPlanEntity;
-  const WorkoutProgramWidget({
-    super.key,
-    required this.index,
-    required this.workoutPlanEntity,
-  });
+  final WorkoutExerciseEntity workoutExerciseEntity;
+  const WorkoutProgramWidget({super.key, required this.workoutExerciseEntity});
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +28,9 @@ class WorkoutProgramWidget extends StatelessWidget {
           ),
           builder: (context) {
             return WorkoutDetailBottomSheet(
-              index: index,
               workoutExerciseInstructionType:
                   WorkoutExerciseInstructionType.animation,
-              workoutPlanEntity: workoutPlanEntity,
+              workoutExerciseEntity: workoutExerciseEntity,
               workoutSessionBloc: null,
             );
           },

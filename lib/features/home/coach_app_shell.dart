@@ -44,6 +44,23 @@ class _CoachAppShellState extends State<CoachAppShell> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    // Initialize the current index based on the initial route
+    final initialRoute = GoRouter.of(context).state.matchedLocation;
+
+    if (initialRoute.contains(CoachOverviewScreen.path)) {
+      currentIndex = 0;
+    } else if (initialRoute.contains(ChatListScreen.coachPath)) {
+      currentIndex = 1;
+    } else if (initialRoute.contains(ForumScreen.coachPath)) {
+      currentIndex = 2;
+    } else if (initialRoute.contains(UserProfileScreen.coachPath)) {
+      currentIndex = 3;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: widget.child,

@@ -9,7 +9,6 @@ import 'package:muta_app/features/coach/presentation/screens/coach_explore_scree
 import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
 import 'package:muta_app/features/forum/bloc/forum_event.dart';
 import 'package:muta_app/features/forum/bloc/forum_state.dart';
-import 'package:muta_app/features/forum/presentation/pages/forum_chat_room_page.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_tab.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_group_widget.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_input_widget.dart';
@@ -29,7 +28,7 @@ class _ForumScreenState extends State<ForumScreen> {
   late final FocusNode messageFocusNode;
   late final TextEditingController messageController;
   late final ScrollController scrollController;
-  final bool _isNearBottom = true;
+  // final bool _isNearBottom = true;
   double _previousOffset = 0;
 
   @override

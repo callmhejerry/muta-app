@@ -48,7 +48,10 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
     }
   }
 
-  Future<void> getDietsByCategory({required String category}) async {
+  Future<void> getDietsByCategory({
+    required String category,
+    required String categoryId,
+  }) async {
     if (state.status == StateStatus.loading ||
         state.status == StateStatus.success) {
       return;
@@ -58,6 +61,7 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
       page = 1;
       final dietPlans = await dietRepository.getDietPlanByCategory(
         category: category,
+        id: categoryId,
         limit: 6,
         page: page,
       );
@@ -70,11 +74,20 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
         ),
       );
     } catch (e) {
-      emit(state.copyWith(error: e, errorMessage: e.toString()));
+      emit(
+        state.copyWith(
+          error: e,
+          errorMessage: e.toString(),
+          status: StateStatus.error,
+        ),
+      );
     }
   }
 
-  Future<void> getMoreDietByCategory({required String category}) async {
+  Future<void> getMoreDietByCategory({
+    required String category,
+    required String categoryId,
+  }) async {
     if (state.status == StateStatus.loading) {
       return;
     }
@@ -83,6 +96,7 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
 
       final dietPlans = await dietRepository.getDietPlanByCategory(
         category: category,
+        id: categoryId,
         limit: 6,
         page: page,
       );

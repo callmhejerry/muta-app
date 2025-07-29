@@ -4,15 +4,20 @@ import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
+import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
 import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
+import 'package:provider/provider.dart';
 
 class MealPlanWidget extends StatelessWidget {
-  final DailyMealBreakdownEntity meal;
+  final MealEntity meal;
+  final DateTime? day;
   final VoidCallback markAsEaten;
   const MealPlanWidget({
     super.key,
     required this.meal,
     required this.markAsEaten,
+    required this.day,
   });
 
   @override
@@ -45,6 +50,7 @@ class MealPlanWidget extends StatelessWidget {
                           MealType.snack => 'assets/svgs/snack.svg',
                           MealType.lunch => 'assets/svgs/lunch.svg',
                           MealType.dinner => 'assets/svgs/dinner.svg',
+                          MealType.unknown => 'assets/svgs/breakfast.svg',
                         },
                         colorFilter: ColorFilter.mode(
                           Color(0xff062549),
@@ -84,7 +90,7 @@ class MealPlanWidget extends StatelessWidget {
                           ),
                           child: FittedBox(
                             child: Text(
-                              'Recommended Time: ${DateFormat('hh:mm a').format(meal.recommendedTime)}',
+                              'Recommended Time: ${DateFormat('hh:mm a').format(DateTime.now().copyWith(hour: meal.recommendedTime.hour, minute: meal.missedBy.minute))}',
                               style: AppText.tinyText.copyWith(
                                 fontSize: 10,
                                 color: AppColors.neutrals,
@@ -104,7 +110,7 @@ class MealPlanWidget extends StatelessWidget {
                         ),
                         child: FittedBox(
                           child: Text(
-                            'Missed By: ${DateFormat('hh:mm a').format(meal.recommendedTime)}',
+                            'Missed By: ${DateFormat('hh:mm a').format(DateTime.now().copyWith(hour: meal.missedBy.hour, minute: meal.missedBy.minute))}',
                             style: AppText.tinyText.copyWith(
                               fontSize: 10,
                               color: AppColors.neutrals,
@@ -117,7 +123,13 @@ class MealPlanWidget extends StatelessWidget {
                   ),
                   Spacer(flex: 2),
 
-                  switch (meal.status) {
+                  switch (meal.getAccurateMealStatus(
+                    day: day,
+                    dietPlanStatus: context
+                        .select<DietPlanBloc, DietPlanStatus>(
+                          (bloc) => bloc.state.status,
+                        ),
+                  )) {
                     MealPlanStatus.initial => InkWell(
                       onTap: markAsEaten,
                       child: Container(
@@ -203,7 +215,7 @@ class MealPlanWidget extends StatelessWidget {
                       ),
                     ),
                     MealPlanStatus.loading => SpinKitFadingCircle(
-                      size: 30,
+                      size: 18,
                       color: AppColors.primaryColor,
                     ),
                   },

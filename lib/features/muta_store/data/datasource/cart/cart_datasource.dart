@@ -1,5 +1,5 @@
 import 'package:muta_app/client/app_client.dart';
-import 'package:muta_app/features/muta_store/data/datasource/cart_endpoint.dart';
+import 'package:muta_app/features/muta_store/data/datasource/cart/cart_endpoint.dart';
 import 'package:muta_app/features/muta_store/data/dto/cart_response_dto.dart';
 
 class CartDatasource {

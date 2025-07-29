@@ -18,6 +18,7 @@ import 'package:muta_app/features/home/presentation/widgets/current_plan_card.da
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
 import 'package:muta_app/features/notification/screen/notification_screen.dart';
@@ -189,7 +190,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     Gap(8),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: CurrentPlanCard(),
+                      child: CurrentPlanCard(
+                        subTitle: '',
+                        title: '',
+                        image: '',
+                        onTap: () {},
+                      ),
                     ),
                     Gap(20),
                     Padding(
@@ -298,7 +304,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         separatorBuilder: (context, index) => Gap(24),
                         padding: EdgeInsets.symmetric(horizontal: 20),
                         itemBuilder: (context, index) {
-                          return WorkoutPlanCard();
+                          return WorkoutPlanCard(
+                            workoutPlanEntity: WorkoutPlanEntity.sample,
+                          );
                         },
                         itemCount: 6,
                         scrollDirection: Axis.horizontal,
@@ -331,7 +339,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         separatorBuilder: (context, index) => Gap(24),
                         padding: EdgeInsets.symmetric(horizontal: 20),
                         itemBuilder: (context, index) {
-                          return WorkoutPlanCard();
+                          return WorkoutPlanCard(
+                            workoutPlanEntity: WorkoutPlanEntity.sample,
+                          );
                         },
                         itemCount: 6,
                         scrollDirection: Axis.horizontal,

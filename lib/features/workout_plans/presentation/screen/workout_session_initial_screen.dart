@@ -87,7 +87,7 @@ class _WorkoutSessionInitialScreenState
                 ),
               ),
               Text(
-                state.workoutPlanEntity.title.toUpperCase(),
+                state.workoutPlanEntity.exercises[0].name.toUpperCase(),
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               Gap(30),

@@ -1,5 +1,5 @@
 import 'package:muta_app/client/app_client.dart';
-import 'package:muta_app/features/muta_store/data/datasource/product_endpoint.dart';
+import 'package:muta_app/features/muta_store/data/datasource/products/product_endpoint.dart';
 import 'package:muta_app/features/muta_store/data/dto/product_category_response_dto.dart';
 import 'package:muta_app/features/muta_store/data/dto/product_response_dto.dart';
 

@@ -14,6 +14,8 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
 
   int page = 1;
 
+  DietScreenBlocState stateBeforeSearch = DietScreenStateInitialState();
+
   Future<void> loadDietScreen() async {
     if (state is DietScreenStateLoadingState) return;
 
@@ -22,22 +24,19 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         emit(DietScreenStateLoadingState());
       }
 
-      final categories = [
-        'Weight Loss Plans',
-        'Weight Gain Plans',
-        'Plant-Based Diets',
-        'Balanced Eating',
-      ];
+      final categories = await dietRepository.getDietCategories();
 
-      final recommendedDietPlans = await dietRepository.getRecommendedDietPlans(
-        limit: 6,
-        page: 1,
-      );
+      final [recommendedDietPlans, onGoingDietPlans] = await Future.wait([
+        dietRepository.getAllDietPlans(limit: 6, page: 1),
+        dietRepository.getActiveDietPlans(),
+      ]);
+
       page++;
 
       emit(
         DietScreenStateLoadedState(
-          selectedCategoryIndex: 1,
+          selectedCategoryIndex: 0,
+          onGoingDietPlans: onGoingDietPlans,
           categories: categories,
           dietPlans: recommendedDietPlans,
           hasMore: recommendedDietPlans.isNotEmpty,
@@ -56,6 +55,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
       try {
         emit(
           DietScreenStateLoadedState(
+            onGoingDietPlans: loadedState.onGoingDietPlans,
             categories: loadedState.categories,
             dietPlans: loadedState.dietPlans,
             hasMore: loadedState.hasMore,
@@ -72,6 +72,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
           DietScreenStateLoadedState(
             categories: loadedState.categories,
             dietPlans: dietPlans,
+            onGoingDietPlans: loadedState.onGoingDietPlans,
             hasMore: dietPlans.isNotEmpty,
             state: StateStatus.success,
             selectedCategoryIndex: index,
@@ -132,6 +133,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
             selectedCategoryIndex: selectedCategoryIndex,
             categories: loadedState.categories,
             dietPlans: loadedState.dietPlans,
+            onGoingDietPlans: loadedState.onGoingDietPlans,
             hasMore: loadedState.hasMore,
             state: StateStatus.loading,
           ),
@@ -154,6 +156,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
             selectedCategoryIndex: selectedCategoryIndex,
             categories: loadedState.categories,
             dietPlans: allDietPlans,
+            onGoingDietPlans: loadedState.onGoingDietPlans,
             hasMore: dietPlans.isNotEmpty,
             state: StateStatus.success,
           ),
@@ -162,6 +165,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         showErrorMessage(e.toString());
         emit(
           DietScreenStateLoadedState(
+            onGoingDietPlans: loadedState.onGoingDietPlans,
             selectedCategoryIndex: selectedCategoryIndex,
             categories: loadedState.categories,
             dietPlans: loadedState.dietPlans,
@@ -211,5 +215,51 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         break;
     }
     return dietPlans;
+  }
+
+  void clearSearchResult() {
+    emit(stateBeforeSearch);
+  }
+
+  Future<void> searchForADietPlanByName({required String name}) async {
+    if (name.trim().isEmpty) return;
+    if (state is! DietScreenSearchState) {
+      stateBeforeSearch = state;
+    }
+    if (state is DietScreenSearchState &&
+        (state as DietScreenSearchState).state == StateStatus.loading) {
+      return;
+    }
+
+    try {
+      emit(
+        DietScreenSearchState(
+          searchQuery: name,
+          searchResults: [],
+          state: StateStatus.loading,
+        ),
+      );
+
+      final searchResults = await dietRepository.searchDietPlanByName(name);
+
+      emit(
+        DietScreenSearchState(
+          searchQuery: name,
+          searchResults: searchResults,
+          state:
+              searchResults.isEmpty ? StateStatus.empty : StateStatus.success,
+        ),
+      );
+    } catch (e) {
+      emit(
+        DietScreenSearchState(
+          searchQuery: name,
+          searchResults: [],
+          state: StateStatus.error,
+          errorMessage: e.toString(),
+          error: e,
+        ),
+      );
+    }
   }
 }

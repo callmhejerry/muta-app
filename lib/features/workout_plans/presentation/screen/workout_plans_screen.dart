@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
@@ -9,7 +10,9 @@ import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 
 import 'package:muta_app/features/forum/presentation/widgets/sort_popup_menu.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_category_screen.dart';
+import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_category_popup.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 
@@ -141,7 +144,17 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          CurrentPlanCard(),
+                          CurrentPlanCard(
+                            image: '',
+                            subTitle: '5 days completed (5/30)',
+                            title: 'Lower Body Training',
+                            onTap: () {
+                              context.pushNamed(
+                                WorkoutDetailsScreen.name,
+                                extra: WorkoutPlanEntity.sample,
+                              );
+                            },
+                          ),
                         ],
                       ),
                     ),
@@ -233,7 +246,12 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                     sliver: SliverList.separated(
                       itemCount: 4,
                       itemBuilder: (context, index) {
-                        return SizedBox(height: 147, child: WorkoutPlanCard());
+                        return SizedBox(
+                          height: 147,
+                          child: WorkoutPlanCard(
+                            workoutPlanEntity: WorkoutPlanEntity.sample,
+                          ),
+                        );
                       },
                       separatorBuilder: (context, index) => Gap(20),
                     ),

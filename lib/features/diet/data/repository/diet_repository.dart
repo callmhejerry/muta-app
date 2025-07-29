@@ -1,6 +1,6 @@
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
+import 'package:muta_app/features/diet/data/dto/active_diet_response_dto.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
-import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_category_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
@@ -34,27 +34,35 @@ class DietRepository implements IDietRepository {
   }
 
   @override
-  Future<List<DietCategoryEntity>> getDietCategories() {
-    // TODO: implement getDietCategories
-    throw UnimplementedError();
+  Future<List<DietCategoryEntity>> getDietCategories() async {
+    final categories = await dietRemoteDatasource.getDietCategories();
+    return categories.map((dto) => dto.toDietCategoryEntity()).toList();
   }
 
   @override
   Future<List<DietPlanEntity>> getDietPlanByCategory({
     required String category,
+    required String id,
     int page = 1,
     int limit = 6,
-  }) {
-    //  final response = await dietRemoteDatasource.g
-    throw UnimplementedError();
+  }) async {
+    final response = await dietRemoteDatasource.getDietByCategory(
+      title: category,
+      id: id,
+      page: page,
+      limit: limit,
+    );
+    return response.map((dto) => dto.toDietEntity()).toList();
   }
 
   @override
-  Future<List<Map<int, List<DailyMealBreakdownEntity>>>> getMealPlans({
+  Future<ActiveDietResponseDto> getMealPlans({
     required String dietPlanId,
-  }) {
-    // TODO: implement getMealPlans
-    throw UnimplementedError();
+  }) async {
+    final response = await dietRemoteDatasource.getDietMealPlans(
+      dietId: dietPlanId,
+    );
+    return response;
   }
 
   @override
@@ -85,15 +93,23 @@ class DietRepository implements IDietRepository {
   Future markMealPlanAsEaten({
     required String mealPlanId,
     required String dietPlanId,
-  }) {
-    // TODO: implement markMealPlanAsEaten
-    throw UnimplementedError();
+  }) async {
+    final response = await dietRemoteDatasource.markMealAsEaten(
+      dietPlanId: dietPlanId,
+      mealId: mealPlanId,
+    );
+    return response;
   }
 
   @override
-  Future startADietPlan({required String dietPlanId}) {
-    // TODO: implement startADietPlan
-    throw UnimplementedError();
+  Future<ActiveDietResponseDto> startADietPlan({
+    required String dietPlanId,
+  }) async {
+    final response = await dietRemoteDatasource.joinDietPlan(
+      dietPlanId: dietPlanId,
+    );
+
+    return response;
   }
 
   @override
@@ -109,8 +125,30 @@ class DietRepository implements IDietRepository {
   }
 
   @override
-  Future stopADietPlan({required String dietPlanId}) {
-    // TODO: implement stopADietPlan
-    throw UnimplementedError();
+  Future resetADietPlan({required String dietPlanId}) async {
+    await dietRemoteDatasource.resetDietPlan(dietPlanId: dietPlanId);
+  }
+
+  @override
+  Future<List<DietPlanEntity>> searchDietPlanByName(String name) {
+    final response = dietRemoteDatasource.searchDietByTitle(title: name);
+    return response.then(
+      (dtoList) => dtoList.map((dto) => dto.toDietEntity()).toList(),
+    );
+  }
+
+  @override
+  Future<dynamic> rateDietPlan({
+    required String dietPlanId,
+    required num rating,
+    String? review,
+  }) async {
+    final response = await dietRemoteDatasource.rateDietPlan(
+      dietId: dietPlanId,
+      rating: rating.toInt(),
+      review: review,
+    );
+
+    return response;
   }
 }

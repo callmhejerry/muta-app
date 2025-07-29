@@ -1,20 +1,39 @@
-import 'package:muta_app/features/workout_plans/entities/workout_exercise_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
 
 class WorkoutPlanEntity {
   final String title;
   final String description;
-  final List<WorkoutExerciseEntity> exercises;
+  final String category;
+  final int caloriesToBurn;
+  final int users;
+  final int rating;
+  final int averageTimeInMinutes;
+
+  final List<DailyWorkoutPlanEntity> dailyWorkoutPlan;
 
   const WorkoutPlanEntity({
     required this.description,
-    required this.exercises,
+    required this.dailyWorkoutPlan,
     required this.title,
+    required this.averageTimeInMinutes,
+    required this.caloriesToBurn,
+    required this.category,
+    required this.rating,
+    required this.users,
   });
 
   static WorkoutPlanEntity sample = WorkoutPlanEntity(
     description:
         "The lower abdomen and hips are the most difficult areas of the body to reduce when we are on a diet. Even so, in this area, especially the legs as a whole, you can reduce weight even if you don't use tools.",
-    exercises: List.generate(10, (index) => WorkoutExerciseEntity.sample),
+    dailyWorkoutPlan: List.generate(
+      10,
+      (index) => DailyWorkoutPlanEntity.sample,
+    ),
     title: 'Lower Body Training',
+    averageTimeInMinutes: 15,
+    caloriesToBurn: 400,
+    category: 'Weight Loss',
+    rating: 1240,
+    users: 1230,
   );
 }
