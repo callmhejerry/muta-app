@@ -1,0 +1,38 @@
+import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/features/analysis/data/datasource/analysis_endpoint.dart';
+import 'package:muta_app/features/analysis/data/model/sleep_log_response_model.dart';
+import 'package:muta_app/features/analysis/data/model/water_intake_log_response_model.dart';
+
+class AnalysisDatasource {
+  final AppClient appClient;
+  AnalysisDatasource({required this.appClient});
+
+  Future<dynamic> logSleep({required int sleepHours}) async {
+    final data = {'hours': sleepHours};
+
+    final response = await appClient.put(
+      path: AnalysisEndpoint.logSleepHours,
+      data: data,
+    );
+    return response;
+  }
+
+  Future<List<SleepLogResponseModel>> getSleepLogs() async {
+    final response = await appClient.get(path: AnalysisEndpoint.getSleepLogs);
+    return SleepLogResponseModel.toList(response['message']);
+  }
+
+  Future<dynamic> logWaterIntake({required num waterIntake}) async {
+    final data = {'litres': waterIntake};
+    final response = await appClient.put(
+      path: AnalysisEndpoint.logWaterInTake,
+      data: data,
+    );
+    return response;
+  }
+
+  Future<WaterIntakeLogResponseModel> getWaterIntakeLog() async {
+    final response = await appClient.get(path: AnalysisEndpoint.getWaterLogs);
+    return WaterIntakeLogResponseModel.fromJson(response);
+  }
+}

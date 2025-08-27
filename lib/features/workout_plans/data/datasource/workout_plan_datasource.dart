@@ -6,6 +6,13 @@ class WorkoutPlanDatasource {
   final AppClient appClient;
   WorkoutPlanDatasource({required this.appClient});
 
+  Future<List<WorkoutplanResponseDto>> getCompletedWorkoutPlans() async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.completedWorkoutPlans,
+    );
+    return WorkoutplanResponseDto.toist(response['data']['message']);
+  }
+
   Future<List<WorkoutplanResponseDto>> getAllWorkoutplans({
     int limit = 6,
     int page = 1,

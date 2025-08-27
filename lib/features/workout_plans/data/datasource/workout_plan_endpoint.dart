@@ -6,6 +6,9 @@ abstract class WorkoutPlanEndpoint {
   static const markWorkoutPlanAsDone = '/workoutplan/workoutplan-task';
   static const resetWorkoutPlan = '/workoutplan/reset-workoutplan-action';
   static const getActiveWorkoutplan = '/workoutplan/active-workoutplans';
+
+  static const completedWorkoutPlans = '/workoutplan/completed-workoutplans';
+
   static const getRecommendedWorkoutPlans =
       '/workoutplan/recommended-workoutplans';
   static String rateWorkoutPlan(String workoutPlanId) =>
