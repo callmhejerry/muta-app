@@ -23,12 +23,12 @@ class WorkoutScreenStateErrorState extends WorkoutScreenBlocState {
 class WorkoutScreenStateLoadedState extends WorkoutScreenBlocState {
   final List<WorkoutCategoryEntity> categories;
   final int selectedCategoryIndex;
-  final List<WorkoutPlanEntity> dietPlans;
+  final List<WorkoutPlanEntity> workoutPlans;
   final List<WorkoutPlanEntity> onGoingWorkoutPlans;
   final bool hasMore;
   final StateStatus state;
 
-  final List<String> dietCategory = [
+  final List<String> workoutCategory = [
     'All Workout Plans',
     'Recommended For You',
     'Popular Workout Plans',
@@ -40,7 +40,7 @@ class WorkoutScreenStateLoadedState extends WorkoutScreenBlocState {
     required this.categories,
     required this.onGoingWorkoutPlans,
     required this.selectedCategoryIndex,
-    required this.dietPlans,
+    required this.workoutPlans,
     required this.hasMore,
     required this.state,
   });

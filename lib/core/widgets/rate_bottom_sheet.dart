@@ -59,9 +59,7 @@ class RateBottomSheet extends StatelessWidget {
                 half: SvgPicture.asset('assets/svgs/star-filled.svg'),
                 empty: SvgPicture.asset('assets/svgs/star-outline.svg'),
               ),
-              onRatingUpdate: (rating) {
-                print(rating);
-              },
+              onRatingUpdate: (rating) {},
             ),
             Spacer(),
             ClipRRect(

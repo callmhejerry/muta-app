@@ -251,6 +251,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         ),
       );
     } catch (e) {
+      showErrorMessage(e.toString());
       emit(
         DietScreenSearchState(
           searchQuery: name,

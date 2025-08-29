@@ -23,7 +23,7 @@ class DietCategoryPopUp extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Gap(16),
+        Gap(10),
 
         ...List.generate(categories.length, (index) {
           final category = categories[index];
@@ -50,7 +50,7 @@ class DietCategoryPopUp extends StatelessWidget {
           );
         }),
 
-        Gap(16),
+        Gap(10),
       ],
     );
   }

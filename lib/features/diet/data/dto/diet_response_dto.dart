@@ -19,6 +19,7 @@ class DietResponseDto {
   final String createdAt;
   final String updatedAt;
   final dynamic totalRatings;
+  final dynamic totalUsers;
   final dynamic averageRating;
   final int v;
 
@@ -38,11 +39,13 @@ class DietResponseDto {
     required this.updatedAt,
     required this.averageRating,
     required this.totalRatings,
+    required this.totalUsers,
     required this.v,
   });
 
   factory DietResponseDto.fromJson(Map<String, dynamic> json) {
     return DietResponseDto(
+      totalUsers: json['usersOnDietCount'],
       averageRating: json['averageRating'],
       totalRatings: json['totalRatings'],
       image: ImageDto.fromJson(json['image']),
@@ -84,9 +87,9 @@ class DietResponseDto {
       image: image.imageUrl,
       planDescription: description,
       planTitle: title,
-      rating: averageRating, // todo: dont forget this
+      rating: totalRatings,
       tags: tags,
-      users: 1200, // todo: dont forget this
+      users: totalUsers,
       days: duration,
     );
   }

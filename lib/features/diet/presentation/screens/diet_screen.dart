@@ -16,6 +16,7 @@ import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.da
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
+import 'package:muta_app/features/diet/presentation/screens/diet_search_screen_state.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_category_pop_up.dart';
 import 'package:muta_app/features/diet/presentation/widgets/sort_diet_popup_menu.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
@@ -149,50 +150,12 @@ class _DietScreenState extends State<DietScreen> {
                         ),
                       ),
                       SliverGap(20),
-                      if (state is DietScreenSearchState) ...[
-                        switch (state.state) {
-                          StateStatus.loading => SliverFillRemaining(
-                            child: Center(
-                              child: SpinKitFadingCircle(
-                                size: 24,
-                                color: AppColors.primaryColor,
-                              ),
-                            ),
-                          ),
-                          StateStatus.success => SliverList.separated(
-                            itemBuilder: (context, index) {
-                              return DietCard(
-                                dietPlanEntity: state.searchResults[index],
-                              );
-                            },
-                            separatorBuilder: (context, index) => Gap(20),
-                            itemCount: state.searchResults.length,
-                          ),
-                          StateStatus.empty => SliverFillRemaining(
-                            child: Center(
-                              child: Text(
-                                'No results found for "${state.searchQuery}"',
-                                textAlign: TextAlign.center,
-                                style: AppText.bodyBase.copyWith(
-                                  color: Colors.grey,
-                                ),
-                              ),
-                            ),
-                          ),
-                          StateStatus.error => SliverFillRemaining(
-                            child: Center(
-                              child: Text(
-                                'An error occurred while searching for\n"${state.searchQuery}"',
-                                textAlign: TextAlign.center,
-                                style: AppText.bodyBase.copyWith(
-                                  color: Colors.red,
-                                ),
-                              ),
-                            ),
-                          ),
-                          _ => SliverToBoxAdapter(),
-                        },
-                      ],
+                      if (state is DietScreenSearchState)
+                        DietSearchScreenState(
+                          state: state,
+                          dietScreenBloc: dietScreenBloc,
+                          searchController: searchController,
+                        ),
 
                       if (state is DietScreenStateLoadedState) ...[
                         if (state.onGoingDietPlans.isNotEmpty)
@@ -218,9 +181,13 @@ class _DietScreenState extends State<DietScreen> {
                                       itemBuilder: (context, index) {
                                         final dietPlanEntity =
                                             state.onGoingDietPlans[index];
+                                        final numberOfDays =
+                                            dietPlanEntity.days;
+
                                         return CurrentPlanCard(
                                           image: '',
-                                          subTitle: '5 days completed (5/30)',
+                                          subTitle:
+                                              '5 days completed (5/$numberOfDays)',
                                           title: dietPlanEntity.planTitle,
                                           onTap: () {
                                             DietDetailsScreen.goTo(
@@ -240,64 +207,69 @@ class _DietScreenState extends State<DietScreen> {
                             ),
                           ),
                         SliverGap(20),
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20.0,
-                            ),
-                            child: Text(
-                              'Categories',
-                              style: AppText.smallText.copyWith(
-                                fontWeight: FontWeight.w600,
+                        if (state.categories.isNotEmpty) ...[
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20.0,
+                              ),
+                              child: Text(
+                                'Categories',
+                                style: AppText.smallText.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        SliverGap(8),
-                        SliverPadding(
-                          padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-                          sliver: SliverGrid.builder(
-                            itemCount: state.categories.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  crossAxisSpacing: 16,
-                                  mainAxisExtent: 39,
-                                  mainAxisSpacing: 13,
-                                ),
-                            itemBuilder: (context, index) {
-                              final category = state.categories[index];
-                              return InkWell(
-                                onTap: () {
-                                  DietCategoryScreen.goTo(
-                                    context,
-                                    categoryName: category.title,
-                                    categoryId: category.id,
-                                  );
-                                },
-                                child: Container(
-                                  height: 39,
-                                  decoration: BoxDecoration(
-                                    color: Color(0xffE5E7F3),
-                                    borderRadius: BorderRadius.circular(7),
-                                    border: Border.all(
-                                      color: Color(0xffD1D5DB),
+                          SliverGap(8),
+                          SliverPadding(
+                            padding: EdgeInsetsGeometry.symmetric(
+                              horizontal: 20,
+                            ),
+                            sliver: SliverGrid.builder(
+                              itemCount: state.categories.length,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 16,
+                                    mainAxisExtent: 39,
+                                    mainAxisSpacing: 13,
+                                  ),
+                              itemBuilder: (context, index) {
+                                final category = state.categories[index];
+                                return InkWell(
+                                  onTap: () {
+                                    DietCategoryScreen.goTo(
+                                      context,
+                                      categoryName: category.title,
+                                      categoryId: category.id,
+                                    );
+                                  },
+                                  child: Container(
+                                    height: 39,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xffE5E7F3),
+                                      borderRadius: BorderRadius.circular(7),
+                                      border: Border.all(
+                                        color: Color(0xffD1D5DB),
+                                      ),
+                                    ),
+                                    alignment: Alignment.center,
+                                    padding: EdgeInsets.symmetric(vertical: 11),
+                                    child: FittedBox(
+                                      child: Text(
+                                        category.title,
+                                        style: AppText.tinyText,
+                                      ),
                                     ),
                                   ),
-                                  alignment: Alignment.center,
-                                  padding: EdgeInsets.symmetric(vertical: 11),
-                                  child: FittedBox(
-                                    child: Text(
-                                      category.title,
-                                      style: AppText.tinyText,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
+                                );
+                              },
+                            ),
                           ),
-                        ),
-                        SliverGap(20),
+                          SliverGap(20),
+                        ],
+
                         SliverToBoxAdapter(
                           child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: 20),
@@ -312,7 +284,7 @@ class _DietScreenState extends State<DietScreen> {
                                     35,
                                   ), // Fixed position
                                   width: 198,
-                                  height: 209,
+                                  height: 209 - 12,
                                   backgroundColor: Colors.white,
                                   borderRadius: 7,
                                   border: Border.all(color: Color(0xffD1D5DB)),

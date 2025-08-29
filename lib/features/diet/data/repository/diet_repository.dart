@@ -130,11 +130,9 @@ class DietRepository implements IDietRepository {
   }
 
   @override
-  Future<List<DietPlanEntity>> searchDietPlanByName(String name) {
-    final response = dietRemoteDatasource.searchDietByTitle(title: name);
-    return response.then(
-      (dtoList) => dtoList.map((dto) => dto.toDietEntity()).toList(),
-    );
+  Future<List<DietPlanEntity>> searchDietPlanByName(String name) async {
+    final response = await dietRemoteDatasource.searchDietByTitle(title: name);
+    return response.map((dto) => dto.toDietEntity()).toList();
   }
 
   @override

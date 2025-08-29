@@ -128,17 +128,88 @@ class _DietCategoryScreenState extends State<DietCategoryScreen> {
           child: Column(
             children: [
               TextField(
-                decoration: searchInputDecoration(hintText: 'Search meal'),
+                decoration: searchInputDecoration(
+                  hintText: 'Search meal',
+                  suffixIcon:
+                      BlocBuilder<DietCategoryBloc, DietCategoryBlocState>(
+                        builder: (context, state) {
+                          if (state.inSearchState) {
+                            return IconButton(
+                              onPressed: () {
+                                searchController.clear();
+                                dietCategoryBloc.clearSearch();
+                              },
+                              icon: Icon(Icons.clear),
+                            );
+                          }
+                          return SizedBox();
+                        },
+                      ),
+                ),
                 textInputAction: TextInputAction.search,
                 controller: searchController,
                 onSubmitted: (value) {
-                  // dietCategoryBloc.searchForADietPlanByName(name: value);
+                  dietCategoryBloc.searchForMeal(mealName: value);
                 },
               ),
               Gap(20),
               Expanded(
                 child: BlocBuilder<DietCategoryBloc, DietCategoryBlocState>(
                   builder: (context, state) {
+                    if (state.inSearchState) {
+                      return CustomScrollView(
+                        slivers: [
+                          if (state.searchResults.isNotEmpty) ...[
+                            SliverList.separated(
+                              itemBuilder: (context, index) {
+                                final dietPlan = state.searchResults[index];
+                                return DietCard(dietPlanEntity: dietPlan);
+                              },
+                              separatorBuilder: (context, index) => Gap(20),
+                              itemCount: state.searchResults.length,
+                            ),
+                            SliverGap(20),
+                          ],
+
+                          if (state.searchStatus == StateStatus.loading &&
+                              state.dietPlans.isEmpty) ...[
+                            SliverFillRemaining(
+                              child: Center(
+                                child: SpinKitFadingCircle(
+                                  size: 24,
+                                  color: AppColors.primaryColor,
+                                ),
+                              ),
+                            ),
+                          ],
+
+                          if (state.searchStatus == StateStatus.error) ...[
+                            SliverFillRemaining(
+                              child: Center(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    IconButton(
+                                      onPressed: () {
+                                        dietCategoryBloc.getDietsByCategory(
+                                          category: widget.categoryName,
+                                          categoryId: widget.categoryId,
+                                        );
+                                      },
+                                      icon: Icon(Icons.replay_outlined),
+                                    ),
+                                    Text(
+                                      'An error occurred while searching for "${searchController.text}"',
+                                      style: TextStyle(color: Colors.red),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      );
+                    }
                     return CustomScrollView(
                       slivers: [
                         if (state.dietPlans.isNotEmpty) ...[
@@ -173,9 +244,23 @@ class _DietCategoryScreenState extends State<DietCategoryScreen> {
                             state.dietPlans.isEmpty) ...[
                           SliverFillRemaining(
                             child: Center(
-                              child: Text(
-                                'An error occurred while fetching diets',
-                                style: TextStyle(color: Colors.red),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  IconButton(
+                                    onPressed: () {
+                                      dietCategoryBloc.getDietsByCategory(
+                                        category: widget.categoryName,
+                                        categoryId: widget.categoryId,
+                                      );
+                                    },
+                                    icon: Icon(Icons.replay_outlined),
+                                  ),
+                                  Text(
+                                    'An error occurred while fetching diets plans',
+                                    style: TextStyle(color: Colors.red),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

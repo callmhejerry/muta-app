@@ -51,11 +51,16 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         state.dietPlanEntity.planTitle,
       );
 
+      final hasDietPlanEnded = DateTime.now().isAfter(mealPlans.endDate);
+
       emit(
         DietPlanBlocWithMealPlanState(
           dietPlanEntity: state.dietPlanEntity,
           mealPlans: convertWeeklyMealBreakdown(meals),
-          status: convertfromSeverStatus(mealPlans.status),
+          status:
+              hasDietPlanEnded
+                  ? DietPlanStatus.completed
+                  : convertfromSeverStatus(mealPlans.status),
           currentWeekIndex: getWeekNumberWithinPlan(
             mealPlans.startDate,
             mealPlans.endDate,
@@ -64,6 +69,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         ),
       );
     } catch (e) {
+      showErrorMessage(e.toString());
       emit(
         DietPlanBlocFailedState(
           dietPlanEntity: state.dietPlanEntity,
@@ -156,7 +162,10 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
     }
   }
 
-  Future<void> stopPlan({required BuildContext context}) async {
+  Future<void> stopPlan({
+    required BuildContext context,
+    bool shouldShowDialog = false,
+  }) async {
     if (state is DietPlanBlocLoadingState) return;
     final previousState = state;
     try {
@@ -300,7 +309,8 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         }
       }
     } catch (e) {
-      print("DEBUG: $e");
+      debugPrint("DEBUG: $e");
+      showErrorMessage(e.toString());
     }
   }
 }

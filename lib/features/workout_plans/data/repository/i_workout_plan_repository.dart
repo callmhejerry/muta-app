@@ -47,6 +47,8 @@ abstract interface class IWorkoutPlanRepository {
 
   Future<List<WorkoutPlanEntity>> searchWorkoutPlanByName({
     required String name,
+    required int page,
+    required int limit,
   });
 
   Future<List<WorkoutCategoryEntity>> getWorkoutCategories();

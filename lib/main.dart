@@ -16,6 +16,7 @@ import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
 // import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -79,6 +80,11 @@ Future<void> main() async {
         BlocProvider(
           create: (context) {
             return DietScreenBloc(dietRepository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return WorkoutScreenBloc(workoutPlanRepository: sl());
           },
         ),
         BlocProvider(

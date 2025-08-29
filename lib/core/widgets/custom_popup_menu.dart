@@ -86,7 +86,7 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
   void _showPopup() {
     if (controller._overlayEntry != null) return;
 
-    controller._overlayEntry = _createOverlayEntry();
+    controller.setOverlay(_createOverlayEntry());
     Overlay.of(context).insert(controller._overlayEntry!);
     _animationController.forward();
   }
@@ -260,202 +260,202 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
   }
 }
 
-// Alternative version with automatic positioning relative to child
-class AutoPositionedPopupMenu extends StatefulWidget {
-  final Widget child;
-  final Widget content;
-  final PopupPosition position;
-  final double offset;
-  final double? width;
-  final double? height;
-  final Color backgroundColor;
-  final double borderRadius;
-  final List<BoxShadow>? boxShadow;
-  final EdgeInsetsGeometry? padding;
-  final Duration animationDuration;
+// // Alternative version with automatic positioning relative to child
+// class AutoPositionedPopupMenu extends StatefulWidget {
+//   final Widget child;
+//   final Widget content;
+//   final PopupPosition position;
+//   final double offset;
+//   final double? width;
+//   final double? height;
+//   final Color backgroundColor;
+//   final double borderRadius;
+//   final List<BoxShadow>? boxShadow;
+//   final EdgeInsetsGeometry? padding;
+//   final Duration animationDuration;
 
-  const AutoPositionedPopupMenu({
-    super.key,
-    required this.child,
-    required this.content,
-    this.position = PopupPosition.bottom,
-    this.offset = 8.0,
-    this.width,
-    this.height,
-    this.backgroundColor = Colors.white,
-    this.borderRadius = 8.0,
-    this.boxShadow,
-    this.padding,
-    this.animationDuration = const Duration(milliseconds: 200),
-  });
+//   const AutoPositionedPopupMenu({
+//     super.key,
+//     required this.child,
+//     required this.content,
+//     this.position = PopupPosition.bottom,
+//     this.offset = 8.0,
+//     this.width,
+//     this.height,
+//     this.backgroundColor = Colors.white,
+//     this.borderRadius = 8.0,
+//     this.boxShadow,
+//     this.padding,
+//     this.animationDuration = const Duration(milliseconds: 200),
+//   });
 
-  @override
-  State<AutoPositionedPopupMenu> createState() =>
-      _AutoPositionedPopupMenuState();
-}
+//   @override
+//   State<AutoPositionedPopupMenu> createState() =>
+//       _AutoPositionedPopupMenuState();
+// }
 
-class _AutoPositionedPopupMenuState extends State<AutoPositionedPopupMenu>
-    with SingleTickerProviderStateMixin {
-  final GlobalKey _childKey = GlobalKey();
-  OverlayEntry? _overlayEntry;
-  late AnimationController _animationController;
-  late Animation<double> _scaleAnimation;
-  late Animation<double> _opacityAnimation;
+// class _AutoPositionedPopupMenuState extends State<AutoPositionedPopupMenu>
+//     with SingleTickerProviderStateMixin {
+//   final GlobalKey _childKey = GlobalKey();
+//   OverlayEntry? _overlayEntry;
+//   late AnimationController _animationController;
+//   late Animation<double> _scaleAnimation;
+//   late Animation<double> _opacityAnimation;
 
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      duration: widget.animationDuration,
-      vsync: this,
-    );
+//   @override
+//   void initState() {
+//     super.initState();
+//     _animationController = AnimationController(
+//       duration: widget.animationDuration,
+//       vsync: this,
+//     );
 
-    _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
-    );
+//     _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+//       CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
+//     );
 
-    _opacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
-    );
-  }
+//     _opacityAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+//       CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
+//     );
+//   }
 
-  @override
-  void dispose() {
-    _animationController.dispose();
-    _removeOverlay();
-    super.dispose();
-  }
+//   @override
+//   void dispose() {
+//     _animationController.dispose();
+//     _removeOverlay();
+//     super.dispose();
+//   }
 
-  void _showPopup() {
-    if (_overlayEntry != null) return;
+//   void _showPopup() {
+//     if (_overlayEntry != null) return;
 
-    _overlayEntry = _createOverlayEntry();
-    Overlay.of(context).insert(_overlayEntry!);
-    _animationController.forward();
-  }
+//     _overlayEntry = _createOverlayEntry();
+//     Overlay.of(context).insert(_overlayEntry!);
+//     _animationController.forward();
+//   }
 
-  void _hidePopup() {
-    if (_overlayEntry == null) return;
+//   void _hidePopup() {
+//     if (_overlayEntry == null) return;
 
-    _animationController.reverse().then((_) {
-      _removeOverlay();
-    });
-  }
+//     _animationController.reverse().then((_) {
+//       _removeOverlay();
+//     });
+//   }
 
-  void _removeOverlay() {
-    _overlayEntry?.remove();
-    _overlayEntry = null;
-  }
+//   void _removeOverlay() {
+//     _overlayEntry?.remove();
+//     _overlayEntry = null;
+//   }
 
-  Offset _calculatePosition() {
-    final RenderBox? renderBox =
-        _childKey.currentContext?.findRenderObject() as RenderBox?;
-    if (renderBox == null) return Offset.zero;
+//   Offset _calculatePosition() {
+//     final RenderBox? renderBox =
+//         _childKey.currentContext?.findRenderObject() as RenderBox?;
+//     if (renderBox == null) return Offset.zero;
 
-    final position = renderBox.localToGlobal(Offset.zero);
-    final size = renderBox.size;
+//     final position = renderBox.localToGlobal(Offset.zero);
+//     final size = renderBox.size;
 
-    switch (widget.position) {
-      case PopupPosition.top:
-        return Offset(
-          position.dx,
-          position.dy - (widget.height ?? 100) - widget.offset,
-        );
-      case PopupPosition.bottom:
-        return Offset(position.dx, position.dy + size.height + widget.offset);
-      case PopupPosition.left:
-        return Offset(
-          position.dx - (widget.width ?? 200) - widget.offset,
-          position.dy,
-        );
-      case PopupPosition.right:
-        return Offset(position.dx + size.width + widget.offset, position.dy);
-      case PopupPosition.center:
-        return Offset(
-          position.dx + (size.width / 2) - ((widget.width ?? 200) / 2),
-          position.dy + (size.height / 2) - ((widget.height ?? 100) / 2),
-        );
-    }
-  }
+//     switch (widget.position) {
+//       case PopupPosition.top:
+//         return Offset(
+//           position.dx,
+//           position.dy - (widget.height ?? 100) - widget.offset,
+//         );
+//       case PopupPosition.bottom:
+//         return Offset(position.dx, position.dy + size.height + widget.offset);
+//       case PopupPosition.left:
+//         return Offset(
+//           position.dx - (widget.width ?? 200) - widget.offset,
+//           position.dy,
+//         );
+//       case PopupPosition.right:
+//         return Offset(position.dx + size.width + widget.offset, position.dy);
+//       case PopupPosition.center:
+//         return Offset(
+//           position.dx + (size.width / 2) - ((widget.width ?? 200) / 2),
+//           position.dy + (size.height / 2) - ((widget.height ?? 100) / 2),
+//         );
+//     }
+//   }
 
-  OverlayEntry _createOverlayEntry() {
-    return OverlayEntry(
-      builder:
-          (context) => GestureDetector(
-            onTap: _hidePopup,
-            behavior: HitTestBehavior.translucent,
-            child: SizedBox(
-              width: double.infinity,
-              height: double.infinity,
-              child: Stack(
-                children: [
-                  Container(
-                    width: double.infinity,
-                    height: double.infinity,
-                    color: Colors.transparent,
-                  ),
-                  _buildPopupContent(),
-                ],
-              ),
-            ),
-          ),
-    );
-  }
+//   OverlayEntry _createOverlayEntry() {
+//     return OverlayEntry(
+//       builder:
+//           (context) => GestureDetector(
+//             onTap: _hidePopup,
+//             behavior: HitTestBehavior.translucent,
+//             child: SizedBox(
+//               width: double.infinity,
+//               height: double.infinity,
+//               child: Stack(
+//                 children: [
+//                   Container(
+//                     width: double.infinity,
+//                     height: double.infinity,
+//                     color: Colors.transparent,
+//                   ),
+//                   _buildPopupContent(),
+//                 ],
+//               ),
+//             ),
+//           ),
+//     );
+//   }
 
-  Widget _buildPopupContent() {
-    final position = _calculatePosition();
+//   Widget _buildPopupContent() {
+//     final position = _calculatePosition();
 
-    return AnimatedBuilder(
-      animation: _animationController,
-      builder: (context, child) {
-        return Positioned(
-          left: position.dx,
-          top: position.dy,
-          child: Transform.scale(
-            scale: _scaleAnimation.value,
-            child: Opacity(
-              opacity: _opacityAnimation.value,
-              child: GestureDetector(
-                onTap: () {},
-                child: Material(
-                  color: Colors.transparent,
-                  child: Container(
-                    width: widget.width,
-                    height: widget.height,
-                    padding: widget.padding ?? EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: widget.backgroundColor,
-                      borderRadius: BorderRadius.circular(widget.borderRadius),
-                      boxShadow:
-                          widget.boxShadow ??
-                          [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.15),
-                              blurRadius: 10,
-                              offset: Offset(0, 4),
-                            ),
-                          ],
-                    ),
-                    child: widget.content,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
+//     return AnimatedBuilder(
+//       animation: _animationController,
+//       builder: (context, child) {
+//         return Positioned(
+//           left: position.dx,
+//           top: position.dy,
+//           child: Transform.scale(
+//             scale: _scaleAnimation.value,
+//             child: Opacity(
+//               opacity: _opacityAnimation.value,
+//               child: GestureDetector(
+//                 onTap: () {},
+//                 child: Material(
+//                   color: Colors.transparent,
+//                   child: Container(
+//                     width: widget.width,
+//                     height: widget.height,
+//                     padding: widget.padding ?? EdgeInsets.all(12),
+//                     decoration: BoxDecoration(
+//                       color: widget.backgroundColor,
+//                       borderRadius: BorderRadius.circular(widget.borderRadius),
+//                       boxShadow:
+//                           widget.boxShadow ??
+//                           [
+//                             BoxShadow(
+//                               color: Colors.black.withValues(alpha: 0.15),
+//                               blurRadius: 10,
+//                               offset: Offset(0, 4),
+//                             ),
+//                           ],
+//                     ),
+//                     child: widget.content,
+//                   ),
+//                 ),
+//               ),
+//             ),
+//           ),
+//         );
+//       },
+//     );
+//   }
 
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      key: _childKey,
-      onTap: _showPopup,
-      child: widget.child,
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return GestureDetector(
+//       key: _childKey,
+//       onTap: _showPopup,
+//       child: widget.child,
+//     );
+//   }
+// }
 
 enum PopupAlignment {
   topLeft,

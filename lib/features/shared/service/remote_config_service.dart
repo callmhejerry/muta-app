@@ -13,22 +13,25 @@ class RemoteConfigService {
   final remoteConfig = FirebaseRemoteConfig.instance;
 
   void initialize() async {
-    await remoteConfig.setConfigSettings(
-      RemoteConfigSettings(
-        fetchTimeout: const Duration(seconds: 10),
-        minimumFetchInterval: const Duration(
-          minutes: 2,
-        ), //TODO: Change this to 24 hours in production
-      ),
-    );
-    await remoteConfig.setDefaults({
-      'latestAppVersion': '1.0.0',
-      'minSupportedAppVersion': '1.0.0',
-    });
-    await remoteConfig.fetchAndActivate();
-    remoteConfig.onConfigUpdated.listen((update) {
-      checkVersion();
-    });
+    try {
+      await remoteConfig.setConfigSettings(
+        RemoteConfigSettings(
+          fetchTimeout: const Duration(seconds: 10),
+          minimumFetchInterval: const Duration(hours: 24),
+        ),
+      );
+      await remoteConfig.setDefaults({
+        'latestAppVersion': '1.0.0',
+        'minSupportedAppVersion': '1.0.0',
+      });
+      await remoteConfig.fetchAndActivate();
+      remoteConfig.onConfigUpdated.listen((update) {
+        checkVersion();
+      });
+    } catch (e) {
+      debugPrint(e.toString());
+      showErrorMessage("Failed to get configuration.");
+    }
   }
 
   bool isOutdated(String current, String target) {

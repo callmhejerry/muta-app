@@ -16,6 +16,8 @@ abstract class ForumRepository {
     required String messageId,
     required bool isLiking,
   });
+
+  Future<ForumMessageEntity> searchForMessage({required String message});
   Stream<ForumMessageEntity> get newMessagesStream;
   Stream<ForumMessageEntity> get messageUpdatesStream;
 }
@@ -100,5 +102,11 @@ class ForumRepositoryImpl implements ForumRepository {
         isDeletedByAdmin: false,
       ),
     ];
+  }
+
+  @override
+  Future<ForumMessageEntity> searchForMessage({required String message}) {
+    // TODO: implement searchForMessage
+    throw UnimplementedError();
   }
 }

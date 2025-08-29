@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc_state.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
@@ -12,10 +13,15 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
     : super(
         DietCategoryBlocState(
           dietPlans: [],
+          searchErrorMessage: null,
+          searchStatus: StateStatus.initial,
           hasMore: true,
           error: null,
           errorMessage: null,
           status: StateStatus.initial,
+          inSearchState: false,
+
+          searchResults: [],
         ),
       );
 
@@ -31,6 +37,50 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
         };
       });
       emit(state.copyWith(dietPlans: diets));
+    }
+  }
+
+  Future<void> searchForMeal({required String mealName}) async {
+    if (mealName.trim().isEmpty) return;
+
+    if (state.inSearchState && state.searchStatus == StateStatus.loading) {
+      return;
+    }
+
+    try {
+      emit(
+        state.copyWith(searchStatus: StateStatus.loading, inSearchState: true),
+      );
+
+      final searchResults = await dietRepository.searchDietPlanByName(mealName);
+
+      emit(
+        state.copyWith(
+          searchResults: searchResults,
+          searchStatus: StateStatus.success,
+        ),
+      );
+    } catch (e) {
+      showErrorMessage(e.toString());
+      emit(
+        state.copyWith(
+          searchStatus: StateStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
+  }
+
+  void clearSearch() {
+    if (state.inSearchState) {
+      emit(
+        state.copyWith(
+          inSearchState: false,
+          searchErrorMessage: null,
+          searchStatus: StateStatus.initial,
+          searchResults: [],
+        ),
+      );
     }
   }
 

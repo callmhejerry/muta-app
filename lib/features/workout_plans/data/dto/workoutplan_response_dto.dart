@@ -138,10 +138,10 @@ class WorkoutExerciseDto {
   factory WorkoutExerciseDto.fromJson(Map<String, dynamic> json) {
     return WorkoutExerciseDto(
       animation: json['animation'],
-      breathingTips: json['breathingTips'],
-      commonMistakesToAvoid: json['commonMistakesToAvoid'],
+      breathingTips: List<String>.from(json['breathingTips']),
+      commonMistakesToAvoid: List<String>.from(json['commonMistakesToAvoid']),
       duration: json['duration'],
-      focusArea: json['focusArea'],
+      focusArea: List<String>.from(json['focusArea']),
       id: json['_id'],
       instruction: json['instruction'],
       reps: json['reps'],

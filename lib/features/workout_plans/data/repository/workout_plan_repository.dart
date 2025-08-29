@@ -59,8 +59,9 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   }
 
   @override
-  Future<List<WorkoutCategoryEntity>> getWorkoutCategories() {
-    throw UnimplementedError();
+  Future<List<WorkoutCategoryEntity>> getWorkoutCategories() async {
+    // Todo: implement when endpoint is available
+    return [];
   }
 
   @override
@@ -105,6 +106,8 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   @override
   Future<List<WorkoutPlanEntity>> searchWorkoutPlanByName({
     required String name,
+    required int page,
+    required int limit,
   }) {
     throw UnimplementedError();
   }

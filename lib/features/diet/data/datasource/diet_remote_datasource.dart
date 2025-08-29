@@ -102,7 +102,7 @@ class DietRemoteDatasource {
     return DietCategoryResponseDto.toList(response['data']['message']);
   }
 
-  Future<dynamic> searchDietByTitle({
+  Future<List<DietResponseDto>> searchDietByTitle({
     required String title,
     int page = 1,
     int limit = 6,

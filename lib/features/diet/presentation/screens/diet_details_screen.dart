@@ -5,15 +5,13 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
-import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
-import 'package:muta_app/features/diet/presentation/widgets/meal_plan_widget.dart';
+import 'package:muta_app/features/diet/presentation/widgets/diett_meal_plan_widget.dart';
 
 class DietDetailsScreen extends StatefulWidget {
   static const name = 'diet-details';
@@ -150,7 +148,9 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                                         style: AppText.bodyLarge,
                                       ),
                                       if (state.status ==
-                                          DietPlanStatus.started)
+                                              DietPlanStatus.started ||
+                                          state.status ==
+                                              DietPlanStatus.completed)
                                         Row(
                                           spacing: 4,
                                           children: [
@@ -171,39 +171,39 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                                     ],
                                   ),
                                 ),
-                                if (state.status != DietPlanStatus.completed)
-                                  InkWell(
-                                    onTap: () {
-                                      if (state.status ==
-                                          DietPlanStatus.notStarted) {
-                                        dietPlanBloc.startPlan();
-                                      } else {
-                                        dietPlanBloc.stopPlan(context: context);
-                                      }
-                                    },
-                                    child: ClipOval(
-                                      child: Container(
-                                        height: 40,
-                                        width: 40,
-                                        decoration: BoxDecoration(
-                                          color:
-                                              state.status ==
-                                                      DietPlanStatus.notStarted
-                                                  ? AppColors.primaryColor
-                                                  : Colors.red,
-                                        ),
-                                        child: Center(
-                                          child: Icon(
+
+                                InkWell(
+                                  onTap: () {
+                                    if (state.status ==
+                                        DietPlanStatus.notStarted) {
+                                      dietPlanBloc.startPlan();
+                                    } else {
+                                      dietPlanBloc.stopPlan(context: context);
+                                    }
+                                  },
+                                  child: ClipOval(
+                                    child: Container(
+                                      height: 40,
+                                      width: 40,
+                                      decoration: BoxDecoration(
+                                        color:
                                             state.status ==
                                                     DietPlanStatus.notStarted
-                                                ? Icons.play_arrow
-                                                : Icons.stop,
-                                            color: Colors.white,
-                                          ),
-                                        ),
+                                                ? AppColors.primaryColor
+                                                : Colors.red,
+                                      ),
+                                      child: Center(
+                                        child: Icon(switch (state.status) {
+                                          DietPlanStatus.completed =>
+                                            Icons.replay,
+                                          DietPlanStatus.notStarted =>
+                                            Icons.play_arrow,
+                                          DietPlanStatus.started => Icons.stop,
+                                        }, color: Colors.white),
                                       ),
                                     ),
                                   ),
+                                ),
                               ],
                             ),
                             Text(
@@ -365,26 +365,31 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                         ),
                       SliverGap(30),
 
-                      if (state.status != DietPlanStatus.started)
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 20),
-                            child: AppPrimaryButton(
-                              showLoading:
-                                  state is DietPlanBlocStartingPlanState,
-                              isDisabled:
-                                  state.status == DietPlanStatus.completed,
-                              onTap: () {
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 20),
+                          child: AppPrimaryButton(
+                            showLoading: state is DietPlanBlocStartingPlanState,
+                            isDisabled:
+                                state.status == DietPlanStatus.completed,
+                            onTap: () {
+                              if (state.status == DietPlanStatus.notStarted) {
                                 dietPlanBloc.startPlan();
-                              },
-                              child: Text(switch (state.status) {
-                                DietPlanStatus.completed => 'Completed',
-                                DietPlanStatus.started => 'Started',
-                                DietPlanStatus.notStarted => 'Start plan',
-                              }, style: AppText.buttonText),
-                            ),
+                                return;
+                              }
+
+                              if (state.status == DietPlanStatus.started) {
+                                dietPlanBloc.stopPlan(context: context);
+                              }
+                            },
+                            child: Text(switch (state.status) {
+                              DietPlanStatus.completed => 'Completed',
+                              DietPlanStatus.started => 'Stop Plan',
+                              DietPlanStatus.notStarted => 'Start plan',
+                            }, style: AppText.buttonText),
                           ),
                         ),
+                      ),
                       SliverGap(30),
                     ],
                   ],
@@ -409,150 +414,6 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
           );
         },
       ),
-    );
-  }
-}
-
-class DayMealPlanWidget extends StatefulWidget {
-  final DailyMealBreakdownEntity dailyMealBreakdownEntity;
-  final DateTime? date;
-  const DayMealPlanWidget({
-    super.key,
-    required this.dailyMealBreakdownEntity,
-    required this.date,
-  });
-
-  @override
-  State<DayMealPlanWidget> createState() => _DayMealPlanWidgetState();
-}
-
-class _DayMealPlanWidgetState extends State<DayMealPlanWidget> {
-  late final PageController _pageController;
-  late final ValueNotifier<double> _pageIndex;
-
-  @override
-  void initState() {
-    super.initState();
-    _pageIndex = ValueNotifier(0);
-    _pageController = PageController();
-
-    _pageController.addListener(() {
-      if (_pageController.page != null) {
-        _pageIndex.value = _pageController.page!;
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    _pageIndex.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      spacing: 8,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: Text(
-            'Day ${widget.dailyMealBreakdownEntity.dayNumber} ${widget.date == null ? "" : "(${(DateFormat("MMMM d").format(widget.date!))})"}',
-            style: AppText.bodyBase.copyWith(color: AppColors.neutrals),
-          ),
-        ),
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              constraints: BoxConstraints(maxHeight: 226),
-              child: PageView.builder(
-                controller: _pageController,
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (context, index) {
-                  final meal = widget.dailyMealBreakdownEntity.meals[index];
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                    child: MealPlanWidget(
-                      meal: meal,
-                      day: widget.date,
-                      markAsEaten: () {
-                        final DietPlanBloc dietPlanBloc =
-                            context.read<DietPlanBloc>();
-                        dietPlanBloc.markMealPlanAsEaten(mealPlan: meal);
-                      },
-                    ),
-                  );
-                },
-
-                itemCount: widget.dailyMealBreakdownEntity.meals.length,
-              ),
-            ),
-            Positioned(
-              left: 10,
-              right: 10,
-              top: 0,
-              bottom: 0,
-              child: ValueListenableBuilder(
-                valueListenable: _pageIndex,
-                builder: (context, value, _) {
-                  return Row(
-                    children: [
-                      if (value > 0)
-                        InkWell(
-                          onTap: () {
-                            _pageController.previousPage(
-                              duration: Duration(milliseconds: 400),
-                              curve: Curves.easeInOut,
-                            );
-                          },
-                          child: Container(
-                            height: 35,
-                            width: 35,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(color: Color(0xffD4D4D4)),
-                              color: Colors.black.withValues(alpha: .1),
-                            ),
-                            child: Center(
-                              child: Icon(Icons.arrow_back, size: 16),
-                            ),
-                          ),
-                        ),
-                      Spacer(),
-                      if (value <
-                          widget.dailyMealBreakdownEntity.meals.length - 1)
-                        InkWell(
-                          onTap: () {
-                            _pageController.nextPage(
-                              duration: Duration(milliseconds: 400),
-                              curve: Curves.easeInOut,
-                            );
-                          },
-                          child: Container(
-                            height: 35,
-                            width: 35,
-
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(color: Color(0xffD4D4D4)),
-                              color: Colors.black.withValues(alpha: .1),
-                            ),
-                            child: Center(
-                              child: Icon(Icons.arrow_forward, size: 16),
-                            ),
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 }

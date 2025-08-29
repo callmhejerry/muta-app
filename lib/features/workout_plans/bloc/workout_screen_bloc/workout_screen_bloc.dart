@@ -30,7 +30,8 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
 
       final [recommendedWorkoutPlans, onGoingWorkoutPlans] = await Future.wait([
         workoutPlanRepository.getAllWorkoutPlans(limit: 6, page: 1),
-        workoutPlanRepository.getActiveWorkoutPlans(limit: 6, page: 1),
+        workoutPlanRepository.getAllWorkoutPlans(limit: 6, page: 1),
+        // workoutPlanRepository.getActiveWorkoutPlans(limit: 6, page: 1),
       ]);
 
       page++;
@@ -40,7 +41,7 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
           selectedCategoryIndex: 0,
           onGoingWorkoutPlans: onGoingWorkoutPlans,
           categories: categories,
-          dietPlans: recommendedWorkoutPlans,
+          workoutPlans: recommendedWorkoutPlans,
           hasMore: recommendedWorkoutPlans.isNotEmpty,
           state: StateStatus.success,
         ),
@@ -59,23 +60,23 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
           WorkoutScreenStateLoadedState(
             onGoingWorkoutPlans: loadedState.onGoingWorkoutPlans,
             categories: loadedState.categories,
-            dietPlans: loadedState.dietPlans,
+            workoutPlans: loadedState.workoutPlans,
             hasMore: loadedState.hasMore,
             selectedCategoryIndex: index,
             state: StateStatus.loading,
           ),
         );
         page = 1;
-        final List<WorkoutPlanEntity> dietPlans =
+        final List<WorkoutPlanEntity> workoutPlans =
             await _getWorkoutPlanBasedOnSelectedCategoryIndex(index);
         page++;
 
         emit(
           WorkoutScreenStateLoadedState(
             categories: loadedState.categories,
-            dietPlans: dietPlans,
+            workoutPlans: workoutPlans,
             onGoingWorkoutPlans: loadedState.onGoingWorkoutPlans,
-            hasMore: dietPlans.isNotEmpty,
+            hasMore: workoutPlans.isNotEmpty,
             state: StateStatus.success,
             selectedCategoryIndex: index,
           ),
@@ -91,9 +92,9 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
   void sortByNumberOfUser(SortOrder order) {
     if (state is WorkoutScreenStateLoadedState) {
       final loadedState = (state as WorkoutScreenStateLoadedState);
-      if (loadedState.dietPlans.isEmpty) return;
+      if (loadedState.workoutPlans.isEmpty) return;
 
-      loadedState.dietPlans.sort((a, b) {
+      loadedState.workoutPlans.sort((a, b) {
         return switch (order) {
           SortOrder.asc => a.users.compareTo(b.users),
           SortOrder.des => b.users.compareTo(a.users),
@@ -107,9 +108,9 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
   void sortByRating(SortOrder order) {
     if (state is WorkoutScreenStateLoadedState) {
       final loadedState = (state as WorkoutScreenStateLoadedState);
-      if (loadedState.dietPlans.isEmpty) return;
+      if (loadedState.workoutPlans.isEmpty) return;
 
-      loadedState.dietPlans.sort((a, b) {
+      loadedState.workoutPlans.sort((a, b) {
         return switch (order) {
           SortOrder.asc => a.rating.compareTo(b.rating),
           SortOrder.des => b.rating.compareTo(a.rating),
@@ -134,21 +135,21 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
           WorkoutScreenStateLoadedState(
             selectedCategoryIndex: selectedCategoryIndex,
             categories: loadedState.categories,
-            dietPlans: loadedState.dietPlans,
+            workoutPlans: loadedState.workoutPlans,
             onGoingWorkoutPlans: loadedState.onGoingWorkoutPlans,
             hasMore: loadedState.hasMore,
             state: StateStatus.loading,
           ),
         );
 
-        List<WorkoutPlanEntity> dietPlans =
+        List<WorkoutPlanEntity> workoutPlans =
             await _getWorkoutPlanBasedOnSelectedCategoryIndex(
               selectedCategoryIndex,
             );
 
         List<WorkoutPlanEntity> allWorkoutPlans = [
-          ...loadedState.dietPlans,
-          ...dietPlans,
+          ...loadedState.workoutPlans,
+          ...workoutPlans,
         ];
 
         page++;
@@ -157,9 +158,9 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
           WorkoutScreenStateLoadedState(
             selectedCategoryIndex: selectedCategoryIndex,
             categories: loadedState.categories,
-            dietPlans: allWorkoutPlans,
+            workoutPlans: allWorkoutPlans,
             onGoingWorkoutPlans: loadedState.onGoingWorkoutPlans,
-            hasMore: dietPlans.isNotEmpty,
+            hasMore: workoutPlans.isNotEmpty,
             state: StateStatus.success,
           ),
         );
@@ -170,7 +171,7 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
             onGoingWorkoutPlans: loadedState.onGoingWorkoutPlans,
             selectedCategoryIndex: selectedCategoryIndex,
             categories: loadedState.categories,
-            dietPlans: loadedState.dietPlans,
+            workoutPlans: loadedState.workoutPlans,
             hasMore: loadedState.hasMore,
             state: StateStatus.error,
           ),
@@ -182,47 +183,47 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
   Future<List<WorkoutPlanEntity>> _getWorkoutPlanBasedOnSelectedCategoryIndex(
     int index,
   ) async {
-    late List<WorkoutPlanEntity> dietPlans;
+    late List<WorkoutPlanEntity> workoutPlans;
 
     switch (index) {
       case 0:
-        dietPlans = await workoutPlanRepository.getAllWorkoutPlans(
+        workoutPlans = await workoutPlanRepository.getAllWorkoutPlans(
           page: page,
           limit: 6,
         );
         break;
       case 1:
-        dietPlans = await workoutPlanRepository.getRecommendedWorkoutPlans(
+        workoutPlans = await workoutPlanRepository.getRecommendedWorkoutPlans(
           page: page,
           limit: 6,
         );
         break;
       case 2:
-        dietPlans = await workoutPlanRepository.getPopularWorkoutPlans(
+        workoutPlans = await workoutPlanRepository.getPopularWorkoutPlans(
           page: page,
           limit: 6,
         );
         break;
       case 3:
-        dietPlans = await workoutPlanRepository.getActiveWorkoutPlans(
+        workoutPlans = await workoutPlanRepository.getActiveWorkoutPlans(
           page: page,
           limit: 6,
         );
         break;
       case 4:
-        dietPlans = await workoutPlanRepository.getCompletedWorkoutPlans(
+        workoutPlans = await workoutPlanRepository.getCompletedWorkoutPlans(
           page: page,
           limit: 6,
         );
         break;
       default:
-        dietPlans = await workoutPlanRepository.getAllWorkoutPlans(
+        workoutPlans = await workoutPlanRepository.getAllWorkoutPlans(
           page: page,
           limit: 6,
         );
         break;
     }
-    return dietPlans;
+    return workoutPlans;
   }
 
   void clearSearchResult() {
@@ -250,6 +251,8 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
 
       final searchResults = await workoutPlanRepository.searchWorkoutPlanByName(
         name: name,
+        limit: 6,
+        page: 1,
       );
 
       emit(

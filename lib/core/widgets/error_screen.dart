@@ -382,30 +382,3 @@ class _ErrorScreenState extends State<ErrorScreen>
     );
   }
 }
-
-// Example usage:
-class ExampleUsage extends StatelessWidget {
-  const ExampleUsage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: ErrorScreen(
-        errorMessage:
-            "Unable to connect to the server. Please check your internet connection and try again.",
-        onRetry: () {
-          print("Retry button pressed");
-          // Add your retry logic here
-        },
-        onGoHome: () {
-          print("Home button pressed");
-          // Navigate to home screen
-        },
-        onGoBack: () {
-          print("Back button pressed");
-          // Navigate back
-        },
-      ),
-    );
-  }
-}
