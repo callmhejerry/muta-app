@@ -8,6 +8,7 @@ class WorkoutPlanEntity {
   final int users;
   final int rating;
   final int averageTimeInMinutes;
+  final String? image;
 
   final List<DailyWorkoutPlanEntity> dailyWorkoutPlan;
 
@@ -20,9 +21,11 @@ class WorkoutPlanEntity {
     required this.category,
     required this.rating,
     required this.users,
+    required this.image,
   });
 
   static WorkoutPlanEntity sample = WorkoutPlanEntity(
+    image: null,
     description:
         "The lower abdomen and hips are the most difficult areas of the body to reduce when we are on a diet. Even so, in this area, especially the legs as a whole, you can reduce weight even if you don't use tools.",
     dailyWorkoutPlan: List.generate(

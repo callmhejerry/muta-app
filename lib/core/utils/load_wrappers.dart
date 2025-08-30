@@ -5,14 +5,26 @@ class Loadable<T> extends Equatable {
   final StateStatus status;
   final T? data;
   final Object? error;
-  const Loadable({this.status = StateStatus.initial, this.data, this.error});
-  Loadable<T> copy({StateStatus? status, T? data, Object? error}) => Loadable(
+  final String? errorMessage;
+  const Loadable({
+    this.status = StateStatus.initial,
+    this.data,
+    this.error,
+    this.errorMessage,
+  });
+  Loadable<T> copy({
+    StateStatus? status,
+    T? data,
+    Object? error,
+    String? errorMessage,
+  }) => Loadable(
     status: status ?? this.status,
     data: data ?? this.data,
     error: error,
+    errorMessage: errorMessage,
   );
   @override
-  List<Object?> get props => [status, data, error];
+  List<Object?> get props => [status, data, error, errorMessage];
 }
 
 class PagingCache<T> extends Equatable {
@@ -22,6 +34,8 @@ class PagingCache<T> extends Equatable {
   final bool isLoadingMore;
   final StateStatus status; // for first page
   final Object? error;
+  final String? errorMessage;
+
   const PagingCache({
     this.items = const [],
     this.hasMore = true,
@@ -29,6 +43,7 @@ class PagingCache<T> extends Equatable {
     this.isLoadingMore = false,
     this.status = StateStatus.initial,
     this.error,
+    this.errorMessage,
   });
 
   PagingCache<T> copyWith({
@@ -37,6 +52,7 @@ class PagingCache<T> extends Equatable {
     int? nextPage,
     bool? isLoadingMore,
     StateStatus? status,
+    String? errorMessage,
     Object? error,
   }) => PagingCache(
     items: items ?? this.items,
@@ -45,6 +61,7 @@ class PagingCache<T> extends Equatable {
     isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     status: status ?? this.status,
     error: error ?? this.error,
+    errorMessage: errorMessage ?? this.errorMessage,
   );
   @override
   List<Object?> get props => [
@@ -54,5 +71,6 @@ class PagingCache<T> extends Equatable {
     isLoadingMore,
     status,
     error,
+    errorMessage,
   ];
 }

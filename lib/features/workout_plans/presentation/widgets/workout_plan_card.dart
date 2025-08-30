@@ -1,9 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 
@@ -25,10 +27,27 @@ class WorkoutPlanCard extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-              child: Image.asset(
-                'assets/images/yoga-woman.jpg',
-                fit: BoxFit.cover,
-              ),
+              child:
+                  workoutPlanEntity.image == null
+                      ? Image.asset(
+                        'assets/images/yoga-woman.jpg',
+                        fit: BoxFit.cover,
+                        color: Colors.black,
+                        colorBlendMode: BlendMode.plus,
+                      )
+                      : CachedNetworkImage(
+                        imageUrl: workoutPlanEntity.image!,
+                        fit: BoxFit.cover,
+                        color: Colors.black,
+                        errorWidget:
+                            (context, url, error) => Image.asset(
+                              'assets/images/yoga-woman.jpg',
+                              fit: BoxFit.cover,
+                              color: Colors.black,
+                              colorBlendMode: BlendMode.plus,
+                            ),
+                        colorBlendMode: BlendMode.plus,
+                      ),
             ),
             Positioned.fill(
               child: Container(
@@ -56,7 +75,7 @@ class WorkoutPlanCard extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'Weight Loss',
+                        workoutPlanEntity.category,
                         style: TextStyle(
                           fontSize: 11,
                           color: Colors.white,
@@ -71,7 +90,7 @@ class WorkoutPlanCard extends StatelessWidget {
                         children: [
                           Gap(4),
                           Text(
-                            "15 Min HIIT for Beginners",
+                            workoutPlanEntity.title,
                             style: AppText.bodyLarge.copyWith(
                               color: Colors.white,
                             ),
@@ -107,7 +126,7 @@ class WorkoutPlanCard extends StatelessWidget {
                                                 'assets/svgs/fire.svg',
                                               ),
                                               Text(
-                                                '500 Kcal',
+                                                '${workoutPlanEntity.caloriesToBurn} Kcal',
                                                 style: AppText.tinyText
                                                     .copyWith(
                                                       fontWeight:
@@ -138,7 +157,7 @@ class WorkoutPlanCard extends StatelessWidget {
                                                 'assets/svgs/stopwatch.svg',
                                               ),
                                               Text(
-                                                '15 Min',
+                                                '${workoutPlanEntity.averageTimeInMinutes} Min',
                                                 style: AppText.tinyText
                                                     .copyWith(
                                                       fontWeight:
@@ -161,7 +180,7 @@ class WorkoutPlanCard extends StatelessWidget {
                                               'assets/svgs/users.svg',
                                             ),
                                             Text(
-                                              '2.5M users',
+                                              '${workoutPlanEntity.users.formatNumber()} users',
                                               style: AppText.tinyText.copyWith(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.w400,
@@ -178,7 +197,7 @@ class WorkoutPlanCard extends StatelessWidget {
                                               size: 18,
                                             ),
                                             Text(
-                                              '994K rated',
+                                              '${workoutPlanEntity.rating.formatNumber()} rated',
                                               style: AppText.tinyText.copyWith(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.w400,

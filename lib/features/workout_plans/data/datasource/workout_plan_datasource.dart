@@ -6,11 +6,18 @@ class WorkoutPlanDatasource {
   final AppClient appClient;
   WorkoutPlanDatasource({required this.appClient});
 
+  Future<List<WorkoutplanResponseDto>> getPopularWorkoutPlans() async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.popularWorkoutPlans,
+    );
+    return WorkoutplanResponseDto.toist(response['data']['message']);
+  }
+
   Future<List<WorkoutplanResponseDto>> getCompletedWorkoutPlans() async {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.completedWorkoutPlans,
     );
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return WorkoutplanResponseDto.toist(response['data']['plans']);
   }
 
   Future<List<WorkoutplanResponseDto>> getAllWorkoutplans({

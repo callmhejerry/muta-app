@@ -36,7 +36,7 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
     required int page,
     required int limit,
   }) async {
-    final response = await workoutPlanDatasource.getActiveWorkoutPlans();
+    final response = await workoutPlanDatasource.getCompletedWorkoutPlans();
     return response.map((r) => r.toWorkoutPlanEntity()).toList();
   }
 
@@ -45,7 +45,7 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
     required int page,
     required int limit,
   }) async {
-    final response = await workoutPlanDatasource.getActiveWorkoutPlans();
+    final response = await workoutPlanDatasource.getPopularWorkoutPlans();
     return response.map((r) => r.toWorkoutPlanEntity()).toList();
   }
 

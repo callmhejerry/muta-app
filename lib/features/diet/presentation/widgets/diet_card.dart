@@ -91,7 +91,7 @@ class DietCard extends StatelessWidget {
                     ),
                     Gap(4),
                     Text(
-                      '${dietPlanEntity.category.title} • ${dietPlanEntity.calories} kcal/day', //todo: find something for this
+                      '${dietPlanEntity.category.title} • ${dietPlanEntity.calories} kcal/day',
                       style: AppText.tinyText.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.w600,

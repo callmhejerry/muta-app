@@ -59,6 +59,7 @@ class WorkoutplanResponseDto {
   WorkoutPlanEntity toWorkoutPlanEntity() {
     return WorkoutPlanEntity(
       description: description,
+      image: image,
       dailyWorkoutPlan: List<DailyWorkoutPlanEntity>.generate(
         planRounds.length,
         (index) {

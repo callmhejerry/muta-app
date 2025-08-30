@@ -39,7 +39,7 @@ class SearchMode extends ViewMode {
       SearchMode(query: query ?? this.query, results: results ?? this.results);
 }
 
-class WorkoutScreenBlocStateM extends Equatable {
+class WorkoutScreenBlocStateM {
   final Loadable<List<WorkoutPlanEntity>> ongoing; // section 2
   final Loadable<List<WorkoutCategoryEntity>> categories; // section 3
   final ViewMode mode; // section 4 list depends on this
@@ -61,6 +61,6 @@ class WorkoutScreenBlocStateM extends Equatable {
     mode: mode ?? this.mode,
     lastBrowse: lastBrowse ?? this.lastBrowse,
   );
-  @override
-  List<Object?> get props => [ongoing, categories, mode, lastBrowse];
+  // @override
+  // List<Object?> get props => [ongoing, categories, mode, lastBrowse];
 }

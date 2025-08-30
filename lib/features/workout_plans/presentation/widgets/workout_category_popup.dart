@@ -5,17 +5,17 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc_m/workout_screen_bloc.dart';
 
 class WorkoutCategoryPopup extends StatelessWidget {
-  final int selectedIndex;
-  final List<String> categories;
+  final WorkoutFeedKind selectedCategory;
+  final List<WorkoutFeedKind> categories;
   final VoidCallback hidePopup;
   const WorkoutCategoryPopup({
     super.key,
     required this.categories,
-    required this.selectedIndex,
+    required this.selectedCategory,
     required this.hidePopup,
   });
 
@@ -30,8 +30,8 @@ class WorkoutCategoryPopup extends StatelessWidget {
           final category = categories[index];
           return InkWell(
             onTap: () {
-              context.read<WorkoutScreenBloc>().selectWorkoutCategory(
-                index: index,
+              context.read<WorkoutScreenBlocM>().selectWorkoutCategory(
+                category,
               );
               hidePopup();
             },
@@ -41,10 +41,10 @@ class WorkoutCategoryPopup extends StatelessWidget {
                 horizontal: 15,
               ),
               child: Text(
-                category,
+                category.name,
                 style: AppText.tinyText.copyWith(
                   color:
-                      index == selectedIndex
+                      category == selectedCategory
                           ? AppColors.primaryColor
                           : AppColors.brandBlack,
                 ),

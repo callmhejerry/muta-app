@@ -125,6 +125,7 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                     workoutPlan.title,
                                     style: AppText.bodyLarge,
                                   ),
+                                  // if(state.)
                                   Row(
                                     spacing: 4,
                                     children: [

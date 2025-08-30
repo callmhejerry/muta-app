@@ -9,6 +9,8 @@ abstract class WorkoutPlanEndpoint {
 
   static const completedWorkoutPlans = '/workoutplan/completed-workoutplans';
 
+  static const popularWorkoutPlans = '/workoutplan/popular-workoutplans';
+
   static const getRecommendedWorkoutPlans =
       '/workoutplan/recommended-workoutplans';
   static String rateWorkoutPlan(String workoutPlanId) =>

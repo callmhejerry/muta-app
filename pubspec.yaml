@@ -76,6 +76,7 @@ dependencies:
   timezone: ^0.10.1
   flutter_timezone: ^4.1.1
   flutter_launcher_icons: ^0.14.4
+  shimmer: ^3.0.0 
   
 dev_dependencies:
   flutter_test:

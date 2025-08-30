@@ -37,10 +37,10 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
   WorkoutScreenBlocM({required this.workoutPlanRepository}) : super(_initial());
 
   static WorkoutScreenBlocStateM _initial() {
-    final defaultKey = FeedKey(WorkoutFeedKind.recommended, SortOrder.asc);
+    final defaultKey = FeedKey(WorkoutFeedKind.all, SortOrder.asc);
     final browse = BrowseMode(
       currentKey: defaultKey,
-      feeds: {defaultKey: const PagingCache(status: StateStatus.initial)},
+      feeds: {defaultKey: const PagingCache(status: StateStatus.loading)},
     );
     return WorkoutScreenBlocStateM(
       ongoing: const Loadable(status: StateStatus.initial),
@@ -52,11 +52,15 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
 
   Future<void> loadCategories() async {
     if (state.categories.status == StateStatus.loading) return;
-    emit(
-      state.copyWith(
-        categories: state.categories.copy(status: StateStatus.loading),
-      ),
-    );
+
+    if (state.categories.data == null) {
+      emit(
+        state.copyWith(
+          categories: state.categories.copy(status: StateStatus.loading),
+        ),
+      );
+    }
+
     try {
       final items = await workoutPlanRepository.getWorkoutCategories();
       emit(
@@ -67,7 +71,11 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
     } catch (err) {
       emit(
         state.copyWith(
-          categories: Loadable(status: StateStatus.error, error: err),
+          categories: Loadable(
+            status: StateStatus.error,
+            error: err,
+            errorMessage: err.toString(),
+          ),
         ),
       );
     }
@@ -75,11 +83,15 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
 
   Future<void> loadOngoingPlans() async {
     if (state.ongoing.status == StateStatus.loading) return;
-    emit(
-      state.copyWith(ongoing: state.ongoing.copy(status: StateStatus.loading)),
-    );
+    if (state.ongoing.data == null) {
+      emit(
+        state.copyWith(
+          ongoing: state.ongoing.copy(status: StateStatus.loading),
+        ),
+      );
+    }
     try {
-      final items = await workoutPlanRepository.getActiveWorkoutPlans(
+      final items = await workoutPlanRepository.getAllWorkoutPlans(
         limit: 6,
         page: 1,
       );
@@ -91,17 +103,17 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
     } catch (err) {
       emit(
         state.copyWith(
-          ongoing: Loadable(status: StateStatus.error, error: err),
+          ongoing: Loadable(
+            status: StateStatus.error,
+            error: err,
+            errorMessage: err.toString(),
+          ),
         ),
       );
     }
   }
 
-  Future<void> loadWorkoutScreen() async {
-    unawaited(loadCategories());
-    unawaited(loadOngoingPlans());
-
-    // Default feed first page (already status=loading)
+  Future<void> loadWorkoutPlans() async {
     final browse = _asBrowse(state.mode);
     if (browse != null) {
       final key = browse.currentKey;
@@ -125,12 +137,20 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
         updated[key] = browse.feeds[key]!.copyWith(
           status: StateStatus.error,
           error: err,
+          errorMessage: err.toString(),
         );
 
         final newBrowse = browse.copyWith(feeds: updated);
         emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
       }
     }
+  }
+
+  Future<void> loadWorkoutScreen() async {
+    unawaited(loadCategories());
+    unawaited(loadOngoingPlans());
+
+    await loadWorkoutPlans();
   }
 
   Future<void> selectWorkoutCategory(IFeedKind feedKind) async {
@@ -340,7 +360,11 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
         state.copyWith(
           mode: SearchMode(
             query: name,
-            results: PagingCache(status: StateStatus.error, error: err),
+            results: PagingCache(
+              status: StateStatus.error,
+              error: err,
+              errorMessage: err.toString(),
+            ),
           ),
         ),
       );
@@ -360,32 +384,7 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
         loadCategories();
         break;
       case 'feed':
-        final browse = _ensureBrowse();
-        final key = browse.currentKey;
-        final feeds = Map<FeedKey, PagingCache<WorkoutPlanEntity>>.from(
-          browse.feeds,
-        );
-        feeds[key] = const PagingCache(status: StateStatus.loading);
-        final pre = browse.copyWith(feeds: feeds);
-        emit(state.copyWith(mode: pre, lastBrowse: pre));
-        try {
-          final page1 = await _getWorkoutPlanBasedOnFeedKind(key.kind, 1);
-          feeds[key] = feeds[key]!.copyWith(
-            items: page1,
-            hasMore: page1.length >= 6,
-            nextPage: page1.length >= 6 ? 2 : 1,
-            status: StateStatus.success,
-          );
-          final after = browse.copyWith(feeds: feeds);
-          emit(state.copyWith(mode: after, lastBrowse: after));
-        } catch (err) {
-          feeds[key] = feeds[key]!.copyWith(
-            status: StateStatus.error,
-            error: err,
-          );
-          final after = browse.copyWith(feeds: feeds);
-          emit(state.copyWith(mode: after, lastBrowse: after));
-        }
+        _retryLoadWorkoutPlans();
         break;
       case 'search':
         final mode = state.mode;
@@ -419,13 +418,47 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
             emit(
               state.copyWith(
                 mode: mode.copyWith(
-                  results: PagingCache(status: StateStatus.error, error: err),
+                  results: PagingCache(
+                    status: StateStatus.error,
+                    error: err,
+                    errorMessage: err.toString(),
+                  ),
                 ),
               ),
             );
           }
         }
         break;
+    }
+  }
+
+  Future<void> _retryLoadWorkoutPlans() async {
+    final browse = _ensureBrowse();
+    final key = browse.currentKey;
+    final feeds = Map<FeedKey, PagingCache<WorkoutPlanEntity>>.from(
+      browse.feeds,
+    );
+    feeds[key] = const PagingCache(status: StateStatus.loading);
+    final pre = browse.copyWith(feeds: feeds);
+    emit(state.copyWith(mode: pre, lastBrowse: pre));
+    try {
+      final page1 = await _getWorkoutPlanBasedOnFeedKind(key.kind, 1);
+      feeds[key] = feeds[key]!.copyWith(
+        items: page1,
+        hasMore: page1.length >= 6,
+        nextPage: page1.length >= 6 ? 2 : 1,
+        status: StateStatus.success,
+      );
+      final after = browse.copyWith(feeds: feeds);
+      emit(state.copyWith(mode: after, lastBrowse: after));
+    } catch (err) {
+      feeds[key] = feeds[key]!.copyWith(
+        status: StateStatus.error,
+        error: err,
+        errorMessage: err.toString(),
+      );
+      final after = browse.copyWith(feeds: feeds);
+      emit(state.copyWith(mode: after, lastBrowse: after));
     }
   }
 
