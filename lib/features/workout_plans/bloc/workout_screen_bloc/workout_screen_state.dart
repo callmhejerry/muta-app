@@ -39,23 +39,23 @@ class SearchMode extends ViewMode {
       SearchMode(query: query ?? this.query, results: results ?? this.results);
 }
 
-class WorkoutScreenBlocStateM {
+class WorkoutScreenBlocState {
   final Loadable<List<WorkoutPlanEntity>> ongoing; // section 2
   final Loadable<List<WorkoutCategoryEntity>> categories; // section 3
   final ViewMode mode; // section 4 list depends on this
   final BrowseMode lastBrowse; // stash to restore after search
-  const WorkoutScreenBlocStateM({
+  const WorkoutScreenBlocState({
     required this.ongoing,
     required this.categories,
     required this.mode,
     required this.lastBrowse,
   });
-  WorkoutScreenBlocStateM copyWith({
+  WorkoutScreenBlocState copyWith({
     Loadable<List<WorkoutPlanEntity>>? ongoing,
     Loadable<List<WorkoutCategoryEntity>>? categories,
     ViewMode? mode,
     BrowseMode? lastBrowse,
-  }) => WorkoutScreenBlocStateM(
+  }) => WorkoutScreenBlocState(
     ongoing: ongoing ?? this.ongoing,
     categories: categories ?? this.categories,
     mode: mode ?? this.mode,

@@ -4,13 +4,13 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc_m/diet_screen_bloc.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc_m/diet_screen_state_m.dart';
+import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
+import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 
 class DietSearchScreenState extends StatelessWidget {
   final SearchMode state;
-  final DietScreenBlocM dietScreenBloc;
+  final DietScreenBloc dietScreenBloc;
   final TextEditingController searchController;
 
   const DietSearchScreenState({

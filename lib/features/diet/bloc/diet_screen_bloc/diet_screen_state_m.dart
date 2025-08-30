@@ -36,23 +36,23 @@ class SearchMode extends ViewMode {
       SearchMode(query: query ?? this.query, results: results ?? this.results);
 }
 
-class DietScreenBlocStateM {
+class DietScreenBlocState {
   final Loadable<List<DietPlanEntity>> ongoing; // section 2
   final Loadable<List<DietCategoryEntity>> categories; // section 3
   final ViewMode mode; // section 4 list depends on this
   final BrowseMode lastBrowse; // stash to restore after search
-  const DietScreenBlocStateM({
+  const DietScreenBlocState({
     required this.ongoing,
     required this.categories,
     required this.mode,
     required this.lastBrowse,
   });
-  DietScreenBlocStateM copyWith({
+  DietScreenBlocState copyWith({
     Loadable<List<DietPlanEntity>>? ongoing,
     Loadable<List<DietCategoryEntity>>? categories,
     ViewMode? mode,
     BrowseMode? lastBrowse,
-  }) => DietScreenBlocStateM(
+  }) => DietScreenBlocState(
     ongoing: ongoing ?? this.ongoing,
     categories: categories ?? this.categories,
     mode: mode ?? this.mode,

@@ -1,242 +1,355 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state.dart';
+import 'package:muta_app/core/utils/feed_key.dart';
+import 'package:muta_app/core/utils/load_wrappers.dart';
+import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
+enum DietFeedKind implements IFeedKind {
+  recommended,
+  popular,
+  active,
+  completed,
+  all;
+
+  String get name {
+    switch (this) {
+      case DietFeedKind.recommended:
+        return 'Recommended For You';
+      case DietFeedKind.popular:
+        return 'Popular Diet Plans';
+      case DietFeedKind.active:
+        return 'Active Diet Plans';
+      case DietFeedKind.completed:
+        return 'Completed Diet Plans';
+      case DietFeedKind.all:
+        return 'All Diet Plans';
+    }
+  }
+}
+
 class DietScreenBloc extends Cubit<DietScreenBlocState> {
   final IDietRepository dietRepository;
+  DietScreenBloc({required this.dietRepository}) : super(_initial());
 
-  DietScreenBloc({required this.dietRepository})
-    : super(DietScreenStateInitialState());
+  static DietScreenBlocState _initial() {
+    final defaultKey = FeedKey(DietFeedKind.all, SortOrder.asc);
+    final browse = BrowseMode(
+      currentKey: defaultKey,
+      feeds: {defaultKey: const PagingCache(status: StateStatus.initial)},
+    );
+    return DietScreenBlocState(
+      ongoing: const Loadable(status: StateStatus.initial),
+      categories: const Loadable(status: StateStatus.initial),
+      mode: browse,
+      lastBrowse: browse,
+    );
+  }
 
-  int page = 1;
+  Future<void> loadCategories() async {
+    if (state.categories.status == StateStatus.loading) return;
 
-  DietScreenBlocState stateBeforeSearch = DietScreenStateInitialState();
-
-  Future<void> loadDietScreen() async {
-    if (state is DietScreenStateLoadingState) return;
-
-    try {
-      if (state is! DietScreenStateLoadedState) {
-        emit(DietScreenStateLoadingState());
-      }
-
-      final categories = await dietRepository.getDietCategories();
-
-      final [recommendedDietPlans, onGoingDietPlans] = await Future.wait([
-        dietRepository.getAllDietPlans(limit: 6, page: 1),
-        dietRepository.getActiveDietPlans(),
-      ]);
-
-      page++;
-
+    if (state.categories.data == null) {
       emit(
-        DietScreenStateLoadedState(
-          selectedCategoryIndex: 0,
-          onGoingDietPlans: onGoingDietPlans,
-          categories: categories,
-          dietPlans: recommendedDietPlans,
-          hasMore: recommendedDietPlans.isNotEmpty,
-          state: StateStatus.success,
+        state.copyWith(
+          categories: state.categories.copy(status: StateStatus.loading),
         ),
       );
-    } catch (e) {
-      emit(DietScreenStateErrorState(error: e, errorMessage: e.toString()));
+    }
+
+    try {
+      final items = await dietRepository.getDietCategories();
+      emit(
+        state.copyWith(
+          categories: Loadable(status: StateStatus.success, data: items),
+        ),
+      );
+    } catch (err) {
+      emit(
+        state.copyWith(
+          categories: Loadable(
+            status: StateStatus.error,
+            error: err,
+            errorMessage: err.toString(),
+          ),
+        ),
+      );
     }
   }
 
-  Future<void> selectDietCategory({required int index}) async {
-    if (state is DietScreenStateLoadedState) {
-      final loadedState = (state as DietScreenStateLoadedState);
-      final prevPage = page;
-      try {
-        emit(
-          DietScreenStateLoadedState(
-            onGoingDietPlans: loadedState.onGoingDietPlans,
-            categories: loadedState.categories,
-            dietPlans: loadedState.dietPlans,
-            hasMore: loadedState.hasMore,
-            selectedCategoryIndex: index,
-            state: StateStatus.loading,
+  Future<void> loadOngoingPlans() async {
+    if (state.ongoing.status == StateStatus.loading) return;
+    if (state.ongoing.data == null) {
+      emit(
+        state.copyWith(
+          ongoing: state.ongoing.copy(status: StateStatus.loading),
+        ),
+      );
+    }
+    try {
+      final items = await dietRepository.getAllDietPlans(limit: 6, page: 1);
+      emit(
+        state.copyWith(
+          ongoing: Loadable(status: StateStatus.success, data: items),
+        ),
+      );
+    } catch (err) {
+      emit(
+        state.copyWith(
+          ongoing: Loadable(
+            status: StateStatus.error,
+            error: err,
+            errorMessage: err.toString(),
           ),
-        );
-        page = 1;
-        final List<DietPlanEntity> dietPlans =
-            await _getDietPlanBasedOnSelectedCategoryIndex(index);
-        page++;
+        ),
+      );
+    }
+  }
 
-        emit(
-          DietScreenStateLoadedState(
-            categories: loadedState.categories,
-            dietPlans: dietPlans,
-            onGoingDietPlans: loadedState.onGoingDietPlans,
-            hasMore: dietPlans.isNotEmpty,
-            state: StateStatus.success,
-            selectedCategoryIndex: index,
-          ),
+  Future<void> loadDietPlans() async {
+    final browse = _asBrowse(state.mode);
+    if (browse != null) {
+      final key = browse.currentKey;
+      try {
+        if (browse.feeds[key]?.status == StateStatus.loading) return;
+        if (browse.feeds[key]?.items == null ||
+            browse.feeds[key]!.items.isEmpty) {
+          emit(
+            state.copyWith(
+              mode: browse.copyWith(
+                feeds: browse.feeds.map(
+                  (k, v) => MapEntry(
+                    k,
+                    k == key
+                        ? const PagingCache(status: StateStatus.loading)
+                        : v,
+                  ),
+                ),
+              ),
+              lastBrowse: browse,
+            ),
+          );
+        }
+
+        final page1 = await _getDietPlanBasedOnFeedKind(key.kind, 1);
+
+        final updated = browse.feeds.map((k, v) => MapEntry(k, v));
+
+        updated[key] = browse.feeds[key]!.copyWith(
+          items: page1,
+          hasMore: page1.length >= 6,
+          nextPage: page1.length >= 6 ? 2 : 1,
+          status: StateStatus.success,
+          error: null,
         );
-      } catch (e) {
-        showErrorMessage(e.toString());
-        page = prevPage;
-        emit(loadedState);
+
+        final newBrowse = browse.copyWith(feeds: updated);
+        emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
+      } catch (err) {
+        final updated = browse.feeds.map((k, v) => MapEntry(k, v));
+        updated[key] = browse.feeds[key]!.copyWith(
+          status: StateStatus.error,
+          error: err,
+          errorMessage: err.toString(),
+        );
+
+        final newBrowse = browse.copyWith(feeds: updated);
+        emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
       }
+    }
+  }
+
+  Future<void> loadDietScreen() async {
+    unawaited(loadCategories());
+    unawaited(loadOngoingPlans());
+
+    await loadDietPlans();
+  }
+
+  Future<void> selectDietCategory(IFeedKind feedKind) async {
+    final browse = _ensureBrowse();
+    final key = FeedKey(feedKind, browse.currentKey.sort);
+    var feeds = Map<FeedKey, PagingCache<DietPlanEntity>>.from(browse.feeds);
+
+    if (!feeds.containsKey(key)) {
+      feeds[key] = const PagingCache(status: StateStatus.loading);
+      final newBrowse = BrowseMode(currentKey: key, feeds: feeds);
+      emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
+
+      try {
+        final page1 = await _getDietPlanBasedOnFeedKind(key.kind, 1);
+        feeds = Map.from(feeds);
+        feeds[key] = feeds[key]!.copyWith(
+          items: page1,
+          hasMore: page1.length >= 6,
+          nextPage: page1.length >= 6 ? 2 : 1,
+          status: StateStatus.success,
+          error: null,
+        );
+        final after = BrowseMode(currentKey: key, feeds: feeds);
+        emit(state.copyWith(mode: after, lastBrowse: after));
+      } catch (err) {
+        feeds = Map.from(feeds);
+        feeds[key] = feeds[key]!.copyWith(
+          status: StateStatus.error,
+          error: err,
+        );
+        final after = BrowseMode(currentKey: key, feeds: feeds);
+        emit(state.copyWith(mode: after, lastBrowse: after));
+      }
+    } else {
+      final newBrowse = BrowseMode(currentKey: key, feeds: feeds);
+      emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
     }
   }
 
   void sortByNumberOfUser(SortOrder order) {
-    if (state is DietScreenStateLoadedState) {
-      final loadedState = (state as DietScreenStateLoadedState);
-      if (loadedState.dietPlans.isEmpty) return;
+    final browse = _ensureBrowse();
+    final key = FeedKey(browse.currentKey.kind, order);
+    final currentKey = browse.currentKey;
 
-      loadedState.dietPlans.sort((a, b) {
+    var feeds = Map<FeedKey, PagingCache<DietPlanEntity>>.from(browse.feeds);
+
+    if (feeds.containsKey(currentKey)) {
+      feeds[currentKey]!.items.sort((a, b) {
         return switch (order) {
           SortOrder.asc => a.users.compareTo(b.users),
           SortOrder.des => b.users.compareTo(a.users),
         };
       });
 
-      emit(loadedState);
+      final newBrowse = BrowseMode(currentKey: key, feeds: feeds);
+
+      emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
+      return;
     }
   }
 
   void sortByRating(SortOrder order) {
-    if (state is DietScreenStateLoadedState) {
-      final loadedState = (state as DietScreenStateLoadedState);
-      if (loadedState.dietPlans.isEmpty) return;
+    final browse = _ensureBrowse();
+    final key = FeedKey(browse.currentKey.kind, order);
+    final currentKey = browse.currentKey;
 
-      loadedState.dietPlans.sort((a, b) {
+    var feeds = Map<FeedKey, PagingCache<DietPlanEntity>>.from(browse.feeds);
+
+    if (feeds.containsKey(currentKey)) {
+      feeds[currentKey]!.items.sort((a, b) {
         return switch (order) {
           SortOrder.asc => a.rating.compareTo(b.rating),
           SortOrder.des => b.rating.compareTo(a.rating),
         };
       });
 
-      emit(loadedState);
+      final newBrowse = BrowseMode(currentKey: key, feeds: feeds);
+
+      emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
+      return;
     }
   }
 
   Future<void> loadMore() async {
-    if (state is DietScreenStateLoadedState) {
-      final selectedCategoryIndex =
-          (state as DietScreenStateLoadedState).selectedCategoryIndex;
-      final stateStatus = (state as DietScreenStateLoadedState).state;
-      final loadedState = (state as DietScreenStateLoadedState);
+    var mode = state.mode;
 
-      if (stateStatus == StateStatus.loading) return;
+    if (mode is BrowseMode) {
+      final key = mode.currentKey;
+      final cache = mode.feeds[key] ?? const PagingCache<DietPlanEntity>();
+      if (!cache.hasMore ||
+          cache.isLoadingMore ||
+          cache.status == StateStatus.loading) {
+        return;
+      }
 
+      final feeds = Map<FeedKey, PagingCache<DietPlanEntity>>.from(mode.feeds);
+      feeds[key] = cache.copyWith(isLoadingMore: true);
+      final pre = mode.copyWith(feeds: feeds);
+      emit(state.copyWith(mode: pre, lastBrowse: pre));
       try {
-        emit(
-          DietScreenStateLoadedState(
-            selectedCategoryIndex: selectedCategoryIndex,
-            categories: loadedState.categories,
-            dietPlans: loadedState.dietPlans,
-            onGoingDietPlans: loadedState.onGoingDietPlans,
-            hasMore: loadedState.hasMore,
-            state: StateStatus.loading,
-          ),
+        final page = await _getDietPlanBasedOnFeedKind(
+          key.kind,
+          cache.nextPage,
         );
 
-        List<DietPlanEntity> dietPlans =
-            await _getDietPlanBasedOnSelectedCategoryIndex(
-              selectedCategoryIndex,
-            );
+        final appended = [...cache.items, ...page];
+        feeds[key] = cache.copyWith(
+          items: appended,
+          hasMore: page.length >= 6,
+          nextPage: page.length >= 6 ? cache.nextPage + 1 : cache.nextPage,
+          isLoadingMore: false,
+        );
+        final after = mode.copyWith(feeds: feeds);
+        emit(state.copyWith(mode: after, lastBrowse: after));
+      } catch (_) {
+        // swallow load-more errors; set isLoadingMore false
+        feeds[key] = cache.copyWith(isLoadingMore: false);
+        final after = mode.copyWith(feeds: feeds);
+        emit(state.copyWith(mode: after, lastBrowse: after));
+      }
+      return;
+    }
 
-        List<DietPlanEntity> allDietPlans = [
-          ...loadedState.dietPlans,
-          ...dietPlans,
-        ];
+    if (mode is SearchMode) {
+      final cache = mode.results;
+      if (!cache.hasMore ||
+          cache.isLoadingMore ||
+          cache.status == StateStatus.loading) {
+        return;
+      }
 
-        page++;
-
-        emit(
-          DietScreenStateLoadedState(
-            selectedCategoryIndex: selectedCategoryIndex,
-            categories: loadedState.categories,
-            dietPlans: allDietPlans,
-            onGoingDietPlans: loadedState.onGoingDietPlans,
-            hasMore: dietPlans.isNotEmpty,
-            state: StateStatus.success,
+      final pre = mode.copyWith(results: cache.copyWith(isLoadingMore: true));
+      emit(state.copyWith(mode: pre));
+      try {
+        final page = await dietRepository.searchDietPlanByName(
+          name: mode.query,
+          page: cache.nextPage,
+          limit: 6,
+        );
+        final appended = [...cache.items, ...page];
+        final after = mode.copyWith(
+          results: cache.copyWith(
+            items: appended,
+            hasMore: page.length >= 6,
+            nextPage: page.length >= 6 ? cache.nextPage + 1 : cache.nextPage,
+            isLoadingMore: false,
           ),
         );
-      } catch (e) {
-        showErrorMessage(e.toString());
+        emit(state.copyWith(mode: after));
+      } catch (_) {
         emit(
-          DietScreenStateLoadedState(
-            onGoingDietPlans: loadedState.onGoingDietPlans,
-            selectedCategoryIndex: selectedCategoryIndex,
-            categories: loadedState.categories,
-            dietPlans: loadedState.dietPlans,
-            hasMore: loadedState.hasMore,
-            state: StateStatus.error,
+          state.copyWith(
+            mode: mode.copyWith(results: cache.copyWith(isLoadingMore: false)),
           ),
         );
       }
     }
   }
 
-  Future<List<DietPlanEntity>> _getDietPlanBasedOnSelectedCategoryIndex(
-    int index,
-  ) async {
-    late List<DietPlanEntity> dietPlans;
-
-    switch (index) {
-      case 0:
-        dietPlans = await dietRepository.getAllDietPlans(page: page, limit: 6);
-        break;
-      case 1:
-        dietPlans = await dietRepository.getRecommendedDietPlans(
-          page: page,
-          limit: 6,
-        );
-        break;
-      case 2:
-        dietPlans = await dietRepository.getPopularDietPlans(
-          page: page,
-          limit: 6,
-        );
-        break;
-      case 3:
-        dietPlans = await dietRepository.getActiveDietPlans(
-          page: page,
-          limit: 6,
-        );
-        break;
-      case 4:
-        dietPlans = await dietRepository.getCompletedDietPlans(
-          page: page,
-          limit: 6,
-        );
-        break;
-      default:
-        dietPlans = await dietRepository.getAllDietPlans(page: page, limit: 6);
-        break;
-    }
-    return dietPlans;
-  }
-
-  void clearSearchResult() {
-    emit(stateBeforeSearch);
-  }
-
   Future<void> searchForADietPlanByName({required String name}) async {
     if (name.trim().isEmpty) return;
-    if (state is! DietScreenSearchState) {
-      stateBeforeSearch = state;
+    if (state.mode is! SearchMode) {
+      final browse = _asBrowse(state.mode) ?? state.lastBrowse;
+      emit(
+        state.copyWith(
+          mode: SearchMode(query: name, results: const PagingCache()),
+          lastBrowse: browse,
+        ),
+      );
     }
-    if (state is DietScreenSearchState &&
-        (state as DietScreenSearchState).state == StateStatus.loading) {
+    final mode = state.mode;
+    if (mode is SearchMode && mode.results.status == StateStatus.loading) {
       return;
     }
 
     try {
       emit(
-        DietScreenSearchState(
-          searchQuery: name,
-          searchResults: [],
-          state: StateStatus.loading,
+        state.copyWith(
+          mode: SearchMode(
+            query: name,
+            results: const PagingCache(status: StateStatus.loading),
+          ),
         ),
       );
 
@@ -247,24 +360,169 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
       );
 
       emit(
-        DietScreenSearchState(
-          searchQuery: name,
-          searchResults: searchResults,
-          state:
-              searchResults.isEmpty ? StateStatus.empty : StateStatus.success,
+        state.copyWith(
+          mode: SearchMode(
+            query: name,
+            results: PagingCache(
+              items: searchResults,
+              hasMore: searchResults.length >= 6,
+              nextPage: searchResults.length >= 6 ? 2 : 1,
+              status: StateStatus.success,
+            ),
+          ),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (err) {
       emit(
-        DietScreenSearchState(
-          searchQuery: name,
-          searchResults: [],
-          state: StateStatus.error,
-          errorMessage: e.toString(),
-          error: e,
+        state.copyWith(
+          mode: SearchMode(
+            query: name,
+            results: PagingCache(
+              status: StateStatus.error,
+              error: err,
+              errorMessage: err.toString(),
+            ),
+          ),
         ),
       );
     }
+  }
+
+  void clearSearchResult() {
+    emit(state.copyWith(mode: state.lastBrowse));
+  }
+
+  Future<void> onRetry(String which) async {
+    switch (which) {
+      case 'ongoing':
+        loadOngoingPlans();
+        break;
+      case 'categories':
+        loadCategories();
+        break;
+      case 'feed':
+        _retryLoadDietPlans();
+        break;
+      case 'search':
+        final mode = state.mode;
+        if (mode is SearchMode) {
+          emit(
+            state.copyWith(
+              mode: mode.copyWith(
+                results: const PagingCache(status: StateStatus.loading),
+              ),
+            ),
+          );
+          try {
+            final page1 = await dietRepository.searchDietPlanByName(
+              name: mode.query,
+              page: 1,
+              limit: 6,
+            );
+            emit(
+              state.copyWith(
+                mode: mode.copyWith(
+                  results: PagingCache(
+                    items: page1,
+                    hasMore: page1.length >= 6,
+                    nextPage: page1.length >= 6 ? 2 : 1,
+                    status: StateStatus.success,
+                  ),
+                ),
+              ),
+            );
+          } catch (err) {
+            emit(
+              state.copyWith(
+                mode: mode.copyWith(
+                  results: PagingCache(
+                    status: StateStatus.error,
+                    error: err,
+                    errorMessage: err.toString(),
+                  ),
+                ),
+              ),
+            );
+          }
+        }
+        break;
+    }
+  }
+
+  Future<void> _retryLoadDietPlans() async {
+    final browse = _ensureBrowse();
+    final key = browse.currentKey;
+    final feeds = Map<FeedKey, PagingCache<DietPlanEntity>>.from(browse.feeds);
+    feeds[key] = const PagingCache(status: StateStatus.loading);
+    final pre = browse.copyWith(feeds: feeds);
+    emit(state.copyWith(mode: pre, lastBrowse: pre));
+    try {
+      final page1 = await _getDietPlanBasedOnFeedKind(key.kind, 1);
+      feeds[key] = feeds[key]!.copyWith(
+        items: page1,
+        hasMore: page1.length >= 6,
+        nextPage: page1.length >= 6 ? 2 : 1,
+        status: StateStatus.success,
+      );
+      final after = browse.copyWith(feeds: feeds);
+      emit(state.copyWith(mode: after, lastBrowse: after));
+    } catch (err) {
+      feeds[key] = feeds[key]!.copyWith(
+        status: StateStatus.error,
+        error: err,
+        errorMessage: err.toString(),
+      );
+      final after = browse.copyWith(feeds: feeds);
+      emit(state.copyWith(mode: after, lastBrowse: after));
+    }
+  }
+
+  // Helpers
+  BrowseMode _ensureBrowse() {
+    final browse = _asBrowse(state.mode) ?? state.lastBrowse;
+    return browse;
+  }
+
+  BrowseMode? _asBrowse(ViewMode mode) => mode is BrowseMode ? mode : null;
+
+  Future<List<DietPlanEntity>> _getDietPlanBasedOnFeedKind(
+    IFeedKind feedKind,
+    int page,
+  ) async {
+    late List<DietPlanEntity> workoutPlans;
+
+    switch (feedKind) {
+      case DietFeedKind.all:
+        workoutPlans = await dietRepository.getAllDietPlans(
+          page: page,
+          limit: 6,
+        );
+        break;
+      case DietFeedKind.recommended:
+        workoutPlans = await dietRepository.getRecommendedDietPlans(
+          page: page,
+          limit: 6,
+        );
+        break;
+      case DietFeedKind.popular:
+        workoutPlans = await dietRepository.getPopularDietPlans(
+          page: page,
+          limit: 6,
+        );
+        break;
+      case DietFeedKind.active:
+        workoutPlans = await dietRepository.getActiveDietPlans(
+          page: page,
+          limit: 6,
+        );
+        break;
+      case DietFeedKind.completed:
+        workoutPlans = await dietRepository.getCompletedDietPlans(
+          page: page,
+          limit: 6,
+        );
+        break;
+    }
+    return workoutPlans;
   }
 }

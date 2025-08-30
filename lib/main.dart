@@ -5,7 +5,6 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc_m/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
@@ -18,7 +17,6 @@ import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_blo
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
-import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc_m/workout_screen_bloc.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
 // import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -79,24 +77,16 @@ Future<void> main() async {
             return CartBloc(cartRepository: sl());
           },
         ),
+
         BlocProvider(
           create: (context) {
             return DietScreenBloc(dietRepository: sl());
           },
         ),
-        BlocProvider(
-          create: (context) {
-            return DietScreenBlocM(dietRepository: sl());
-          },
-        ),
+
         BlocProvider(
           create: (context) {
             return WorkoutScreenBloc(workoutPlanRepository: sl());
-          },
-        ),
-        BlocProvider(
-          create: (context) {
-            return WorkoutScreenBlocM(workoutPlanRepository: sl());
           },
         ),
         BlocProvider(

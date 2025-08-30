@@ -4,14 +4,14 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc_m/workout_screen_bloc.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 
-import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc_m/workout_screen_state_m.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_state.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 
 class WorkoutSearchScreenState extends StatelessWidget {
   final SearchMode state;
-  final WorkoutScreenBlocM workoutScreenBloc;
+  final WorkoutScreenBloc workoutScreenBloc;
   final TextEditingController searchController;
 
   const WorkoutSearchScreenState({

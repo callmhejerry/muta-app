@@ -5,7 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc_m/workout_screen_bloc.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 
 class WorkoutCategoryPopup extends StatelessWidget {
   final WorkoutFeedKind selectedCategory;
@@ -29,9 +29,7 @@ class WorkoutCategoryPopup extends StatelessWidget {
           final category = categories[index];
           return InkWell(
             onTap: () {
-              context.read<WorkoutScreenBlocM>().selectWorkoutCategory(
-                category,
-              );
+              context.read<WorkoutScreenBloc>().selectWorkoutCategory(category);
               hidePopup();
             },
             child: Padding(
