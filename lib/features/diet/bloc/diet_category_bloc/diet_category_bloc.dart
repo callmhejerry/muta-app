@@ -52,7 +52,11 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
         state.copyWith(searchStatus: StateStatus.loading, inSearchState: true),
       );
 
-      final searchResults = await dietRepository.searchDietPlanByName(mealName);
+      final searchResults = await dietRepository.searchDietPlanByName(
+        name: mealName,
+        limit: 6,
+        page: 1,
+      );
 
       emit(
         state.copyWith(

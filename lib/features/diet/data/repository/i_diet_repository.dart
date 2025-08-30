@@ -36,7 +36,11 @@ abstract interface class IDietRepository {
 
   Future<ActiveDietResponseDto> startADietPlan({required String dietPlanId});
   Future<dynamic> resetADietPlan({required String dietPlanId});
-  Future<List<DietPlanEntity>> searchDietPlanByName(String name);
+  Future<List<DietPlanEntity>> searchDietPlanByName({
+    required String name,
+    required int page,
+    required int limit,
+  });
   Future<dynamic> markMealPlanAsEaten({
     required String mealPlanId,
     required String dietPlanId,

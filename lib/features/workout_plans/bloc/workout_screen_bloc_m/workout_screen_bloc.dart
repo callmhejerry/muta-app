@@ -193,11 +193,12 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
   void sortByNumberOfUser(SortOrder order) {
     final browse = _ensureBrowse();
     final key = FeedKey(browse.currentKey.kind, order);
+    final currentKey = browse.currentKey;
 
     var feeds = Map<FeedKey, PagingCache<WorkoutPlanEntity>>.from(browse.feeds);
 
-    if (feeds.containsKey(key)) {
-      feeds[key]!.items.sort((a, b) {
+    if (feeds.containsKey(currentKey)) {
+      feeds[currentKey]!.items.sort((a, b) {
         return switch (order) {
           SortOrder.asc => a.users.compareTo(b.users),
           SortOrder.des => b.users.compareTo(a.users),
@@ -214,11 +215,12 @@ class WorkoutScreenBlocM extends Cubit<WorkoutScreenBlocStateM> {
   void sortByRating(SortOrder order) {
     final browse = _ensureBrowse();
     final key = FeedKey(browse.currentKey.kind, order);
+    final currentKey = browse.currentKey;
 
     var feeds = Map<FeedKey, PagingCache<WorkoutPlanEntity>>.from(browse.feeds);
 
-    if (feeds.containsKey(key)) {
-      feeds[key]!.items.sort((a, b) {
+    if (feeds.containsKey(currentKey)) {
+      feeds[currentKey]!.items.sort((a, b) {
         return switch (order) {
           SortOrder.asc => a.rating.compareTo(b.rating),
           SortOrder.des => b.rating.compareTo(a.rating),

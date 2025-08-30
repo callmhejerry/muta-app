@@ -4,13 +4,13 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state.dart';
+import 'package:muta_app/features/diet/bloc/diet_screen_bloc_m/diet_screen_bloc.dart';
+import 'package:muta_app/features/diet/bloc/diet_screen_bloc_m/diet_screen_state_m.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 
 class DietSearchScreenState extends StatelessWidget {
-  final DietScreenSearchState state;
-  final DietScreenBloc dietScreenBloc;
+  final SearchMode state;
+  final DietScreenBlocM dietScreenBloc;
   final TextEditingController searchController;
 
   const DietSearchScreenState({
@@ -22,7 +22,7 @@ class DietSearchScreenState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (state.state) {
+    return switch (state.results.status) {
       StateStatus.loading => SliverFillRemaining(
         child: Center(
           child: SpinKitFadingCircle(size: 24, color: AppColors.primaryColor),
@@ -32,16 +32,16 @@ class DietSearchScreenState extends StatelessWidget {
         padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
         sliver: SliverList.separated(
           itemBuilder: (context, index) {
-            return DietCard(dietPlanEntity: state.searchResults[index]);
+            return DietCard(dietPlanEntity: state.results.items[index]);
           },
           separatorBuilder: (context, index) => Gap(20),
-          itemCount: state.searchResults.length,
+          itemCount: state.results.items.length,
         ),
       ),
       StateStatus.empty => SliverFillRemaining(
         child: Center(
           child: Text(
-            'No results found for "${state.searchQuery}"',
+            'No results found for "${state.query}"',
             textAlign: TextAlign.center,
             style: AppText.bodyBase.copyWith(color: Colors.grey),
           ),
@@ -61,7 +61,7 @@ class DietSearchScreenState extends StatelessWidget {
                 },
               ),
               Text(
-                'An error occurred while searching for\n"${state.searchQuery}"',
+                'An error occurred while searching for\n"${state.query}"',
                 textAlign: TextAlign.center,
                 style: AppText.bodyBase.copyWith(color: Colors.red),
               ),

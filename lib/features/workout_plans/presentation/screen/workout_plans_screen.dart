@@ -14,8 +14,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/core/widgets/error_screen.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
-import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
-import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc_state.dart';
+
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc_m/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc_m/workout_screen_state_m.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
@@ -71,9 +70,9 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                 children: [
                   Text('Workout Plans', style: AppText.bodyLarge),
                   Spacer(),
-                  BlocBuilder<WorkoutScreenBloc, WorkoutScreenBlocState>(
+                  BlocBuilder<WorkoutScreenBlocM, WorkoutScreenBlocStateM>(
                     builder: (context, state) {
-                      if (state is WorkoutScreenStateLoadedState) {
+                      if (state.mode is BrowseMode) {
                         return CustomPopupMenu(
                           popupMenuController: sortPopupMenuController,
                           relativePosition: Offset(-150, 35), // Fixed position

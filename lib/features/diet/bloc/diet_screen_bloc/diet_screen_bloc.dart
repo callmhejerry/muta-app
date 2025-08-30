@@ -240,7 +240,11 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         ),
       );
 
-      final searchResults = await dietRepository.searchDietPlanByName(name);
+      final searchResults = await dietRepository.searchDietPlanByName(
+        name: name,
+        limit: 6,
+        page: 1,
+      );
 
       emit(
         DietScreenSearchState(

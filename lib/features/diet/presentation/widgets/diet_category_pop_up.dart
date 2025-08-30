@@ -6,15 +6,16 @@ import 'package:muta_app/core/theme/app_colors.dart';
 
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
+import 'package:muta_app/features/diet/bloc/diet_screen_bloc_m/diet_screen_bloc.dart';
 
 class DietCategoryPopUp extends StatelessWidget {
-  final int selectedIndex;
-  final List<String> categories;
+  final DietFeedKind selectedCategory;
+  final List<DietFeedKind> categories;
   final VoidCallback hidePopup;
   const DietCategoryPopUp({
     super.key,
     required this.categories,
-    required this.selectedIndex,
+    required this.selectedCategory,
     required this.hidePopup,
   });
 
@@ -29,7 +30,7 @@ class DietCategoryPopUp extends StatelessWidget {
           final category = categories[index];
           return InkWell(
             onTap: () {
-              context.read<DietScreenBloc>().selectDietCategory(index: index);
+              context.read<DietScreenBlocM>().selectDietCategory(category);
               hidePopup();
             },
             child: Padding(
@@ -38,10 +39,10 @@ class DietCategoryPopUp extends StatelessWidget {
                 horizontal: 15,
               ),
               child: Text(
-                category,
+                category.name,
                 style: AppText.tinyText.copyWith(
                   color:
-                      index == selectedIndex
+                      category == selectedCategory
                           ? AppColors.primaryColor
                           : AppColors.brandBlack,
                 ),

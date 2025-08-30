@@ -1,0 +1,63 @@
+// Two screen modes:
+import 'package:equatable/equatable.dart';
+import 'package:muta_app/core/utils/feed_key.dart';
+import 'package:muta_app/core/utils/load_wrappers.dart';
+import 'package:muta_app/features/diet/entities/diet_category_entity.dart';
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+
+abstract class ViewMode extends Equatable {
+  const ViewMode();
+}
+
+class BrowseMode extends ViewMode {
+  final FeedKey currentKey;
+  final Map<FeedKey, PagingCache<DietPlanEntity>> feeds; // cache by key
+  const BrowseMode({required this.currentKey, required this.feeds});
+  @override
+  List<Object?> get props => [currentKey, feeds];
+
+  BrowseMode copyWith({
+    FeedKey? currentKey,
+    Map<FeedKey, PagingCache<DietPlanEntity>>? feeds,
+  }) => BrowseMode(
+    currentKey: currentKey ?? this.currentKey,
+    feeds: feeds ?? this.feeds,
+  );
+}
+
+class SearchMode extends ViewMode {
+  final String query;
+  final PagingCache<DietPlanEntity> results;
+  const SearchMode({required this.query, required this.results});
+  @override
+  List<Object?> get props => [query, results];
+
+  SearchMode copyWith({String? query, PagingCache<DietPlanEntity>? results}) =>
+      SearchMode(query: query ?? this.query, results: results ?? this.results);
+}
+
+class DietScreenBlocStateM {
+  final Loadable<List<DietPlanEntity>> ongoing; // section 2
+  final Loadable<List<DietCategoryEntity>> categories; // section 3
+  final ViewMode mode; // section 4 list depends on this
+  final BrowseMode lastBrowse; // stash to restore after search
+  const DietScreenBlocStateM({
+    required this.ongoing,
+    required this.categories,
+    required this.mode,
+    required this.lastBrowse,
+  });
+  DietScreenBlocStateM copyWith({
+    Loadable<List<DietPlanEntity>>? ongoing,
+    Loadable<List<DietCategoryEntity>>? categories,
+    ViewMode? mode,
+    BrowseMode? lastBrowse,
+  }) => DietScreenBlocStateM(
+    ongoing: ongoing ?? this.ongoing,
+    categories: categories ?? this.categories,
+    mode: mode ?? this.mode,
+    lastBrowse: lastBrowse ?? this.lastBrowse,
+  );
+  // @override
+  // List<Object?> get props => [ongoing, categories, mode, lastBrowse];
+}
