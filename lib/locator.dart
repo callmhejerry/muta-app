@@ -1,6 +1,9 @@
 import 'package:get_it/get_it.dart';
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
+import 'package:muta_app/features/analysis/data/datasource/analysis_datasource.dart';
+import 'package:muta_app/features/analysis/data/repository/analysis_repository.dart';
+import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
@@ -73,6 +76,8 @@ void registerDataSources() {
   sl.registerLazySingleton<WorkoutPlanDatasource>(
     () => WorkoutPlanDatasource(appClient: sl()),
   );
+
+  sl.registerLazySingleton(() => AnalysisDatasource(appClient: sl()));
 }
 
 void registerRepositories() {
@@ -115,6 +120,15 @@ void registerRepositories() {
   );
   sl.registerLazySingleton<IWorkoutPlanRepository>(
     () => WorkoutPlanRepository(workoutPlanDatasource: sl()),
+  );
+
+  sl.registerLazySingleton<IAnalysisrepository>(
+    () => AnalysisRepository(
+      analysisDatasource: sl(),
+      dietRemoteDatasource: sl(),
+      workoutPlanDatasource: sl(),
+      userDatasource: sl(),
+    ),
   );
 }
 

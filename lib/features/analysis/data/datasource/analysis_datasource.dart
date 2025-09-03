@@ -19,7 +19,7 @@ class AnalysisDatasource {
 
   Future<List<SleepLogResponseModel>> getSleepLogs() async {
     final response = await appClient.get(path: AnalysisEndpoint.getSleepLogs);
-    return SleepLogResponseModel.toList(response['message']);
+    return SleepLogResponseModel.toList(response['data']['message']);
   }
 
   Future<dynamic> logWaterIntake({required num waterIntake}) async {

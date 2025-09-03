@@ -27,7 +27,10 @@ class UserProfileEntity extends ProfileEntity {
     if (height == null) return null;
     if (weight!['value'] == null) return null;
     if (height!['value'] == null) return null;
-    return calculateBMI(height!['height'], weight!["value"]);
+    return calculateBMI(
+      height!['value'].toString(),
+      weight!["value"].toString(),
+    );
   }
 
   UserProfileEntity({

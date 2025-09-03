@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/analysis/presentation/widgets/update_water_intake_bottom_sheet.dart';
 
 class WaterIntakeInfoWidget extends StatelessWidget {
-  const WaterIntakeInfoWidget({super.key});
+  final double waterIntake;
+  const WaterIntakeInfoWidget({super.key, required this.waterIntake});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class WaterIntakeInfoWidget extends StatelessWidget {
             children: [
               SvgPicture.asset('assets/svgs/cup.svg'),
               Text(
-                'Today (Mon 8, Jun)',
+                'Today ${DateFormat('EEE d, MMM').format(DateTime.now())}',
                 style: AppText.smallText.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
@@ -54,11 +56,18 @@ class WaterIntakeInfoWidget extends StatelessWidget {
           Gap(7),
           ClipRRect(
             borderRadius: BorderRadius.circular(50),
-            child: LinearProgressIndicator(
-              minHeight: 33,
-              value: 0.3,
-              color: AppColors.primaryColor,
-              backgroundColor: Color(0xffB9D8FC),
+            child: TweenAnimationBuilder(
+              duration: Duration(seconds: 3),
+              curve: Curves.easeInOut,
+              tween: Tween<double>(begin: 0, end: waterIntake),
+              builder: (context, value, child) {
+                return LinearProgressIndicator(
+                  minHeight: 33,
+                  value: value / 10,
+                  color: AppColors.primaryColor,
+                  backgroundColor: Color(0xffB9D8FC),
+                );
+              },
             ),
           ),
           Gap(7),

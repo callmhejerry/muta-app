@@ -1,6 +1,7 @@
 import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
 
 class WorkoutPlanEntity {
+  final String id;
   final String title;
   final String description;
   final String category;
@@ -22,10 +23,12 @@ class WorkoutPlanEntity {
     required this.rating,
     required this.users,
     required this.image,
+    required this.id,
   });
 
   static WorkoutPlanEntity sample = WorkoutPlanEntity(
     image: null,
+    id: '1234534',
     description:
         "The lower abdomen and hips are the most difficult areas of the body to reduce when we are on a diet. Even so, in this area, especially the legs as a whole, you can reduce weight even if you don't use tools.",
     dailyWorkoutPlan: List.generate(

@@ -1,3 +1,5 @@
+import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
+
 String? calculateBMI(String? heightStr, String? weightStr) {
   if (heightStr == null || weightStr == null) {
     return null;
@@ -6,18 +8,12 @@ String? calculateBMI(String? heightStr, String? weightStr) {
   // Parse weight
   final weight = double.tryParse(weightStr);
   if (weight == null) throw FormatException("Invalid weight format");
+  final height = double.tryParse(heightStr);
 
-  // Parse height
-  // Example: "5'9"
-  final regex = RegExp(r"(\d+)'(\d+)");
-  final match = regex.firstMatch(heightStr);
-  if (match == null) throw FormatException("Invalid height format");
-
-  final feet = int.parse(match.group(1)!);
-  final inches = int.parse(match.group(2)!);
+  if (height == null) throw FormatException('Invalid height format $height');
 
   // Convert to meters
-  final heightInMeters = (feet * 0.3048) + (inches * 0.0254);
+  final heightInMeters = feetToMeters(height);
 
   // Calculate BMI
   final bmi = weight / (heightInMeters * heightInMeters);

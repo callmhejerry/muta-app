@@ -62,7 +62,7 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
     }
 
     try {
-      final items = await workoutPlanRepository.getWorkoutCategories();
+      final items = await workoutPlanRepository.getWorkoutPlanCategories();
       emit(
         state.copyWith(
           categories: Loadable(status: StateStatus.success, data: items),
@@ -160,33 +160,28 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
 
     if (!feeds.containsKey(key)) {
       feeds[key] = const PagingCache(status: StateStatus.loading);
-      final newBrowse = BrowseMode(currentKey: key, feeds: feeds);
-      emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
+    }
 
-      try {
-        final page1 = await _getWorkoutPlanBasedOnFeedKind(key.kind, 1);
-        feeds = Map.from(feeds);
-        feeds[key] = feeds[key]!.copyWith(
-          items: page1,
-          hasMore: page1.length >= 6,
-          nextPage: page1.length >= 6 ? 2 : 1,
-          status: StateStatus.success,
-          error: null,
-        );
-        final after = BrowseMode(currentKey: key, feeds: feeds);
-        emit(state.copyWith(mode: after, lastBrowse: after));
-      } catch (err) {
-        feeds = Map.from(feeds);
-        feeds[key] = feeds[key]!.copyWith(
-          status: StateStatus.error,
-          error: err,
-        );
-        final after = BrowseMode(currentKey: key, feeds: feeds);
-        emit(state.copyWith(mode: after, lastBrowse: after));
-      }
-    } else {
-      final newBrowse = BrowseMode(currentKey: key, feeds: feeds);
-      emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
+    final newBrowse = BrowseMode(currentKey: key, feeds: feeds);
+    emit(state.copyWith(mode: newBrowse, lastBrowse: newBrowse));
+
+    try {
+      final page1 = await _getWorkoutPlanBasedOnFeedKind(key.kind, 1);
+      feeds = Map.from(feeds);
+      feeds[key] = feeds[key]!.copyWith(
+        items: page1,
+        hasMore: page1.length >= 6,
+        nextPage: page1.length >= 6 ? 2 : 1,
+        status: StateStatus.success,
+        error: null,
+      );
+      final after = BrowseMode(currentKey: key, feeds: feeds);
+      emit(state.copyWith(mode: after, lastBrowse: after));
+    } catch (err) {
+      feeds = Map.from(feeds);
+      feeds[key] = feeds[key]!.copyWith(status: StateStatus.error, error: err);
+      final after = BrowseMode(currentKey: key, feeds: feeds);
+      emit(state.copyWith(mode: after, lastBrowse: after));
     }
   }
 

@@ -38,7 +38,7 @@ class WorkoutplanResponseDto {
     return WorkoutplanResponseDto(
       averageRating: json['averageRating'],
       calories: json['calories'],
-      categoryId: json['category'],
+      categoryId: json['category'] ?? "",
       description: json['description'],
       duration: json['duration'],
       id: json['_id'],
@@ -58,6 +58,7 @@ class WorkoutplanResponseDto {
 
   WorkoutPlanEntity toWorkoutPlanEntity() {
     return WorkoutPlanEntity(
+      id: id,
       description: description,
       image: image,
       dailyWorkoutPlan: List<DailyWorkoutPlanEntity>.generate(
@@ -102,7 +103,6 @@ class WorkoutPlanProgramDto {
       exercises:
           workoutExercise.map((ex) => ex.toWorkoutExerciseEntity()).toList(),
       date: DateTime.now(), //todo: replace this with the actual date
-      isCompleted: false,
     );
   }
 }
@@ -120,6 +120,7 @@ class WorkoutExerciseDto {
   final List<String> focusArea;
   final String status;
   final String id;
+  final String? image;
 
   WorkoutExerciseDto({
     required this.animation,
@@ -134,10 +135,12 @@ class WorkoutExerciseDto {
     required this.set,
     required this.status,
     required this.title,
+    required this.image,
   });
 
   factory WorkoutExerciseDto.fromJson(Map<String, dynamic> json) {
     return WorkoutExerciseDto(
+      image: json['image'] != null ? json['image']['imageUrl'] : null,
       animation: json['animation'],
       breathingTips: List<String>.from(json['breathingTips']),
       commonMistakesToAvoid: List<String>.from(json['commonMistakesToAvoid']),
@@ -159,7 +162,10 @@ class WorkoutExerciseDto {
 
   WorkoutExerciseEntity toWorkoutExerciseEntity() {
     return WorkoutExerciseEntity(
+      isCompleted: status == 'completed',
+      image: image,
       animation: animation,
+      id: id,
       restBetweenSet: restBetweenSet,
       set: set,
       status: status,

@@ -5,7 +5,8 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 
 class MultiColoredBMIGraph extends StatelessWidget {
-  const MultiColoredBMIGraph({super.key});
+  final double bmi;
+  const MultiColoredBMIGraph({super.key, required this.bmi});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class MultiColoredBMIGraph extends StatelessWidget {
             top: -5,
             bottom: -5,
             left:
-                getBMIPointerPosition(20).position *
+                getBMIPointerPosition(bmi).position *
                 min(261, MediaQuery.sizeOf(context).width * (261 / 390)),
             child: Row(
               mainAxisSize: MainAxisSize.min,

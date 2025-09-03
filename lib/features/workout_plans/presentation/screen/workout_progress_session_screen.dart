@@ -105,11 +105,12 @@ class WorkoutSessionProgressScreen extends StatelessWidget {
                               ),
                               builder: (context) {
                                 return WorkoutDetailBottomSheet(
+                                  currentIndex: state.currentIndex,
+
                                   workoutExerciseInstructionType:
                                       state.instructionType,
                                   workoutExerciseEntity:
-                                      state.workoutPlanEntity.exercises[state
-                                          .currentIndex],
+                                      state.workoutPlanEntity.exercises,
                                   workoutSessionBloc: workoutSessionBloc,
                                 );
                               },

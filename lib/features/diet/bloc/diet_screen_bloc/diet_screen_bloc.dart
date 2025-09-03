@@ -489,40 +489,37 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
     IFeedKind feedKind,
     int page,
   ) async {
-    late List<DietPlanEntity> workoutPlans;
+    late List<DietPlanEntity> dietPlans;
 
     switch (feedKind) {
       case DietFeedKind.all:
-        workoutPlans = await dietRepository.getAllDietPlans(
-          page: page,
-          limit: 6,
-        );
+        dietPlans = await dietRepository.getAllDietPlans(page: page, limit: 6);
         break;
       case DietFeedKind.recommended:
-        workoutPlans = await dietRepository.getRecommendedDietPlans(
+        dietPlans = await dietRepository.getRecommendedDietPlans(
           page: page,
           limit: 6,
         );
         break;
       case DietFeedKind.popular:
-        workoutPlans = await dietRepository.getPopularDietPlans(
+        dietPlans = await dietRepository.getPopularDietPlans(
           page: page,
           limit: 6,
         );
         break;
       case DietFeedKind.active:
-        workoutPlans = await dietRepository.getActiveDietPlans(
+        dietPlans = await dietRepository.getActiveDietPlans(
           page: page,
           limit: 6,
         );
         break;
       case DietFeedKind.completed:
-        workoutPlans = await dietRepository.getCompletedDietPlans(
+        dietPlans = await dietRepository.getCompletedDietPlans(
           page: page,
           limit: 6,
         );
         break;
     }
-    return workoutPlans;
+    return dietPlans;
   }
 }

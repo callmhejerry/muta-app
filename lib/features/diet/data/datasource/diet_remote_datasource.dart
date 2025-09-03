@@ -48,7 +48,7 @@ class DietRemoteDatasource {
       path: DietEndpoint.getAllDiets,
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['message']);
+    return DietResponseDto.toList(response['data']['data']['diets']);
   }
 
   Future<List<DietResponseDto>> getCompletedDiets({
@@ -57,10 +57,10 @@ class DietRemoteDatasource {
   }) async {
     final query = {'page': page, 'limit': limit};
     final response = await appClient.get(
-      path: DietEndpoint.getAllDiets,
+      path: DietEndpoint.getCompletedDiets,
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['message']);
+    return DietResponseDto.toList(response['data']['plans']);
   }
 
   Future<List<DietResponseDto>> getActiveDiets({

@@ -2,7 +2,7 @@ import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challeng
 import 'package:muta_app/features/home/entities/daily_challenge.dart';
 
 class DailyChallengeResponseDto {
-  final DailyChallengeDto dailyChallenge;
+  final DailyChallengeDto? dailyChallenge;
   final int dailyStreak;
   final int weeklyStreak;
 
@@ -13,8 +13,16 @@ class DailyChallengeResponseDto {
   });
 
   factory DailyChallengeResponseDto.fromJson(Map<String, dynamic> json) {
+    dynamic dailyChallenge = json['dailyChallenge'];
+
+    if (dailyChallenge is Map<String, dynamic> && dailyChallenge.isEmpty) {
+      dailyChallenge = null;
+    }
     return DailyChallengeResponseDto(
-      dailyChallenge: DailyChallengeDto.fromJson(json['dailyChallenge']),
+      dailyChallenge:
+          dailyChallenge != null
+              ? DailyChallengeDto.fromJson(json['dailyChallenge'])
+              : null,
       dailyStreak: json['dailyStreak'] as int,
       weeklyStreak: json['weeklyStreak'] as int,
     );
@@ -22,23 +30,24 @@ class DailyChallengeResponseDto {
 
   Map<String, dynamic> toJson() {
     return {
-      'dailyChallenge': dailyChallenge.toJson(),
+      'dailyChallenge': dailyChallenge?.toJson(),
       'dailyStreak': dailyStreak,
       'weeklyStreak': weeklyStreak,
     };
   }
 
-  DailyChallengeEntity toDailyChallengeEntity() {
+  DailyChallengeEntity? toDailyChallengeEntity() {
+    if (dailyChallenge == null) return null;
     return DailyChallengeEntity(
-      date: DateTime.parse(dailyChallenge.startDate),
-      id: dailyChallenge.id,
-      difficulty: dailyChallenge.difficulty,
-      durationInMinutes: dailyChallenge.duration,
-      goal: dailyChallenge.goal,
+      date: DateTime.parse(dailyChallenge!.startDate),
+      id: dailyChallenge!.id,
+      difficulty: dailyChallenge!.difficulty,
+      durationInMinutes: dailyChallenge!.duration,
+      goal: dailyChallenge!.goal,
       streak: dailyStreak,
-      title: dailyChallenge.title,
+      title: dailyChallenge!.title,
       tasks:
-          dailyChallenge.tasks
+          dailyChallenge!.tasks
               .map(
                 (t) => ChallengeTaskEntity(
                   buttonTitle: t.buttonLabel,

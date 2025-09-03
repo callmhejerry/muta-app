@@ -59,9 +59,9 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   }
 
   @override
-  Future<List<WorkoutCategoryEntity>> getWorkoutCategories() async {
-    // Todo: implement when endpoint is available
-    return [];
+  Future<List<WorkoutCategoryEntity>> getWorkoutPlanCategories() async {
+    final response = await workoutPlanDatasource.getWorkoutplanCategories();
+    return response.map((e) => e.toEntity()).toList();
   }
 
   @override
@@ -78,17 +78,11 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
     required String categoryId,
     required int page,
     required int limit,
-  }) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<List<WorkoutPlanEntity>> getWorkoutPlansByName({
-    required String name,
-    required int page,
-    required int limit,
-  }) {
-    throw UnimplementedError();
+  }) async {
+    final response = await workoutPlanDatasource.getWorkoutPlanByCategory(
+      categoryId: categoryId,
+    );
+    return response.map((e) => e.toWorkoutPlanEntity()).toList();
   }
 
   @override
@@ -108,7 +102,56 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
     required String name,
     required int page,
     required int limit,
-  }) {
-    throw UnimplementedError();
+  }) async {
+    final response = await workoutPlanDatasource.searchWorkoutByName(
+      name: name,
+    );
+    return response.map((e) => e.toWorkoutPlanEntity()).toList();
+  }
+
+  @override
+  Future getWorkoutPlanProgress({required String workoutPlanId}) async {
+    final response = await workoutPlanDatasource.getWorkoutPlanAction(
+      workoutPlanId: workoutPlanId,
+    );
+    return response;
+  }
+
+  @override
+  Future markWorkoutTaskAsDone({
+    required String workoutTaskId,
+    required String workoutPlanId,
+  }) async {
+    final response = await workoutPlanDatasource.markWorkoutAsCompleted(
+      workoutPlanId: workoutPlanId,
+      workoutplanRoundId: workoutTaskId,
+    );
+
+    return response;
+  }
+
+  @override
+  Future rateWorkoutPlan({
+    required String workoutPlanId,
+    required int rating,
+  }) async {
+    return await workoutPlanDatasource.rateWorkoutPlan(
+      workoutplanId: workoutPlanId,
+      rating: rating,
+    );
+  }
+
+  @override
+  Future resetWorkoutPlan({required String workoutPlanId}) async {
+    return await workoutPlanDatasource.resetWorkoutPlan(
+      workoutPlanId: workoutPlanId,
+    );
+  }
+
+  @override
+  Future startWorkoutPlan({required String workoutPlanId}) async {
+    return await workoutPlanDatasource.joinWorkoutPlan(
+      workoutPlanId: workoutPlanId,
+    );
   }
 }

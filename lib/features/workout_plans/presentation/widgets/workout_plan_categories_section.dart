@@ -56,6 +56,7 @@ class WorkoutPlansCategoriesSection extends StatelessWidget {
                     WorkoutCategoryScreen.goTo(
                       context,
                       categoryName: category.title,
+                      categoryId: category.id,
                     );
                   },
                   child: Container(

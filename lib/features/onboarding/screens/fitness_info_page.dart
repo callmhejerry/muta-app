@@ -85,6 +85,7 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
             hintText: "63",
             title: 'Your weight (kg)',
             isOptional: true,
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
           ),
           Gap(16),
           FitnessInfoTextField(

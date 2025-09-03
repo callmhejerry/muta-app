@@ -16,12 +16,14 @@ import '../../entities/workout_exercise_entity.dart';
 class WorkoutDetailBottomSheet extends StatefulWidget {
   final WorkoutExerciseInstructionType workoutExerciseInstructionType;
   final WorkoutSessionBloc? workoutSessionBloc;
-  final WorkoutExerciseEntity workoutExerciseEntity;
+  final List<WorkoutExerciseEntity> workoutExerciseEntity;
+  final int currentIndex;
   const WorkoutDetailBottomSheet({
     super.key,
     required this.workoutExerciseInstructionType,
     required this.workoutExerciseEntity,
     required this.workoutSessionBloc,
+    required this.currentIndex,
   });
 
   @override
@@ -33,11 +35,14 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
   late WorkoutExerciseInstructionType? selectedValue;
   late WorkoutExerciseEntity workoutExerciseEntity;
 
+  late int currentIndex;
+
   @override
   void initState() {
     super.initState();
     selectedValue = widget.workoutExerciseInstructionType;
-    workoutExerciseEntity = widget.workoutExerciseEntity;
+    currentIndex = widget.currentIndex;
+    workoutExerciseEntity = widget.workoutExerciseEntity[currentIndex];
   }
 
   @override
@@ -377,19 +382,39 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                       Row(
                         spacing: 15,
                         children: [
-                          InkWell(child: Icon(Icons.arrow_back_ios)),
+                          InkWell(
+                            onTap:
+                                currentIndex > 0
+                                    ? () {
+                                      if (currentIndex > 0) {
+                                        setState(() {
+                                          currentIndex--;
+                                          workoutExerciseEntity =
+                                              widget
+                                                  .workoutExerciseEntity[currentIndex];
+                                        });
+                                      }
+                                    }
+                                    : null,
+                            child: Icon(
+                              Icons.arrow_back_ios,
+                              color:
+                                  currentIndex > 0 ? Colors.black : Colors.grey,
+                            ),
+                          ),
                           Text.rich(
                             TextSpan(
                               children: [
                                 TextSpan(
-                                  text: '2',
+                                  text: '${currentIndex + 1}',
                                   style: TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
                                 TextSpan(
-                                  text: '/12',
+                                  text:
+                                      '/${widget.workoutExerciseEntity.length}',
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w500,
@@ -398,14 +423,43 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                               ],
                             ),
                           ),
-                          InkWell(child: Icon(Icons.arrow_forward_ios)),
+
+                          InkWell(
+                            onTap:
+                                currentIndex <
+                                        widget.workoutExerciseEntity.length - 1
+                                    ? () {
+                                      if (currentIndex <
+                                          widget.workoutExerciseEntity.length -
+                                              1) {
+                                        setState(() {
+                                          currentIndex++;
+                                          workoutExerciseEntity =
+                                              widget
+                                                  .workoutExerciseEntity[currentIndex];
+                                        });
+                                      }
+                                    }
+                                    : null,
+                            child: Icon(
+                              Icons.arrow_forward_ios,
+                              color:
+                                  currentIndex <
+                                          widget.workoutExerciseEntity.length -
+                                              1
+                                      ? Colors.black
+                                      : Colors.grey,
+                            ),
+                          ),
                         ],
                       ),
                       Gap(35),
                       Expanded(
                         child: AppPrimaryButton(
                           child: Text('Close', style: AppText.buttonText),
-                          onTap: () {},
+                          onTap: () {
+                            context.pop();
+                          },
                         ),
                       ),
                     ],

@@ -15,4 +15,10 @@ abstract class WorkoutPlanEndpoint {
       '/workoutplan/recommended-workoutplans';
   static String rateWorkoutPlan(String workoutPlanId) =>
       '/rate-workoutplan/$workoutPlanId';
+
+  static const resetWorkoutPlanAction = '/workoutplan/reset-workoutplan-action';
+  static const getWorkoutCategories = '/categories/category';
+  static const searchWorkoutPlan = "/workoutplan/search-workoutplan-title";
+  static const getWorkoutPlansByCategory =
+      '/workoutplan/get-workoutplan-by-category';
 }

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -7,35 +8,17 @@ import 'package:muta_app/features/workout_plans/presentation/widgets/workout_det
 
 class WorkoutProgramWidget extends StatelessWidget {
   final WorkoutExerciseEntity workoutExerciseEntity;
-  const WorkoutProgramWidget({super.key, required this.workoutExerciseEntity});
+  final VoidCallback? onTap;
+  const WorkoutProgramWidget({
+    super.key,
+    required this.workoutExerciseEntity,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        showModalBottomSheet(
-          context: context,
-
-          isScrollControlled: true,
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * .9,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(45),
-              topRight: Radius.circular(45),
-            ),
-          ),
-          builder: (context) {
-            return WorkoutDetailBottomSheet(
-              workoutExerciseInstructionType:
-                  WorkoutExerciseInstructionType.animation,
-              workoutExerciseEntity: workoutExerciseEntity,
-              workoutSessionBloc: null,
-            );
-          },
-        );
-      },
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
@@ -46,12 +29,25 @@ class WorkoutProgramWidget extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(7),
-              child: Image.asset(
-                'assets/images/yoga-woman.jpg',
-                height: 58,
-                width: 58,
-                fit: BoxFit.cover,
-              ),
+              child:
+                  workoutExerciseEntity.image != null
+                      ? CachedNetworkImage(
+                        imageUrl: workoutExerciseEntity.image!,
+                        errorWidget: (context, url, error) {
+                          return Image.asset(
+                            'assets/images/yoga-woman.jpg',
+                            height: 58,
+                            width: 58,
+                            fit: BoxFit.cover,
+                          );
+                        },
+                      )
+                      : Image.asset(
+                        'assets/images/yoga-woman.jpg',
+                        height: 58,
+                        width: 58,
+                        fit: BoxFit.cover,
+                      ),
             ),
             Gap(12),
             Expanded(
@@ -60,15 +56,17 @@ class WorkoutProgramWidget extends StatelessWidget {
                 spacing: 3,
                 children: [
                   Text(
-                    'Bodyweight Squats',
+                    workoutExerciseEntity.name,
                     style: AppText.bodyBase.copyWith(color: Colors.white),
                   ),
-                  Text(
-                    '3 sets × 15 reps',
-                    style: AppText.smallText.copyWith(
-                      color: Colors.white.withValues(alpha: .5),
+                  if (workoutExerciseEntity.set != null &&
+                      workoutExerciseEntity.reps != null)
+                    Text(
+                      '${workoutExerciseEntity.set} sets × ${workoutExerciseEntity.reps} reps',
+                      style: AppText.smallText.copyWith(
+                        color: Colors.white.withValues(alpha: .5),
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

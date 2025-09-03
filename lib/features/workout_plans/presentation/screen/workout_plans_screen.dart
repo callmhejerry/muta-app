@@ -69,7 +69,12 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                   Spacer(),
                   BlocBuilder<WorkoutScreenBloc, WorkoutScreenBlocState>(
                     builder: (context, state) {
-                      if (state.mode is BrowseMode) {
+                      if (state.mode is BrowseMode &&
+                          (state.mode as BrowseMode)
+                                  .feeds[(state.mode as BrowseMode).currentKey]
+                                  ?.items
+                                  .isNotEmpty ==
+                              true) {
                         return CustomPopupMenu(
                           popupMenuController: sortPopupMenuController,
                           relativePosition: Offset(-150, 35), // Fixed position

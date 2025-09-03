@@ -1,5 +1,6 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_endpoint.dart';
+import 'package:muta_app/features/workout_plans/data/dto/workout_category_response_dto.dart';
 import 'package:muta_app/features/workout_plans/data/dto/workoutplan_response_dto.dart';
 
 class WorkoutPlanDatasource {
@@ -97,5 +98,43 @@ class WorkoutPlanDatasource {
       data: data,
     );
     return response;
+  }
+
+  Future<dynamic> resetWorkoutPlan({required String workoutPlanId}) async {
+    final response = await appClient.put(
+      path: WorkoutPlanEndpoint.resetWorkoutPlan,
+      data: {'workoutPlanId': workoutPlanId},
+    );
+    return response;
+  }
+
+  Future<List<WorkoutCategoryResponseDto>> getWorkoutplanCategories() async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.getWorkoutCategories,
+    );
+
+    return WorkoutCategoryResponseDto.toList(response['data']['message']);
+  }
+
+  Future<List<WorkoutplanResponseDto>> searchWorkoutByName({
+    required String name,
+  }) async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.searchWorkoutPlan,
+      queryParameters: {'title': name},
+    );
+
+    return WorkoutplanResponseDto.toist(response['data']['message']);
+  }
+
+  Future<List<WorkoutplanResponseDto>> getWorkoutPlanByCategory({
+    required String categoryId,
+  }) async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.getWorkoutPlansByCategory,
+      queryParameters: {'id': categoryId},
+    );
+
+    return WorkoutplanResponseDto.toist(response['data']['message']);
   }
 }

@@ -45,6 +45,9 @@ class FitnessInfoTextField extends StatelessWidget {
                 ),
               Expanded(
                 child: TextField(
+                  onTapOutside: (event) {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                  },
                   inputFormatters: inputFormatters,
                   keyboardType: keyboardType,
                   controller: controller,

@@ -5,9 +5,9 @@ import 'package:muta_app/features/diet/entities/diet_category_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
 class DietResponseDto {
-  final ImageDto image;
+  final ImageDto? image;
   final String status;
-  final String recommended;
+  final String? recommended;
   final String id;
   final String title;
   final String description;
@@ -44,17 +44,28 @@ class DietResponseDto {
   });
 
   factory DietResponseDto.fromJson(Map<String, dynamic> json) {
+    final diet = json['dietId'];
+    if (diet != null && diet is Map<String, dynamic>) {
+      json = diet;
+    }
+
     return DietResponseDto(
       totalUsers: json['usersOnDietCount'],
       averageRating: json['averageRating'],
       totalRatings: json['totalRatings'],
-      image: ImageDto.fromJson(json['image']),
+      image: json['image'] != null ? ImageDto.fromJson(json['image']) : null,
       status: json['status'] as String,
-      recommended: json['recommended'] as String,
+      recommended: json['recommended'],
       id: json['_id'] as String,
       title: json['title'] as String,
       description: json['description'] as String,
-      category: DietCategoryResponseDto.fromJson(json['category']),
+      category:
+          json['category'] is String
+              ? DietCategoryResponseDto(
+                id: json['category'],
+                title: json['category'],
+              )
+              : DietCategoryResponseDto.fromJson(json['category']),
       calories: json['calories'] as int,
       tags: List<String>.from(json['tags']),
       duration: json['duration'] as int,
@@ -84,7 +95,7 @@ class DietResponseDto {
       id: id,
       calories: calories,
       category: DietCategoryEntity(title: category.title, id: category.id),
-      image: image.imageUrl,
+      image: image?.imageUrl,
       planDescription: description,
       planTitle: title,
       rating: totalRatings,

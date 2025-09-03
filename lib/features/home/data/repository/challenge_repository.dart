@@ -30,8 +30,11 @@ class ChallengeRepository {
   Future<WeeklyChallengeEntity?> getWeeklyChallengeEntity() async {
     final challenge = await remoteChallengeDatasource.getWeeklyChallenge();
 
-    final weeklyChallenge = challenge.toWeeklyChallengeEntity();
-    await saveWeeklyChallengeToLocalStorage(weeklyChallenge: weeklyChallenge);
+    final weeklyChallenge = challenge?.toWeeklyChallengeEntity();
+    if (weeklyChallenge != null) {
+      await saveWeeklyChallengeToLocalStorage(weeklyChallenge: weeklyChallenge);
+    }
+
     return weeklyChallenge;
   }
 
@@ -49,8 +52,11 @@ class ChallengeRepository {
   Future<DailyChallengeEntity?> getDailyChallengeEntity() async {
     final challenge = await remoteChallengeDatasource.getDailyChallenge();
 
-    final dailyChallenge = challenge.toDailyChallengeEntity();
-    await saveDailyChallengeToLocalStorage(dailyChallenge: dailyChallenge);
+    final dailyChallenge = challenge?.toDailyChallengeEntity();
+    if (dailyChallenge != null) {
+      await saveDailyChallengeToLocalStorage(dailyChallenge: dailyChallenge);
+    }
+
     return dailyChallenge;
   }
 

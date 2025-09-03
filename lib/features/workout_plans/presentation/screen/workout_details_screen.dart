@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
@@ -10,8 +11,10 @@ import 'package:muta_app/features/home/presentation/widgets/workout_program_widg
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc_state.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_display_screen.dart';
+import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottomsheet.dart';
 
 class WorkoutDetailsScreen extends StatefulWidget {
   static const name = 'workout-details';
@@ -118,30 +121,35 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                           children: [
                             Expanded(
                               child: Column(
-                                spacing: 10,
+                                spacing:
+                                    state.workoutPlanStatus ==
+                                            WorkoutPlanStatus.inProgress
+                                        ? 10
+                                        : 0,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     workoutPlan.title,
                                     style: AppText.bodyLarge,
                                   ),
-                                  // if(state.)
-                                  Row(
-                                    spacing: 4,
-                                    children: [
-                                      Icon(
-                                        Icons.play_circle_outline_rounded,
-                                        color: AppColors.neutrals,
-                                        size: 16,
-                                      ),
-                                      Text(
-                                        '5 rounds completed (5/12)',
-                                        style: AppText.smallText.copyWith(
+                                  if (state.workoutPlanStatus ==
+                                      WorkoutPlanStatus.inProgress)
+                                    Row(
+                                      spacing: 4,
+                                      children: [
+                                        Icon(
+                                          Icons.play_circle_outline_rounded,
                                           color: AppColors.neutrals,
+                                          size: 16,
                                         ),
-                                      ),
-                                    ],
-                                  ),
+                                        Text(
+                                          '5 rounds completed (5/12)',
+                                          style: AppText.smallText.copyWith(
+                                            color: AppColors.neutrals,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                 ],
                               ),
                             ),
@@ -192,12 +200,12 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(10),
                                     color:
-                                        index == 6
+                                        index == state.selectedDayIndex
                                             ? Color(0xffE2F0FF)
                                             : Color(0xffF9F9F9),
                                     border: Border.all(
                                       color:
-                                          index == 6
+                                          index == state.selectedDayIndex
                                               ? Color(0xff5EA9FF)
                                               : Color(0xffEFEFEF),
                                       width: 1,
@@ -215,7 +223,9 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                         ),
                                       ),
                                       Text(
-                                        "Jan 12",
+                                        DateFormat(
+                                          "MMM d",
+                                        ).format(currentDayWorkout.date),
                                         style: TextStyle(
                                           fontSize: 11,
                                           color: AppColors.neutrals,
@@ -240,7 +250,7 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                             separatorBuilder: (context, index) => Gap(16),
                           ),
                         ),
-                        Gap(15),
+                        Gap(4),
                       ],
                     ),
                   ),
@@ -252,14 +262,24 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('Rounds', style: AppText.bodyLarge),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(text: '2', style: AppText.bodyBase),
-                              TextSpan(text: '/12', style: AppText.tinyText),
-                            ],
+                        if (state.workoutPlanStatus ==
+                            WorkoutPlanStatus.inProgress)
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text:
+                                      '${selectedDayWorkoutPlan.getNumberOfExercisesCompleted()}',
+                                  style: AppText.bodyBase,
+                                ),
+                                TextSpan(
+                                  text:
+                                      '/${selectedDayWorkoutPlan.exercises.length}',
+                                  style: AppText.tinyText,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -274,6 +294,31 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                       key: ValueKey(index),
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: WorkoutProgramWidget(
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            constraints: BoxConstraints(
+                              maxHeight: MediaQuery.sizeOf(context).height * .9,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(45),
+                                topRight: Radius.circular(45),
+                              ),
+                            ),
+                            builder: (context) {
+                              return WorkoutDetailBottomSheet(
+                                workoutExerciseInstructionType:
+                                    WorkoutExerciseInstructionType.animation,
+                                workoutExerciseEntity:
+                                    selectedDayWorkoutPlan.exercises,
+                                currentIndex: index,
+                                workoutSessionBloc: null,
+                              );
+                            },
+                          );
+                        },
                         workoutExerciseEntity: workoutExercise,
                       ),
                     );
@@ -281,29 +326,38 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                   separatorBuilder: (context, index) => Gap(16),
                 ),
                 SliverGap(16),
+
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: AppPrimaryButton(
-                      child: Text("Start workout", style: AppText.buttonText),
+                      child: Text(switch (state.workoutPlanStatus) {
+                        WorkoutPlanStatus.inProgress => 'Continue Workout',
+                        WorkoutPlanStatus.notStarted => 'Join Workout Plan',
+                        WorkoutPlanStatus.completed => 'Restart Workout',
+                        _ => 'Start Workout',
+                      }, style: AppText.buttonText),
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) {
-                              return BlocProvider(
-                                create:
-                                    (context) => WorkoutSessionBloc(
-                                      dailyWorkoutPlan:
-                                          WorkoutPlanEntity
-                                              .sample
-                                              .dailyWorkoutPlan[0],
-                                    ),
-                                child: WorkoutDisplayScreen(),
-                              );
-                            },
-                          ),
-                        );
+                        if (state.workoutPlanStatus ==
+                            WorkoutPlanStatus.inProgress) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return BlocProvider(
+                                  create:
+                                      (context) => WorkoutSessionBloc(
+                                        dailyWorkoutPlan:
+                                            WorkoutPlanEntity
+                                                .sample
+                                                .dailyWorkoutPlan[0],
+                                      ),
+                                  child: WorkoutDisplayScreen(),
+                                );
+                              },
+                            ),
+                          );
+                        }
                       },
                     ),
                   ),

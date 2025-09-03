@@ -25,12 +25,6 @@ abstract interface class IWorkoutPlanRepository {
     required int limit,
   });
 
-  Future<List<WorkoutPlanEntity>> getWorkoutPlansByName({
-    required String name,
-    required int page,
-    required int limit,
-  });
-
   Future<List<WorkoutPlanEntity>> getPopularWorkoutPlans({
     required int page,
     required int limit,
@@ -51,5 +45,17 @@ abstract interface class IWorkoutPlanRepository {
     required int limit,
   });
 
-  Future<List<WorkoutCategoryEntity>> getWorkoutCategories();
+  Future<List<WorkoutCategoryEntity>> getWorkoutPlanCategories();
+
+  Future<dynamic> getWorkoutPlanProgress({required String workoutPlanId});
+  Future<dynamic> startWorkoutPlan({required String workoutPlanId});
+  Future<dynamic> resetWorkoutPlan({required String workoutPlanId});
+  Future<dynamic> markWorkoutTaskAsDone({
+    required String workoutTaskId,
+    required String workoutPlanId,
+  });
+  Future<dynamic> rateWorkoutPlan({
+    required String workoutPlanId,
+    required int rating,
+  });
 }

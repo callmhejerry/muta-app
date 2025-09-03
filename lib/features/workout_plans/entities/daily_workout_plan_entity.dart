@@ -6,28 +6,40 @@ class DailyWorkoutPlanEntity extends ChangeNotifier {
   final int dayNumber;
   final DateTime date;
   final List<WorkoutExerciseEntity> exercises;
-  bool isCompleted;
+
+  bool get isCompleted {
+    for (var exercise in exercises) {
+      if (!exercise.isCompleted) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   DailyWorkoutPlanEntity({
     required this.dayNumber,
     required this.exercises,
     required this.date,
-    required this.isCompleted,
     required this.id,
   });
 
+  int getNumberOfExercisesCompleted() {
+    int completed = 0;
+    for (var exercise in exercises) {
+      if (exercise.isCompleted) {
+        completed += 1;
+      }
+    }
+    return completed;
+  }
+
   static DailyWorkoutPlanEntity sample = DailyWorkoutPlanEntity(
-    isCompleted: false,
     dayNumber: 0,
+
     id: '1232434343',
     exercises: List.generate(10, (index) {
       return WorkoutExerciseEntity.sample;
     }),
     date: DateTime.now(),
   );
-
-  void toggleCompletion() {
-    isCompleted = !isCompleted;
-    notifyListeners();
-  }
 }

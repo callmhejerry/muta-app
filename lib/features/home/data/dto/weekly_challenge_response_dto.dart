@@ -3,7 +3,7 @@ import 'package:muta_app/features/home/entities/daily_challenge.dart';
 import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
 
 class WeeklyChallengeResponseDto {
-  final WeeklyChallengeDto weeklyChallenge;
+  final WeeklyChallengeDto? weeklyChallenge;
   final int dailyStreak;
   final int weeklyStreak;
 
@@ -14,8 +14,17 @@ class WeeklyChallengeResponseDto {
   });
 
   factory WeeklyChallengeResponseDto.fromJson(Map<String, dynamic> json) {
+    dynamic weeklyChallenge = json['weeklyChallenge'];
+
+    if (weeklyChallenge is Map<String, dynamic> && weeklyChallenge.isEmpty) {
+      weeklyChallenge = null;
+    }
+
     return WeeklyChallengeResponseDto(
-      weeklyChallenge: WeeklyChallengeDto.fromJson(json['weeklyChallenge']),
+      weeklyChallenge:
+          weeklyChallenge != null
+              ? WeeklyChallengeDto.fromJson(json['weeklyChallenge'])
+              : null,
       dailyStreak: json['dailyStreak'] as int,
       weeklyStreak: json['weeklyStreak'] as int,
     );
@@ -23,27 +32,28 @@ class WeeklyChallengeResponseDto {
 
   Map<String, dynamic> toJson() {
     return {
-      'weeklyChallenge': weeklyChallenge.toJson(),
+      'weeklyChallenge': weeklyChallenge?.toJson(),
       'dailyStreak': dailyStreak,
       'weeklyStreak': weeklyStreak,
     };
   }
 
-  WeeklyChallengeEntity toWeeklyChallengeEntity() {
+  WeeklyChallengeEntity? toWeeklyChallengeEntity() {
+    if (weeklyChallenge == null) return null;
     return WeeklyChallengeEntity(
-      durationInMinutes: weeklyChallenge.duration,
-      difficulty: weeklyChallenge.difficulty,
+      durationInMinutes: weeklyChallenge!.duration,
+      difficulty: weeklyChallenge!.difficulty,
       endDay:
-          DateTime.tryParse(weeklyChallenge.endDate) ??
+          DateTime.tryParse(weeklyChallenge!.endDate) ??
           DateTime.now().add(Duration(days: 7)),
-      startDay: DateTime.tryParse(weeklyChallenge.startDate) ?? DateTime.now(),
-      week: weeklyChallenge.weeklyCount,
-      goal: weeklyChallenge.goal,
+      startDay: DateTime.tryParse(weeklyChallenge!.startDate) ?? DateTime.now(),
+      week: weeklyChallenge!.weeklyCount,
+      goal: weeklyChallenge!.goal,
       streak: weeklyStreak,
-      title: weeklyChallenge.title,
-      id: weeklyChallenge.id,
+      title: weeklyChallenge!.title,
+      id: weeklyChallenge!.id,
       tasks:
-          weeklyChallenge.tasks
+          weeklyChallenge!.tasks
               .map(
                 (t) => ChallengeTaskEntity(
                   buttonTitle: t.buttonLabel,

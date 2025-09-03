@@ -6,6 +6,7 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
@@ -41,7 +42,8 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen> {
     gender = (user?.profileEntity as UserProfileEntity).gender;
     age = (user?.profileEntity as UserProfileEntity).age;
     weight = (user?.profileEntity as UserProfileEntity).weight?['value'];
-    height = (user?.profileEntity as UserProfileEntity).height?['value'];
+    height =
+        (user?.profileEntity as UserProfileEntity).height?['value'].toString();
     fitnessGoals = (user?.profileEntity as UserProfileEntity).fitnessGoal;
   }
 
@@ -177,9 +179,10 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen> {
                       title: 'Height(ft • in)',
                       isInEditMode: state.inEditMode,
                       value:
-                          (user.profileEntity as UserProfileEntity)
-                              .height?['value']
-                              ?.replaceAll("\"", "") ??
+                          feetToFeetInches(
+                            (user.profileEntity as UserProfileEntity)
+                                .height?['value'],
+                          ) ??
                           "nil",
                     ),
                     Gap(24),

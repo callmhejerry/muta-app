@@ -52,6 +52,7 @@ import 'package:muta_app/features/user_profile/presentation/screens/personal_ove
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
+import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
@@ -183,12 +184,19 @@ abstract class AppRouter {
             routes: [
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
-                path: WorkoutCategoryScreen.path,
-                name: WorkoutCategoryScreen.path,
+                path: DietCategoryScreen.path,
+                name: DietCategoryScreen.path,
                 builder: (context, state) {
                   final params = state.uri.queryParameters;
                   final categoryName = params['categoryName']!;
-                  return WorkoutCategoryScreen(categoryName: categoryName);
+                  final categoryId = params['categoryId']!;
+                  return BlocProvider(
+                    create: (context) => DietCategoryBloc(dietRepository: sl()),
+                    child: DietCategoryScreen(
+                      categoryName: categoryName,
+                      categoryId: categoryId,
+                    ),
+                  );
                 },
               ),
             ],
@@ -203,17 +211,19 @@ abstract class AppRouter {
             routes: [
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
-                path: DietCategoryScreen.path,
-                name: DietCategoryScreen.path,
+                path: WorkoutCategoryScreen.path,
+                name: WorkoutCategoryScreen.path,
                 builder: (context, state) {
                   final params = state.uri.queryParameters;
                   final categoryName = params['categoryName']!;
-                  final categoryId = params['categoryId']!;
+                  final categoryId = params['categoryId'];
                   return BlocProvider(
-                    create: (context) => DietCategoryBloc(dietRepository: sl()),
-                    child: DietCategoryScreen(
+                    create:
+                        (context) =>
+                            WorkoutCategoryBloc(workoutRepository: sl()),
+                    child: WorkoutCategoryScreen(
                       categoryName: categoryName,
-                      categoryId: categoryId,
+                      categoryId: categoryId!,
                     ),
                   );
                 },
@@ -293,7 +303,11 @@ abstract class AppRouter {
         builder: (context, state) {
           final workoutPlan = state.extra as WorkoutPlanEntity;
           return BlocProvider(
-            create: (context) => WorkoutDetailsBloc(workoutPlan: workoutPlan),
+            create:
+                (context) => WorkoutDetailsBloc(
+                  workoutPlan: workoutPlan,
+                  workoutPlanRepository: sl(),
+                ),
             child: WorkoutDetailsScreen(),
           );
         },

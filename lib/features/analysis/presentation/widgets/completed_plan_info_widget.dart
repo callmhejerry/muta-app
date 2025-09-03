@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
 
 class CompletedPlanInfoWidget extends StatelessWidget {
-  const CompletedPlanInfoWidget({super.key});
+  final CompletedPlans completedPlans;
+  const CompletedPlanInfoWidget({super.key, required this.completedPlans});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class CompletedPlanInfoWidget extends StatelessWidget {
                 style: AppText.smallText.copyWith(fontWeight: FontWeight.w600),
               ),
               Text(
-                '30',
+                '${completedPlans.dietPlans}',
                 style: TextStyle(
                   fontSize: 24,
                   height: 1.5,
@@ -39,11 +41,11 @@ class CompletedPlanInfoWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Diet Plans',
+                'Workout Plans',
                 style: AppText.smallText.copyWith(fontWeight: FontWeight.w600),
               ),
               Text(
-                '30',
+                '${completedPlans.workoutPlans}',
                 style: TextStyle(
                   fontSize: 24,
                   height: 1.5,

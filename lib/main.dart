@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
@@ -10,6 +11,7 @@ import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommend_diet_bloc.dart';
+import 'package:muta_app/features/home/blocs/recommended_workout_plans_bloc/recommended_workout_plans_bloc.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
@@ -17,6 +19,7 @@ import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_blo
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
+import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
 // import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -64,6 +67,13 @@ Future<void> main() async {
         ),
         BlocProvider(
           create: (context) {
+            return RecommendedWorkoutPlansBloc(
+              workoutRepository: sl<IWorkoutPlanRepository>(),
+            );
+          },
+        ),
+        BlocProvider(
+          create: (context) {
             return UserBottomNavigationBloc();
           },
         ),
@@ -92,6 +102,11 @@ Future<void> main() async {
         BlocProvider(
           create: (context) {
             return ForumBloc(repository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return AnalysisScreenBloc(analysisrepository: sl());
           },
         ),
       ],

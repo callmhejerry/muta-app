@@ -2,9 +2,13 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 
+enum WorkoutPlanStatus { completed, initial, inProgress, notStarted }
+
 class WorkoutDetailsBlocState {
   final WorkoutPlanEntity workoutPlanEntity;
+  final WorkoutPlanStatus workoutPlanStatus;
   final List<DailyWorkoutPlanEntity> workoutPlanDays;
+
   final int selectedDayIndex;
   final int currentDayIndex;
   final StateStatus stateStatus;
@@ -15,6 +19,7 @@ class WorkoutDetailsBlocState {
     this.currentDayIndex = 0,
     this.selectedDayIndex = 0,
     this.stateStatus = StateStatus.initial,
+    this.workoutPlanStatus = WorkoutPlanStatus.initial,
   });
 
   WorkoutDetailsBlocState copyWith({
@@ -23,8 +28,10 @@ class WorkoutDetailsBlocState {
     int? currentDayIndex,
     StateStatus? stateStatus,
     int? selectedDayIndex,
+    WorkoutPlanStatus? workoutPlanStatus,
   }) {
     return WorkoutDetailsBlocState(
+      workoutPlanStatus: workoutPlanStatus ?? this.workoutPlanStatus,
       workoutPlanEntity: workoutPlanEntity ?? this.workoutPlanEntity,
       workoutPlanDays: workoutPlanDays ?? this.workoutPlanDays,
       currentDayIndex: currentDayIndex ?? this.currentDayIndex,

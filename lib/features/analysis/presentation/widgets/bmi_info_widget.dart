@@ -3,11 +3,14 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
+import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
 import 'package:muta_app/features/analysis/presentation/widgets/multi_color_bmi_graph_widget.dart';
 import 'package:muta_app/features/analysis/presentation/widgets/update_bmi_bottom_sheet.dart';
 
 class BmiInfoWidget extends StatelessWidget {
-  const BmiInfoWidget({super.key});
+  final BMIData bmiData;
+  const BmiInfoWidget({super.key, required this.bmiData});
 
   @override
   Widget build(BuildContext context) {
@@ -22,92 +25,105 @@ class BmiInfoWidget extends StatelessWidget {
           ),
           child: Column(
             children: [
-              Text(
-                'Your BMI is',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.neutrals,
-                  height: 1.6,
-                ),
-              ),
-              Text(
-                '19.5',
-                style: TextStyle(
-                  fontSize: 41,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primaryColor,
-                  height: 1.5,
-                ),
-              ),
-              Text(
-                'kg/m²',
-                style: AppText.smallText.copyWith(fontWeight: FontWeight.w600),
-              ),
-              Gap(29),
-              MultiColoredBMIGraph(),
-              Gap(21),
-              Text.rich(
-                TextSpan(
+              if (bmiData.curentBMI != null)
+                Column(
                   children: [
-                    TextSpan(
-                      text: 'Your Body Mass is ',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    TextSpan(
-                      text: 'Normal',
+                    Text(
+                      'Your BMI is',
                       style: TextStyle(
-                        color: Color(0xff00B08B),
-                        fontWeight: FontWeight.bold,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.neutrals,
+                        height: 1.6,
                       ),
                     ),
+                    Text(
+                      '${bmiData.curentBMI}',
+                      style: TextStyle(
+                        fontSize: 41,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryColor,
+                        height: 1.5,
+                      ),
+                    ),
+                    Text(
+                      'kg/m²',
+                      style: AppText.smallText.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Gap(29),
+                    MultiColoredBMIGraph(bmi: bmiData.curentBMI!.toDouble()),
+                    Gap(21),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: 'Your Body Mass is ',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          TextSpan(
+                            text:
+                                getBMIPointerPosition(
+                                  bmiData.curentBMI!.toDouble(),
+                                ).status,
+                            style: TextStyle(
+                              color: Color(0xff00B08B),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Gap(41),
                   ],
                 ),
-              ),
-              Gap(41),
+
               Row(
                 spacing: 40,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Column(
-                    children: [
-                      Text(
-                        'Current weight',
-                        style: AppText.bodyBase.copyWith(
-                          fontWeight: FontWeight.w600,
-                          height: 1.4,
+                  if (bmiData.currentWeight != null)
+                    Column(
+                      children: [
+                        Text(
+                          'Current weight',
+                          style: AppText.bodyBase.copyWith(
+                            fontWeight: FontWeight.w600,
+                            height: 1.4,
+                          ),
                         ),
-                      ),
-                      Text(
-                        '75 kg',
-                        style: TextStyle(
-                          fontSize: 23,
-                          fontWeight: FontWeight.bold,
-                          height: 1.5,
+                        Text(
+                          '${bmiData.currentWeight} kg',
+                          style: TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.bold,
+                            height: 1.5,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Text(
-                        'Weight lost',
-                        style: AppText.bodyBase.copyWith(
-                          fontWeight: FontWeight.w600,
-                          height: 1.4,
+                      ],
+                    ),
+                  if (bmiData.weightGoalLoss != null)
+                    Column(
+                      children: [
+                        Text(
+                          'Weight lost',
+                          style: AppText.bodyBase.copyWith(
+                            fontWeight: FontWeight.w600,
+                            height: 1.4,
+                          ),
                         ),
-                      ),
-                      Text(
-                        '- 5 kg',
-                        style: TextStyle(
-                          fontSize: 23,
-                          fontWeight: FontWeight.bold,
-                          height: 1.5,
-                          color: AppColors.error,
+                        Text(
+                          '- ${bmiData.weightGoalLoss} kg',
+                          style: TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.bold,
+                            height: 1.5,
+                            color: AppColors.error,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                      ],
+                    ),
                 ],
               ),
               Gap(30),
@@ -120,6 +136,7 @@ class BmiInfoWidget extends StatelessWidget {
                     useRootNavigator: true,
                     useSafeArea: true,
                     backgroundColor: Colors.white,
+
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(45),
@@ -173,7 +190,9 @@ class BmiInfoWidget extends StatelessWidget {
                   ),
                 ),
                 builder: (context) {
-                  return BmiTipsBottomSheet();
+                  return BmiTipsBottomSheet(
+                    tips: bmiData.weightImprovementTips,
+                  );
                 },
               );
             },
@@ -193,7 +212,8 @@ class BmiInfoWidget extends StatelessWidget {
 }
 
 class BmiTipsBottomSheet extends StatefulWidget {
-  const BmiTipsBottomSheet({super.key});
+  final List<String> tips;
+  const BmiTipsBottomSheet({super.key, required this.tips});
 
   @override
   State<BmiTipsBottomSheet> createState() => _BmiTipsBottomSheetState();
@@ -213,6 +233,7 @@ class _BmiTipsBottomSheetState extends State<BmiTipsBottomSheet>
   Widget build(BuildContext context) {
     return BottomSheet(
       onClosing: () {},
+
       animationController: bottomSheetAnimation,
       builder:
           (context) => Column(
@@ -252,27 +273,19 @@ class _BmiTipsBottomSheetState extends State<BmiTipsBottomSheet>
                       ),
                     ),
                     Gap(9),
-                    Text(
-                      '1. Eat more whole, minimally processed foods like fruits, vegetables, lean proteins, and whole grains. They’re more filling and nutrient-dense.',
-                      style: AppText.bodyBase.copyWith(
-                        color: AppColors.neutrals,
-                      ),
+                    Column(
+                      spacing: 16,
+                      children: List.generate(widget.tips.length, (index) {
+                        return Text(
+                          '${index + 1}. ${widget.tips[index]}',
+                          style: AppText.bodyBase.copyWith(
+                            color: AppColors.neutrals,
+                          ),
+                        );
+                      }),
                     ),
                     Gap(16),
-                    Text(
-                      '2. Even healthy foods can contribute to weight gain if portions are too large. Use your hand or a food scale as a guide.',
-                      style: AppText.bodyBase.copyWith(
-                        color: AppColors.neutrals,
-                      ),
-                    ),
-                    Gap(16),
-                    Text(
-                      '3. Drinking enough water supports metabolism and helps control hunger. Aim for 2–3L daily depending on your activity level.',
-                      style: AppText.bodyBase.copyWith(
-                        color: AppColors.neutrals,
-                      ),
-                    ),
-                    Gap(16),
+                    Gap(MediaQuery.paddingOf(context).bottom),
                   ],
                 ),
               ),
