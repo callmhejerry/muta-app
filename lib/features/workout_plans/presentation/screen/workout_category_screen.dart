@@ -10,10 +10,8 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
-import 'package:muta_app/features/forum/presentation/widgets/sort_popup_menu.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/sort_workout_plan_popup_menu.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 

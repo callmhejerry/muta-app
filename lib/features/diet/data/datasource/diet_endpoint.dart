@@ -9,7 +9,7 @@ abstract class DietEndpoint {
   static const getDietCategories = '/diet/get-diet-categories';
 
   static const getDietByTitle = '/diet/search-diet-title';
-  static const getDietByCategory = '/diet/search-diet-by-category';
+  static String getDietByCategory(String id) => '/diet/search-diet-by-category';
   static const rateDietPlan = '/diet/rate-diet-plan';
   static String getDietMealPlans(String id) => '/diet/get-diet-action/$id';
 

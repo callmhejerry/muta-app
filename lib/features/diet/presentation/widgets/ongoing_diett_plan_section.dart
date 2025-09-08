@@ -56,7 +56,7 @@ class OngoingDietPlanSecion extends StatelessWidget {
             );
           case StateStatus.success:
             final items = o.data!;
-            if (items.isEmpty) return const SizedBox();
+            if (items.isEmpty) return const SliverToBoxAdapter();
 
             return SliverToBoxAdapter(
               child: Padding(

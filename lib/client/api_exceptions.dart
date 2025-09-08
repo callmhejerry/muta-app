@@ -61,11 +61,9 @@ abstract class AppException implements Exception {
             'No internet connection, please check your settings',
           );
         }
-        return UnknownException('Unknown error occurred: ${error.toString()}');
+        return UnknownException('Unknown error occurred: ${error.message}');
       default:
-        return UnknownException(
-          'An unknown error occurred: ${error.toString()}',
-        );
+        return UnknownException('An unknown error occurred: ${error.message}');
     }
   }
 }

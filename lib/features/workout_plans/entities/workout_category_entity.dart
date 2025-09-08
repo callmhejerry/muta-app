@@ -3,4 +3,13 @@ class WorkoutCategoryEntity {
   final String id;
 
   WorkoutCategoryEntity({required this.id, required this.title});
+
+  factory WorkoutCategoryEntity.fromJson(Map<String, dynamic> json) {
+    return WorkoutCategoryEntity(id: json['_id'], title: json['title']);
+  }
+
+  static WorkoutCategoryEntity sample = WorkoutCategoryEntity(
+    id: "",
+    title: "Burn out",
+  );
 }

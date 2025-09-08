@@ -70,9 +70,10 @@ class AnalysisRepository implements IAnalysisrepository {
   }
 
   @override
-  Future<int> getWaterInTake() async {
+  Future<int?> getWaterInTake() async {
     final response = await analysisDatasource.getWaterIntakeLog();
-    return response.litres.toInt();
+
+    return response?.litres.toInt();
   }
 
   @override

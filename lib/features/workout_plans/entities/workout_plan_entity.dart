@@ -1,10 +1,11 @@
 import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
 
 class WorkoutPlanEntity {
   final String id;
   final String title;
   final String description;
-  final String category;
+  final WorkoutCategoryEntity category;
   final int caloriesToBurn;
   final int users;
   final int rating;
@@ -38,7 +39,7 @@ class WorkoutPlanEntity {
     title: 'Lower Body Training',
     averageTimeInMinutes: 15,
     caloriesToBurn: 400,
-    category: 'Weight Loss',
+    category: WorkoutCategoryEntity.sample,
     rating: 1240,
     users: 1230,
   );

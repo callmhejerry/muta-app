@@ -75,7 +75,7 @@ class WorkoutPlanCard extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        workoutPlanEntity.category,
+                        workoutPlanEntity.category.title,
                         style: TextStyle(
                           fontSize: 11,
                           color: Colors.white,

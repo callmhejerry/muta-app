@@ -124,7 +124,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                   ],
 
                   Gap(26),
-                  if (state.waterIntake.data != null) ...[
+                  if (state.waterIntake.status == StateStatus.success) ...[
                     Text(
                       'Daily Water Intake',
                       style: AppText.smallText.copyWith(
@@ -133,7 +133,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                     ),
                     Gap(8),
                     WaterIntakeInfoWidget(
-                      waterIntake: state.waterIntake.data!.toDouble(),
+                      waterIntake: state.waterIntake.data?.toDouble(),
                     ),
                     Gap(26),
                   ],

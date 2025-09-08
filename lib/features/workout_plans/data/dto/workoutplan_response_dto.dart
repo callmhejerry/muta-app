@@ -1,4 +1,5 @@
 import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 
 import '../../entities/workout_exercise_entity.dart';
@@ -9,7 +10,7 @@ class WorkoutplanResponseDto {
   final String title;
   final String description;
   final String status;
-  final String categoryId;
+  final WorkoutCategoryEntity category;
   final int calories;
   final int roundsCount;
   final int duration;
@@ -21,7 +22,7 @@ class WorkoutplanResponseDto {
   WorkoutplanResponseDto({
     required this.averageRating,
     required this.calories,
-    required this.categoryId,
+    required this.category,
     required this.description,
     required this.duration,
     required this.id,
@@ -31,6 +32,7 @@ class WorkoutplanResponseDto {
     required this.roundsCount,
     required this.status,
     required this.title,
+
     required this.totalRatings,
   });
 
@@ -38,7 +40,7 @@ class WorkoutplanResponseDto {
     return WorkoutplanResponseDto(
       averageRating: json['averageRating'],
       calories: json['calories'],
-      categoryId: json['category'] ?? "",
+      category: WorkoutCategoryEntity.fromJson(json['category']),
       description: json['description'],
       duration: json['duration'],
       id: json['_id'],
@@ -70,8 +72,8 @@ class WorkoutplanResponseDto {
       title: title,
       averageTimeInMinutes: duration,
       caloriesToBurn: calories,
-      category: categoryId,
-      rating: averageRating,
+      category: WorkoutCategoryEntity.sample,
+      rating: totalRatings,
       users: 10000, // TODO: replace this with the actual number of users
     );
   }
@@ -109,10 +111,11 @@ class WorkoutPlanProgramDto {
 
 class WorkoutExerciseDto {
   final String title;
-  final int duration;
-  final int set;
+  final int? duration;
+  final int? set;
   final String? animation;
-  final int reps;
+  final String workoutExerciseType;
+  final int? reps;
   final int restBetweenSet;
   final String instruction;
   final List<String> commonMistakesToAvoid;
@@ -125,6 +128,7 @@ class WorkoutExerciseDto {
   WorkoutExerciseDto({
     required this.animation,
     required this.breathingTips,
+    required this.workoutExerciseType,
     required this.commonMistakesToAvoid,
     required this.duration,
     required this.focusArea,
@@ -141,6 +145,7 @@ class WorkoutExerciseDto {
   factory WorkoutExerciseDto.fromJson(Map<String, dynamic> json) {
     return WorkoutExerciseDto(
       image: json['image'] != null ? json['image']['imageUrl'] : null,
+      workoutExerciseType: json['workoutExerciseType'],
       animation: json['animation'],
       breathingTips: List<String>.from(json['breathingTips']),
       commonMistakesToAvoid: List<String>.from(json['commonMistakesToAvoid']),
@@ -182,9 +187,14 @@ class WorkoutExerciseDto {
       mistakesToAvoid: commonMistakesToAvoid,
       name: title,
       reps: reps,
-      type:
-          WorkoutExerciseType
-              .repsBased, // todo: replace this with the actual data
+      type: workoutType,
     );
+  }
+
+  WorkoutExerciseType get workoutType {
+    if (workoutExerciseType == 'time') {
+      return WorkoutExerciseType.timeBased;
+    }
+    return WorkoutExerciseType.repsBased;
   }
 }

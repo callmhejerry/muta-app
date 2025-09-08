@@ -10,7 +10,7 @@ abstract interface class IAnalysisrepository {
   Future<bool> updateWeight({required num weightInKg});
   Future<int> getCompletedDietPlans();
   Future<int> getCompletedWorkoutPlans();
-  Future<int> getWaterInTake();
+  Future<int?> getWaterInTake();
   Future<double?> getBmi();
   Future<double> getCurrentWeight();
   Future<double> getWeightLoss();

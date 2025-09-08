@@ -233,7 +233,6 @@ class _BmiTipsBottomSheetState extends State<BmiTipsBottomSheet>
   Widget build(BuildContext context) {
     return BottomSheet(
       onClosing: () {},
-
       animationController: bottomSheetAnimation,
       builder:
           (context) => Column(

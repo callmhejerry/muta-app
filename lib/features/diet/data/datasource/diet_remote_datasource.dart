@@ -123,10 +123,10 @@ class DietRemoteDatasource {
   }) async {
     final query = {'id': id, 'page': page, 'limit': limit};
     final response = await appClient.get(
-      path: DietEndpoint.getDietByCategory,
+      path: DietEndpoint.getDietByCategory(id),
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['diets']);
+    return DietResponseDto.toList(response['data']['data']['diets']);
   }
 
   Future<dynamic> rateDietPlan({

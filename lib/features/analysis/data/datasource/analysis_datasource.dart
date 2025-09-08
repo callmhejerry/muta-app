@@ -31,8 +31,11 @@ class AnalysisDatasource {
     return response;
   }
 
-  Future<WaterIntakeLogResponseModel> getWaterIntakeLog() async {
+  Future<WaterIntakeLogResponseModel?> getWaterIntakeLog() async {
     final response = await appClient.get(path: AnalysisEndpoint.getWaterLogs);
-    return WaterIntakeLogResponseModel.fromJson(response);
+
+    if (response['data']['message'] == null) return null;
+
+    return WaterIntakeLogResponseModel.fromJson(response['data']['message']);
   }
 }

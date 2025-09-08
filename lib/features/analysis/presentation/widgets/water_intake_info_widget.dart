@@ -7,7 +7,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/analysis/presentation/widgets/update_water_intake_bottom_sheet.dart';
 
 class WaterIntakeInfoWidget extends StatelessWidget {
-  final double waterIntake;
+  final double? waterIntake;
   const WaterIntakeInfoWidget({super.key, required this.waterIntake});
 
   @override
@@ -38,7 +38,7 @@ class WaterIntakeInfoWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Your water intake',
+                'Your water intake ($waterIntake ltrs)',
                 style: AppText.tinyText.copyWith(
                   fontWeight: FontWeight.w500,
                   color: AppColors.neutrals,
@@ -59,7 +59,7 @@ class WaterIntakeInfoWidget extends StatelessWidget {
             child: TweenAnimationBuilder(
               duration: Duration(seconds: 3),
               curve: Curves.easeInOut,
-              tween: Tween<double>(begin: 0, end: waterIntake),
+              tween: Tween<double>(begin: 0, end: waterIntake ?? 0),
               builder: (context, value, child) {
                 return LinearProgressIndicator(
                   minHeight: 33,
