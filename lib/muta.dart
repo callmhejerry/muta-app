@@ -58,6 +58,7 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return ToastificationWrapper(
+      config: ToastificationConfig(),
       child: MaterialApp.router(
         routerConfig: AppRouter.router,
         theme: AppTheme.defaultTheme,

@@ -1,0 +1,16 @@
+import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/features/notification/data/datasource/notification_endpoint.dart';
+import 'package:muta_app/features/notification/data/dto/notification_response_dto.dart';
+
+class NotificationDatasource {
+  final AppClient appClient;
+  NotificationDatasource({required this.appClient});
+
+  Future<List<NotificationResponseDto>> getNotifications() async {
+    final response = await appClient.get(
+      path: NotificationEndpoint.getNotifications,
+    );
+
+    return NotificationResponseDto.toList(response['data']['message']);
+  }
+}

@@ -19,9 +19,16 @@ import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasourc
 import 'package:muta_app/features/muta_store/data/datasource/products/product_datasource.dart';
 import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
+import 'package:muta_app/features/notification/data/datasource/notification_datasource.dart';
+import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
+import 'package:muta_app/features/notification/domain/repository/notification_repository.dart';
 import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
+import 'package:muta_app/features/shared/service/loader_service.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/features/subscription/data/datasource/subscription_datasource.dart';
+import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
+import 'package:muta_app/features/subscription/data/repository/subscription_repository.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
@@ -29,6 +36,7 @@ import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/workout_plan_repository.dart';
+import 'package:muta_app/router.dart';
 
 final sl = GetIt.instance;
 
@@ -78,6 +86,12 @@ void registerDataSources() {
   );
 
   sl.registerLazySingleton(() => AnalysisDatasource(appClient: sl()));
+  sl.registerLazySingleton<NotificationDatasource>(
+    () => NotificationDatasource(appClient: sl()),
+  );
+  sl.registerLazySingleton<SubscriptionDatasource>(
+    () => SubscriptionDatasource(appClient: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -130,10 +144,20 @@ void registerRepositories() {
       userDatasource: sl(),
     ),
   );
+
+  sl.registerLazySingleton<INotificationRepository>(
+    () => NotificationRepository(notificationDatasource: sl()),
+  );
+  sl.registerLazySingleton<ISubscriptionRepository>(
+    () => SubscriptionRepository(subscriptionDatasource: sl()),
+  );
 }
 
 void registerServices() {
   sl.registerLazySingleton<RemoteConfigService>(() => RemoteConfigService());
   sl.registerLazySingleton<ImageService>(() => ImageService());
   sl.registerLazySingleton<NotificationService>(() => NotificationService());
+  sl.registerLazySingleton<LoaderService>(
+    () => LoaderService(AppRouter.rootNavigatorKey),
+  );
 }

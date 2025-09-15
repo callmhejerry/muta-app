@@ -16,6 +16,7 @@ import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bo
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
+import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
@@ -107,6 +108,14 @@ Future<void> main() async {
         BlocProvider(
           create: (context) {
             return AnalysisScreenBloc(analysisrepository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return NotificationBloc(
+              notificationRepository: sl(),
+              loaderService: sl(),
+            );
           },
         ),
       ],

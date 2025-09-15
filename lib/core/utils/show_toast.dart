@@ -8,6 +8,7 @@ void showErrorMessage(
   BuildContext? context,
 }) {
   toastification.show(
+    callbacks: ToastificationCallbacks(),
     context: context,
     type: ToastificationType.error,
     style: ToastificationStyle.fillColored,

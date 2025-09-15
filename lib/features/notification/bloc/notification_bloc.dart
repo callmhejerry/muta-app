@@ -1,0 +1,172 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/features/notification/bloc/notification_bloc_state.dart';
+import 'package:muta_app/features/notification/domain/entities/notification_entity.dart';
+import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
+import 'package:muta_app/features/shared/service/loader_service.dart';
+import 'package:muta_app/locator.dart';
+
+class NotificationBloc extends Cubit<NotificationBlocState> {
+  final INotificationRepository notificationRepository;
+  final LoaderService loaderService;
+
+  NotificationBloc({
+    required this.notificationRepository,
+    required this.loaderService,
+  }) : super(
+         NotificationBlocState(
+           error: null,
+           errorMessage: null,
+           inSelectMode: false,
+           notifications: null,
+           selectedItems: [],
+           stateStatus: StateStatus.initial,
+         ),
+       );
+
+  Future<void> getNotifications() async {
+    if (state.stateStatus == StateStatus.loading) return;
+    try {
+      if (state.notifications == null ||
+          state.stateStatus == StateStatus.empty) {
+        emit(state.copyWith(stateStatus: StateStatus.loading));
+      }
+      final notiications = await notificationRepository.getNotifications();
+
+      emit(
+        state.copyWith(
+          notifications: notiications,
+          stateStatus:
+              notiications.isEmpty ? StateStatus.empty : StateStatus.success,
+        ),
+      );
+    } catch (e) {
+      if (state.notifications != null) {
+        showErrorMessage(e.toString());
+      } else {
+        emit(
+          state.copyWith(
+            error: e,
+            errorMessage: e.toString(),
+            stateStatus: StateStatus.error,
+          ),
+        );
+      }
+    }
+  }
+
+  void enterSelectMode() {
+    if (state.notifications != null && state.notifications!.isNotEmpty) {
+      emit(state.copyWith(inSelectMode: true));
+    }
+  }
+
+  void exitFromSelectMode() {
+    if (state.inSelectMode) {
+      emit(state.copyWith(inSelectMode: false, selectedItems: []));
+    }
+  }
+
+  void toggleSelectNotification({required NotificationEntity notification}) {
+    final selectedNotifications = List<NotificationEntity>.from(
+      state.selectedItems,
+    );
+    if (!selectedNotifications.contains(notification)) {
+      selectedNotifications.add(notification);
+    } else {
+      selectedNotifications.remove(notification);
+    }
+
+    emit(state.copyWith(selectedItems: selectedNotifications));
+  }
+
+  Future<void> markAllNotificationsAsRead() async {
+    if (state.notifications != null && state.notifications!.isNotEmpty) {
+      final prevNotifications = List<NotificationEntity>.from(
+        state.notifications!,
+      );
+      final readNotifications =
+          state.notifications!.map((notification) {
+            return notification.copyWith(isRead: true);
+          }).toList();
+
+      emit(state.copyWith(notifications: readNotifications));
+      try {
+        await notificationRepository.markAllNotificationsAsRead();
+      } catch (e) {
+        showErrorMessage(e.toString());
+        emit(state.copyWith(notifications: prevNotifications));
+      }
+    }
+  }
+
+  Future<void> deleteAllNotification() async {
+    final loader = sl<LoaderService>();
+    if (state.notifications != null && state.notifications!.isNotEmpty) {
+      try {
+        loader.show(message: "Loading...");
+        await notificationRepository.deleteAllNotification();
+      } catch (e) {
+        showErrorMessage(e.toString());
+      } finally {
+        loader.hide();
+      }
+    }
+  }
+
+  Future<void> deleteSelectedNotifications() async {
+    if (state.inSelectMode && state.selectedItems.isNotEmpty) {
+      final notificationsToDelete =
+          state.selectedItems.map((n) => n.id).toList();
+
+      try {
+        await notificationRepository.deleteSelectedNotifications(
+          notiifcationIds: notificationsToDelete,
+        );
+        final notifications = [
+          if (state.notifications != null) ...state.notifications!,
+        ];
+        for (var notification in state.selectedItems) {
+          notifications.remove(notification);
+        }
+        emit(
+          state.copyWith(
+            notifications: notifications,
+            inSelectMode: false,
+            selectedItems: [],
+          ),
+        );
+      } catch (e) {
+        showErrorMessage(e.toString());
+      }
+    }
+  }
+
+  Future<void> markSelectedNotificationsAsRead() async {
+    if (state.inSelectMode && state.selectedItems.isNotEmpty) {
+      final notificationsToMarkAsRead =
+          state.selectedItems.map((n) => n.id).toList();
+
+      try {
+        await notificationRepository.markNotificationsAsRead(
+          notificationIds: notificationsToMarkAsRead,
+        );
+        final notifications = <NotificationEntity>[];
+
+        for (var notification in state.selectedItems) {
+          notifications.add(notification.copyWith(isRead: true));
+        }
+        emit(
+          state.copyWith(
+            notifications: notifications,
+            inSelectMode: false,
+            selectedItems: [],
+          ),
+        );
+      } catch (e) {
+        showErrorMessage(e.toString());
+      }
+    }
+  }
+}

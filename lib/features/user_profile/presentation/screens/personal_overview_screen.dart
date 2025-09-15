@@ -50,7 +50,25 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Personal Overview')),
+      appBar: AppBar(
+        title: Text('Personal Overview'),
+        actions: [
+          BlocBuilder<PersonalOverviewBloc, PersonalOverviewBlocState>(
+            builder: (context, state) {
+              if (state.inEditMode) {
+                return TextButton(
+                  onPressed: () {
+                    personalOverviewBloc.toggleEditMode();
+                  },
+                  child: Text("Cancel"),
+                );
+              }
+              return SizedBox();
+            },
+          ),
+          Gap(10),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: BlocBuilder<PersonalOverviewBloc, PersonalOverviewBlocState>(
@@ -271,30 +289,33 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen> {
                   if (state.inEditMode) ...[
                     Gap(41),
                     Align(
-                      child: InkWell(
-                        onTap: () {
-                          personalOverviewBloc.save(
-                            name: fullName,
-                            gender: gender,
-                            age: age,
-                            weight: weight,
-                            height: height,
-                            fitnessGoals: fitnessGoals,
-                          );
-                        },
-                        child: Container(
-                          height: 38,
-                          width: 207,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: Color(0xffC2DBF8).withValues(alpha: .5),
-                            borderRadius: BorderRadius.circular(43),
-                          ),
-                          child: Text(
-                            'Save',
-                            style: AppText.smallText.copyWith(
-                              color: Color(0xff0753AC),
-                              fontWeight: FontWeight.w500,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(43),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(43),
+                          onTap: () {
+                            personalOverviewBloc.save(
+                              name: fullName,
+                              gender: gender,
+                              age: age,
+                              weight: weight,
+                              height: height,
+                              fitnessGoals: fitnessGoals,
+                            );
+                          },
+                          child: Container(
+                            height: 38,
+                            width: 207,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: Color(0xffC2DBF8).withValues(alpha: .5),
+                            ),
+                            child: Text(
+                              'Save',
+                              style: AppText.smallText.copyWith(
+                                color: Color(0xff0753AC),
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                         ),

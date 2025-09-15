@@ -12,7 +12,7 @@ import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bl
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
-import 'package:muta_app/features/notification/screen/notification_screen.dart';
+import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 

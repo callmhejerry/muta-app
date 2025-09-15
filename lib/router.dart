@@ -42,6 +42,8 @@ import 'package:muta_app/features/muta_store/presentation/screen/order_history_s
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
+import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
+import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
@@ -56,7 +58,7 @@ import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/worko
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
-import 'package:muta_app/features/notification/screen/notification_screen.dart';
+import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/screens/getting_started_screen.dart';
 import 'package:muta_app/features/onboarding/screens/getting_things_ready_screen.dart';
@@ -556,14 +558,23 @@ abstract class AppRouter {
         path: PremuimNoticeScreen.path,
         name: PremuimNoticeScreen.name,
         builder: (context, state) {
-          return PremuimNoticeScreen();
+          return BlocProvider(
+            create:
+                (context) => GetSubscriptionBloc(subscriptionRepository: sl()),
+            child: PremuimNoticeScreen(),
+          );
         },
         routes: [
           GoRoute(
             path: MutaFeaturesScreens.path,
             name: MutaFeaturesScreens.name,
             builder: (context, state) {
-              return MutaFeaturesScreens();
+              final subcriptionPlan = SubscriptionPlanEntity.fromJson(
+                state.extra as Map<String, dynamic>,
+              );
+              return MutaFeaturesScreens(
+                subscriptionPlanEntity: subcriptionPlan,
+              );
             },
           ),
           GoRoute(

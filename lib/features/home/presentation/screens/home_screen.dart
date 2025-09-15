@@ -25,7 +25,7 @@ import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.d
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
-import 'package:muta_app/features/notification/screen/notification_screen.dart';
+import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:cached_network_image/cached_network_image.dart';

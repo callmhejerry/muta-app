@@ -6,9 +6,11 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
+import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
@@ -40,6 +42,7 @@ class UserProfileScreen extends StatelessWidget {
                 final user = asyncSnapshot.data;
 
                 if (user == null) return SizedBox();
+                final bmi = (user.profileEntity as UserProfileEntity).bmi();
                 return InkWell(
                   onTap: () {
                     context.pushNamed(PersonalOverviewScreen.name);
@@ -108,7 +111,7 @@ class UserProfileScreen extends StatelessWidget {
                                     ),
                                     switch (AppConfig.userType) {
                                       UserType.user => Text(
-                                        'BMI: 22.8 (Normal)',
+                                        'BMI: ${bmi ?? 'nill'} (${bmi == null ? 'nill' : getBMIPointerPosition(double.parse(bmi)).status})',
                                         style: TextStyle(
                                           fontSize: 11,
                                           color: Color(0xff737373),
