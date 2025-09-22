@@ -63,7 +63,7 @@ class DietRemoteDatasource {
     return DietResponseDto.toList(response['data']['plans']);
   }
 
-  Future<List<DietResponseDto>> getActiveDiets({
+  Future<List<ActiveDietResponseDto>> getActiveDiets({
     int page = 1,
     int limit = 6,
   }) async {
@@ -72,7 +72,7 @@ class DietRemoteDatasource {
       path: DietEndpoint.activeDiets,
       queryParameters: query,
     );
-    return DietResponseDto.toList(response['data']['message']);
+    return ActiveDietResponseDto.fromList(response['data']['message']);
   }
 
   Future<ActiveDietResponseDto> joinDietPlan({
@@ -84,7 +84,7 @@ class DietRemoteDatasource {
       data: data,
     );
 
-    return ActiveDietResponseDto.fromJson(response['data']['message']);
+    return ActiveDietResponseDto.fromJson(response['data']['diet']);
   }
 
   Future<dynamic> resetDietPlan({required String dietPlanId}) async {
@@ -121,7 +121,7 @@ class DietRemoteDatasource {
     int page = 1,
     int limit = 6,
   }) async {
-    final query = {'id': id, 'page': page, 'limit': limit};
+    final query = {'page': page, 'limit': limit};
     final response = await appClient.get(
       path: DietEndpoint.getDietByCategory(id),
       queryParameters: query,

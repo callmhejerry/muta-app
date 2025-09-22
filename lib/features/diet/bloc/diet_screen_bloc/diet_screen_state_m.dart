@@ -2,6 +2,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:muta_app/core/utils/feed_key.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
+import 'package:muta_app/features/diet/entities/active_diet_plan_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_category_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
@@ -37,7 +38,7 @@ class SearchMode extends ViewMode {
 }
 
 class DietScreenBlocState {
-  final Loadable<List<DietPlanEntity>> ongoing; // section 2
+  final Loadable<List<ActiveDietPlanEntity>> ongoing; // section 2
   final Loadable<List<DietCategoryEntity>> categories; // section 3
   final ViewMode mode; // section 4 list depends on this
   final BrowseMode lastBrowse; // stash to restore after search
@@ -48,7 +49,7 @@ class DietScreenBlocState {
     required this.lastBrowse,
   });
   DietScreenBlocState copyWith({
-    Loadable<List<DietPlanEntity>>? ongoing,
+    Loadable<List<ActiveDietPlanEntity>>? ongoing,
     Loadable<List<DietCategoryEntity>>? categories,
     ViewMode? mode,
     BrowseMode? lastBrowse,

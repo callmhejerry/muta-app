@@ -13,4 +13,24 @@ class NotificationDatasource {
 
     return NotificationResponseDto.toList(response['data']['message']);
   }
+
+  Future<void> markNotificationsAsRead({
+    required List<String> notificationIds,
+  }) async {
+    final data = {"notificationids": notificationIds};
+    await appClient.patch(
+      path: NotificationEndpoint.markNotificationAsRead,
+      data: data,
+    );
+  }
+
+  Future<void> deleteMultipleNotifications({
+    required List<String> notificationIds,
+  }) async {
+    final data = {"notificationids": notificationIds};
+    await appClient.delete(
+      path: NotificationEndpoint.deleteNotification,
+      data: data,
+    );
+  }
 }

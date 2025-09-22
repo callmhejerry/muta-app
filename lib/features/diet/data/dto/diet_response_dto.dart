@@ -100,7 +100,7 @@ class DietResponseDto {
       planTitle: title,
       rating: totalRatings,
       tags: tags,
-      users: totalUsers,
+      users: totalUsers ?? 0,
       days: duration,
     );
   }

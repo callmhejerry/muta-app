@@ -1,6 +1,7 @@
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
 import 'package:muta_app/features/diet/data/dto/active_diet_response_dto.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/diet/entities/active_diet_plan_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_category_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
@@ -10,7 +11,7 @@ class DietRepository implements IDietRepository {
   DietRepository({required this.dietRemoteDatasource});
 
   @override
-  Future<List<DietPlanEntity>> getActiveDietPlans({
+  Future<List<ActiveDietPlanEntity>> getActiveDietPlans({
     int page = 1,
     int limit = 6,
   }) async {
@@ -18,7 +19,7 @@ class DietRepository implements IDietRepository {
       page: page,
       limit: limit,
     );
-    return response.map((dto) => dto.toDietEntity()).toList();
+    return response.map((dto) => dto.toEntity()).toList();
   }
 
   @override

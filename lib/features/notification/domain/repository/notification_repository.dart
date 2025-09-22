@@ -1,16 +1,24 @@
 import 'package:muta_app/features/notification/data/datasource/notification_datasource.dart';
 import 'package:muta_app/features/notification/domain/entities/notification_entity.dart';
 import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
+import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
 
 class NotificationRepository implements INotificationRepository {
   final NotificationDatasource notificationDatasource;
+  final UserDatasource userDatasource;
 
-  NotificationRepository({required this.notificationDatasource});
+  NotificationRepository({
+    required this.notificationDatasource,
+    required this.userDatasource,
+  });
 
   @override
-  Future deleteSelectedNotifications({required List<String> notiifcationIds}) {
-    // TODO: implement deleteNotifications
-    throw UnimplementedError();
+  Future<void> deleteSelectedNotifications({
+    required List<String> notiifcationIds,
+  }) {
+    return notificationDatasource.deleteMultipleNotifications(
+      notificationIds: notiifcationIds,
+    );
   }
 
   @override
@@ -29,14 +37,14 @@ class NotificationRepository implements INotificationRepository {
 
   @override
   Future markNotificationsAsRead({required List<String> notificationIds}) {
-    // TODO: implement markNotificationsAsRead
-    throw UnimplementedError();
+    return notificationDatasource.markNotificationsAsRead(
+      notificationIds: notificationIds,
+    );
   }
 
   @override
-  Future sendDeviceId({required String deviceId}) {
-    // TODO: implement sendDeviceId
-    throw UnimplementedError();
+  Future sendDeviceId({required String deviceId}) async {
+    await userDatasource.updateDeviceToken(deviceToken: deviceId);
   }
 
   @override

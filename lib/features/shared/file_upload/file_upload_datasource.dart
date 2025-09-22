@@ -19,8 +19,8 @@ class FileUploadDatasource {
     );
 
     return (
-      response['data']['imageUrl'] as String,
-      response['data']['publicId'] as String,
+      response['data']['message']['imageUrl'] as String,
+      response['data']['message']['publicId'] as String,
     );
   }
 }

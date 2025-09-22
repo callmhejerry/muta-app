@@ -228,6 +228,21 @@ class _DietCategoryScreenState extends State<DietCategoryScreen> {
                           SliverGap(20),
                         ],
 
+                        if (state.status == StateStatus.empty) ...[
+                          SliverFillRemaining(
+                            child: Center(
+                              child: Text(
+                                'No diet plans found in this category',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.grey,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+
                         if (state.status == StateStatus.loading &&
                             state.dietPlans.isEmpty) ...[
                           SliverFillRemaining(

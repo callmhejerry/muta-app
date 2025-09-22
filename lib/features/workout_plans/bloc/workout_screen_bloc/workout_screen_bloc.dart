@@ -91,7 +91,7 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
       );
     }
     try {
-      final items = await workoutPlanRepository.getAllWorkoutPlans(
+      final items = await workoutPlanRepository.getActiveWorkoutPlans(
         limit: 6,
         page: 1,
       );

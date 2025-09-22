@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/constants.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/stop_plan_dialog.dart';
@@ -23,6 +24,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
       );
 
   Future<void> getDietMealPlans({required String dietPlanId}) async {
+    final prevState = state;
     if (state is DietPlanBlocLoadingState) return;
     try {
       emit(
@@ -69,17 +71,21 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         ),
       );
     } catch (e) {
-      showErrorMessage(e.toString());
-      emit(
-        DietPlanBlocFailedState(
-          dietPlanEntity: state.dietPlanEntity,
-          status: state.status,
-          currentWeekIndex: state.currentWeekIndex,
-          mealPlans: state.mealPlans,
-          error: e,
-          errorMessage: e.toString(),
-        ),
-      );
+      if (e is AppException && e.statusCode == 400) {
+        emit(prevState);
+      } else {
+        showErrorMessage(e.toString());
+        emit(
+          DietPlanBlocFailedState(
+            dietPlanEntity: state.dietPlanEntity,
+            status: state.status,
+            currentWeekIndex: state.currentWeekIndex,
+            mealPlans: state.mealPlans,
+            error: e,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
     }
   }
 
@@ -102,6 +108,9 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
     }
     if (status.toLowerCase() == 'completed') {
       return DietPlanStatus.completed;
+    }
+    if (status.toLowerCase() == "not-started") {
+      return DietPlanStatus.notStarted;
     }
     return DietPlanStatus.started;
   }

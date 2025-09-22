@@ -18,6 +18,8 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
            workoutPlanEntity: workoutPlan,
            workoutPlanDays: workoutPlan.dailyWorkoutPlan,
            currentDayIndex: 0,
+           selectedDayIndex: 0,
+           workoutPlanStatus: WorkoutPlanStatus.initial,
            stateStatus: StateStatus.initial,
          ),
        );
@@ -33,6 +35,10 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
       emit(
         state.copyWith(
           stateStatus: StateStatus.success,
+          currentDayIndex: response.currentDay - 1,
+          selectedDayIndex: response.currentDay - 1,
+          workoutPlanDays: response.progress,
+          workoutPlanEntity: response.workoutPlanEntity,
           workoutPlanStatus: convertStringToWorkoutPlanStatus(response.status),
         ),
       );
@@ -62,7 +68,20 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
       final result = await workoutPlanRepository.startWorkoutPlan(
         workoutPlanId: state.workoutPlanEntity.id,
       );
-    } catch (e) {}
+
+      emit(
+        state.copyWith(
+          currentDayIndex: result.currentDay - 1,
+          selectedDayIndex: result.currentDay - 1,
+          stateStatus: StateStatus.success,
+          workoutPlanDays: result.progress,
+          workoutPlanEntity: result.workoutPlanEntity,
+          workoutPlanStatus: convertStringToWorkoutPlanStatus(result.status),
+        ),
+      );
+    } catch (e) {
+      emit(state.copyWith(stateStatus: StateStatus.error));
+    }
   }
 
   void selectWorkoutDay({required int index}) {

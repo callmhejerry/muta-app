@@ -123,7 +123,7 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
       emit(
         state.copyWith(
           dietPlans: dietPlans,
-          status: StateStatus.success,
+          status: dietPlans.isEmpty ? StateStatus.empty : StateStatus.success,
           hasMore: dietPlans.isNotEmpty,
         ),
       );

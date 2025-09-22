@@ -204,6 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         subTitle: '',
                         title: '',
                         image: '',
+                        progress: .5,
                         onTap: () {},
                       ),
                     ),

@@ -91,7 +91,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
       );
     }
     try {
-      final items = await dietRepository.getAllDietPlans(limit: 6, page: 1);
+      final items = await dietRepository.getActiveDietPlans(limit: 6, page: 1);
       emit(
         state.copyWith(
           ongoing: Loadable(status: StateStatus.success, data: items),
@@ -508,10 +508,11 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         );
         break;
       case DietFeedKind.active:
-        dietPlans = await dietRepository.getActiveDietPlans(
-          page: page,
-          limit: 6,
-        );
+        dietPlans =
+            (await dietRepository.getActiveDietPlans(
+              page: page,
+              limit: 6,
+            )).map((activeDietPlan) => activeDietPlan.dietPlan).toList();
         break;
       case DietFeedKind.completed:
         dietPlans = await dietRepository.getCompletedDietPlans(

@@ -85,6 +85,7 @@ class OngoingWorkoutPlanSecion extends StatelessWidget {
                             final numberOfDays = 10;
 
                             return CurrentPlanCard(
+                              progress: .5,
                               image: '',
                               subTitle: '5 days completed (5/$numberOfDays)',
                               title: workoutPlanEntity.title,

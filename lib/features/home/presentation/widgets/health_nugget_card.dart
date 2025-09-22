@@ -25,7 +25,6 @@ class HealthNuggetCard extends StatelessWidget {
       },
       child: Container(
         width: double.infinity,
-
         clipBehavior: Clip.antiAlias,
         margin: EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
@@ -38,9 +37,13 @@ class HealthNuggetCard extends StatelessWidget {
           children: [
             Positioned(
               bottom: 0,
-              left: 0,
               right: 0,
-              child: SvgPicture.asset('assets/svgs/muta-fit-wave.svg'),
+              left: 0,
+              child: SvgPicture.asset(
+                'assets/svgs/muta-fit-wave.svg',
+
+                fit: BoxFit.cover,
+              ),
             ),
             Positioned(
               child: Padding(

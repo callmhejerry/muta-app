@@ -146,7 +146,10 @@ void registerRepositories() {
   );
 
   sl.registerLazySingleton<INotificationRepository>(
-    () => NotificationRepository(notificationDatasource: sl()),
+    () => NotificationRepository(
+      notificationDatasource: sl(),
+      userDatasource: sl(),
+    ),
   );
   sl.registerLazySingleton<ISubscriptionRepository>(
     () => SubscriptionRepository(subscriptionDatasource: sl()),

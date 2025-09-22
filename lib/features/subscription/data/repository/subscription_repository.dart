@@ -21,9 +21,9 @@ class SubscriptionRepository implements ISubscriptionRepository {
   }
 
   @override
-  Future<SubscriptionPlanEntity> getSubscriptionPlans() {
-    // TODO: implement getSubscriptionPlans
-    throw UnimplementedError();
+  Future<SubscriptionPlanEntity> getSubscriptionPlans() async {
+    final subscriptionPlan = await subscriptionDatasource.getAllPlans();
+    return subscriptionPlan.first.toSubscriptionPlanEntity();
   }
 
   @override

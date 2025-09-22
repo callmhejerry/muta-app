@@ -1,6 +1,7 @@
 import 'dart:core';
 
 import 'package:muta_app/features/diet/data/dto/active_diet_response_dto.dart';
+import 'package:muta_app/features/diet/entities/active_diet_plan_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_category_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
@@ -24,7 +25,7 @@ abstract interface class IDietRepository {
     int page = 1,
     int limit = 6,
   });
-  Future<List<DietPlanEntity>> getActiveDietPlans({
+  Future<List<ActiveDietPlanEntity>> getActiveDietPlans({
     int page = 1,
     int limit = 6,
   });

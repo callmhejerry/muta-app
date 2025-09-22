@@ -145,7 +145,7 @@ class BarChartSample1State extends State<SleepBarChart> {
               ),
               children: <TextSpan>[
                 TextSpan(
-                  text: (rod.toY - 1).toStringAsFixed(1),
+                  text: (rod.toY).toStringAsFixed(1),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 14,

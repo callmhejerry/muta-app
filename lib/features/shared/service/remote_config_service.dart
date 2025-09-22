@@ -30,7 +30,7 @@ class RemoteConfigService {
       });
     } catch (e) {
       debugPrint(e.toString());
-      showErrorMessage("Failed to get configuration.");
+      // showErrorMessage("Failed to get configuration.");
     }
   }
 

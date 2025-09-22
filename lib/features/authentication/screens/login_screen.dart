@@ -122,16 +122,18 @@ class _LoginScreenState extends State<LoginScreen> {
                               ValueListenableBuilder(
                                 valueListenable: rememberMe,
                                 builder: (context, value, _) {
-                                  return Radio(
-                                    visualDensity: VisualDensity.compact,
-                                    value: value,
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                    activeColor: AppColors.brandBlack,
-                                    groupValue: true,
+                                  return RadioGroup<bool>(
                                     onChanged: (value) {
                                       rememberMe.value = !rememberMe.value;
                                     },
+                                    groupValue: value,
+                                    child: Radio(
+                                      visualDensity: VisualDensity.compact,
+                                      value: value,
+                                      materialTapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                      activeColor: AppColors.brandBlack,
+                                    ),
                                   );
                                 },
                               ),

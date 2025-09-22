@@ -1,5 +1,6 @@
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 
@@ -65,15 +66,6 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   }
 
   @override
-  Future<WorkoutPlanEntity> getWorkoutPlanDetails(String workoutPlanId) async {
-    final response = await workoutPlanDatasource.getWorkoutPlanAction(
-      workoutPlanId: workoutPlanId,
-    );
-
-    return response.toWorkoutPlanEntity();
-  }
-
-  @override
   Future<List<WorkoutPlanEntity>> getWorkoutPlansByCategory({
     required String categoryId,
     required int page,
@@ -110,11 +102,13 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   }
 
   @override
-  Future getWorkoutPlanProgress({required String workoutPlanId}) async {
+  Future<ActiveWorkoutPlanEntity> getWorkoutPlanProgress({
+    required String workoutPlanId,
+  }) async {
     final response = await workoutPlanDatasource.getWorkoutPlanAction(
       workoutPlanId: workoutPlanId,
     );
-    return response;
+    return response.toEntity();
   }
 
   @override
@@ -149,9 +143,12 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   }
 
   @override
-  Future startWorkoutPlan({required String workoutPlanId}) async {
-    return await workoutPlanDatasource.joinWorkoutPlan(
+  Future<ActiveWorkoutPlanEntity> startWorkoutPlan({
+    required String workoutPlanId,
+  }) async {
+    final response = await workoutPlanDatasource.joinWorkoutPlan(
       workoutPlanId: workoutPlanId,
     );
+    return response.toEntity();
   }
 }

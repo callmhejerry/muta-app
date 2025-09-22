@@ -138,18 +138,20 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                             ValueListenableBuilder(
                               valueListenable: termsAccepted,
                               builder: (context, isAccepted, _) {
-                                return Radio(
-                                  visualDensity: VisualDensity.compact,
-                                  value: isAccepted,
-                                  materialTapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  activeColor: AppColors.brandBlack,
-                                  groupValue: true,
-                                  toggleable: true,
+                                return RadioGroup(
+                                  groupValue: isAccepted,
                                   onChanged: (value) {
                                     termsAccepted.value = !termsAccepted.value;
                                     validateForm();
                                   },
+                                  child: Radio(
+                                    visualDensity: VisualDensity.compact,
+                                    value: isAccepted,
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    activeColor: AppColors.brandBlack,
+                                    toggleable: true,
+                                  ),
                                 );
                               },
                             ),

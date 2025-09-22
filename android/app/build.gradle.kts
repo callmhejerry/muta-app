@@ -11,7 +11,7 @@ plugins {
 android {
     namespace = "com.example.muta_app"
     compileSdk = 36
-    ndkVersion = "29.0.13113456"
+    ndkVersion = "29.0.14033849"
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true

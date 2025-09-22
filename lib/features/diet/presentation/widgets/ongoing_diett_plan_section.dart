@@ -82,12 +82,17 @@ class OngoingDietPlanSecion extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (context, index) {
                             final dietPlanEntity = items[index];
-                            final numberOfDays = 10;
+                            final numberOfDays =
+                                dietPlanEntity.mealPlans.length;
+                            final completedDays = dietPlanEntity.daysPassed;
 
                             return CurrentPlanCard(
-                              image: '',
-                              subTitle: '5 days completed (5/$numberOfDays)',
-                              title: dietPlanEntity.planTitle,
+                              progress: (completedDays / numberOfDays),
+                              image: dietPlanEntity.dietPlan.image,
+
+                              subTitle:
+                                  '$completedDays days completed ($completedDays/$numberOfDays)',
+                              title: dietPlanEntity.dietPlan.planTitle,
                               onTap: () {
                                 context.pushNamed(
                                   DietDetailsScreen.name,

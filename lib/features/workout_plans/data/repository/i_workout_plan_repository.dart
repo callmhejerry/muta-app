@@ -1,3 +1,4 @@
+import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 
@@ -17,8 +18,6 @@ abstract interface class IWorkoutPlanRepository {
     required int page,
     required int limit,
   });
-
-  Future<WorkoutPlanEntity> getWorkoutPlanDetails(String workoutPlanId);
 
   Future<List<WorkoutPlanEntity>> getActiveWorkoutPlans({
     required int page,
@@ -47,8 +46,12 @@ abstract interface class IWorkoutPlanRepository {
 
   Future<List<WorkoutCategoryEntity>> getWorkoutPlanCategories();
 
-  Future<dynamic> getWorkoutPlanProgress({required String workoutPlanId});
-  Future<dynamic> startWorkoutPlan({required String workoutPlanId});
+  Future<ActiveWorkoutPlanEntity> getWorkoutPlanProgress({
+    required String workoutPlanId,
+  });
+  Future<ActiveWorkoutPlanEntity> startWorkoutPlan({
+    required String workoutPlanId,
+  });
   Future<dynamic> resetWorkoutPlan({required String workoutPlanId});
   Future<dynamic> markWorkoutTaskAsDone({
     required String workoutTaskId,

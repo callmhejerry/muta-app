@@ -1,5 +1,6 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_endpoint.dart';
+import 'package:muta_app/features/workout_plans/data/dto/active_workout_plan_response_dto.dart';
 import 'package:muta_app/features/workout_plans/data/dto/workout_category_response_dto.dart';
 import 'package:muta_app/features/workout_plans/data/dto/workoutplan_response_dto.dart';
 
@@ -31,7 +32,7 @@ class WorkoutPlanDatasource {
     return WorkoutplanResponseDto.toist(response['data']['message']);
   }
 
-  Future<WorkoutplanResponseDto> joinWorkoutPlan({
+  Future<ActiveWorkoutPlanResponseDto> joinWorkoutPlan({
     required String workoutPlanId,
   }) async {
     final data = {'workoutplanId': workoutPlanId};
@@ -40,17 +41,17 @@ class WorkoutPlanDatasource {
       data: data,
     );
 
-    return WorkoutplanResponseDto.fromJson(response['data']['message']);
+    return ActiveWorkoutPlanResponseDto.fromJson(response['data']['message']);
   }
 
-  Future<WorkoutplanResponseDto> getWorkoutPlanAction({
+  Future<ActiveWorkoutPlanResponseDto> getWorkoutPlanAction({
     required String workoutPlanId,
   }) async {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.getWorkoutPlanAction(workoutPlanId),
     );
 
-    return WorkoutplanResponseDto.fromJson(response['data']['message']);
+    return ActiveWorkoutPlanResponseDto.fromJson(response['data']['message']);
   }
 
   Future<List<WorkoutplanResponseDto>> getRecommendedWorkoutPlans() async {

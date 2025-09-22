@@ -109,4 +109,8 @@ class UserRepository {
     userStreamController.add(user);
     return user;
   }
+
+  Future<dynamic> updateDeviceToken({required String deviceToken}) async {
+    return await userDatasource.updateDeviceToken(deviceToken: deviceToken);
+  }
 }

@@ -43,7 +43,7 @@ class WorkoutplanResponseDto {
       category: WorkoutCategoryEntity.fromJson(json['category']),
       description: json['description'],
       duration: json['duration'],
-      id: json['_id'],
+      id: json['workoutPlanId'],
       image: json['image']['imageUrl'],
       level: json['level'],
       planRounds: WorkoutPlanProgramDto.toList(json['planRounds']),

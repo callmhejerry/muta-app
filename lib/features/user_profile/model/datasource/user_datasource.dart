@@ -96,4 +96,14 @@ class UserDatasource {
     };
     await appClient.put(path: UserEndpoint.completeOnboarding, data: data);
   }
+
+  Future<dynamic> updateDeviceToken({required String deviceToken}) async {
+    final data = {'deviceToken': deviceToken};
+
+    final response = await appClient.put(
+      path: UserEndpoint.updateDeviceToken,
+      data: data,
+    );
+    return response;
+  }
 }

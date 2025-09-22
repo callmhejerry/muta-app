@@ -4,4 +4,5 @@ abstract class UserEndpoint {
   static const updateProfileImage = '/users/profile-image-upload';
   static const logWeight = '/users/log-weight';
   static const logHeight = '/users/log-height';
+  static const updateDeviceToken = "/users/update-device-token";
 }

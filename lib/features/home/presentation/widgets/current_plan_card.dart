@@ -10,12 +10,14 @@ class CurrentPlanCard extends StatelessWidget {
   final String title;
   final String subTitle;
   final String? image;
+  final double? progress;
   const CurrentPlanCard({
     super.key,
     required this.onTap,
     required this.subTitle,
     required this.title,
     required this.image,
+    required this.progress,
   });
 
   @override
@@ -89,7 +91,7 @@ class CurrentPlanCard extends StatelessWidget {
                         ),
                         Gap(18),
                         LinearProgressIndicator(
-                          value: .5,
+                          value: progress,
                           color: Colors.white,
                           minHeight: 4,
                           borderRadius: BorderRadius.circular(50),

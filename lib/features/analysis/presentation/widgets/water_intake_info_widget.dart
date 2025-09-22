@@ -63,7 +63,7 @@ class WaterIntakeInfoWidget extends StatelessWidget {
               builder: (context, value, child) {
                 return LinearProgressIndicator(
                   minHeight: 33,
-                  value: value / 10,
+                  value: value > 0 ? (value / 10) + 0.1 : value,
                   color: AppColors.primaryColor,
                   backgroundColor: Color(0xffB9D8FC),
                 );
