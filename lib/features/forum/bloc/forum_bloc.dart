@@ -107,10 +107,7 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
     emit(currentState.copyWith(isSendingMessage: true));
 
     try {
-      final sentMessage = await _repository.sendMessage(
-        content: event.content,
-        replyToMessageId: event.replyToMessageId,
-      );
+      final sentMessage = await _repository.sendMessage(content: event.content);
 
       _allMessages.insert(0, sentMessage);
       final groupedMessages = _groupMessagesByDate(_allMessages);

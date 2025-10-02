@@ -2,8 +2,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 class CountdownController {
-  final ValueNotifier<Duration> timeLeft = ValueNotifier(Duration(seconds: 60));
+  CountdownController({
+    required Duration duration
+  }){
+    this.duration = duration;
+   timeLeft =  ValueNotifier(duration);
+  }
+
+  late final Duration duration;
+  late final  ValueNotifier<Duration> timeLeft ;
   Timer? _timer;
+
+    bool _isPaused = false;
 
   void start() {
     _timer?.cancel();
@@ -11,9 +21,25 @@ class CountdownController {
       if (timeLeft.value.inSeconds <= 0) {
         _timer?.cancel();
       } else {
-        timeLeft.value = Duration(seconds: timeLeft.value.inSeconds - 1);
+          if (!_isPaused) {
+            timeLeft.value = Duration(seconds: timeLeft.value.inSeconds - 1);
+          }
       }
     });
+  }
+
+  void pause() {
+    _isPaused = true;
+  }
+
+  void resume() {
+    _isPaused = false;
+  }
+
+  void restart() {
+    _timer?.cancel();
+    timeLeft.value = duration;
+    start();
   }
 
   void addExtraTime(Duration extra) {

@@ -15,10 +15,12 @@ sealed class DietPlanBlocState {
   final DietPlanStatus status;
   final List<WeeklyBreakDown> mealPlans;
   final int currentWeekIndex;
+  final int numberOfDaysCompleted;
   const DietPlanBlocState({
     required this.dietPlanEntity,
     required this.status,
     required this.currentWeekIndex,
+    required this.numberOfDaysCompleted,
     required this.mealPlans,
   });
 }
@@ -29,6 +31,7 @@ class DietPlanBlocInitialState extends DietPlanBlocState {
     required super.status,
     required super.currentWeekIndex,
     required super.mealPlans,
+    required super.numberOfDaysCompleted,
   });
 }
 
@@ -38,6 +41,7 @@ class DietPlanBlocWithMealPlanState extends DietPlanBlocState {
     required super.mealPlans,
     required super.currentWeekIndex,
     required super.status,
+    required super.numberOfDaysCompleted,
   });
 
   DietPlanBlocWithMealPlanState copyWith({
@@ -49,6 +53,7 @@ class DietPlanBlocWithMealPlanState extends DietPlanBlocState {
       dietPlanEntity: dietPlanEntity,
       mealPlans: mealPlans ?? this.mealPlans,
       status: status ?? this.status,
+      numberOfDaysCompleted: numberOfDaysCompleted,
       currentWeekIndex: currentWeekIndex ?? this.currentWeekIndex,
     );
   }
@@ -59,6 +64,7 @@ class DietPlanBlocLoadingState extends DietPlanBlocState {
     required super.dietPlanEntity,
     required super.status,
     required super.currentWeekIndex,
+    required super.numberOfDaysCompleted,
     required super.mealPlans,
   });
 }
@@ -67,6 +73,7 @@ class DietPlanBlocStartingPlanState extends DietPlanBlocState {
   DietPlanBlocStartingPlanState({
     required super.dietPlanEntity,
     required super.status,
+    required super.numberOfDaysCompleted,
     required super.currentWeekIndex,
     required super.mealPlans,
   });
@@ -81,6 +88,7 @@ class DietPlanBlocFailedState extends DietPlanBlocState {
     required this.errorMessage,
     required super.dietPlanEntity,
     required super.status,
+    required super.numberOfDaysCompleted,
     required super.currentWeekIndex,
     required super.mealPlans,
   });

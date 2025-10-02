@@ -24,6 +24,21 @@ class NotificationDatasource {
     );
   }
 
+  Future<dynamic> markAllNotificationAsRead() async {
+    final response = await appClient.post(
+      path: NotificationEndpoint.markAllNotificationsAsRead,
+    );
+    return response;
+  }
+
+  Future<dynamic> deleteAllNotifications() async {
+    final resposne = await appClient.delete(
+      path: NotificationEndpoint.deleteAllNotification,
+    );
+
+    return resposne;
+  }
+
   Future<void> deleteMultipleNotifications({
     required List<String> notificationIds,
   }) async {

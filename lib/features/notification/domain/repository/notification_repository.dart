@@ -48,14 +48,12 @@ class NotificationRepository implements INotificationRepository {
   }
 
   @override
-  Future markAllNotificationsAsRead() {
-    // TODO: implement markAllNotificationsAsRead
-    throw UnimplementedError();
+  Future markAllNotificationsAsRead() async {
+    await notificationDatasource.markAllNotificationAsRead();
   }
 
   @override
-  Future deleteAllNotification() {
-    // TODO: implement deleteAllNotification
-    throw UnimplementedError();
+  Future deleteAllNotification() async {
+    await notificationDatasource.deleteAllNotifications();
   }
 }

@@ -38,4 +38,17 @@ class AnalysisDatasource {
 
     return WaterIntakeLogResponseModel.fromJson(response['data']['message']);
   }
+
+  Future<List<String>> getWeightImprovementTips() async {
+    final response = await appClient.get(
+      path: AnalysisEndpoint.getWeightImmprovementTips,
+    );
+    final tips = (response['data']['message'] as List).cast<String>();
+    return tips;
+  }
+
+  Future<double> getWeightLoss() async {
+    final response = await appClient.get(path: AnalysisEndpoint.getWeightLoss);
+    return response['data']['message'].toDouble();
+  }
 }

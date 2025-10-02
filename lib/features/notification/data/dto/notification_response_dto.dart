@@ -13,7 +13,7 @@ class NotificationResponseDto {
 
   factory NotificationResponseDto.fromJson(Map<String, dynamic> json) {
     return NotificationResponseDto(
-      description: json['description'] ?? "",
+      description: json['body'] ?? "",
       id: json['id'],
       time: json['time'],
       title: json['title'],

@@ -78,18 +78,12 @@ class AnalysisRepository implements IAnalysisrepository {
 
   @override
   Future<List<String>> getWeightImprovementTips() async {
-    // TODO: implement getWeightImprovementTips
-    return [
-      'Eat more whole, minimally processed foods like fruits, vegetables, lean proteins, and whole grains. They’re more filling and nutrient-dense.',
-      'Even healthy foods can contribute to weight gain if portions are too large. Use your hand or a food scale as a guide.',
-      'Drinking enough water supports metabolism and helps control hunger. Aim for 2–3L daily depending on your activity level.',
-    ];
+    return analysisDatasource.getWeightImprovementTips();
   }
 
   @override
   Future<double> getWeightLoss() async {
-    // TODO: implement getWeightLoss
-    return 5;
+    return analysisDatasource.getWeightLoss();
   }
 
   @override
@@ -101,6 +95,7 @@ class AnalysisRepository implements IAnalysisrepository {
       if (heightInFeet != null) userDatasource.logHeight(height: heightInFeet),
       if (weightInKg != null) userDatasource.logWeight(weight: weightInKg),
     ]);
+
     return true;
   }
 

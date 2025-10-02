@@ -6,11 +6,13 @@ class ActiveWorkoutPlanEntity {
   final int currentDay;
   final String status;
   final List<DailyWorkoutPlanEntity> progress;
+  final int daysCompleted;
 
   const ActiveWorkoutPlanEntity({
     required this.currentDay,
     required this.workoutPlanEntity,
     required this.status,
     required this.progress,
+    required this.daysCompleted,
   });
 }

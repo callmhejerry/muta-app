@@ -3,23 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>754100970756-n0opk00p0en7oe66t89gp896h3bntqra.apps.googleusercontent.com</string>
+	<string>559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.754100970756-n0opk00p0en7oe66t89gp896h3bntqra</string>
+	<string>com.googleusercontent.apps.559789789701-gs2rmvbflrr810uaguquesedtvv311al</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>754100970756-mqqspgv4vacftttbpoqf4md6uccdh1t9.apps.googleusercontent.com</string>
+	<string>559789789701-ioltk33ff56tadmj6lgdooa14aoinshi.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyD0AoOU2eZmTdhtl53RPXjkmiOPNwDkAqk</string>
+	<string>AIzaSyB0yqypcBPEj03Wayy6ejTnhfygGlPNCcA</string>
 	<key>GCM_SENDER_ID</key>
-	<string>754100970756</string>
+	<string>559789789701</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.example.mutaApp</string>
+	<string>com.mutafit.app</string>
 	<key>PROJECT_ID</key>
-	<string>muta-app</string>
+	<string>muta-fit</string>
 	<key>STORAGE_BUCKET</key>
-	<string>muta-app.firebasestorage.app</string>
+	<string>muta-fit.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:754100970756:ios:3ad3dc803d79080a135c51</string>
+	<string>1:559789789701:ios:3e1ddb32d32a4e6ddf426c</string>
 </dict>
 </plist>

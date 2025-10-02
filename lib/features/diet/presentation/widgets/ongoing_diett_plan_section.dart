@@ -6,7 +6,6 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:shimmer/shimmer.dart';
@@ -42,13 +41,13 @@ class OngoingDietPlanSecion extends StatelessWidget {
                       ),
                       Container(
                         height: 106,
-
                         width: MediaQuery.sizeOf(context).width - 40,
                         decoration: BoxDecoration(
                           color: Colors.grey[300],
                           borderRadius: BorderRadius.circular(7),
                         ),
                       ),
+                      Gap(20),
                     ],
                   ),
                 ),
@@ -84,7 +83,7 @@ class OngoingDietPlanSecion extends StatelessWidget {
                             final dietPlanEntity = items[index];
                             final numberOfDays =
                                 dietPlanEntity.mealPlans.length;
-                            final completedDays = dietPlanEntity.daysPassed;
+                            final completedDays = dietPlanEntity.daysCompleted;
 
                             return CurrentPlanCard(
                               progress: (completedDays / numberOfDays),
@@ -96,7 +95,7 @@ class OngoingDietPlanSecion extends StatelessWidget {
                               onTap: () {
                                 context.pushNamed(
                                   DietDetailsScreen.name,
-                                  extra: DietPlanEntity.sample,
+                                  extra: dietPlanEntity.dietPlan,
                                 );
                               },
                             );
@@ -106,6 +105,7 @@ class OngoingDietPlanSecion extends StatelessWidget {
                         ),
                       ),
                     ),
+                    Gap(20),
                   ],
                 ),
               ),

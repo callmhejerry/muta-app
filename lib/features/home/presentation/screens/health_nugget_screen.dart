@@ -60,6 +60,7 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
   Future<bool> _saveScreenshot() async {
     setState(() {
       _isSaving = true;
+      debugPrint("Set _isSaving to $_isSaving");
     });
 
     // bool hasPermission = await checkAndRequestPermission();
@@ -110,6 +111,7 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
   Future<void> _shareScreenshot(HealthNuggetEntity healthNugget) async {
     setState(() {
       _isSharing = true;
+      debugPrint("Set _isSharing to $_isSharing");
     });
 
     final Uint8List? pngBytes = await _capturePng();

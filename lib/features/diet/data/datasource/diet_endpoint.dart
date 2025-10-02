@@ -15,8 +15,7 @@ abstract class DietEndpoint {
   static String getDietMealPlans(String id) => '/diet/get-diet-action/$id';
 
   static const getCompletedDiets = '/diet/get-completed-diet-plans';
-  static const getPopularDietsPlans =
-      '/diets/popular-diets'; // TODO: cross check this
+  static const getPopularDietsPlans = '/diets/popular-diets';
 
   static String markMealAsEaten = '/diet/diet-task';
 }

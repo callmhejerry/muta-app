@@ -1,6 +1,5 @@
 import 'package:muta_app/features/diet/data/dto/diet_response_dto.dart';
 import 'package:muta_app/features/diet/entities/active_diet_plan_entity.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
 class ActiveDietResponseDto {
   final String id;
@@ -10,7 +9,7 @@ class ActiveDietResponseDto {
   final DietResponseDto dietPlanEntity;
   final DateTime startDate;
   final DateTime endDate;
-  final int daysPassed;
+  final int daysCompleted;
   final int totalUsers;
   final int totalRating;
 
@@ -21,7 +20,7 @@ class ActiveDietResponseDto {
     required this.progress,
     required this.startDate,
     required this.status,
-    required this.daysPassed,
+    required this.daysCompleted,
     required this.totalRating,
     required this.totalUsers,
     required this.dietPlanEntity,
@@ -31,7 +30,7 @@ class ActiveDietResponseDto {
     try {
       return ActiveDietResponseDto(
         dietPlanEntity: DietResponseDto.fromJson(json['dietId']),
-        daysPassed: json['daysPassed'] ?? 0,
+        daysCompleted: json['daysCompleted'] ?? 0,
         totalRating: json['numberOfRatings'] ?? 0,
         totalUsers: json['usersOnDietCount'] ?? 0,
         dailyMealBreakdownDto: List.generate(
@@ -58,7 +57,7 @@ class ActiveDietResponseDto {
 
   ActiveDietPlanEntity toEntity() {
     return ActiveDietPlanEntity(
-      daysPassed: daysPassed,
+      daysCompleted: daysCompleted,
       dietPlan: dietPlanEntity.toDietEntity(),
       mealPlans: List.generate(dailyMealBreakdownDto.length, (index) {
         final dmb = dailyMealBreakdownDto[index];

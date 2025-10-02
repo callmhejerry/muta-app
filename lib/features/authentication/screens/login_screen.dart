@@ -126,13 +126,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                     onChanged: (value) {
                                       rememberMe.value = !rememberMe.value;
                                     },
-                                    groupValue: value,
+                                    groupValue: true,
                                     child: Radio(
                                       visualDensity: VisualDensity.compact,
                                       value: value,
                                       materialTapTargetSize:
                                           MaterialTapTargetSize.shrinkWrap,
                                       activeColor: AppColors.brandBlack,
+                                      toggleable: true,
                                     ),
                                   );
                                 },

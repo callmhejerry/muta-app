@@ -61,19 +61,19 @@ class WorkoutPlanDatasource {
     return WorkoutplanResponseDto.toist(response['data']['message']);
   }
 
-  Future<List<WorkoutplanResponseDto>> getActiveWorkoutPlans({
+  Future<List<ActiveWorkoutPlanResponseDto>> getActiveWorkoutPlans({
     int page = 1,
     int limit = 6,
   }) async {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.getActiveWorkoutplan,
     );
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return ActiveWorkoutPlanResponseDto.toList(response['data']['message']);
   }
 
   Future<dynamic> rateWorkoutPlan({
     required String workoutplanId,
-    required int rating,
+    required double rating,
     String? review,
   }) async {
     final data = {'rating': rating, if (review != null) 'review': review};
@@ -89,14 +89,16 @@ class WorkoutPlanDatasource {
     required String workoutplanRoundId,
     required String workoutPlanId,
   }) async {
+    final query = {'select': "all"};
     final data = {
       'workoutplanRoundId': workoutplanRoundId,
-      'workoutPlanId': workoutPlanId,
+      'workoutplanId': workoutPlanId,
     };
 
     final response = await appClient.put(
       path: WorkoutPlanEndpoint.markWorkoutPlanAsDone,
       data: data,
+      queryParameters: query,
     );
     return response;
   }

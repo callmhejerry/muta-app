@@ -4,6 +4,12 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+    	<string>voip</string>
+    	<string>remote-notification</string>
+    	<!-- <string>processing</string> -->
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -29,14 +35,14 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.754100970756-n0opk00p0en7oe66t89gp896h3bntqra</string>
+				<string>com.googleusercontent.apps.559789789701-gs2rmvbflrr810uaguquesedtvv311al</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>GIDClientID</key>
-	<string>754100970756-n0opk00p0en7oe66t89gp896h3bntqra.apps.googleusercontent.com</string>
+	<string>559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>

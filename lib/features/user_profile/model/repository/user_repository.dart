@@ -38,17 +38,19 @@ class UserRepository {
     }
   }
 
-  Future<UserEntity> getAccount() async {
-    if (user != null) {
+  Future<UserEntity> getAccount({bool forceRefresh = false}) async {
+    if (user != null && !forceRefresh) {
       return user!;
     }
 
-    // get user from local storage
-    final userFromStorage = await userLocalDatasource.getUser();
-    if (userFromStorage != null) {
-      userStreamController.add(userFromStorage);
-      user = userFromStorage;
-      return userFromStorage;
+    if (!forceRefresh) {
+      final userFromStorage = await userLocalDatasource.getUser();
+
+      if (userFromStorage != null) {
+        userStreamController.add(userFromStorage);
+        user = userFromStorage;
+        return userFromStorage;
+      }
     }
 
     // if user from local storage is empty then fetch from api

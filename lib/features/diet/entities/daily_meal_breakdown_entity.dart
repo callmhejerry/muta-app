@@ -54,6 +54,29 @@ enum MealType {
 }
 
 class DailyMealBreakdownEntity {
+  factory DailyMealBreakdownEntity.fromJson(Map<String, dynamic> json) {
+    return DailyMealBreakdownEntity(
+      dayLabel: json['dayLabel'] as String,
+      dayNumber: json['dayNumber'] as int,
+      id: json['id'] as String,
+      date: json['date'] != null ? DateTime.parse(json['date']) : null,
+      meals:
+          (json['meals'] as List<dynamic>)
+              .map((e) => MealEntity.fromJson(e as Map<String, dynamic>))
+              .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'dayLabel': dayLabel,
+      'dayNumber': dayNumber,
+      'id': id,
+      'date': date?.toIso8601String(),
+      'meals': meals.map((e) => e.toJson()).toList(),
+    };
+  }
+
   final String dayLabel;
   final String id;
   final int dayNumber;
@@ -140,5 +163,47 @@ class MealEntity extends ChangeNotifier {
     if (checkIfTimeHasPassedMissedTime) return MealPlanStatus.missed;
 
     return MealPlanStatus.initial;
+  }
+
+  factory MealEntity.fromJson(Map<String, dynamic> json) {
+    return MealEntity(
+      calories: json['calories'] as num,
+      carbs: json['carbs'] as num,
+      id: json['id'] as String,
+      fats: json['fats'] as num,
+      mealType: MealType.fromJson(json['mealType'] as String),
+      missedBy: TimeOfDay(
+        hour: json['missedBy']['hour'] as int,
+        minute: json['missedBy']['minute'] as int,
+      ),
+      protein: json['protein'] as num,
+      recommendedTime: TimeOfDay(
+        hour: json['recommendedTime']['hour'] as int,
+        minute: json['recommendedTime']['minute'] as int,
+      ),
+      title: json['title'] as String,
+      status: MealPlanStatus.values.firstWhere(
+        (e) => e.name == json['status'],
+        orElse: () => MealPlanStatus.initial,
+      ),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'calories': calories,
+      'carbs': carbs,
+      'id': id,
+      'fats': fats,
+      'mealType': mealType.name,
+      'missedBy': {'hour': missedBy.hour, 'minute': missedBy.minute},
+      'protein': protein,
+      'recommendedTime': {
+        'hour': recommendedTime.hour,
+        'minute': recommendedTime.minute,
+      },
+      'title': title,
+      'status': status.name,
+    };
   }
 }

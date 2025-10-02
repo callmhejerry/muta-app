@@ -16,6 +16,13 @@ class DailyWorkoutPlanEntity extends ChangeNotifier {
     return true;
   }
 
+  void markAllExercisesAsCompleted() {
+    for (var ex in exercises) {
+      ex.isCompleted = true;
+    }
+    notifyListeners();
+  }
+
   DailyWorkoutPlanEntity({
     required this.dayNumber,
     required this.exercises,

@@ -41,7 +41,6 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
       body: BlocBuilder<DietPlanBloc, DietPlanBlocState>(
         builder: (context, state) {
           final diet = state.dietPlanEntity;
-
           return Stack(
             children: [
               Positioned.fill(
@@ -161,7 +160,7 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                                             ),
 
                                             Text(
-                                              '${diet.days} days completed (5/${diet.days})',
+                                              '${diet.days} days completed (${state.numberOfDaysCompleted}/${diet.days})',
                                               style: AppText.smallText.copyWith(
                                                 color: AppColors.neutrals,
                                               ),

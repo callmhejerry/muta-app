@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/features/analysis/data/datasource/analysis_datasource.dart';
 import 'package:muta_app/features/analysis/data/repository/analysis_repository.dart';
@@ -48,6 +49,7 @@ void setupLocator() {
 
 void registerDataSources() {
   sl.registerLazySingleton<AppClient>(() => AppClient());
+  sl.registerLazySingleton<WebSocketClient>(() => WebSocketClient.I);
 
   sl.registerLazySingleton<AuthDatasource>(
     () => AuthDatasource(appClient: sl()),

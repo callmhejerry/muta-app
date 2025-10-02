@@ -5,14 +5,14 @@ class ActiveDietPlanEntity {
   final DietPlanEntity dietPlan;
   final String status;
   final List<DailyMealBreakdownEntity> mealPlans;
-  final int daysPassed;
+  final int daysCompleted;
   final DateTime startTime;
   final DateTime endTime;
   final int totalUsers;
   final int totalRating;
 
   ActiveDietPlanEntity({
-    required this.daysPassed,
+    required this.daysCompleted,
     required this.dietPlan,
     required this.mealPlans,
     required this.status,

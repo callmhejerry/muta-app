@@ -11,7 +11,6 @@ import 'package:muta_app/core/utils/load_wrappers.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
-import 'package:muta_app/core/widgets/error_screen.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
@@ -119,7 +118,7 @@ class _DietScreenState extends State<DietScreen> {
             Expanded(
               child: BlocBuilder<DietScreenBloc, DietScreenBlocState>(
                 builder: (context, state) {
-                  return RefreshIndicator.noSpinner(
+                  return RefreshIndicator(
                     onRefresh: () async {
                       await dietScreenBloc.loadDietScreen();
                     },
@@ -162,8 +161,6 @@ class _DietScreenState extends State<DietScreen> {
 
                         if (state.mode is BrowseMode) ...[
                           OngoingDietPlanSecion(),
-
-                          SliverGap(20),
 
                           DietPlansCategoriesSection(),
 
@@ -274,23 +271,6 @@ class _DietScreenState extends State<DietScreen> {
                             child: Center(child: getLoadMoreWidget(state)),
                           ),
                           SliverGap(20),
-                        ],
-
-                        if (state.ongoing.status == StateStatus.error &&
-                            state.categories.status == StateStatus.error) ...[
-                          SliverFillRemaining(
-                            child: ErrorScreen(
-                              onRetry: () {
-                                dietScreenBloc.loadDietScreen();
-                              },
-                              errorMessage:
-                                  state.ongoing.errorMessage ??
-                                  state.categories.errorMessage ??
-                                  'Something went wrong',
-                              showBackButton: false,
-                              showHomeButton: false,
-                            ),
-                          ),
                         ],
                       ],
                     ),

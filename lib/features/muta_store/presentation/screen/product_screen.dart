@@ -490,7 +490,7 @@ class _ProductScreenState extends State<ProductScreen> {
                                             : Colors.white,
                                     border: Border.all(
                                       color:
-                                          selectedColorIndex == index
+                                          selectedColorIndex.value == index
                                               ? Colors.transparent
                                               : Colors.black,
                                     ),

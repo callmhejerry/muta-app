@@ -5,12 +5,16 @@ enum CallStatus { incoming, outgoing, missed }
 
 class CallEntity {
   final String callId;
-  CallUserEntity callInitiator;
-  CallUserEntity callRecipient;
-  CallType callType;
-  CallStatus callStatus;
+  final String channelId;
+  final String token;
+  final CallUserEntity callInitiator;
+  final CallUserEntity callRecipient;
+  final CallType callType;
+  final CallStatus callStatus;
 
   CallEntity({
+    required this.channelId,
+    required this.token,
     required this.callId,
     required this.callInitiator,
     required this.callRecipient,

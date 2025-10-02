@@ -4,4 +4,5 @@ abstract class NotificationEndpoint {
   static const markAllNotificationsAsRead =
       '/users/mark-all-notifications-as-read';
   static const deleteNotification = '/users/delete-notifications';
+  static const deleteAllNotification = '/users/delete-all-notifications';
 }

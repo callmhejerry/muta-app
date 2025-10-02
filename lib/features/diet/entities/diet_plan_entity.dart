@@ -50,4 +50,46 @@ class DietPlanEntity {
     12,
     (index) => DietPlanEntity.sample,
   );
+
+  factory DietPlanEntity.fromJson(Map<String, dynamic> json) {
+    return DietPlanEntity(
+      id: json['id'] as String,
+      planTitle: json['planTitle'] as String,
+      planDescription: json['planDescription'] as String,
+      calories: json['calories'] as num,
+      rating: json['rating'] as int,
+      users: json['users'] as int,
+      image: json['image'] as String?,
+      tags: (json['tags'] as List<dynamic>).map((e) => e as String).toList(),
+      category: DietCategoryEntity(
+        title: json['category']['title'] as String,
+        id: json['category']['id'] as String,
+      ),
+      days: json['days'] as int,
+      organizedMealPlans:
+          (json['organizedMealPlans'] as List<dynamic>)
+              .map(
+                (e) => DailyMealBreakdownEntity.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'planTitle': planTitle,
+      'planDescription': planDescription,
+      'calories': calories,
+      'rating': rating,
+      'users': users,
+      'image': image,
+      'tags': tags,
+      'category': {'title': category.title, 'id': category.id},
+      'days': days,
+      'organizedMealPlans': organizedMealPlans.map((e) => e.toJson()).toList(),
+    };
+  }
 }

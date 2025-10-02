@@ -37,13 +37,20 @@ class WorkoutplanResponseDto {
   });
 
   factory WorkoutplanResponseDto.fromJson(Map<String, dynamic> json) {
+    json = json['workoutPlanId'] ?? json;
     return WorkoutplanResponseDto(
       averageRating: json['averageRating'],
       calories: json['calories'],
-      category: WorkoutCategoryEntity.fromJson(json['category']),
+      category:
+          json['category'] is Map
+              ? WorkoutCategoryEntity.fromJson(json['category'])
+              : WorkoutCategoryEntity(
+                id: json['category'] ?? "",
+                title: json['category'] ?? "",
+              ),
       description: json['description'],
       duration: json['duration'],
-      id: json['workoutPlanId'],
+      id: json['_id'] ?? json['workoutPlanId'] ?? '',
       image: json['image']['imageUrl'],
       level: json['level'],
       planRounds: WorkoutPlanProgramDto.toList(json['planRounds']),
@@ -114,13 +121,14 @@ class WorkoutExerciseDto {
   final int? duration;
   final int? set;
   final String? animation;
+  final String? youtubeLink;
   final String workoutExerciseType;
   final int? reps;
   final int restBetweenSet;
   final String instruction;
   final List<String> commonMistakesToAvoid;
   final List<String> breathingTips;
-  final List<String> focusArea;
+  final List<Map<String, dynamic>> focusArea;
   final String status;
   final String id;
   final String? image;
@@ -140,6 +148,7 @@ class WorkoutExerciseDto {
     required this.status,
     required this.title,
     required this.image,
+    required this.youtubeLink,
   });
 
   factory WorkoutExerciseDto.fromJson(Map<String, dynamic> json) {
@@ -150,7 +159,11 @@ class WorkoutExerciseDto {
       breathingTips: List<String>.from(json['breathingTips']),
       commonMistakesToAvoid: List<String>.from(json['commonMistakesToAvoid']),
       duration: json['duration'],
-      focusArea: List<String>.from(json['focusArea']),
+      youtubeLink: json['youtubeLink'],
+      focusArea:
+          json['focusArea'] != null
+              ? List<Map<String, dynamic>>.from(json['focusArea'])
+              : [],
       id: json['_id'],
       instruction: json['instruction'],
       reps: json['reps'],
@@ -174,15 +187,19 @@ class WorkoutExerciseDto {
       restBetweenSet: restBetweenSet,
       set: set,
       status: status,
-      ytLink: '', // Todo: replace this with the actual ytlink
+      ytLink: youtubeLink,
       breathingTips: breathingTips,
       durationInSecs: duration,
       focusArea:
           focusArea
               .map(
-                (fa) => WorkoutExerciseFocusArea(isSelected: true, title: fa),
+                (fa) => WorkoutExerciseFocusArea(
+                  isSelected: fa['impact'] == "high" ? true : false,
+                  title: fa["value"],
+                ),
               )
               .toList(),
+
       instruction: instruction,
       mistakesToAvoid: commonMistakesToAvoid,
       name: title,

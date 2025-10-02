@@ -1,19 +1,26 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
+import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
+
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
+import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
-import 'package:muta_app/router.dart';
 
 class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
-  WorkoutSessionBloc({required DailyWorkoutPlanEntity dailyWorkoutPlan})
-    : super(
-        WorkoutSessionInitialState(
-          currentIndex: 0,
-          instructionType: WorkoutExerciseInstructionType.animation,
-          workoutPlanEntity: dailyWorkoutPlan,
-        ),
-      );
+  final IWorkoutPlanRepository workoutPlanRepository;
+  final String workoutPlanId;
+
+  WorkoutSessionBloc({
+    required DailyWorkoutPlanEntity dailyWorkoutPlan,
+    required this.workoutPlanRepository,
+    required this.workoutPlanId,
+  }) : super(
+         WorkoutSessionInitialState(
+           currentIndex: 0,
+           instructionType: WorkoutExerciseInstructionType.animation,
+           workoutPlanEntity: dailyWorkoutPlan,
+         ),
+       );
 
   void switchInstructionType(WorkoutExerciseInstructionType type) {
     switch (state) {
@@ -37,6 +44,7 @@ class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
   void nextExcercise() {
     emit(
       WorkoutSessionInProgressState(
+        stateStatus: StateStatus.initial,
         currentIndex: state.currentIndex,
         instructionType: state.instructionType,
         workoutPlanEntity: state.workoutPlanEntity,
@@ -44,7 +52,21 @@ class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
     );
   }
 
-  void toRestingState() {
+  void prevExercise() {
+    if (state.currentIndex > 0) {
+      final int prevIndex = state.currentIndex - 1;
+      emit(
+        WorkoutSessionInProgressState(
+          currentIndex: prevIndex,
+          stateStatus: StateStatus.initial,
+          workoutPlanEntity: state.workoutPlanEntity,
+          instructionType: state.instructionType,
+        ),
+      );
+    }
+  }
+
+  Future<void> toRestingState() async {
     if (state.currentIndex < state.workoutPlanEntity.exercises.length - 1) {
       final int nextIndex = state.currentIndex + 1;
       emit(
@@ -55,14 +77,34 @@ class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
         ),
       );
     } else {
-      final context = AppRouter.rootNavigatorKey.currentContext;
-      if (context != null) {
-        showModalBottomSheet(
-          context: context,
-          builder: (context) {
-            return RateBottomSheet(type: "plan", onSubmit: () {});
-          },
+      markDailyWorkoutAsDone();
+    }
+  }
+
+  Future<void> markDailyWorkoutAsDone() async {
+    if (state is WorkoutSessionInProgressState) {
+      final state = this.state as WorkoutSessionInProgressState;
+      if (state.stateStatus == StateStatus.loading) return;
+      try {
+        emit(state.copyWith(stateStatus: StateStatus.loading));
+        await workoutPlanRepository.markWorkoutPlanDayAsCompleted(
+          workoutPlanId: workoutPlanId,
+          dailyWorkoutPlanId: state.workoutPlanEntity.id,
         );
+        emit(state.copyWith(stateStatus: StateStatus.initial));
+
+        state.workoutPlanEntity.markAllExercisesAsCompleted();
+        showSuccessMessage("Successfully completed your daily workout");
+        emit(
+          WorkoutSessionCompletedState(
+            currentIndex: state.currentIndex,
+            instructionType: state.instructionType,
+            workoutPlanEntity: state.workoutPlanEntity,
+          ),
+        );
+      } catch (e) {
+        showErrorMessage(e.toString());
+        emit(state.copyWith(error: e, errorMessage: e.toString()));
       }
     }
   }

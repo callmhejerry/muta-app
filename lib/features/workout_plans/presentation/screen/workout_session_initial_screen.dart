@@ -38,6 +38,18 @@ class _WorkoutSessionInitialScreenState
       end: 1.0,
     ).animate(animationController);
     state = widget.state;
+
+    animationController.addListener(startWorkout);
+  }
+
+  void startWorkout() {
+    if (animationController.status == AnimationStatus.completed) {
+      Future.delayed(Duration(seconds: 3), () {
+        if (mounted) {
+          context.read<WorkoutSessionBloc>().nextExcercise();
+        }
+      });
+    }
   }
 
   @override

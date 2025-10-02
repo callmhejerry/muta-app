@@ -1,40 +1,40 @@
 {
   "project_info": {
-    "project_number": "754100970756",
-    "project_id": "muta-app",
-    "storage_bucket": "muta-app.firebasestorage.app"
+    "project_number": "559789789701",
+    "project_id": "muta-fit",
+    "storage_bucket": "muta-fit.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:754100970756:android:fadf2df57b8bfb0e135c51",
+        "mobilesdk_app_id": "1:559789789701:android:6b55746fcca02f55df426c",
         "android_client_info": {
           "package_name": "com.example.muta_app"
         }
       },
       "oauth_client": [
         {
-          "client_id": "754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m.apps.googleusercontent.com",
+          "client_id": "559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDFKClUBumPmcTivZldPjNU-WojrxU43mc"
+          "current_key": "AIzaSyCIPQyIBjD-UW2BYV7iNGMKKqVeEAwJjd8"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m.apps.googleusercontent.com",
+              "client_id": "559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "754100970756-n0opk00p0en7oe66t89gp896h3bntqra.apps.googleusercontent.com",
+              "client_id": "559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.example.mutaApp"
+                "bundle_id": "com.mutafit.app"
               }
             }
           ]

@@ -197,6 +197,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         feeds[key] = feeds[key]!.copyWith(
           status: StateStatus.error,
           error: err,
+          errorMessage: err.toString(),
         );
         final after = BrowseMode(currentKey: key, feeds: feeds);
         emit(state.copyWith(mode: after, lastBrowse: after));

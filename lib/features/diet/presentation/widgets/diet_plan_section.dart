@@ -50,20 +50,27 @@ class DietPlanSection extends StatelessWidget {
         if (cache.status == StateStatus.error) {
           return SliverFillRemaining(
             hasScrollBody: false,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(cache.errorMessage ?? "Failed to load diet plans"),
-                const SizedBox(height: 8),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primaryColor,
+
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    cache.errorMessage ?? "Failed to load diet plans",
+                    textAlign: TextAlign.center,
                   ),
-                  onPressed:
-                      () => context.read<DietScreenBloc>().onRetry('feed'),
-                  child: const Text('Retry'),
-                ),
-              ],
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.primaryColor,
+                    ),
+                    onPressed:
+                        () => context.read<DietScreenBloc>().onRetry('feed'),
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
             ),
           );
         }

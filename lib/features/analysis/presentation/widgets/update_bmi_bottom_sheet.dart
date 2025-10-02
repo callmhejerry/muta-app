@@ -33,7 +33,10 @@ class _UpdateBmiBottomSheetState extends State<UpdateBmiBottomSheet> {
     super.initState();
     weightControler = TextEditingController();
     heightController = TextEditingController();
-    logWeightAndHeightBloc = LogWeightAndHeightBloc(analysisRepository: sl());
+    logWeightAndHeightBloc = LogWeightAndHeightBloc(
+      analysisRepository: sl(),
+      userRepository: sl(),
+    );
   }
 
   @override
@@ -49,8 +52,7 @@ class _UpdateBmiBottomSheetState extends State<UpdateBmiBottomSheet> {
       value: logWeightAndHeightBloc,
       child: Padding(
         padding: EdgeInsets.only(
-          bottom:
-              MediaQuery.of(context).viewInsets.bottom, 
+          bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

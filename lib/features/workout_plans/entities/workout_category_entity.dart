@@ -5,7 +5,10 @@ class WorkoutCategoryEntity {
   WorkoutCategoryEntity({required this.id, required this.title});
 
   factory WorkoutCategoryEntity.fromJson(Map<String, dynamic> json) {
-    return WorkoutCategoryEntity(id: json['_id'], title: json['name']);
+    return WorkoutCategoryEntity(
+      id: json['_id'],
+      title: json['title'] ?? json['name'] ?? '',
+    );
   }
 
   static WorkoutCategoryEntity sample = WorkoutCategoryEntity(

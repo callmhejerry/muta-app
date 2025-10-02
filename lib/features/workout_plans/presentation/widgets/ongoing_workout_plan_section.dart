@@ -7,7 +7,6 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -49,6 +48,7 @@ class OngoingWorkoutPlanSecion extends StatelessWidget {
                           borderRadius: BorderRadius.circular(7),
                         ),
                       ),
+                      Gap(20),
                     ],
                   ),
                 ),
@@ -56,7 +56,7 @@ class OngoingWorkoutPlanSecion extends StatelessWidget {
             );
           case StateStatus.success:
             final items = o.data!;
-            if (items.isEmpty) return const SizedBox();
+            if (items.isEmpty) return const SliverToBoxAdapter();
 
             return SliverToBoxAdapter(
               child: Padding(
@@ -82,17 +82,19 @@ class OngoingWorkoutPlanSecion extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (context, index) {
                             final workoutPlanEntity = items[index];
-                            final numberOfDays = 10;
 
                             return CurrentPlanCard(
-                              progress: .5,
-                              image: '',
-                              subTitle: '5 days completed (5/$numberOfDays)',
-                              title: workoutPlanEntity.title,
+                              progress:
+                                  workoutPlanEntity.currentDay /
+                                  workoutPlanEntity.progress.length,
+                              image: workoutPlanEntity.workoutPlanEntity.image,
+                              subTitle:
+                                  '${workoutPlanEntity.currentDay} days completed (${workoutPlanEntity.currentDay}/${workoutPlanEntity.progress.length})',
+                              title: workoutPlanEntity.workoutPlanEntity.title,
                               onTap: () {
                                 context.pushNamed(
                                   WorkoutDetailsScreen.name,
-                                  extra: WorkoutPlanEntity.sample,
+                                  extra: workoutPlanEntity.workoutPlanEntity,
                                 );
                               },
                             );
@@ -102,6 +104,7 @@ class OngoingWorkoutPlanSecion extends StatelessWidget {
                         ),
                       ),
                     ),
+                    Gap(20),
                   ],
                 ),
               ),

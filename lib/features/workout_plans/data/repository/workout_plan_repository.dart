@@ -9,7 +9,7 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   WorkoutPlanRepository({required this.workoutPlanDatasource});
 
   @override
-  Future<List<WorkoutPlanEntity>> getActiveWorkoutPlans({
+  Future<List<ActiveWorkoutPlanEntity>> getActiveWorkoutPlans({
     required int page,
     required int limit,
   }) async {
@@ -17,7 +17,7 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
       limit: limit,
       page: page,
     );
-    return response.map((r) => r.toWorkoutPlanEntity()).toList();
+    return response.map((r) => r.toEntity()).toList();
   }
 
   @override
@@ -112,26 +112,15 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
   }
 
   @override
-  Future markWorkoutTaskAsDone({
-    required String workoutTaskId,
-    required String workoutPlanId,
-  }) async {
-    final response = await workoutPlanDatasource.markWorkoutAsCompleted(
-      workoutPlanId: workoutPlanId,
-      workoutplanRoundId: workoutTaskId,
-    );
-
-    return response;
-  }
-
-  @override
   Future rateWorkoutPlan({
     required String workoutPlanId,
-    required int rating,
+    required double rating,
+    String? review,
   }) async {
     return await workoutPlanDatasource.rateWorkoutPlan(
       workoutplanId: workoutPlanId,
       rating: rating,
+      review: review,
     );
   }
 

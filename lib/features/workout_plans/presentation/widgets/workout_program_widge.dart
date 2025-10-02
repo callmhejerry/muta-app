@@ -30,6 +30,9 @@ class WorkoutProgramWidget extends StatelessWidget {
               child:
                   workoutExerciseEntity.image != null
                       ? CachedNetworkImage(
+                        height: 58,
+                        width: 58,
+                        fit: BoxFit.cover,
                         imageUrl: workoutExerciseEntity.image!,
                         errorWidget: (context, url, error) {
                           return Image.asset(
@@ -61,6 +64,20 @@ class WorkoutProgramWidget extends StatelessWidget {
                       workoutExerciseEntity.reps != null)
                     Text(
                       '${workoutExerciseEntity.set} sets × ${workoutExerciseEntity.reps} reps',
+                      style: AppText.smallText.copyWith(
+                        color: Colors.white.withValues(alpha: .5),
+                      ),
+                    )
+                  else if (workoutExerciseEntity.durationInSecs != null)
+                    Text(
+                      () {
+                        final duration = Duration(
+                          seconds: workoutExerciseEntity.durationInSecs!,
+                        );
+                        final minutes = duration.inMinutes;
+                        final seconds = duration.inSeconds % 60;
+                        return "$minutes:${seconds.toString().padLeft(2, '0')}";
+                      }(),
                       style: AppText.smallText.copyWith(
                         color: Colors.white.withValues(alpha: .5),
                       ),

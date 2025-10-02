@@ -19,6 +19,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           dietPlanEntity: dietPlan,
           status: DietPlanStatus.notStarted,
           currentWeekIndex: 0,
+          numberOfDaysCompleted: 0,
           mealPlans: convertWeeklyMealBreakdown(dietPlan.organizedMealPlans),
         ),
       );
@@ -31,6 +32,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         DietPlanBlocLoadingState(
           dietPlanEntity: state.dietPlanEntity,
           status: state.status,
+          numberOfDaysCompleted: state.numberOfDaysCompleted,
           currentWeekIndex: state.currentWeekIndex,
           mealPlans: state.mealPlans,
         ),
@@ -57,6 +59,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
 
       emit(
         DietPlanBlocWithMealPlanState(
+          numberOfDaysCompleted: mealPlans.daysCompleted,
           dietPlanEntity: state.dietPlanEntity,
           mealPlans: convertWeeklyMealBreakdown(meals),
           status:
@@ -77,6 +80,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         showErrorMessage(e.toString());
         emit(
           DietPlanBlocFailedState(
+            numberOfDaysCompleted: state.numberOfDaysCompleted,
             dietPlanEntity: state.dietPlanEntity,
             status: state.status,
             currentWeekIndex: state.currentWeekIndex,
@@ -192,6 +196,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         DietPlanBlocLoadingState(
           currentWeekIndex: state.currentWeekIndex,
           mealPlans: state.mealPlans,
+          numberOfDaysCompleted: state.numberOfDaysCompleted,
           dietPlanEntity: state.dietPlanEntity,
           status: state.status,
         ),
@@ -210,6 +215,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         DietPlanBlocWithMealPlanState(
           status: DietPlanStatus.notStarted,
           dietPlanEntity: state.dietPlanEntity,
+          numberOfDaysCompleted: state.numberOfDaysCompleted,
           currentWeekIndex: 0,
           mealPlans: convertWeeklyMealBreakdown(
             state.dietPlanEntity.organizedMealPlans,
@@ -232,6 +238,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           mealPlans: state.mealPlans,
           dietPlanEntity: state.dietPlanEntity,
           status: state.status,
+          numberOfDaysCompleted: state.numberOfDaysCompleted,
         ),
       );
       final mealPlans = await dietRepository.startADietPlan(
@@ -254,6 +261,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
       emit(
         DietPlanBlocWithMealPlanState(
           dietPlanEntity: state.dietPlanEntity,
+          numberOfDaysCompleted: mealPlans.daysCompleted,
           mealPlans: convertWeeklyMealBreakdown(meals),
           status: convertfromSeverStatus(mealPlans.status),
           currentWeekIndex: getWeekNumberWithinPlan(

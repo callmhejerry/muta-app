@@ -8,10 +8,7 @@ abstract class ForumRepository {
     required DateTime before,
     int limit = 20,
   });
-  Future<ForumMessageEntity> sendMessage({
-    required String content,
-    String? replyToMessageId,
-  });
+  Future<ForumMessageEntity> sendMessage({required String content});
   Future<ForumMessageEntity> toggleLike({
     required String messageId,
     required bool isLiking,

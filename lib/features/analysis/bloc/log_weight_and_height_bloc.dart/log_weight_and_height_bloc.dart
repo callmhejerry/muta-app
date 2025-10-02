@@ -1,14 +1,21 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/analysis/bloc/log_weight_and_height_bloc.dart/log_weight_and_height_state.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 
 class LogWeightAndHeightBloc extends Cubit<LogWeightAndHeightState> {
   final IAnalysisrepository analysisRepository;
-  LogWeightAndHeightBloc({required this.analysisRepository})
-    : super(LogWeightAndHeightState());
+  final UserRepository userRepository;
+
+  LogWeightAndHeightBloc({
+    required this.analysisRepository,
+    required this.userRepository,
+  }) : super(LogWeightAndHeightState());
 
   Future<void> logWeightAndHeight({
     double? weight,
@@ -21,6 +28,9 @@ class LogWeightAndHeightBloc extends Cubit<LogWeightAndHeightState> {
         heightInFeet: height,
         weightInKg: weight,
       );
+
+      unawaited(userRepository.getAccount(forceRefresh: true));
+
       emit(
         state.copyWith(
           status: StateStatus.success,

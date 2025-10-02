@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:muta_app/client/web_socket_client.dart' show WebSocketClient;
 import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
@@ -9,6 +10,7 @@ import 'package:muta_app/features/authentication/model/repository/auth_repositor
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/locator.dart';
 import 'package:muta_app/router.dart';
 
 class AuthBloc extends Cubit<AuthBlocState> {
@@ -17,13 +19,20 @@ class AuthBloc extends Cubit<AuthBlocState> {
   late StreamSubscription _authStreamSubscription;
 
   AuthBloc({required this.authRepository})
-    : super(AuthBlocState(authState: AuthState.unknown)) {
+    : super(AuthBlocState(authState: AuthState.unknown, token: null)) {
     _authStreamSubscription = authRepository.onStateChanged.listen((authState) {
-      emit(state.copyWith(authState: authState));
+      emit(state.copyWith(authState: authState.$1));
       FlutterNativeSplash.remove();
-      if (authState == AuthState.unauthenticated) {
+      if (authState.$1 == AuthState.unauthenticated) {
         AppRouter.router.goNamed(WelcomeScreen.name);
-      } else if (authState == AuthState.authenticated) {
+      } else if (authState.$1 == AuthState.authenticated) {
+        if (authState.$2 != null) {
+          // authRepository.setAuthKey(authState.$2!);
+          sl<WebSocketClient>().connect(
+            token: authState.$2!,
+            url: AppConfig.wsUrl,
+          );
+        }
         switch (AppConfig.userType) {
           case UserType.coach:
             AppRouter.router.goNamed(CoachOverviewScreen.name);

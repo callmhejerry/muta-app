@@ -11,7 +11,6 @@ import 'package:muta_app/core/utils/load_wrappers.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
-import 'package:muta_app/core/widgets/error_screen.dart';
 
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_state.dart';
@@ -175,8 +174,6 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                         if (state.mode is BrowseMode) ...[
                           OngoingWorkoutPlanSecion(),
 
-                          SliverGap(20),
-
                           WorkoutPlansCategoriesSection(),
 
                           SliverToBoxAdapter(
@@ -286,23 +283,6 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                             child: Center(child: getLoadMoreWidget(state)),
                           ),
                           SliverGap(20),
-                        ],
-
-                        if (state.ongoing.status == StateStatus.error &&
-                            state.categories.status == StateStatus.error) ...[
-                          SliverFillRemaining(
-                            child: ErrorScreen(
-                              onRetry: () {
-                                workoutScreenBloc.loadWorkoutScreen();
-                              },
-                              errorMessage:
-                                  state.ongoing.errorMessage ??
-                                  state.categories.errorMessage ??
-                                  'Something went wrong',
-                              showBackButton: false,
-                              showHomeButton: false,
-                            ),
-                          ),
                         ],
                       ],
                     ),

@@ -10,14 +10,14 @@ double feetToMeters(double feet) {
   return feet * 0.3048;
 }
 
-String? feetToFeetInches(double? valueInFeet) {
+String? feetToFeetInches(num? valueInFeet) {
   if (valueInFeet == null) return null;
 
   // Separate feet (integer part)
   int feet = valueInFeet.floor();
 
   // Get the remaining fractional feet
-  double fractionalFeet = valueInFeet - feet;
+  double fractionalFeet = (valueInFeet - feet).toDouble();
 
   // Convert fractional feet to inches
   int inches = (fractionalFeet * 12).round();

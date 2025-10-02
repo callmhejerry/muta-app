@@ -21,12 +21,18 @@ class WorkoutSessionRestingScreen extends StatefulWidget {
 
 class _WorkoutSessionRestingScreenState
     extends State<WorkoutSessionRestingScreen> {
-  final countDownTimerController = CountdownController();
+  final countDownTimerController = CountdownController(
+    duration: Duration(seconds: 60),
+  );
+  late final WorkoutSessionState state;
 
   @override
   void initState() {
     super.initState();
-    countDownTimerController.start();
+    state = widget.state;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      countDownTimerController.start();
+    });
   }
 
   @override
@@ -120,20 +126,23 @@ class _WorkoutSessionRestingScreenState
             padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Row(
               spacing: 8,
-              children: List.generate(12, (index) {
-                return Expanded(
-                  child: Container(
-                    height: 5,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(50),
-                      color:
-                          index <= widget.state.currentIndex
-                              ? AppColors.primaryColor
-                              : Color(0xffDBDEE3),
+              children: List.generate(
+                state.workoutPlanEntity.exercises.length,
+                (index) {
+                  return Expanded(
+                    child: Container(
+                      height: 5,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(50),
+                        color:
+                            index <= widget.state.currentIndex
+                                ? AppColors.primaryColor
+                                : Color(0xffDBDEE3),
+                      ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                },
+              ),
             ),
           ),
           Gap(40),

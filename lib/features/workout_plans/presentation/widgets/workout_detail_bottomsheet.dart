@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:bodychart_heatmap/bodychart_heatmap.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -10,6 +11,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../../entities/workout_exercise_entity.dart';
 
@@ -34,6 +36,7 @@ class WorkoutDetailBottomSheet extends StatefulWidget {
 class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
   late WorkoutExerciseInstructionType? selectedValue;
   late WorkoutExerciseEntity workoutExerciseEntity;
+  late YoutubePlayerController? youtubePlayerController;
 
   late int currentIndex;
 
@@ -43,6 +46,19 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
     selectedValue = widget.workoutExerciseInstructionType;
     currentIndex = widget.currentIndex;
     workoutExerciseEntity = widget.workoutExerciseEntity[currentIndex];
+    youtubePlayerController =
+        workoutExerciseEntity.ytLink != null
+            ? YoutubePlayerController(
+              initialVideoId:
+                  YoutubePlayer.convertUrlToId(workoutExerciseEntity.ytLink!) ??
+                  '',
+              flags: const YoutubePlayerFlags(
+                autoPlay: false,
+                mute: false,
+                isLive: false,
+              ),
+            )
+            : null;
   }
 
   @override
@@ -75,14 +91,16 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                   width: double.infinity,
                   height: 225,
                   child:
-                      selectedValue == WorkoutExerciseInstructionType.animation
+                      selectedValue ==
+                                  WorkoutExerciseInstructionType.animation &&
+                              youtubePlayerController != null
                           ? Stack(
                             children: [
-                              Positioned.fill(
-                                child: Image.asset(
-                                  'assets/images/chat-bg.png',
-                                  fit: BoxFit.cover,
-                                ),
+                              Image.asset(
+                                'assets/images/chat-bg.png',
+                                width: double.infinity,
+                                height: 225,
+                                fit: BoxFit.cover,
                               ),
                               Center(
                                 child: SvgPicture.asset(
@@ -94,9 +112,18 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                           : Stack(
                             children: [
                               Positioned.fill(
-                                child: Image.asset(
-                                  'assets/images/premium-1.jpg',
-                                  fit: BoxFit.cover,
+                                child: YoutubePlayer(
+                                  controller: youtubePlayerController!,
+                                  onReady: () {
+                                    // youtubePlayerController?.play();
+                                  },
+                                  showVideoProgressIndicator: true,
+                                  progressIndicatorColor:
+                                      AppColors.primaryColor,
+                                  bottomActions: [
+                                    CurrentPosition(),
+                                    ProgressBar(isExpanded: true),
+                                  ],
                                 ),
                               ),
                               Positioned.fill(
@@ -110,7 +137,6 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                                   ),
                                 ),
                               ),
-
                               Center(
                                 child: Text(
                                   'Upgrade to Premium to use feature',
@@ -185,22 +211,23 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'DURATION',
-                            style: TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          Text(
-                            '20s',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.neutrals,
+                      if (workoutExerciseEntity.durationInSecs != null)
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'DURATION',
+                              style: TextStyle(fontWeight: FontWeight.w700),
                             ),
-                          ),
-                        ],
-                      ),
+                            Text(
+                              '${workoutExerciseEntity.durationInSecs}s',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.neutrals,
+                              ),
+                            ),
+                          ],
+                        ),
                       Gap(30),
                       Text(
                         'INSTRUCTIONS',
@@ -263,9 +290,28 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                       SizedBox(
                         width: double.infinity,
                         height: 269,
-                        child: Image.asset(
-                          'assets/images/diagram.png',
-                          fit: BoxFit.cover,
+                        child: BodyHeatmap(
+                          selectedParts: Map.fromIterable(
+                            workoutExerciseEntity.focusArea,
+                            key: (element) {
+                              return (element as WorkoutExerciseFocusArea)
+                                  .title;
+                            },
+                            value: (element) {
+                              if ((element as WorkoutExerciseFocusArea)
+                                  .isSelected) {
+                                return 2;
+                              } else {
+                                return 1;
+                              }
+                            },
+                          ),
+                          baseColor: AppColors.primaryColor,
+                          unselectedColor: const Color(0xFFCCCCCC),
+                          width: 269,
+                          showLegend: false,
+                          legendAlignment: MainAxisAlignment.end,
+                          intensityLevels: 2,
                         ),
                       ),
                       Gap(30),

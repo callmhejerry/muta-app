@@ -139,7 +139,7 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                               valueListenable: termsAccepted,
                               builder: (context, isAccepted, _) {
                                 return RadioGroup(
-                                  groupValue: isAccepted,
+                                  groupValue: true,
                                   onChanged: (value) {
                                     termsAccepted.value = !termsAccepted.value;
                                     validateForm();

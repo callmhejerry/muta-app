@@ -1,9 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/router.dart';
 
 import 'workout_details_bloc_state.dart';
 
@@ -22,7 +27,9 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
            workoutPlanStatus: WorkoutPlanStatus.initial,
            stateStatus: StateStatus.initial,
          ),
-       );
+       ) {
+    getWorkoutPlanState();
+  }
 
   Future<void> getWorkoutPlanState() async {
     if (state.stateStatus == StateStatus.loading) return;
@@ -32,11 +39,17 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
         workoutPlanId: state.workoutPlanEntity.id,
       );
 
+      var selectedDay = 0;
+
+      if (response.currentDay > response.progress.length) {
+        selectedDay = response.progress.length - 1;
+      }
+
       emit(
         state.copyWith(
           stateStatus: StateStatus.success,
           currentDayIndex: response.currentDay - 1,
-          selectedDayIndex: response.currentDay - 1,
+          selectedDayIndex: selectedDay,
           workoutPlanDays: response.progress,
           workoutPlanEntity: response.workoutPlanEntity,
           workoutPlanStatus: convertStringToWorkoutPlanStatus(response.status),
@@ -80,6 +93,7 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
         ),
       );
     } catch (e) {
+      showErrorMessage(e.toString());
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }
@@ -90,14 +104,69 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
 
   WorkoutPlanStatus convertStringToWorkoutPlanStatus(String status) {
     switch (status) {
-      case 'not_started':
+      case 'not-started':
         return WorkoutPlanStatus.notStarted;
-      case 'in_progress':
+      case 'in-progress':
         return WorkoutPlanStatus.inProgress;
       case 'completed':
         return WorkoutPlanStatus.completed;
       default:
         return WorkoutPlanStatus.notStarted;
+    }
+  }
+
+  Future<void> restartWorkoutPlan() async {
+    if (state.stateStatus == StateStatus.loading) return;
+
+    try {
+      emit(state.copyWith(stateStatus: StateStatus.loading));
+      await workoutPlanRepository.resetWorkoutPlan(
+        workoutPlanId: state.workoutPlanEntity.id,
+      );
+      emit(state.copyWith(stateStatus: StateStatus.success));
+      await getWorkoutPlanState();
+    } catch (e) {
+      emit(state.copyWith(stateStatus: StateStatus.error));
+    }
+  }
+
+  Future<void> rateWorkoutPlan() async {
+    final context = AppRouter.rootNavigatorKey.currentContext;
+    if (context != null) {
+      showModalBottomSheet(
+        context: context,
+        builder: (context) {
+          return RateBottomSheet(
+            type: "plan",
+            onSubmit: ({required double rating, String? review}) async {
+              await workoutPlanRepository.rateWorkoutPlan(
+                workoutPlanId: state.workoutPlanEntity.id,
+                rating: rating,
+                review: review,
+              );
+
+              if (context.mounted) {
+                context.pop();
+              }
+            },
+          );
+        },
+      );
+    }
+  }
+
+  Future<void> markWorkoutAsComplete(DailyWorkoutPlanEntity dayWorkout) async {
+    var shouldShowRateWorkoutDialog = true;
+    for (var dw in state.workoutPlanDays) {
+      if (dw.id == dayWorkout.id) {
+        dw.markAllExercisesAsCompleted();
+      }
+      shouldShowRateWorkoutDialog =
+          shouldShowRateWorkoutDialog && dw.isCompleted;
+    }
+
+    if (shouldShowRateWorkoutDialog) {
+      await rateWorkoutPlan();
     }
   }
 }

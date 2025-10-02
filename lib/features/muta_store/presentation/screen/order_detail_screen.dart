@@ -214,7 +214,11 @@ class OrderDetailScreen extends StatelessWidget {
                       ),
                     ),
                     builder: (context) {
-                      return RateBottomSheet(onSubmit: () {}, type: 'order');
+                      return RateBottomSheet(
+                        onSubmit:
+                            ({required double rating, String? review}) async {},
+                        type: 'order',
+                      );
                     },
                   );
                 },

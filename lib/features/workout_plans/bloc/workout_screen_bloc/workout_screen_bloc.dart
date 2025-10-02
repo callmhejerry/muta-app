@@ -493,10 +493,10 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
         );
         break;
       case WorkoutFeedKind.active:
-        workoutPlans = await workoutPlanRepository.getActiveWorkoutPlans(
-          page: page,
-          limit: 6,
-        );
+        final activeWorkoutPlan = await workoutPlanRepository
+            .getActiveWorkoutPlans(page: page, limit: 6);
+        workoutPlans =
+            activeWorkoutPlan.map((aw) => aw.workoutPlanEntity).toList();
         break;
       case WorkoutFeedKind.completed:
         workoutPlans = await workoutPlanRepository.getCompletedWorkoutPlans(

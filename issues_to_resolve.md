@@ -1,11 +1,3 @@
-Diet Plan Feature:
-- reset/stop plan does not stop the plan. when a user tries to get the diet action for that plan that was previously stopped, the status stills shows that it is on going.
-- Can the endpoint to get active plan add a field to know how many days has passed since the plan started.
-
--------------
-- INCONSISTENT RESPONSE: the category value from each of the diet plans returned from this endpoint ("/api/diet/get-completed-diet-plans) doesnt align with the correct format which is {'_id': "title", }, please treat as URGENT
-
-
 Workout Plan Feature:
 - add total number of users to each workout plan
 - add a youtube link value to each workout exercise

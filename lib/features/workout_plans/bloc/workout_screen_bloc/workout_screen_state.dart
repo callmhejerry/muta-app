@@ -2,6 +2,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:muta_app/core/utils/feed_key.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
+import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 
@@ -40,7 +41,7 @@ class SearchMode extends ViewMode {
 }
 
 class WorkoutScreenBlocState {
-  final Loadable<List<WorkoutPlanEntity>> ongoing; // section 2
+  final Loadable<List<ActiveWorkoutPlanEntity>> ongoing; // section 2
   final Loadable<List<WorkoutCategoryEntity>> categories; // section 3
   final ViewMode mode; // section 4 list depends on this
   final BrowseMode lastBrowse; // stash to restore after search
@@ -51,7 +52,7 @@ class WorkoutScreenBlocState {
     required this.lastBrowse,
   });
   WorkoutScreenBlocState copyWith({
-    Loadable<List<WorkoutPlanEntity>>? ongoing,
+    Loadable<List<ActiveWorkoutPlanEntity>>? ongoing,
     Loadable<List<WorkoutCategoryEntity>>? categories,
     ViewMode? mode,
     BrowseMode? lastBrowse,

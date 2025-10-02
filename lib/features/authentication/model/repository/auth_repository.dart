@@ -3,18 +3,20 @@ import 'dart:async';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/web.dart';
 import 'package:muta_app/client/api_exceptions.dart';
+import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/locator.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRepository {
   final GoogleSignIn googleSignIn = GoogleSignIn(
     scopes: ['email'],
     serverClientId:
-        '754100970756-t7gjb49i51cpk20g25jdrkamdmncev2m.apps.googleusercontent.com',
+        '559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com',
   );
   final SignInWithApple appleSignIn = SignInWithApple();
   final AuthDatasource authDatasource;
@@ -39,10 +41,11 @@ class AuthRepository {
     return await authKeyManager.setAuthKey(authKey);
   }
 
-  final StreamController<AuthState> _authStateController =
+  final StreamController<(AuthState, String?)> _authStateController =
       StreamController.broadcast();
 
-  Stream<AuthState> get onStateChanged => _authStateController.stream;
+  Stream<(AuthState, String?)> get onStateChanged =>
+      _authStateController.stream;
 
   final Logger _log = Logger();
 
@@ -51,13 +54,13 @@ class AuthRepository {
       final authToken = await authKeyManager.loadAuthKey();
       await userRepository.getAccount();
       if (authToken == null) {
-        _authStateController.add(AuthState.unauthenticated);
+        _authStateController.add((AuthState.unauthenticated, null));
       } else {
-        _authStateController.add(AuthState.authenticated);
+        _authStateController.add((AuthState.authenticated, authToken));
       }
       return authToken;
     } catch (e) {
-      _authStateController.add(AuthState.unauthenticated);
+      _authStateController.add((AuthState.unauthenticated, null));
       return null;
     }
   }
@@ -89,7 +92,7 @@ class AuthRepository {
 
         await userRepository.saveUser(response.user.toUserEntity());
 
-        _authStateController.add(AuthState.authenticated);
+        _authStateController.add((AuthState.authenticated, token));
         return response;
       } else {
         throw UnknownException("Couldn't get credentials from google");
@@ -135,7 +138,7 @@ class AuthRepository {
 
     await authKeyManager.setAuthKey(token);
     await userRepository.saveUser(response.user.toUserEntity());
-    _authStateController.add(AuthState.authenticated);
+    _authStateController.add((AuthState.authenticated, token));
   }
 
   Future<dynamic> registerWithEmailAndPassword({
@@ -183,7 +186,8 @@ class AuthRepository {
       // await authDatasource.logout();
       await authKeyManager.clearAuthKey();
       await googleSignIn.signOut();
-      _authStateController.add(AuthState.unauthenticated);
+      _authStateController.add((AuthState.unauthenticated, null));
+      sl<WebSocketClient>().disconnect();
     } catch (e) {
       _log.e("Logout failed: $e");
     }
