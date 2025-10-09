@@ -8,6 +8,9 @@ import 'package:muta_app/core/widgets/app_text_field.dart';
 class ChangePasswordScreen extends StatefulWidget {
   static const name = 'change-password';
   static const path = 'change-password';
+  static const coachName = 'coach-change-password';
+  static const coachPath = 'coach/change-password';
+
   const ChangePasswordScreen({super.key});
 
   @override

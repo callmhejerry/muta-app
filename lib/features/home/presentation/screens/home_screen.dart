@@ -7,22 +7,16 @@ import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
-import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
-import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
-import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
-import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
-import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommend_diet_bloc.dart';
-import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommended_diet_bloc_state.dart';
-import 'package:muta_app/features/home/blocs/recommended_workout_plans_bloc/recommended_workout_plan_bloc_state.dart';
-import 'package:muta_app/features/home/blocs/recommended_workout_plans_bloc/recommended_workout_plans_bloc.dart';
+import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
+import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
-import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
+
 import 'package:muta_app/features/home/presentation/widgets/challenge_row.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
 import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
@@ -41,27 +35,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  late final HomeBloc bloc;
   @override
   void initState() {
     super.initState();
-    final WeeklyChallengeBloc weeklyChallengeBloc =
-        context.read<WeeklyChallengeBloc>();
-    final DailyChallengeBloc dailyChallengeBloc =
-        context.read<DailyChallengeBloc>();
-    final HealthNuggetBloc healthNuggetBloc = context.read<HealthNuggetBloc>();
-    final RecommendDietBloc recommendDietBloc =
-        context.read<RecommendDietBloc>();
-    final RecommendedWorkoutPlansBloc recommendedWorkoutPlanBloc =
-        context.read<RecommendedWorkoutPlansBloc>();
-    final AnalysisScreenBloc analysisScreenBloc =
-        context.read<AnalysisScreenBloc>();
-
-    healthNuggetBloc.getHealthNugget();
-    weeklyChallengeBloc.getWeeklyChallenge();
-    dailyChallengeBloc.getDailyChallenge();
-    recommendDietBloc.getRecommendedDietPlans();
-    recommendedWorkoutPlanBloc.getWorkoutPlans();
-    analysisScreenBloc.loadAnalysisData();
+    bloc = context.read<HomeBloc>();
+    bloc.loadHomeScreen();
   }
 
   @override
@@ -161,519 +140,575 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    BlocBuilder<HealthNuggetBloc, HealthNuggetBlocState>(
-                      builder: (context, state) {
-                        if (state.healthNuggetEntity != null) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 20.0),
-                            child: HealthNuggetCard(
-                              healthNuggetEntity: state.healthNuggetEntity!,
-                            ),
-                          );
-                        }
-                        return SizedBox.shrink();
-                      },
-                    ),
-
-                    Padding(
-                      padding: const EdgeInsets.only(
-                        left: 20.0,
-                        right: 20,
-                        bottom: 20,
-                      ),
-                      child: ChallengeRow(),
-                    ),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: Text(
-                        "Continue Plan",
-                        style: AppText.bodyBase.copyWith(
-                          fontWeight: FontWeight.w600,
+              child: BlocBuilder<HomeBloc, HomeBlocState>(
+                builder: (context, state) {
+                  if (state.stateStatus == StateStatus.error) {
+                    return Column(
+                      spacing: 10,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Something went wrong please try again"),
+                        FilledButton(
+                          onPressed: () {
+                            bloc.loadHomeScreen();
+                          },
+                          style: FilledButton.styleFrom(
+                            backgroundColor: AppColors.primaryColor,
+                          ),
+                          child: Text("Try again"),
                         ),
-                      ),
-                    ),
-                    Gap(8),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                      child: CurrentPlanCard(
-                        subTitle: '',
-                        title: '',
-                        image: '',
-                        progress: .5,
-                        onTap: () {},
-                      ),
-                    ),
-                    Gap(20),
+                      ],
+                    );
+                  }
 
-                    BlocBuilder<AnalysisScreenBloc, AnalysisScreenBlocState>(
-                      builder: (context, state) {
-                        if (state.bmiData.data != null ||
-                            state.sleepData.data != null) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20.0,
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      'Quick Stats (Last 7 days)',
-                                      style: AppText.smallText.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.brandBlack,
-                                      ),
+                  return RefreshIndicator(
+                    onRefresh: () {
+                      return bloc.loadHomeScreen();
+                    },
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (state.healthNugget != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 20.0),
+                              child: HealthNuggetCard(
+                                healthNuggetEntity: state.healthNugget!,
+                              ),
+                            )
+                          else
+                            SizedBox.shrink(),
+
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              left: 20.0,
+                              right: 20,
+                              bottom: 20,
+                            ),
+                            child: ChallengeRow(
+                              dailyChallenge: state.dailyChallengeEntity,
+                              weeklyChallenge: state.weeklyChallengeEntity,
+                            ),
+                          ),
+
+                          if (state.ongoingWorkoutplan != null) ...[
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0,
+                                  ),
+                                  child: Text(
+                                    "Continue Plan",
+                                    style: AppText.bodyBase.copyWith(
+                                      fontWeight: FontWeight.w600,
                                     ),
-                                    InkWell(
-                                      onTap: () {
-                                        context
-                                            .read<UserBottomNavigationBloc>()
-                                            .onTap(context: context, index: 4);
-                                      },
-                                      child: Text(
-                                        'Go to Analysis',
+                                  ),
+                                ),
+                                Gap(8),
+                                SizedBox(
+                                  height: 107,
+                                  child: ListView.separated(
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: state.ongoingWorkoutplan!.length,
+                                    itemBuilder: (context, index) {
+                                      var plan =
+                                          state.ongoingWorkoutplan![index];
+
+                                      return CurrentPlanCard(
+                                        title: plan.workoutPlanEntity.title,
+                                        image: plan.workoutPlanEntity.image,
+                                        progress:
+                                            plan.daysCompleted /
+                                            plan.progress.length,
+
+                                        subTitle:
+                                            '${plan.currentDay} days completed (${plan.currentDay}/${plan.progress.length})',
+
+                                        onTap: () {
+                                          context.pushNamed(
+                                            WorkoutDetailsScreen.name,
+                                            extra: plan.workoutPlanEntity,
+                                          );
+                                        },
+                                      );
+                                    },
+                                    separatorBuilder: (context, index) {
+                                      return Gap(16);
+                                    },
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 20.0,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Gap(20),
+                          ],
+
+                          if (state.bmiData != null || state.sleepLogs != null)
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        'Quick Stats (Last 7 days)',
                                         style: AppText.smallText.copyWith(
                                           fontWeight: FontWeight.w600,
-                                          color: AppColors.primaryColor,
+                                          color: AppColors.brandBlack,
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Gap(8),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20.0,
-                                ),
-                                child: QuickStatCard(),
-                              ),
-                              Gap(20),
-                            ],
-                          );
-                        }
-
-                        if (state.bmiData.status == StateStatus.initial &&
-                            state.sleepData.status == StateStatus.initial) {
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20.0,
-                            ),
-                            child: Column(
-                              children: [
-                                Container(
-                                  height: 158,
-                                  padding: EdgeInsets.all(13),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(7),
-                                    color: Colors.white,
-                                    border: Border.all(
-                                      color: Color(0xffE9E9E9),
-                                    ),
-                                  ),
-                                  child: Shimmer.fromColors(
-                                    baseColor: Colors.grey[300]!,
-                                    highlightColor: Colors.grey[100]!,
-                                    child: Row(
-                                      spacing: 13,
-                                      children: [
-                                        Expanded(
-                                          flex: 132,
-                                          child: Container(
-                                            clipBehavior: Clip.antiAlias,
-
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(7),
-                                            ),
+                                      InkWell(
+                                        onTap: () {
+                                          context
+                                              .read<UserBottomNavigationBloc>()
+                                              .onTap(
+                                                context: context,
+                                                index: 4,
+                                              );
+                                        },
+                                        child: Text(
+                                          'Go to Analysis',
+                                          style: AppText.smallText.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.primaryColor,
                                           ),
                                         ),
-                                        Expanded(
-                                          flex: 199,
-                                          child: Container(
-                                            clipBehavior: Clip.antiAlias,
-
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(7),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-
+                                Gap(8),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0,
+                                  ),
+                                  child: QuickStatCard(
+                                    bmiData: state.bmiData,
+                                    sleepLogs: state.sleepLogs,
+                                  ),
+                                ),
                                 Gap(20),
                               ],
                             ),
-                          );
-                        }
 
-                        return SizedBox.shrink();
-                      },
-                    ),
+                          if (state.stateStatus == StateStatus.loading &&
+                              (state.bmiData == null &&
+                                  state.sleepLogs == null))
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20.0,
+                              ),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    height: 158,
+                                    padding: EdgeInsets.all(13),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(7),
+                                      color: Colors.white,
+                                      border: Border.all(
+                                        color: Color(0xffE9E9E9),
+                                      ),
+                                    ),
+                                    child: Shimmer.fromColors(
+                                      baseColor: Colors.grey[300]!,
+                                      highlightColor: Colors.grey[100]!,
+                                      child: Row(
+                                        spacing: 13,
+                                        children: [
+                                          Expanded(
+                                            flex: 132,
+                                            child: Container(
+                                              clipBehavior: Clip.antiAlias,
 
-                    /// RECOMMENDED WORKOUT PLANS SECTION
-                    BlocBuilder<
-                      RecommendedWorkoutPlansBloc,
-                      RecommendedWorkoutPlanBlocState
-                    >(
-                      builder: (context, state) {
-                        if (state.recommendedWorkoutPlans.isNotEmpty) {
-                          return Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20.0,
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Recommended Plans',
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(7),
+                                              ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            flex: 199,
+                                            child: Container(
+                                              clipBehavior: Clip.antiAlias,
+
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(7),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+
+                                  Gap(20),
+                                ],
+                              ),
+                            ),
+
+                          /// RECOMMENDED WORKOUT PLANS SECTION
+                          if (state.recommendedWorkoutPlan != null &&
+                              state.recommendedWorkoutPlan!.isNotEmpty)
+                            Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            'Recommended Plans',
+                                            style: AppText.smallText.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.brandBlack,
+                                            ),
+                                          ),
+                                          Tooltip(
+                                            triggerMode: TooltipTriggerMode.tap,
+                                            margin: EdgeInsets.symmetric(
+                                              horizontal: 50,
+                                            ),
+                                            verticalOffset: 30,
+                                            preferBelow: false,
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 16,
+                                              vertical: 10,
+                                            ),
+                                            waitDuration: Duration(
+                                              milliseconds: 1500,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(7),
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Color(
+                                                    0xff777777,
+                                                  ).withValues(alpha: .25),
+                                                  blurRadius: 4,
+                                                  spreadRadius: 0,
+                                                  offset: Offset(0, 4),
+                                                ),
+                                              ],
+                                            ),
+                                            textStyle: AppText.tinyText
+                                                .copyWith(
+                                                  color: Color(0xff4b5563),
+                                                ),
+
+                                            message:
+                                                'The selection of these workout plans are based on the goals you provided when you signed up.',
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(
+                                                8.0,
+                                              ),
+                                              child: Icon(
+                                                Icons.info_outline,
+                                                color: Color(0xff777777),
+                                                size: 18,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          context
+                                              .read<UserBottomNavigationBloc>()
+                                              .onTap(
+                                                context: context,
+                                                index: 2,
+                                              );
+                                        },
+                                        child: Text(
+                                          'View all',
                                           style: AppText.smallText.copyWith(
                                             fontWeight: FontWeight.w600,
-                                            color: AppColors.brandBlack,
+                                            color: AppColors.primaryColor,
                                           ),
                                         ),
-                                        Tooltip(
-                                          triggerMode: TooltipTriggerMode.tap,
-                                          margin: EdgeInsets.symmetric(
-                                            horizontal: 50,
-                                          ),
-                                          verticalOffset: 30,
-                                          preferBelow: false,
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 16,
-                                            vertical: 10,
-                                          ),
-                                          waitDuration: Duration(
-                                            milliseconds: 1500,
-                                          ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Gap(8),
+                                SizedBox(
+                                  height: 151,
+                                  child: ListView.separated(
+                                    separatorBuilder:
+                                        (context, index) => Gap(24),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                    ),
+                                    itemBuilder: (context, index) {
+                                      final workoutPlan =
+                                          state.recommendedWorkoutPlan![index];
+                                      return WorkoutPlanCard(
+                                        workoutPlanEntity: workoutPlan,
+                                      );
+                                    },
+                                    itemCount:
+                                        state.recommendedWorkoutPlan!.length,
+                                    scrollDirection: Axis.horizontal,
+                                  ),
+                                ),
+                                Gap(20),
+                              ],
+                            )
+                          else if (state.stateStatus == StateStatus.loading &&
+                              state.recommendedWorkoutPlan == null)
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  height: 151,
+                                  child: Shimmer.fromColors(
+                                    baseColor: Colors.grey[300]!,
+                                    highlightColor: Colors.grey[100]!,
+                                    child: ListView.separated(
+                                      itemCount: 4,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 20,
+                                      ),
+                                      itemBuilder: (context, index) {
+                                        return Container(
+                                          width: 280,
+                                          clipBehavior: Clip.antiAlias,
+                                          height: 151,
                                           decoration: BoxDecoration(
                                             color: Colors.white,
                                             borderRadius: BorderRadius.circular(
                                               7,
                                             ),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Color(
-                                                  0xff777777,
-                                                ).withValues(alpha: .25),
-                                                blurRadius: 4,
-                                                spreadRadius: 0,
-                                                offset: Offset(0, 4),
-                                              ),
-                                            ],
                                           ),
-                                          textStyle: AppText.tinyText.copyWith(
-                                            color: Color(0xff4b5563),
-                                          ),
+                                        );
+                                      },
+                                      separatorBuilder:
+                                          (context, index) => Gap(20),
+                                    ),
+                                  ),
+                                ),
+                                Gap(20),
+                              ],
+                            ),
 
-                                          message:
-                                              'The selection of these workout plans are based on the goals you provided when you signed up.',
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: Icon(
-                                              Icons.info_outline,
-                                              color: Color(0xff777777),
-                                              size: 18,
+                          /// POPULAR WORKOUT PLANS SECTION
+                          if (state.popularWorkoutPlan != null &&
+                              state.popularWorkoutPlan!.isNotEmpty)
+                            Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            'Popular Plans',
+                                            style: AppText.smallText.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.brandBlack,
                                             ),
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                    InkWell(
-                                      onTap: () {
-                                        context
-                                            .read<UserBottomNavigationBloc>()
-                                            .onTap(context: context, index: 2);
-                                      },
-                                      child: Text(
-                                        'View all',
-                                        style: AppText.smallText.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.primaryColor,
-                                        ),
+                                        ],
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              Gap(8),
-                              SizedBox(
-                                height: 151,
-                                child: ListView.separated(
-                                  separatorBuilder: (context, index) => Gap(24),
-                                  padding: EdgeInsets.symmetric(horizontal: 20),
-                                  itemBuilder: (context, index) {
-                                    final workoutPlan =
-                                        state.recommendedWorkoutPlans[index];
-                                    return WorkoutPlanCard(
-                                      workoutPlanEntity: workoutPlan,
-                                    );
-                                  },
-                                  itemCount:
-                                      state.recommendedWorkoutPlans.length,
-                                  scrollDirection: Axis.horizontal,
-                                ),
-                              ),
-                              Gap(20),
-                            ],
-                          );
-                        }
-                        if (state.stateStatus == StateStatus.loading) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: 151,
-                                child: Shimmer.fromColors(
-                                  baseColor: Colors.grey[300]!,
-                                  highlightColor: Colors.grey[100]!,
+                                Gap(8),
+                                SizedBox(
+                                  height: 151,
                                   child: ListView.separated(
-                                    itemCount: 4,
+                                    separatorBuilder:
+                                        (context, index) => Gap(24),
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20,
                                     ),
                                     itemBuilder: (context, index) {
-                                      return Container(
-                                        width: 280,
-                                        clipBehavior: Clip.antiAlias,
-                                        height: 151,
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.circular(
-                                            7,
-                                          ),
-                                        ),
+                                      final workoutPlan =
+                                          state.popularWorkoutPlan![index];
+                                      return WorkoutPlanCard(
+                                        workoutPlanEntity: workoutPlan,
                                       );
                                     },
-                                    separatorBuilder:
-                                        (context, index) => Gap(20),
+                                    itemCount: state.popularWorkoutPlan!.length,
+                                    scrollDirection: Axis.horizontal,
                                   ),
                                 ),
-                              ),
-                              Gap(20),
-                            ],
-                          );
-                        }
 
-                        return SizedBox.shrink();
-                      },
-                    ),
-
-                    /// POPULAR WORKOUT PLANS SECTION
-                    BlocBuilder<
-                      RecommendedWorkoutPlansBloc,
-                      RecommendedWorkoutPlanBlocState
-                    >(
-                      builder: (context, state) {
-                        if (state.popularWorkoutPlans.isNotEmpty) {
-                          return Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20.0,
+                                Gap(20),
+                              ],
+                            )
+                          else if (state.stateStatus == StateStatus.loading &&
+                              state.popularWorkoutPlan == null)
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  height: 151,
+                                  child: Shimmer.fromColors(
+                                    baseColor: Colors.grey[300]!,
+                                    highlightColor: Colors.grey[100]!,
+                                    child: ListView.separated(
+                                      itemCount: 4,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 20,
+                                      ),
+                                      itemBuilder: (context, index) {
+                                        return Container(
+                                          width: 280,
+                                          clipBehavior: Clip.antiAlias,
+                                          height: 151,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              7,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      separatorBuilder:
+                                          (context, index) => Gap(20),
+                                    ),
+                                  ),
                                 ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Popular Plans',
+                                Gap(20),
+                              ],
+                            ),
+
+                          /// RECOMMENDED DIET PLAN SECTION
+                          if (state.recommendedDietPlan != null &&
+                              state.recommendedDietPlan!.isNotEmpty)
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            'Recommended Diet Plans',
+                                            style: AppText.smallText.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.brandBlack,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          context
+                                              .read<UserBottomNavigationBloc>()
+                                              .onTap(
+                                                context: context,
+                                                index: 1,
+                                              );
+                                        },
+                                        child: Text(
+                                          'View all',
                                           style: AppText.smallText.copyWith(
                                             fontWeight: FontWeight.w600,
-                                            color: AppColors.brandBlack,
+                                            color: AppColors.primaryColor,
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Gap(8),
-                              SizedBox(
-                                height: 151,
-                                child: ListView.separated(
-                                  separatorBuilder: (context, index) => Gap(24),
-                                  padding: EdgeInsets.symmetric(horizontal: 20),
-                                  itemBuilder: (context, index) {
-                                    final workoutPlan =
-                                        state.popularWorkoutPlans[index];
-                                    return WorkoutPlanCard(
-                                      workoutPlanEntity: workoutPlan,
-                                    );
-                                  },
-                                  itemCount: state.popularWorkoutPlans.length,
-                                  scrollDirection: Axis.horizontal,
-                                ),
-                              ),
-
-                              Gap(20),
-                            ],
-                          );
-                        }
-
-                        if (state.stateStatus == StateStatus.loading) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: 151,
-                                child: Shimmer.fromColors(
-                                  baseColor: Colors.grey[300]!,
-                                  highlightColor: Colors.grey[100]!,
-                                  child: ListView.separated(
-                                    itemCount: 4,
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 20,
-                                    ),
-                                    itemBuilder: (context, index) {
-                                      return Container(
-                                        width: 280,
-                                        clipBehavior: Clip.antiAlias,
-                                        height: 151,
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.circular(
-                                            7,
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                    separatorBuilder:
-                                        (context, index) => Gap(20),
-                                  ),
-                                ),
-                              ),
-                              Gap(20),
-                            ],
-                          );
-                        }
-                        return SizedBox.shrink();
-                      },
-                    ),
-
-                    /// RECOMMENDED DIET PLAN SECTION
-                    BlocBuilder<RecommendDietBloc, RecommendedDietBlocState>(
-                      builder: (context, state) {
-                        if (state.recommendedDietPlans.isNotEmpty) {
-                          final recommendedDiets = state.recommendedDietPlans;
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20.0,
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Text(
-                                          'Recommended Diet Plans',
-                                          style: AppText.smallText.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.brandBlack,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    InkWell(
-                                      onTap: () {
-                                        context
-                                            .read<UserBottomNavigationBloc>()
-                                            .onTap(context: context, index: 1);
-                                      },
-                                      child: Text(
-                                        'View all',
-                                        style: AppText.smallText.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.primaryColor,
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              Gap(8),
-                              SizedBox(
-                                height: 147,
-                                child: ListView.separated(
-                                  separatorBuilder: (context, index) => Gap(24),
-                                  padding: EdgeInsets.symmetric(horizontal: 20),
-                                  itemBuilder: (context, index) {
-                                    final diet = recommendedDiets[index];
-                                    return DietCard(dietPlanEntity: diet);
-                                  },
-                                  itemCount: recommendedDiets.take(4).length,
-                                  scrollDirection: Axis.horizontal,
-                                ),
-                              ),
-                              Gap(20),
-                            ],
-                          );
-                        }
-                        if (state.stateStatus == StateStatus.loading) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: 147,
-                                child: Shimmer.fromColors(
-                                  baseColor: Colors.grey[300]!,
-                                  highlightColor: Colors.grey[100]!,
+                                Gap(8),
+                                SizedBox(
+                                  height: 147,
                                   child: ListView.separated(
-                                    itemCount: 4,
+                                    separatorBuilder:
+                                        (context, index) => Gap(24),
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20,
                                     ),
                                     itemBuilder: (context, index) {
-                                      return Container(
-                                        width: 280,
-                                        clipBehavior: Clip.antiAlias,
-
-                                        decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.circular(
-                                            7,
-                                          ),
-                                        ),
-                                      );
+                                      final diet =
+                                          state.recommendedDietPlan![index];
+                                      return DietCard(dietPlanEntity: diet);
                                     },
-                                    separatorBuilder:
-                                        (context, index) => Gap(20),
+                                    itemCount:
+                                        state.recommendedDietPlan!
+                                            .take(4)
+                                            .length,
+                                    scrollDirection: Axis.horizontal,
                                   ),
                                 ),
-                              ),
-                              Gap(20),
-                            ],
-                          );
-                        }
-                        return SizedBox.shrink();
-                      },
+                                Gap(20),
+                              ],
+                            )
+                          else if (state.stateStatus == StateStatus.loading &&
+                              state.recommendedDietPlan == null)
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  height: 147,
+                                  child: Shimmer.fromColors(
+                                    baseColor: Colors.grey[300]!,
+                                    highlightColor: Colors.grey[100]!,
+                                    child: ListView.separated(
+                                      itemCount: 4,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 20,
+                                      ),
+                                      itemBuilder: (context, index) {
+                                        return Container(
+                                          width: 280,
+                                          clipBehavior: Clip.antiAlias,
+
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              7,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      separatorBuilder:
+                                          (context, index) => Gap(20),
+                                    ),
+                                  ),
+                                ),
+                                Gap(20),
+                              ],
+                            ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
           ],

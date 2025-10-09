@@ -1,11 +1,12 @@
 import 'dart:async';
-import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:flutter/foundation.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class WebSocketClient {
   WebSocketClient._();
   static final WebSocketClient I = WebSocketClient._();
 
-  IO.Socket? _socket;
+  io.Socket? _socket;
   Completer<void>? _connectCompleter;
 
   bool get isConnected => _socket?.connected ?? false;
@@ -14,41 +15,45 @@ class WebSocketClient {
   Future<void> connect({
     required String url, // e.g. https://muta-app-backend.onrender.com
     required String token, // JWT
+    required String userId,
     Map<String, dynamic>? query,
   }) async {
     // If already connecting, await the same future.
     if (_connectCompleter != null) return _connectCompleter!.future;
 
-    // If a socket exists, tear it down first.
     await _teardown();
 
     _connectCompleter = Completer<void>();
 
-    // final opts =
-    //     IO.OptionBuilder()
-    //         .setTransports(['websocket'])
-    //         .enableReconnection()
-    //         .setTimeout(10 * 1000) // 10s handshake timeout
-    //         .setReconnectionAttempts(0) // 0 = infinite
-    //         .setReconnectionDelay(500) // initial backoff 500ms
-    //         .setReconnectionDelayMax(10 * 1000) // cap backoff at 10s
-    //         .setRandomizationFactor(0.5) // jitter to avoid thundering herd
-    //         // .setExtraHeaders({'Origin': url})
-    //         .disableAddTrailingSlash()
-    //         .setPath('')
-    //         .setQuery({'token': token})
-    //         .enableForceNew()
-    //         .disableAutoConnect()
-    //         .build();
+    final opts =
+        io.OptionBuilder()
+            .setTransports(['websocket'])
+            .setAuth({'userId': userId})
+            .enableReconnection()
+            .setTimeout(10 * 1000)
+            .setReconnectionAttempts(0)
+            .setReconnectionDelay(500)
+            .setReconnectionDelayMax(10 * 1000)
+            .setRandomizationFactor(0.5)
+            // .setExtraHeaders({'Origin': url})
+            .disableAddTrailingSlash()
+            .setQuery({'token': token})
+            .enableForceNew()
+            .disableAutoConnect()
+            .build();
 
-    final s = IO.io(url);
+    final s = io.io(url, opts);
     _socket = s;
 
     // --- Listeners
+    registerEventListerners();
     s.onConnect((_) {
       // You’re online
       if (!(_connectCompleter?.isCompleted ?? true)) {
         _connectCompleter!.complete();
+      }
+      if (kDebugMode) {
+        print("Websocket: Connected");
       }
     });
 
@@ -60,24 +65,23 @@ class WebSocketClient {
     });
 
     s.onError((err) {
-      // Log or surface as needed
-      // print('socket error: $err');
+      print('WebSocket socket error: $err');
     });
 
     s.onReconnectAttempt((attempt) {
-      // print('reconnect attempt #$attempt');
+      print('Websocket reconnect attempt #$attempt');
     });
 
     s.onReconnect((_) {
-      // print('reconnected');
+      print('Websocket reconnected');
     });
 
     s.onReconnectError((err) {
-      // print('reconnect error: $err');
+      print('Websocket reconnect error: $err');
     });
 
     s.onDisconnect((reason) {
-      // print('disconnected: $reason');
+      print('Websocket disconnected: $reason');
     });
 
     // Optional: tune heartbeat (depends on server defaults)
@@ -101,11 +105,7 @@ class WebSocketClient {
     try {
       _socket!.offAny(); // remove all listeners
       _socket!.disconnect();
-      // Some versions expose close(); others use dispose();
-      // Call both defensively; ignore if missing.
-      // ignore: invalid_use_of_visible_for_testing_member
       _socket!.close();
-      // ignore: invalid_use_of_visible_for_testing_member
       _socket!.dispose();
     } catch (_) {}
     _socket = null;
@@ -113,9 +113,11 @@ class WebSocketClient {
 
   Future<void> disconnect() async => _teardown();
 
-  /// Safe event subscription (remember to keep your own references if you need to `off`)
   void on(String event, void Function(dynamic) callback) {
-    _socket?.on(event, callback);
+    _socket?.on(event, (data) {
+      print("Websocket-on: $data");
+      callback(data);
+    });
   }
 
   void off(String event, [void Function(dynamic)? handler]) {
@@ -127,6 +129,56 @@ class WebSocketClient {
   }
 
   void emit(String event, [dynamic data]) {
+    print("Websocket: emiting event $event with data :$data");
     _socket?.emit(event, data);
+  }
+
+  final StreamController<dynamic> _userJoinedController =
+      StreamController.broadcast();
+  final StreamController<dynamic> _messageReadController =
+      StreamController.broadcast();
+  final StreamController<dynamic> _callEndedController =
+      StreamController.broadcast();
+
+  final StreamController<dynamic> _userLeftController =
+      StreamController.broadcast();
+  final StreamController<dynamic> _receiveMessageController =
+      StreamController.broadcast();
+  final StreamController<dynamic> _userTypingController =
+      StreamController.broadcast();
+  final StreamController<dynamic> _nudgeReceivedController =
+      StreamController.broadcast();
+  final StreamController<dynamic> _messageLikeController =
+      StreamController.broadcast();
+
+  Stream<dynamic> get userJoinedStream => _userJoinedController.stream;
+  Stream<dynamic> get messageReadStream => _messageReadController.stream;
+  Stream<dynamic> get callEndedStream => _callEndedController.stream;
+  Stream<dynamic> get userLeftStream => _userLeftController.stream;
+  Stream<dynamic> get receiveMessageStream => _receiveMessageController.stream;
+  Stream<dynamic> get userTypingStream => _userTypingController.stream;
+  Stream<dynamic> get nudgeReceivedStream => _nudgeReceivedController.stream;
+  Stream<dynamic> get messageLike => _messageLikeController.stream;
+
+  void registerEventListerners() {
+    _socket?.on("userJoined", (data) {
+      _userJoinedController.add(data);
+    });
+
+    _socket?.on("messagesRead", (data) {
+      _messageReadController.add(data);
+    });
+
+    _socket?.on("call_ended", _callEndedController.add);
+    _socket?.on("userLeft", _userLeftController.add);
+    _socket?.on("receiveMessage", (data) {
+      print("Websocket: received message :$data");
+      _receiveMessageController.add(data);
+    });
+    _socket?.on('isTyping', _userTypingController.add);
+    _socket?.on("messageLiked", (data) {
+      print('Websocket (messageLiked): $data');
+      _messageLikeController.add(data);
+    });
   }
 }

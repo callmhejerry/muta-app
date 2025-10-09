@@ -1,3 +1,5 @@
+import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
+import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
@@ -7,7 +9,12 @@ abstract interface class ISubscriptionRepository {
   Future<dynamic> giftUser({required String email});
   Future<ActiveSubscriptoinPlanEntity> getActiveSubscription();
   Future<bool> cancelSubscription({String? reason});
-  Future<bool> subscribe({
+
+  Future<List<CoachEntity>> getCoaches();
+  Future<PaymentInitializationResponse> subscribe({
     required SubscriptionCategoryEntity subscriptionCategory,
+    required String coachId,
+    required String email,
+    required String planId,
   });
 }

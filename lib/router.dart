@@ -47,9 +47,13 @@ import 'package:muta_app/features/subscription/entities/subscription_plan_entity
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/coach_personal_overview_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/coach_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
@@ -134,11 +138,57 @@ abstract class AppRouter {
             },
           ),
           GoRoute(
-            path: UserProfileScreen.coachPath,
-            name: UserProfileScreen.coachName,
+            path: CoachUserProfileScreen.path,
+            name: CoachUserProfileScreen.name,
             builder: (context, state) {
-              return UserProfileScreen();
+              return CoachUserProfileScreen();
             },
+            routes: [
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: CoachPersonalOverviewScreen.path,
+                name: CoachPersonalOverviewScreen.name,
+                builder:
+                    (context, state) => BlocProvider(
+                      create:
+                          (context) => PersonalOverviewBloc(
+                            userRepository: sl(),
+                            imageService: sl<ImageService>(),
+                          ),
+                      child: const CoachPersonalOverviewScreen(),
+                    ),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: AccountSettingScreen.coachPath,
+                name: AccountSettingScreen.coachName,
+                builder: (context, state) => const AccountSettingScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: SupportScreen.coachPath,
+                name: SupportScreen.coachName,
+                builder: (context, state) => const SupportScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: ChangePasswordScreen.coachPath,
+                name: ChangePasswordScreen.coachName,
+                builder: (context, state) => const ChangePasswordScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: UpdatePhoneNumberScreen.coachPath,
+                name: UpdatePhoneNumberScreen.coachName,
+                builder: (context, state) => const UpdatePhoneNumberScreen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: CoachVerificationScreen.path,
+                name: CoachVerificationScreen.name,
+                builder: (context, state) => const CoachVerificationScreen(),
+              ),
+            ],
           ),
         ],
       ),
@@ -150,26 +200,16 @@ abstract class AppRouter {
         },
         routes: [
           GoRoute(
-            redirect: (context, state) async {
-              // return ProfileImageScreen.path;
-              try {
-                final userRepository = sl.get<UserRepository>();
-                final user = userRepository.user;
-                if (user == null) {
-                  return WelcomeScreen.path;
-                }
-                if (!user.isRegistrationComplete) {
-                  return GettingStartedScreen.path;
-                }
-
-                return null;
-              } catch (e) {
-                if (context.mounted) {
-                  showErrorMessage(e.toString(), context: context);
-                }
-
+            redirect: (context, state) {
+              final userRepository = sl.get<UserRepository>();
+              final user = userRepository.user;
+              if (user == null) {
                 return WelcomeScreen.path;
               }
+              if (!user.isRegistrationComplete) {
+                return GettingStartedScreen.path;
+              }
+              return null;
             },
             path: HomeScreen.path,
             name: HomeScreen.name,
@@ -510,7 +550,24 @@ abstract class AppRouter {
         path: CoachProfileScreen.path,
         name: CoachProfileScreen.name,
         builder: (context, state) {
-          return CoachProfileScreen();
+          final data = state.extra as Map<String, dynamic>;
+          final String fullName = data['fullName'];
+          final String gender = data['gender'];
+          final String exp = data['yearsOfExperience'];
+          final String location = data['location'];
+          final List<String> specialties = data['specialties'];
+          final String? image = data['image'];
+          final bool isVerified = data['isVerified'];
+
+          return CoachProfileScreen(
+            fullname: fullName,
+            gender: gender,
+            image: image,
+            isVerified: isVerified,
+            location: location,
+            specialties: specialties,
+            yearsOfExperience: exp,
+          );
         },
       ),
 
@@ -558,9 +615,14 @@ abstract class AppRouter {
         path: PremuimNoticeScreen.path,
         name: PremuimNoticeScreen.name,
         builder: (context, state) {
-          return BlocProvider(
-            create:
-                (context) => GetSubscriptionBloc(subscriptionRepository: sl()),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create:
+                    (context) =>
+                        GetSubscriptionBloc(subscriptionRepository: sl()),
+              ),
+            ],
             child: PremuimNoticeScreen(),
           );
         },
@@ -575,6 +637,13 @@ abstract class AppRouter {
               return MutaFeaturesScreens(
                 subscriptionPlanEntity: subcriptionPlan,
               );
+            },
+          ),
+          GoRoute(
+            path: SelectCoachScreen.path,
+            name: SelectCoachScreen.name,
+            builder: (context, state) {
+              return SelectCoachScreen();
             },
           ),
           GoRoute(

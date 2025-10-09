@@ -7,9 +7,10 @@ import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_sc
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
-import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
+import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
+import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
 import 'package:muta_app/features/home/blocs/recommended_diet_bloc/recommend_diet_bloc.dart';
 import 'package:muta_app/features/home/blocs/recommended_workout_plans_bloc/recommended_workout_plans_bloc.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
@@ -19,6 +20,7 @@ import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_blo
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/firebase_options.dart';
@@ -44,6 +46,17 @@ Future<void> main() async {
           lazy: false,
           create: (context) {
             return AuthBloc(authRepository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return HomeBloc(
+              healthNuggetRepository: sl(),
+              challengeRepository: sl(),
+              dietRepository: sl(),
+              workoutPlanRepository: sl(),
+              analysisrepository: sl(),
+            );
           },
         ),
         BlocProvider(
@@ -117,6 +130,11 @@ Future<void> main() async {
               loaderService: sl(),
             );
           },
+        ),
+        BlocProvider(
+          create:
+              (context) =>
+                  PaymentSubscriptionBloc(subscriptionRepository: sl()),
         ),
       ],
       child: const MutaApp(),

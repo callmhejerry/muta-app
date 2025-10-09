@@ -1,23 +1,120 @@
 import 'dart:async';
 
 import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/client/web_socket_client.dart';
+import 'package:muta_app/features/forum/data/datasource/forum_endpoint.dart';
+import 'package:muta_app/features/forum/data/models/forum_message_model.dart';
+import 'package:muta_app/features/forum/data/models/forum_model.dart';
+
+import 'package:muta_app/features/forum/data/models/is_typing_model.dart';
+import 'package:muta_app/features/forum/data/models/like_response_model.dart';
+import 'package:muta_app/features/forum/data/models/user_joined_model.dart';
+import 'package:muta_app/features/forum/data/models/user_left_model.dart';
+import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
+import 'package:muta_app/features/forum/entity/forum_search_result_entity.dart';
 
 class ForumDatasource {
   final AppClient appClient;
+  final WebSocketClient webSocketClient = WebSocketClient.I;
   ForumDatasource({required this.appClient});
 
-  final StreamController<dynamic> _receiveGroupMessageController =
-      StreamController<dynamic>.broadcast();
-  final StreamController<dynamic> _userJoinedController =
-      StreamController<dynamic>.broadcast();
-  final StreamController<dynamic> _userLeftController =
-      StreamController<dynamic>.broadcast();
+  Stream<LikeResponseModel> get likeMessageStream => webSocketClient.messageLike
+      .map((data) => LikeResponseModel.fromJson(data));
 
-  Stream<dynamic> get receiveGroupMessageStream =>
-      _receiveGroupMessageController.stream;
+  Stream<ForumMessageEntity> receiveGroupMessageStream(String id) =>
+      webSocketClient.receiveMessageStream.map(
+        (data) => ForumMessageEntity.fromJson(data['message']),
+      );
+  // .map((data) => ForumMessageModel.fromJson(data))
+  // .where((message) => message.id == ForumEndpoint.groupChatId);
 
-  Stream<dynamic> get userJoinedStream => _userJoinedController.stream;
-  Stream<dynamic> get userLeftStream => _userLeftController.stream;
+  Stream<UserJoinedModel> get userJoinedStream => webSocketClient
+      .userJoinedStream
+      .map((data) => UserJoinedModel.fromJson(data));
 
-  void sendGroupMessage({required Map<String, dynamic> messageData}) {}
+  Stream<UserLeftModel> get userLeftStream => webSocketClient.userLeftStream
+      .map((data) => UserLeftModel.fromJson(data));
+
+  Stream<IsTypingModel> get isTypingStream => webSocketClient.userTypingStream
+      .map((data) => IsTypingModel.fromJson(data));
+
+  Future<String> sendGroupMessage({
+    required String message,
+    required String type,
+    required String groupId,
+  }) async {
+    final data = {'roomId': groupId, 'message': message, 'type': type};
+    final response = await appClient.post(
+      path: ForumEndpoint.sendMessage,
+      data: data,
+    );
+
+    return response['data']['message']['_id'];
+  }
+
+  void emitSendMessage({
+    required String groupId,
+    required Map<String, dynamic> data,
+  }) {
+    webSocketClient.emit('sendMessage', {
+      'roomId': groupId,
+      'type': 'text',
+      'message': data,
+    });
+  }
+
+  Future<bool> likeMessage({required String messageId}) async {
+    await appClient.put(path: ForumEndpoint.likeUnlike(messageId));
+    webSocketClient.emit('likeMessage', {'messageId': messageId});
+    return true;
+  }
+
+  void joinForum({required String groupId}) {
+    webSocketClient.emit("joinRoom", groupId);
+  }
+
+  void leaveRoom() {
+    webSocketClient.emit('leaveRoom', ForumEndpoint.groupChatId);
+  }
+
+  Future<List<ForumMessageModel>> getGroupChatMessages({
+    required String groupId,
+    String? beforeTime,
+    String? afterTime,
+    int page = 1,
+    int limit = 20,
+  }) async {
+    final param = {
+      if (afterTime != null) 'afterTime': afterTime,
+      if (beforeTime != null) 'beforeTime': beforeTime,
+      'page': page,
+      'limit': limit,
+    };
+
+    final response = await appClient.get(
+      path: ForumEndpoint.getGroupChatMessages(groupId),
+      queryParameters: param,
+    );
+
+    return ForumMessageModel.fromList(response['data']['message']);
+  }
+
+  Future<ForumModel> getForum() async {
+    final response = await appClient.get(path: ForumEndpoint.getGroupInfo);
+    return ForumModel.fromJson(response['data']['message']);
+  }
+
+  Future<List<ForumSearchResultEntity>> searchMessage({
+    required String roomId,
+    required String searchQuery,
+  }) async {
+    final param = {'roomId': roomId, 'keyword': searchQuery};
+
+    final response = await appClient.get(
+      path: ForumEndpoint.searchMessage,
+      queryParameters: param,
+    );
+
+    return ForumSearchResultEntity.fromList(response['data']['message']);
+  }
 }

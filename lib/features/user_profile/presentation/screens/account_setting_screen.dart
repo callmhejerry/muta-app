@@ -4,6 +4,8 @@ import 'package:muta_app/core/theme/app_text.dart';
 class AccountSettingScreen extends StatelessWidget {
   static const name = 'account-setting';
   static const path = 'account-setting';
+  static const coachPath = 'coach/account-setting';
+  static const coachName = 'coach-account-setting';
   const AccountSettingScreen({super.key});
 
   @override

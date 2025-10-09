@@ -21,4 +21,28 @@ class CallEntity {
     required this.callType,
     required this.callStatus,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'callId': callId,
+      'channelId': channelId,
+      'token': token,
+      'callInitiator': callInitiator.toJson(),
+      'callRecipient': callRecipient.toJson(),
+      'callType': callType.name,
+      'callStatus': callStatus.name,
+    };
+  }
+
+  static CallEntity fromJson(Map<String, dynamic> json) {
+    return CallEntity(
+      channelId: json['channelId'],
+      token: json['token'],
+      callId: json['callId'],
+      callInitiator: CallUserEntity.fromJson(json['callInitiator']),
+      callRecipient: CallUserEntity.fromJson(json['callRecipient']),
+      callType: CallType.values.byName(json['callType']),
+      callStatus: CallStatus.values.byName(json['callStatus']),
+    );
+  }
 }

@@ -1,0 +1,68 @@
+
+import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
+import 'package:muta_app/features/analysis/entities/sleep_log_entity.dart';
+import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/home/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
+import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+
+class HomeBlocState {
+  final StateStatus stateStatus;
+  final HealthNuggetEntity? healthNugget;
+  final WeeklyChallengeEntity? weeklyChallengeEntity;
+  final DailyChallengeEntity? dailyChallengeEntity;
+  final List<ActiveWorkoutPlanEntity>? ongoingWorkoutplan;
+  final List<WorkoutPlanEntity>? recommendedWorkoutPlan;
+  final List<DietPlanEntity>? recommendedDietPlan;
+  final List<WorkoutPlanEntity>? popularWorkoutPlan;
+  final List<SleepLogEntity>? sleepLogs;
+  final BMIData? bmiData;
+  final String? errorMessage;
+
+  HomeBlocState({
+    required this.healthNugget,
+    required this.bmiData,
+    required this.sleepLogs,
+    required this.ongoingWorkoutplan,
+    required this.popularWorkoutPlan,
+    required this.recommendedDietPlan,
+    required this.recommendedWorkoutPlan,
+    required this.stateStatus,
+    required this.weeklyChallengeEntity,
+    required this.dailyChallengeEntity,
+    required this.errorMessage,
+  });
+
+  HomeBlocState copyWith({
+    StateStatus? stateStatus,
+    List<ActiveWorkoutPlanEntity>? ongoingWorkoutPlan,
+    List<DietPlanEntity>? ongoingDietPlan,
+    HealthNuggetEntity? healthNugget,
+    List<WorkoutPlanEntity>? recommendedWorkoutPlan,
+    List<WorkoutPlanEntity>? popularWorkoutPlan,
+    List<DietPlanEntity>? recommendedDietPlan,
+    WeeklyChallengeEntity? weeklyChallenge,
+    DailyChallengeEntity? dailyChallenge,
+    BMIData? bmiData,
+    List<SleepLogEntity>? sleepLogs,
+    String? errorMessage,
+  }) {
+    return HomeBlocState(
+      errorMessage: errorMessage ?? this.errorMessage,
+      bmiData: bmiData ?? this.bmiData,
+      sleepLogs: sleepLogs ?? this.sleepLogs,
+      healthNugget: healthNugget ?? this.healthNugget,
+      dailyChallengeEntity: dailyChallenge ?? dailyChallengeEntity,
+      weeklyChallengeEntity: weeklyChallenge ?? weeklyChallengeEntity,
+      ongoingWorkoutplan: ongoingWorkoutplan ?? ongoingWorkoutplan,
+      popularWorkoutPlan: popularWorkoutPlan ?? this.popularWorkoutPlan,
+      recommendedDietPlan: recommendedDietPlan ?? this.recommendedDietPlan,
+      recommendedWorkoutPlan:
+          recommendedWorkoutPlan ?? this.recommendedWorkoutPlan,
+      stateStatus: stateStatus ?? this.stateStatus,
+    );
+  }
+}

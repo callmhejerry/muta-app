@@ -17,6 +17,7 @@ class WorkoutplanResponseDto {
   final String level;
   final dynamic averageRating;
   final dynamic totalRatings;
+  final int totalUsers;
   final List<WorkoutPlanProgramDto> planRounds;
 
   WorkoutplanResponseDto({
@@ -32,15 +33,15 @@ class WorkoutplanResponseDto {
     required this.roundsCount,
     required this.status,
     required this.title,
-
+    required this.totalUsers,
     required this.totalRatings,
   });
 
   factory WorkoutplanResponseDto.fromJson(Map<String, dynamic> json) {
-    json = json['workoutPlanId'] ?? json;
+    json = json['workoutPlanId'] is Map ? json['workoutPlanId'] : json;
     return WorkoutplanResponseDto(
-      averageRating: json['averageRating'],
-      calories: json['calories'],
+      averageRating: json['averageRating'] ?? 0,
+      calories: json['calories'] ?? 0,
       category:
           json['category'] is Map
               ? WorkoutCategoryEntity.fromJson(json['category'])
@@ -49,15 +50,16 @@ class WorkoutplanResponseDto {
                 title: json['category'] ?? "",
               ),
       description: json['description'],
-      duration: json['duration'],
+      duration: json['durationInDays'] ?? json['duration'] ?? 0,
       id: json['_id'] ?? json['workoutPlanId'] ?? '',
       image: json['image']['imageUrl'],
-      level: json['level'],
+      level: json['level'] ?? '',
       planRounds: WorkoutPlanProgramDto.toList(json['planRounds']),
-      roundsCount: json['roundsCount'],
+      roundsCount: json['roundsCount'] ?? 0,
       status: json['status'],
       title: json['title'],
       totalRatings: json['totalRatings'],
+      totalUsers: json['numberOfUsers'] ?? json['userCount'] ?? 0,
     );
   }
 
@@ -81,7 +83,7 @@ class WorkoutplanResponseDto {
       caloriesToBurn: calories,
       category: WorkoutCategoryEntity.sample,
       rating: totalRatings,
-      users: 10000, // TODO: replace this with the actual number of users
+      users: totalUsers,
     );
   }
 }

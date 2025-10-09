@@ -1,77 +1,115 @@
 import 'dart:async';
 
+import 'package:muta_app/features/forum/data/datasource/forum_datasource.dart';
+
+import 'package:muta_app/features/forum/data/models/forum_model.dart';
+import 'package:muta_app/features/forum/data/models/like_response_model.dart';
 import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
+import 'package:muta_app/features/forum/entity/forum_search_result_entity.dart';
 
 abstract class ForumRepository {
-  Future<List<ForumMessageEntity>> getLatestMessages({int limit = 20});
+  Future<List<ForumMessageEntity>> getLatestMessages({
+    int limit = 20,
+    required String groupId,
+    required String? afterTime,
+  });
   Future<List<ForumMessageEntity>> getOlderMessages({
-    required DateTime before,
+    required String beforeTime,
+    required String groupId,
     int limit = 20,
   });
-  Future<ForumMessageEntity> sendMessage({required String content});
-  Future<ForumMessageEntity> toggleLike({
-    required String messageId,
-    required bool isLiking,
+  Future<String> sendMessage({
+    required String content,
+    required String groupId,
   });
+  Future<bool> toggleLike({required String messageId, required bool isLiking});
 
-  Future<ForumMessageEntity> searchForMessage({required String message});
-  Stream<ForumMessageEntity> get newMessagesStream;
+  Future<ForumModel> getForum();
+  void joinRoom({required String roomId});
+
+  Future<List<ForumSearchResultEntity>> searchForMessage({
+    required String searchQuery,
+    required String roomId,
+  });
+  void emitSendMessage({
+    required String groupId,
+    required Map<String, dynamic> data,
+  });
+  Stream<ForumMessageEntity> newMessagesStream(String roomId);
   Stream<ForumMessageEntity> get messageUpdatesStream;
+  Stream<LikeResponseModel> get likeMessageStream;
 }
 
 class ForumRepositoryImpl implements ForumRepository {
-  // This would typically interact with your API/Firebase/etc.
+  final ForumDatasource forumDatasource;
+
+  ForumRepositoryImpl({required this.forumDatasource});
 
   @override
-  Future<List<ForumMessageEntity>> getLatestMessages({int limit = 20}) async {
-    // Simulate API call
-    await Future.delayed(const Duration(seconds: 1));
+  Future<List<ForumMessageEntity>> getLatestMessages({
+    int limit = 20,
+    required String groupId,
+    required String? afterTime,
+  }) async {
+    final response = await forumDatasource.getGroupChatMessages(
+      groupId: groupId,
+      afterTime: afterTime,
+    );
 
-    // Return mock data - replace with actual API call
-    return _generateMockMessages();
+    return response.map((m) {
+      return ForumMessageEntity(
+        id: m.id,
+        content: m.message,
+        createdAt: m.createdAt,
+        authorId: m.sender.id,
+        authorName: m.sender.firstName,
+        authorImage: m.sender.image,
+        reactionsCount: m.likesCount,
+        messageStatus: ForumMessageEntityStatus.sent,
+        isLiked: m.isLikedByMe,
+      );
+    }).toList();
   }
 
   @override
   Future<List<ForumMessageEntity>> getOlderMessages({
-    required DateTime before,
+    required String beforeTime,
+    required String groupId,
     int limit = 20,
   }) async {
-    // Simulate API call
-    await Future.delayed(const Duration(milliseconds: 800));
+    final response = await forumDatasource.getGroupChatMessages(
+      groupId: groupId,
+      beforeTime: beforeTime,
+    );
 
-    // Return mock older messages - replace with actual API call
-    return _generateMockOlderMessages(before);
+    return response.map((m) => m.toEntity()).toList();
   }
 
   @override
-  Future<ForumMessageEntity> sendMessage({
+  Future<String> sendMessage({
     required String content,
+    required String groupId,
     String? replyToMessageId,
   }) async {
-    // Simulate API call
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    // Return the sent message - replace with actual API call
-    return ForumMessageEntity.sample.copyWith(content: content);
+    final resposne = await forumDatasource.sendGroupMessage(
+      message: content,
+      type: "text",
+      groupId: groupId,
+    );
+    return resposne;
   }
 
   @override
-  Future<ForumMessageEntity> toggleLike({
+  Future<bool> toggleLike({
     required String messageId,
     required bool isLiking,
   }) async {
-    // Simulate API call
-    await Future.delayed(const Duration(milliseconds: 300));
-
-    // Return updated message - replace with actual API call
-    // This is just a mock implementation
-    throw UnimplementedError('Implement actual like toggle logic');
+    return forumDatasource.likeMessage(messageId: messageId);
   }
 
   @override
-  Stream<ForumMessageEntity> get newMessagesStream {
-    // Return stream of new messages from WebSocket/Firebase/etc.
-    return const Stream.empty();
+  Stream<ForumMessageEntity> newMessagesStream(String roomId) {
+    return forumDatasource.receiveGroupMessageStream(roomId);
   }
 
   @override
@@ -80,30 +118,36 @@ class ForumRepositoryImpl implements ForumRepository {
     return const Stream.empty();
   }
 
-  List<ForumMessageEntity> _generateMockMessages() {
-    // final now = DateTime.now();
-    return ForumMessageEntity.sampleList;
-  }
-
-  List<ForumMessageEntity> _generateMockOlderMessages(DateTime before) {
-    return [
-      ForumMessageEntity(
-        id: 'old_${before.millisecondsSinceEpoch}',
-        authorId: 'user3',
-        authorName: 'Charlie Brown',
-        authorImage:
-            'https://www.google.com/imgres?q=images&imgurl=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1575936123452-b67c3203c357%3Ffm%3Djpg%26q%3D60%26w%3D3000%26ixlib%3Drb-4.1.0%26ixid%3DM3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%253D&imgrefurl=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Fimage&docid=ExDvm63D_wCvSM&tbnid=-mNI5DBCB_iEPM&vet=12ahUKEwiDluzcic6OAxWaXEEAHWjiNhwQM3oECB4QAA..i&w=3000&h=2000&hcb=2&ved=2ahUKEwiDluzcic6OAxWaXEEAHWjiNhwQM3oECB4QAA',
-        content: 'This is an older message from yesterday.',
-        createdAt: before.subtract(const Duration(hours: 2)),
-        reactionsCount: 3,
-        isDeletedByAdmin: false,
-      ),
-    ];
+  @override
+  Future<List<ForumSearchResultEntity>> searchForMessage({
+    required String roomId,
+    required String searchQuery,
+  }) async {
+    return await forumDatasource.searchMessage(
+      roomId: roomId,
+      searchQuery: searchQuery,
+    );
   }
 
   @override
-  Future<ForumMessageEntity> searchForMessage({required String message}) {
-    // TODO: implement searchForMessage
-    throw UnimplementedError();
+  Future<ForumModel> getForum() async {
+    return await forumDatasource.getForum();
   }
+
+  @override
+  void emitSendMessage({
+    required Map<String, dynamic> data,
+    required String groupId,
+  }) {
+    forumDatasource.emitSendMessage(data: data, groupId: groupId);
+  }
+
+  @override
+  void joinRoom({required String roomId}) {
+    forumDatasource.joinForum(groupId: roomId);
+  }
+
+  @override
+  Stream<LikeResponseModel> get likeMessageStream =>
+      forumDatasource.likeMessageStream;
 }

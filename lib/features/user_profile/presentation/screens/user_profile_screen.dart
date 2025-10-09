@@ -16,12 +16,11 @@ import 'package:muta_app/features/user_profile/presentation/screens/account_sett
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/widget/logout_dialog.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:muta_app/locator.dart';
 
 class UserProfileScreen extends StatelessWidget {
-  static const coachName = 'coach-user-profile';
-  static const coachPath = '/coach-user-profile';
   static const name = 'user-profile';
   static const path = '/user-profile';
   const UserProfileScreen({super.key});
@@ -200,7 +199,12 @@ class UserProfileScreen extends StatelessWidget {
             Gap(45),
             InkWell(
               onTap: () {
-                sl<AuthRepository>().logout();
+                showDialog(
+                  context: context,
+                  builder: (contex) {
+                    return LogoutDialog();
+                  },
+                );
               },
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 25, vertical: 20),

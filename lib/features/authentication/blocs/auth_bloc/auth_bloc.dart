@@ -10,6 +10,8 @@ import 'package:muta_app/features/authentication/model/repository/auth_repositor
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router.dart';
 
@@ -28,10 +30,14 @@ class AuthBloc extends Cubit<AuthBlocState> {
       } else if (authState.$1 == AuthState.authenticated) {
         if (authState.$2 != null) {
           // authRepository.setAuthKey(authState.$2!);
-          sl<WebSocketClient>().connect(
-            token: authState.$2!,
-            url: AppConfig.wsUrl,
-          );
+          final user = sl.get<UserRepository>().user;
+          if (user != null) {
+            sl<WebSocketClient>().connect(
+              token: authState.$2!,
+              userId: user.id,
+              url: AppConfig.wsUrl,
+            );
+          }
         }
         switch (AppConfig.userType) {
           case UserType.coach:
@@ -43,7 +49,11 @@ class AuthBloc extends Cubit<AuthBlocState> {
         }
       }
     });
-    authRepository.getUser();
+    if (!OnboardingViewModel.isFirstTimeUser) {
+      authRepository.getUser();
+    } else {
+      FlutterNativeSplash.remove();
+    }
   }
 
   void logout() {

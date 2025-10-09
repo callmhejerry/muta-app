@@ -6,12 +6,16 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
-import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
-import 'package:muta_app/features/forum/bloc/forum_event.dart';
-import 'package:muta_app/features/forum/bloc/forum_state.dart';
+import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
+import 'package:muta_app/features/forum/bloc/forum_bloc/forum_event.dart';
+import 'package:muta_app/features/forum/bloc/forum_bloc/forum_state.dart';
+import 'package:muta_app/features/forum/bloc/forum_search_bloc/forum_search_bloc.dart';
+import 'package:muta_app/features/forum/presentation/screens/forum_search_screen.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_tab.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_group_widget.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_input_widget.dart';
+import 'package:muta_app/locator.dart';
+import 'package:muta_app/router.dart';
 
 class ForumScreen extends StatefulWidget {
   static const coachName = 'coach-forum';
@@ -131,7 +135,34 @@ class _ForumScreenState extends State<ForumScreen> {
             child: SvgPicture.asset('assets/svgs/people-group.svg'),
           ),
           Gap(20),
-          SvgPicture.asset('assets/svgs/search.svg'),
+          BlocBuilder<ForumBloc, ForumState>(
+            builder: (context, state) {
+              if (state.forumModel?.id != null) {
+                return InkWell(
+                  onTap: () {
+                    Navigator.of(
+                      AppRouter.rootNavigatorKey.currentContext!,
+                    ).push(
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return BlocProvider(
+                            create:
+                                (context) =>
+                                    ForumSearchBloc(forumRepository: sl()),
+                            child: ForumSearchScreen(
+                              roomId: state.forumModel!.id,
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                  child: SvgPicture.asset('assets/svgs/search.svg'),
+                );
+              }
+              return SizedBox.shrink();
+            },
+          ),
           Gap(20),
         ],
       ),
@@ -181,7 +212,7 @@ class _ForumScreenState extends State<ForumScreen> {
           Expanded(
             child: BlocBuilder<ForumBloc, ForumState>(
               builder: (context, state) {
-                if (state is ForumLoading) {
+                if (state is ForumLoading && state.groupedMessages.isEmpty) {
                   return Center(child: CircularProgressIndicator());
                 }
                 if (state is ForumError) {
@@ -201,7 +232,7 @@ class _ForumScreenState extends State<ForumScreen> {
                   );
                 }
 
-                if (state is ForumLoaded) {
+                if (state.groupedMessages.isNotEmpty) {
                   return Padding(
                     padding: EdgeInsetsGeometry.only(left: 20, right: 20),
                     child: GestureDetector(
@@ -217,13 +248,13 @@ class _ForumScreenState extends State<ForumScreen> {
                             return MessageGroup(
                               groupedMessages: group,
                               onLike:
-                                  (messageId) => context.read<ForumBloc>().add(
-                                    ForumToggleLike(messageId: messageId),
+                                  (message) => context.read<ForumBloc>().add(
+                                    ForumToggleLike(message: message),
                                   ),
                             );
                           }
 
-                          if (state.isLoadingOlder) {
+                          if (state is ForumLoaded && state.isLoadingOlder) {
                             return Padding(
                               padding: EdgeInsets.all(16.0),
                               child: Center(
@@ -240,7 +271,9 @@ class _ForumScreenState extends State<ForumScreen> {
                         separatorBuilder: (context, index) => Gap(24),
                         itemCount:
                             state.groupedMessages.length +
-                            (state.isLoadingOlder ? 1 : 0),
+                            ((state is ForumLoaded && state.isLoadingOlder)
+                                ? 1
+                                : 0),
                       ),
                     ),
                   );

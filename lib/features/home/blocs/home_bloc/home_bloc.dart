@@ -1,0 +1,141 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
+import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
+import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
+import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
+import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
+import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+
+class HomeBloc extends Cubit<HomeBlocState> {
+  final HealthNuggetRepository healthNuggetRepository;
+  final ChallengeRepository challengeRepository;
+  final IDietRepository dietRepository;
+  final IWorkoutPlanRepository workoutPlanRepository;
+  final IAnalysisrepository analysisrepository;
+
+  HomeBloc({
+    required this.healthNuggetRepository,
+    required this.challengeRepository,
+    required this.dietRepository,
+    required this.workoutPlanRepository,
+    required this.analysisrepository,
+  }) : super(
+         HomeBlocState(
+           healthNugget: null,
+           errorMessage: null,
+           ongoingWorkoutplan: null,
+           popularWorkoutPlan: null,
+           recommendedDietPlan: null,
+           recommendedWorkoutPlan: null,
+           stateStatus: StateStatus.initial,
+           dailyChallengeEntity: null,
+           weeklyChallengeEntity: null,
+           bmiData: null,
+           sleepLogs: null,
+         ),
+       );
+
+  Future<void> loadHomeScreen() async {
+    if (state.stateStatus == StateStatus.loading) return;
+
+    try {
+      emit(state.copyWith(stateStatus: StateStatus.loading));
+      await Future.wait([
+        _getHealthNugget(),
+        _getWeeklyChallenge(),
+        _getDailyChallenge(),
+        _getRecommendedDietPlans(),
+        _getPopularWorkoutplan(),
+        _getRecommendedWorkoutPlan(),
+        _loadSleepData(),
+        _loadBMIData(),
+        _getOnGoingWorkoutPlan(),
+      ]);
+
+      emit(state.copyWith(stateStatus: StateStatus.success));
+    } catch (e) {
+      showErrorMessage(e.toString(), title: "Opss something went wrong");
+      if (state.bmiData == null &&
+          state.dailyChallengeEntity == null &&
+          state.healthNugget == null &&
+          state.ongoingWorkoutplan == null &&
+          state.popularWorkoutPlan == null &&
+          state.recommendedDietPlan == null &&
+          state.recommendedWorkoutPlan == null &&
+          state.sleepLogs == null &&
+          state.weeklyChallengeEntity == null) {
+        emit(state.copyWith(stateStatus: StateStatus.error));
+      }
+    }
+  }
+
+  Future<void> _getOnGoingWorkoutPlan() async {
+    final activeWorkouts = await workoutPlanRepository.getActiveWorkoutPlans(
+      page: 1,
+      limit: 4,
+    );
+    emit(state.copyWith(ongoingWorkoutPlan: activeWorkouts));
+  }
+
+  Future<void> _getHealthNugget() async {
+    final healthNugget = await healthNuggetRepository.getHealthNugget();
+    emit(state.copyWith(healthNugget: healthNugget));
+  }
+
+  Future<void> _getWeeklyChallenge() async {
+    final weeklyChallenge =
+        await challengeRepository.getWeeklyChallengeEntity();
+    emit(state.copyWith(weeklyChallenge: weeklyChallenge));
+  }
+
+  Future<void> _getDailyChallenge() async {
+    final dailyChallengeFromBackend =
+        await challengeRepository.getDailyChallengeEntity();
+    emit(state.copyWith(dailyChallenge: dailyChallengeFromBackend));
+  }
+
+  Future<void> _getRecommendedDietPlans() async {
+    final recommendedDietPlans = await dietRepository.getRecommendedDietPlans();
+    emit(state.copyWith(recommendedDietPlan: recommendedDietPlans));
+  }
+
+  Future<void> _getRecommendedWorkoutPlan() async {
+    final recommendedWorkout = await workoutPlanRepository
+        .getRecommendedWorkoutPlans(limit: 4, page: 1);
+
+    emit(state.copyWith(recommendedWorkoutPlan: recommendedWorkout));
+  }
+
+  Future<void> _getPopularWorkoutplan() async {
+    final popularWorkout = await workoutPlanRepository.getPopularWorkoutPlans(
+      limit: 4,
+      page: 1,
+    );
+
+    emit(state.copyWith(popularWorkoutPlan: popularWorkout));
+  }
+
+  Future<void> _loadSleepData() async {
+    final result = await analysisrepository.getSleepData();
+    emit(state.copyWith(sleepLogs: result));
+  }
+
+  Future<void> _loadBMIData() async {
+    final result = await analysisrepository.getBmi();
+    final weight = await analysisrepository.getCurrentWeight();
+    final weightLoss = await analysisrepository.getWeightLoss();
+    final weightImprovementTips =
+        await analysisrepository.getWeightImprovementTips();
+
+    final BMIData bmiData = BMIData(
+      curentBMI: result,
+      weightImprovementTips: weightImprovementTips,
+      currentWeight: weight,
+      weightGoalLoss: weightLoss,
+    );
+    emit(state.copyWith(bmiData: bmiData));
+  }
+}

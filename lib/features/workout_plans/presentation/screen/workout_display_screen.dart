@@ -22,7 +22,6 @@ class WorkoutDisplayScreen extends StatelessWidget {
             if (onWorkoutCompleted != null) {
               onWorkoutCompleted!(state.workoutPlanEntity);
             }
-            context.pop();
           }
         },
         builder: (context, state) {
@@ -35,7 +34,9 @@ class WorkoutDisplayScreen extends StatelessWidget {
           if (state is WorkoutSessionInitialState) {
             return WorkoutSessionInitialScreen(state: state);
           }
-
+          if (state is WorkoutSessionCompletedState) {
+            context.pop();
+          }
           return SizedBox.shrink();
         },
       ),

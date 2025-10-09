@@ -3,7 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/chats/entities/chat_list_tile_entity.dart';
+import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 
 class ChatListTile extends StatelessWidget {

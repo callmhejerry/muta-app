@@ -10,6 +10,7 @@ import 'package:muta_app/features/authentication/model/repository/auth_repositor
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
 import 'package:muta_app/features/diet/data/repository/diet_repository.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/forum/data/datasource/forum_datasource.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
 import 'package:muta_app/features/home/data/data_source/challenge_datasource/challenge_remote_datasource.dart';
 import 'package:muta_app/features/home/data/data_source/challenge_datasource/local_challenge_datasource.dart';
@@ -94,6 +95,9 @@ void registerDataSources() {
   sl.registerLazySingleton<SubscriptionDatasource>(
     () => SubscriptionDatasource(appClient: sl()),
   );
+  sl.registerLazySingleton<ForumDatasource>(
+    () => ForumDatasource(appClient: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -130,7 +134,9 @@ void registerRepositories() {
   sl.registerLazySingleton<ProductRepository>(
     () => ProductRepository(productDatasource: sl()),
   );
-  sl.registerLazySingleton<ForumRepository>(() => ForumRepositoryImpl());
+  sl.registerLazySingleton<ForumRepository>(
+    () => ForumRepositoryImpl(forumDatasource: sl()),
+  );
   sl.registerLazySingleton<CartRepository>(
     () => CartRepository(cartDatasource: sl()),
   );

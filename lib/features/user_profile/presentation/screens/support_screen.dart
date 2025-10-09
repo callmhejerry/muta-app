@@ -8,6 +8,9 @@ import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_
 class SupportScreen extends StatelessWidget {
   static const name = 'support';
   static const path = 'support';
+
+  static const coachPath = 'coach/support';
+  static const coachName = 'coach-support';
   const SupportScreen({super.key});
 
   @override

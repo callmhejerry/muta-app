@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:muta_app/features/forum/bloc/forum_bloc.dart';
-import 'package:muta_app/features/forum/bloc/forum_event.dart';
-import 'package:muta_app/features/forum/bloc/forum_state.dart';
+import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_group_widget.dart';
+
+import '../../bloc/forum_bloc/forum_event.dart';
+import '../../bloc/forum_bloc/forum_state.dart';
 
 class ForumChatRoomPage extends StatelessWidget {
   final ForumLoaded loadedState;
@@ -20,8 +21,8 @@ class ForumChatRoomPage extends StatelessWidget {
           return MessageGroup(
             groupedMessages: group,
             onLike:
-                (messageId) => context.read<ForumBloc>().add(
-                  ForumToggleLike(messageId: messageId),
+                (message) => context.read<ForumBloc>().add(
+                  ForumToggleLike(message: message),
                 ),
           );
         }

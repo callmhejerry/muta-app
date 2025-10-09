@@ -84,8 +84,14 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
 
       emit(
         state.copyWith(
-          currentDayIndex: result.currentDay - 1,
-          selectedDayIndex: result.currentDay - 1,
+          currentDayIndex: result.currentDay.clamp(
+            0,
+            state.workoutPlanDays.length - 1,
+          ),
+          selectedDayIndex: result.currentDay.clamp(
+            0,
+            state.workoutPlanDays.length - 1,
+          ),
           stateStatus: StateStatus.success,
           workoutPlanDays: result.progress,
           workoutPlanEntity: result.workoutPlanEntity,
@@ -133,6 +139,7 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
   Future<void> rateWorkoutPlan() async {
     final context = AppRouter.rootNavigatorKey.currentContext;
     if (context != null) {
+      emit(state.copyWith());
       showModalBottomSheet(
         context: context,
         builder: (context) {

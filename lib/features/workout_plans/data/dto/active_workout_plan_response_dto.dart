@@ -9,6 +9,7 @@ class ActiveWorkoutPlanResponseDto {
   final WorkoutplanResponseDto workoutPlan;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final DateTime startAt;
 
   ActiveWorkoutPlanResponseDto({
     required this.id,
@@ -18,6 +19,7 @@ class ActiveWorkoutPlanResponseDto {
     required this.status,
     required this.updatedAt,
     required this.createdAt,
+    required this.startAt,
   });
 
   factory ActiveWorkoutPlanResponseDto.fromJson(Map<String, dynamic> json) {
@@ -26,6 +28,7 @@ class ActiveWorkoutPlanResponseDto {
       updatedAt: DateTime.tryParse(json['updatedAt']) ?? DateTime.now(),
       createdAt: DateTime.tryParse(json['createdAt']) ?? DateTime.now(),
       status: json['status'],
+      startAt: DateTime.parse(json['startDate']),
       daysCompleted: json['daysCompleted'] ?? 0,
       dailyWorkoutProgress: WorkoutPlanProgramDto.toList(json['planRounds']),
       workoutPlan: WorkoutplanResponseDto.fromJson(json['workoutPlanId']),
@@ -33,12 +36,13 @@ class ActiveWorkoutPlanResponseDto {
   }
 
   ActiveWorkoutPlanEntity toEntity() {
-    final currentDay = DateTime.now().difference(createdAt).inDays;
+    final currentDay = DateTime.now().difference(startAt).inDays;
 
     return ActiveWorkoutPlanEntity(
       currentDay: currentDay,
       workoutPlanEntity: workoutPlan.toWorkoutPlanEntity(),
       status: status,
+
       daysCompleted: daysCompleted,
       progress: List.generate(dailyWorkoutProgress.length, (index) {
         return dailyWorkoutProgress[index].toDailyWorkoutPlan(index + 1);

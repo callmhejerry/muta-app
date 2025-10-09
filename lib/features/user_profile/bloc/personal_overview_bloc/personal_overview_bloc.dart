@@ -57,6 +57,14 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
     emit(state.copyWith(inEditMode: !inEditMode));
   }
 
+  void saveCoach({
+    required String? name,
+    required String? gender,
+    required String? yearsOfExp,
+    required String? location,
+    required List<String> specialty,
+  }) {}
+
   void save({
     required String? name,
     required String? gender,

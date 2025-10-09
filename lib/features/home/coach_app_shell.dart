@@ -7,6 +7,7 @@ import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.da
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
 import 'package:muta_app/locator.dart';
 
@@ -33,7 +34,7 @@ class _CoachAppShellState extends State<CoachAppShell> {
         context.goNamed(ForumScreen.coachName);
         break;
       case 3:
-        context.goNamed(UserProfileScreen.coachName);
+        context.goNamed(CoachUserProfileScreen.name);
         break;
       default:
     }
@@ -55,7 +56,7 @@ class _CoachAppShellState extends State<CoachAppShell> {
       currentIndex = 1;
     } else if (initialRoute.contains(ForumScreen.coachPath)) {
       currentIndex = 2;
-    } else if (initialRoute.contains(UserProfileScreen.coachPath)) {
+    } else if (initialRoute.contains(CoachUserProfileScreen.path)) {
       currentIndex = 3;
     }
   }

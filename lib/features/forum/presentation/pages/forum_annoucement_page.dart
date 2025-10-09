@@ -22,6 +22,7 @@ class ForumAnnoucementPage extends StatelessWidget {
             itemBuilder: (context, index) {
               if (index % 2 == 0) {
                 return ForumTimeHeader(
+                  isNew: false,
                   date: DateFormat('MMMM d, yyyy').format(DateTime.now()),
                 );
               }

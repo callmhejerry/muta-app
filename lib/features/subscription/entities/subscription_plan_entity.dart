@@ -4,6 +4,7 @@ enum SubscriptionPlanType { premium }
 
 class SubscriptionPlanEntity {
   final SubscriptionPlanType type;
+  final String id;
   final String title;
   final String description;
   final List<String> features;
@@ -13,12 +14,14 @@ class SubscriptionPlanEntity {
     required this.description,
     required this.features,
     required this.title,
+    required this.id,
     required this.type,
     required this.categories,
   });
 
   factory SubscriptionPlanEntity.fromJson(Map<String, dynamic> json) {
     return SubscriptionPlanEntity(
+      id: json['id'],
       categories:
           (json['categories'] as List)
               .map((c) => SubscriptionCategoryEntity.fromJson(c))
@@ -35,6 +38,7 @@ class SubscriptionPlanEntity {
       SubscriptionCategoryEntity.annualSample,
       SubscriptionCategoryEntity.monthSample,
     ],
+    id: '',
     description:
         "Get serious with 1-on-1 coaching, advanced plans, and deeper insights.",
     features: [
@@ -50,6 +54,7 @@ class SubscriptionPlanEntity {
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'title': title,
       'type': type.name,
       'features': features,

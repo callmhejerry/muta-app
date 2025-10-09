@@ -22,13 +22,15 @@ class ForumSendMessage extends ForumEvent {
   List<Object?> get props => [content, replyToMessageId];
 }
 
-class ForumToggleLike extends ForumEvent {
-  final String messageId;
+class ForumGetForumInfo extends ForumEvent {}
 
-  const ForumToggleLike({required this.messageId});
+class ForumToggleLike extends ForumEvent {
+  final ForumMessageEntity message;
+
+  const ForumToggleLike({required this.message});
 
   @override
-  List<Object> get props => [messageId];
+  List<Object> get props => [message];
 }
 
 class ForumRefresh extends ForumEvent {}
@@ -49,4 +51,9 @@ class ForumMessageUpdated extends ForumEvent {
 
   @override
   List<Object> get props => [message];
+}
+
+class ForumResendMessage extends ForumEvent {
+  final ForumMessageEntity message;
+  const ForumResendMessage({required this.message});
 }

@@ -3,4 +3,6 @@ abstract class SubscriptionEndpoint {
   static const redeemPlan = '/users/redeem-plan';
   static const getAllPlans = '/users/get-all-plans';
   static String getPlanById(String id) => '/users/get-plan/$id';
+  static const getAllCoaches = '/users/get-verified-coaches';
+  static const initializePayment = '/utils/initialize-payment';
 }

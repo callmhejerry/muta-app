@@ -5,7 +5,8 @@ import 'package:muta_app/core/theme/app_text.dart';
 
 class ForumTimeHeader extends StatelessWidget {
   final String date;
-  const ForumTimeHeader({super.key, required this.date});
+  final bool isNew;
+  const ForumTimeHeader({super.key, required this.date, required this.isNew});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +14,16 @@ class ForumTimeHeader extends StatelessWidget {
       children: [
         Expanded(child: Container(height: 1, color: AppColors.neutrals)),
         Gap(31.5),
-        Text(date, style: AppText.tinyText.copyWith(color: AppColors.neutrals)),
+        if (isNew)
+          Text(
+            "NEW MESSAGES",
+            style: AppText.tinyText.copyWith(color: AppColors.accent),
+          )
+        else
+          Text(
+            date,
+            style: AppText.tinyText.copyWith(color: AppColors.neutrals),
+          ),
         Gap(31.5),
         Expanded(child: Container(height: 1, color: AppColors.neutrals)),
       ],

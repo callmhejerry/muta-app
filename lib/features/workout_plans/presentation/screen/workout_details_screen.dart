@@ -44,7 +44,10 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
         builder: (context, state) {
           final workoutPlan = state.workoutPlanEntity;
           final selectedDayWorkoutPlan =
-              state.workoutPlanDays[state.selectedDayIndex];
+              state.workoutPlanDays[state.selectedDayIndex.clamp(
+                0,
+                state.workoutPlanDays.length - 1,
+              )];
 
           return SafeArea(
             top: false,

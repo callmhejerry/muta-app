@@ -1,16 +1,50 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_endpoint.dart';
+import 'package:muta_app/features/subscription/data/models/coach_response_model.dart';
+import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/data/models/subscription_response_model.dart';
 
 class SubscriptionDatasource {
   final AppClient appClient;
   SubscriptionDatasource({required this.appClient});
 
-  Future<dynamic> subcribe() async {}
+  Future<PaymentInitializationResponse> subcribe({
+    required String coachId,
+    required String email,
+    required num amount,
+    required String categoryId,
+    required String planId,
+    required String paystackSubscribtionCode,
+  }) async {
+    final data = {
+      'email': email,
+      'amount': 45000,
+      'planId': planId,
+      'categoryId': categoryId,
+      'coachId': coachId,
+      'paystackSubscriptionCode': paystackSubscribtionCode,
+    };
+    final response = await appClient.post(
+      path: SubscriptionEndpoint.initializePayment,
+      data: data,
+    );
+    return PaymentInitializationResponse.fromJson(
+      response['data']['message']['data'],
+    );
+  }
+
   Future<List<SubscriptionResponseModel>> getAllPlans() async {
     final response = await appClient.get(
       path: SubscriptionEndpoint.getAllPlans,
     );
     return SubscriptionResponseModel.fromJsonList(response['data']['message']);
+  }
+
+  Future<List<CoachResponseModel>> getAllCoaches({bool? isVerified}) async {
+    final response = await appClient.get(
+      path: SubscriptionEndpoint.getAllCoaches,
+    );
+
+    return CoachResponseModel.fromList(response['data']['message']);
   }
 }

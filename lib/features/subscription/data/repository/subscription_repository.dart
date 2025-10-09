@@ -1,4 +1,6 @@
+import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_datasource.dart';
+import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
@@ -33,10 +35,39 @@ class SubscriptionRepository implements ISubscriptionRepository {
   }
 
   @override
-  Future<bool> subscribe({
+  Future<PaymentInitializationResponse> subscribe({
     required SubscriptionCategoryEntity subscriptionCategory,
-  }) {
-    // TODO: implement subscribe
-    throw UnimplementedError();
+    required String email,
+    required String coachId,
+    required String planId,
+  }) async {
+    return subscriptionDatasource.subcribe(
+      coachId: coachId,
+      email: email,
+      amount: subscriptionCategory.amount,
+      categoryId: subscriptionCategory.id,
+      planId: planId,
+      paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
+    );
+  }
+
+  @override
+  Future<List<CoachEntity>> getCoaches() async {
+    final response = await subscriptionDatasource.getAllCoaches();
+    return response
+        .map(
+          (c) => CoachEntity(
+            yoe: c.yearsOfExperience,
+            firstName: c.firstName ?? "",
+            gender: c.gender,
+            id: c.id,
+            image: c.image,
+            isVerified: c.verificationStatus != 'pending',
+            lastName: c.lastName ?? '',
+            location: c.location ?? '',
+            specialties: c.specialty,
+          ),
+        )
+        .toList();
   }
 }

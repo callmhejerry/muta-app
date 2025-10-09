@@ -1,14 +1,18 @@
-class ForumMessageEntity {
-  final String id;
+import 'package:flutter/widgets.dart';
+
+enum ForumMessageEntityStatus { sending, sent, failed }
+
+class ForumMessageEntity extends ChangeNotifier {
+  String id;
   final String content;
   final DateTime createdAt;
   final String authorId;
-  final String authorName;
+  String authorName;
   final String? authorImage;
-  final int reactionsCount;
+  int reactionsCount;
   final bool isDeletedByAdmin;
-
-  final bool isLiked;
+  ForumMessageEntityStatus messageStatus;
+  bool isLiked;
 
   ForumMessageEntity({
     required this.id,
@@ -18,9 +22,52 @@ class ForumMessageEntity {
     required this.authorName,
     required this.authorImage,
     required this.reactionsCount,
+    required this.messageStatus,
     this.isDeletedByAdmin = false,
     this.isLiked = false,
   });
+
+  factory ForumMessageEntity.fromJson(Map<String, dynamic> json) {
+    return ForumMessageEntity(
+      id: json['id'],
+      content: json['content'],
+      createdAt: DateTime.parse(json['createdAt']),
+      authorId: json['authorId'],
+      authorName: json['authorName'],
+      authorImage: json['authorImage'],
+      reactionsCount: json['reactionsCount'],
+      isLiked: json['isLiked'],
+      messageStatus: ForumMessageEntityStatus.values.byName(
+        json['messageStatus'],
+      ),
+    );
+  }
+
+  void updateLikeStatus(bool like) {
+    isLiked = like;
+    if (like) {
+      reactionsCount++;
+    } else {
+      if (reactionsCount > 0) reactionsCount--;
+    }
+    notifyListeners();
+  }
+
+  void updateLikeCount(int count) {
+    reactionsCount = count;
+    notifyListeners();
+  }
+
+  void updateMessageStatus({
+    required ForumMessageEntityStatus messageStatus,
+    String? messageId,
+  }) {
+    this.messageStatus = messageStatus;
+    if (messageId != null) {
+      id = messageId;
+    }
+    notifyListeners();
+  }
 
   ForumMessageEntity copyWith({
     String? id,
@@ -32,9 +79,11 @@ class ForumMessageEntity {
     int? reactionsCount,
     bool? isDeletedByAdmin,
     bool? isLiked,
+    ForumMessageEntityStatus? messageStatus,
   }) {
     return ForumMessageEntity(
       id: id ?? this.id,
+      messageStatus: messageStatus ?? this.messageStatus,
       content: content ?? this.content,
       createdAt: createdAt ?? this.createdAt,
       authorId: authorId ?? this.authorId,
@@ -51,6 +100,20 @@ class ForumMessageEntity {
     return 'ForumMessageEntity(id: $id, content: $content, createdAt: $createdAt, authorId: $authorId)';
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'content': content,
+      'createdAt': createdAt.toIso8601String(),
+      'authorId': authorId,
+      'authorName': authorName,
+      'authorImage': authorImage,
+      'reactionsCount': reactionsCount,
+      'isLiked': isLiked,
+      'messageStatus': messageStatus.name,
+    };
+  }
+
   static ForumMessageEntity sample = ForumMessageEntity(
     id: '1',
     content: 'This is a sample tweet for the forum.',
@@ -59,11 +122,13 @@ class ForumMessageEntity {
     authorName: 'John Doe',
     authorImage: 'https://images.app.goo.gl/i2BssBqPcCBzqQ859',
     reactionsCount: 10,
+    messageStatus: ForumMessageEntityStatus.sending,
   );
 
   static List<ForumMessageEntity> sampleList = [
     ForumMessageEntity(
       id: '1',
+      messageStatus: ForumMessageEntityStatus.sending,
       content: 'This is a sample tweet for the forum.',
       createdAt: DateTime.now(),
       authorId: 'author123',
@@ -73,6 +138,7 @@ class ForumMessageEntity {
     ),
     ForumMessageEntity(
       id: '2',
+      messageStatus: ForumMessageEntityStatus.sending,
       content: 'Another sample tweet for testing purposes.',
       createdAt: DateTime.now().subtract(Duration(days: 1)),
       authorId: 'author456',

@@ -41,7 +41,9 @@ class WorkoutPlanDatasource {
       data: data,
     );
 
-    return ActiveWorkoutPlanResponseDto.fromJson(response['data']['message']);
+    return ActiveWorkoutPlanResponseDto.fromJson(
+      response['data']['workoutPlanAction'],
+    );
   }
 
   Future<ActiveWorkoutPlanResponseDto> getWorkoutPlanAction({
@@ -138,6 +140,8 @@ class WorkoutPlanDatasource {
       queryParameters: {'id': categoryId},
     );
 
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return WorkoutplanResponseDto.toist(
+      response['data']['data']['workoutplan'],
+    );
   }
 }

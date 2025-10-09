@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:muta_app/features/chats/entities/chat_list_tile_entity.dart';
+import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
 import 'package:muta_app/features/chats/presentation/widgets/chat_list_tile.dart';
 
 class ChatListScreen extends StatelessWidget {
