@@ -3,4 +3,10 @@ abstract class Constants {
   static const dietPlanAndroidNotificationChannelDescription = 'Diet plan';
   static const agoraAppId = "2e4669b0358f425e972cfde49ac1d8d1";
   static const acceptedCallKey = "ACCEPTED_CALL";
+
+  static String forumLastSavedMessageKey(String forumId) =>
+      "last_saved_forum_message_$forumId";
+
+  static String privateChatLastSavedMessageKey(String chatId) =>
+      'last_private_chat_message_$chatId';
 }

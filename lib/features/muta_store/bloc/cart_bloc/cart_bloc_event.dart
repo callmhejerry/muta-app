@@ -1,32 +1,37 @@
+import 'package:muta_app/features/muta_store/entities/product_details_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
 sealed class CartEvent {}
 
 class AddToCart extends CartEvent {
-  final ProductEntity product;
-  final String? selectedColor;
-  final String? selectedSize;
+  final ProductVariantEntity productVariantEntity;
+  final ProductEntity productEntity;
   final int quantity;
 
   AddToCart({
-    required this.product,
-    this.selectedColor,
-    this.selectedSize,
+    required this.productVariantEntity,
+    required this.productEntity,
     this.quantity = 1,
   });
 }
 
 class RemoveFromCart extends CartEvent {
-  final String cartItemId;
+  final ProductVariantEntity productVariantEntity;
+  final bool updateBackend;
 
-  RemoveFromCart(this.cartItemId);
+  RemoveFromCart(this.productVariantEntity, this.updateBackend);
 }
 
 class UpdateCartItemQuantity extends CartEvent {
-  final String cartItemId;
+  final ProductVariantEntity productVariantEntity;
+  final bool updateBackend;
   final int quantity;
 
-  UpdateCartItemQuantity({required this.cartItemId, required this.quantity});
+  UpdateCartItemQuantity({
+    required this.productVariantEntity,
+    required this.updateBackend,
+    required this.quantity,
+  });
 }
 
 class ClearCart extends CartEvent {}

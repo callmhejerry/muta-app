@@ -66,7 +66,7 @@ class AnalysisRepository implements IAnalysisrepository {
       throw UnknownException("Invalid user weight ($userWeight)");
     }
 
-    return double.parse(userWeight);
+    return double.parse(userWeight.toString());
   }
 
   @override

@@ -34,10 +34,12 @@ Future<void> main() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   setupLocator();
-  await OnboardingViewModel.getFirstTimeUser();
-  await AppConfig.getUserType();
+  await Future.wait([
+    OnboardingViewModel.getFirstTimeUser(),
+    AppConfig.getUserType(),
+  ]);
   sl.get<RemoteConfigService>().initialize();
-  await NotificationService.initialize();
+  NotificationService.initialize();
   // FlutterNativeSplash.remove();
   runApp(
     MultiBlocProvider(

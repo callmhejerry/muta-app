@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
@@ -14,6 +15,7 @@ import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_blo
 import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 
 class MutaStoreScreen extends StatefulWidget {
@@ -58,22 +60,7 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
             ),
           ),
           Gap(20),
-          InkWell(
-            onTap: () {
-              context.pushNamed(CartScreen.name);
-            },
-            child: Badge(
-              backgroundColor: Colors.deepOrange,
-              label: Text('3'),
-              offset: Offset(3, 11),
-              textStyle: TextStyle(
-                color: Colors.white,
-                fontSize: 8,
-                fontWeight: FontWeight.w600,
-              ),
-              child: Icon(Icons.shopping_cart_outlined),
-            ),
-          ),
+          CartItemsBadge(),
           Gap(20),
           InkWell(
             onTap: () {
@@ -216,7 +203,11 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                     itemCount: state.products.length,
                     itemBuilder: (context, index) {
                       final product = state.products[index];
-                      return MutaStoreItemCardWidget(productEntity: product);
+                      return MutaStoreItemCardWidget(
+                        productEntity: product,
+                        cartItemEntity: null,
+                        price: product.price.formatToNaira(),
+                      );
                     },
                   ),
                   if (state.hasMore) ...[

@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 extension Xint on int {
   String formatNumber() {
     if (this >= 1_000_000_000) {
@@ -9,5 +11,11 @@ extension Xint on int {
     } else {
       return toString();
     }
+  }
+}
+
+extension XNum on num {
+  String formatToNaira() {
+    return NumberFormat.currency(locale: 'en_NG', symbol: '₦').format(this);
   }
 }

@@ -29,7 +29,9 @@ class WorkoutPlanDatasource {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.getAllWorkoutPlan,
     );
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return WorkoutplanResponseDto.toist(
+      response['data']['data']['workoutPlans'],
+    );
   }
 
   Future<ActiveWorkoutPlanResponseDto> joinWorkoutPlan({

@@ -41,7 +41,8 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen> {
     fullName = '${user?.firstName} ${user?.lastName}';
     gender = (user?.profileEntity as UserProfileEntity).gender;
     age = (user?.profileEntity as UserProfileEntity).age;
-    weight = (user?.profileEntity as UserProfileEntity).weight?['value'];
+    weight =
+        (user?.profileEntity as UserProfileEntity).weight?['value'].toString();
     height =
         (user?.profileEntity as UserProfileEntity).height?['value'].toString();
     fitnessGoals = (user?.profileEntity as UserProfileEntity).fitnessGoal;
@@ -185,7 +186,8 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen> {
                       toggleEdit: personalOverviewBloc.toggleEditMode,
                       value:
                           (user.profileEntity as UserProfileEntity)
-                              .weight?['value'] ??
+                              .weight?['value']
+                              .toString() ??
                           "nil",
                     ),
                     Gap(24),

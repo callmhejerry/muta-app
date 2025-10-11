@@ -70,7 +70,7 @@ class _FitnessLevelPageState extends State<FitnessLevelPage> {
                   FitnessLevelCard.advance(
                     onTap: () {
                       onboardingBloc.addFitnessLevel(
-                        fitnessLevel: FitnessLevel.advance,
+                        fitnessLevel: FitnessLevel.advanced,
                       );
                     },
                     levelContent: [
@@ -78,7 +78,7 @@ class _FitnessLevelPageState extends State<FitnessLevelPage> {
                       'Fast-paced, performance-driven',
                       'Advanced strength & endurance focus',
                     ],
-                    isSelected: state.fitnessLevel == FitnessLevel.advance,
+                    isSelected: state.fitnessLevel == FitnessLevel.advanced,
                   ),
                   Gap(40),
                   AppPrimaryButton(

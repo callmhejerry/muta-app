@@ -139,7 +139,6 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
   Future<void> rateWorkoutPlan() async {
     final context = AppRouter.rootNavigatorKey.currentContext;
     if (context != null) {
-      emit(state.copyWith());
       showModalBottomSheet(
         context: context,
         builder: (context) {

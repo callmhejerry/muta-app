@@ -6,11 +6,9 @@ class SubscriptionCategory {
   final num price;
   final String paystackSubscriptionId;
   final String id;
-  final List<String> features;
 
   SubscriptionCategory({
     required this.duration,
-    required this.features,
     required this.id,
     required this.paystackSubscriptionId,
     required this.price,
@@ -19,7 +17,6 @@ class SubscriptionCategory {
   factory SubscriptionCategory.fromJson(Map<String, dynamic> json) {
     return SubscriptionCategory(
       duration: json['duration'],
-      features: List<String>.from(json['features']),
       id: json['_id'],
       paystackSubscriptionId: json['paystackSubscriptionId'],
       price: json['price'],

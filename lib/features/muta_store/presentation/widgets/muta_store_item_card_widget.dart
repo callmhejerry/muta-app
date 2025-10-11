@@ -3,12 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/int_extention.dart';
+import 'package:muta_app/features/muta_store/entities/cart_item_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 
 class MutaStoreItemCardWidget extends StatelessWidget {
   final ProductEntity productEntity;
-  const MutaStoreItemCardWidget({super.key, required this.productEntity});
+  final String? price;
+  final CartItemEntity? cartItemEntity;
+  const MutaStoreItemCardWidget({
+    super.key,
+    required this.productEntity,
+    required this.cartItemEntity,
+    required this.price,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +98,8 @@ class MutaStoreItemCardWidget extends StatelessWidget {
                                   alignment: Alignment.centerLeft,
                                   fit: BoxFit.scaleDown,
                                   child: Text(
-                                    '₦${productEntity.price}',
+                                    price ??
+                                        productEntity.price.formatToNaira(),
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,

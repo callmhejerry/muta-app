@@ -383,7 +383,9 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                         child: WorkoutDisplayScreen(
                                           onWorkoutCompleted: (dailyWorkout) {
                                             workoutDetailsBloc
-                                                .rateWorkoutPlan();
+                                                .markWorkoutAsComplete(
+                                                  dailyWorkout,
+                                                );
                                           },
                                         ),
                                       );

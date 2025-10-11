@@ -12,7 +12,14 @@ class CartRepository {
     required String productId,
     required int quantity,
   }) async {
-    cartDatasource.addToCart(productId: productId, quantity: quantity);
+    await cartDatasource.addToCart(productId: productId, quantity: quantity);
+  }
+
+  Future<void> updateCartItem({
+    required String productId,
+    required int quantity,
+  }) async {
+    await cartDatasource.updateCart(productId: productId, quantity: quantity);
   }
 
   Future<List<CartItemEntity>> getCartItems() async {
@@ -20,21 +27,21 @@ class CartRepository {
     final cartItems =
         response.cartItems.map((cartItem) {
           return CartItemEntity(
-            id: cartItem.product.id,
+            variantEntity: ProductVariantEntity.sample,
             product: ProductEntity(
+              isFavorite: false,
               description: "",
               name: cartItem.product.title,
               price: cartItem.product.price.toDouble(),
               productImage: cartItem.product.image.imageUrl,
               productDetailsEntity: ProductDetailsEntity(
-                colors: [],
+                options: ProductOptions.sample,
                 ratings: 0,
                 reviews: 0,
                 features: [],
-                images: [],
+                productVariants: [],
                 category: "",
                 stock: 20,
-                sizes: [],
               ),
               id: cartItem.product.id,
             ),

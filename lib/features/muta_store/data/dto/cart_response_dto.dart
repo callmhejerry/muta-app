@@ -1,11 +1,17 @@
 class CartResponseDto {
   final List<CartItemDto> cartItems;
+  final int totalItems;
   final int totalPrice;
 
-  CartResponseDto({required this.cartItems, required this.totalPrice});
+  CartResponseDto({
+    required this.cartItems,
+    required this.totalPrice,
+    required this.totalItems,
+  });
 
   factory CartResponseDto.fromJson(Map<String, dynamic> json) {
     return CartResponseDto(
+      totalItems: json['totalItems'],
       cartItems:
           (json['cartItems'] as List)
               .map((item) => CartItemDto.fromJson(item))
@@ -18,6 +24,7 @@ class CartResponseDto {
     return {
       'cartItems': cartItems.map((e) => e.toJson()).toList(),
       'totalPrice': totalPrice,
+      'totalItems': totalItems,
     };
   }
 }

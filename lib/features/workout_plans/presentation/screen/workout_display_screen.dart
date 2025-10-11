@@ -19,6 +19,7 @@ class WorkoutDisplayScreen extends StatelessWidget {
       body: BlocConsumer<WorkoutSessionBloc, WorkoutSessionState>(
         listener: (context, state) {
           if (state is WorkoutSessionCompletedState) {
+            context.pop();
             if (onWorkoutCompleted != null) {
               onWorkoutCompleted!(state.workoutPlanEntity);
             }
@@ -34,9 +35,7 @@ class WorkoutDisplayScreen extends StatelessWidget {
           if (state is WorkoutSessionInitialState) {
             return WorkoutSessionInitialScreen(state: state);
           }
-          if (state is WorkoutSessionCompletedState) {
-            context.pop();
-          }
+
           return SizedBox.shrink();
         },
       ),

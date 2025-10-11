@@ -487,7 +487,9 @@ abstract class AppRouter {
         path: ProfileImageScreen.path,
         name: ProfileImageScreen.name,
         builder: (context, state) {
-          return ProfileImageScreen();
+          final queryParam = state.uri.queryParameters;
+          final firstName = queryParam['firstName'];
+          return ProfileImageScreen(firstName: firstName ?? '');
         },
       ),
 

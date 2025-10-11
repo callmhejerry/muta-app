@@ -29,7 +29,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
         email: email,
         password: password,
       );
-      AppRouter.router.goNamed(HomeScreen.name);
+      // AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
       if (e is AppException) {
         if (e.statusCode == 405) {

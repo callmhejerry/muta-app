@@ -68,7 +68,7 @@ class UserProfileEntity extends ProfileEntity {
   static UserProfileEntity sample = UserProfileEntity(
     age: "23",
     fitnessGoal: ["Body Building"],
-    fitnessLevel: FitnessLevel.advance,
+    fitnessLevel: FitnessLevel.advanced,
     gender: "male",
     height: {'value': "6'1", 'unit': 'ft'},
     weight: {"value": "70", "unit": "kg"},

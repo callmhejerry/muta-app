@@ -15,18 +15,23 @@ abstract class AppConfig {
   }
 
   static Future<UserType> getUserType() async {
-    final prefs = await SharedPreferences.getInstance();
+    try {
+      final prefs = await SharedPreferences.getInstance();
 
-    final result = prefs.getString(_userTypeKey);
-    if (result == null) {
+      final result = prefs.getString(_userTypeKey);
+      if (result == null) {
+        userType = UserType.user;
+        return userType;
+      } else {
+        return switch (result) {
+          'user' => UserType.user,
+          'coach' => UserType.coach,
+          _ => UserType.user,
+        };
+      }
+    } catch (e) {
       userType = UserType.user;
       return userType;
-    } else {
-      return switch (result) {
-        'user' => UserType.user,
-        'coach' => UserType.coach,
-        _ => UserType.user,
-      };
     }
   }
 }

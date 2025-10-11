@@ -156,7 +156,11 @@ class AuthRepository {
     required String email,
     required String otp,
   }) async {
-    await authDatasource.verifyOtp(email: email, otp: otp);
+    final response = await authDatasource.verifyOtp(email: email, otp: otp);
+    final token = response.token;
+    await authKeyManager.setAuthKey(token);
+    await userRepository.saveUser(response.user.toUserEntity());
+    _authStateController.add((AuthState.authenticated, token));
   }
 
   Future<dynamic> sendPasswordResetEmail({required String email}) async {

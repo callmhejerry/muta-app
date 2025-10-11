@@ -85,14 +85,14 @@ class UserDatasource {
       'gender': gender,
       'focusArea': focusArea,
       'fitnessLevel': switch (fitnessLevel) {
-        FitnessLevel.advance => 'advance',
+        FitnessLevel.advanced => 'advanced',
         FitnessLevel.beginner => 'beginner',
         FitnessLevel.intermediate => 'intermediate',
       },
       if (weight != null)
-        'weight': {'value': 'kg', 'unit': double.parse(weight)},
+        'weight': {'unit': 'kg', 'value': double.parse(weight)},
       if (height != null && height.isNotEmpty)
-        'height': {'value': 'ft', 'unit': feetInchesToFeet(height)},
+        'height': {'unit': 'ft', 'value': feetInchesToFeet(height)},
     };
     await appClient.put(path: UserEndpoint.completeOnboarding, data: data);
   }

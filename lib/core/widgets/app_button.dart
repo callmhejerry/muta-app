@@ -104,19 +104,22 @@ class AppSecondaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
+      onTap: isDisabled ? null : onTap,
       splashColor: color.withValues(alpha: .05),
       borderRadius: BorderRadius.circular(50),
-      child: Container(
-        height: height,
-        width: width,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(50),
-          border: Border.all(color: color, width: 2),
+      child: Opacity(
+        opacity: isDisabled ? 0.5 : 1,
+        child: Container(
+          height: height,
+          width: width,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(50),
+            border: Border.all(color: color, width: 2),
+          ),
+          alignment: Alignment.center,
+          child:
+              showLoading ? SpinKitFadingCircle(color: color, size: 20) : child,
         ),
-        alignment: Alignment.center,
-        child:
-            showLoading ? SpinKitFadingCircle(color: color, size: 20) : child,
       ),
     );
   }

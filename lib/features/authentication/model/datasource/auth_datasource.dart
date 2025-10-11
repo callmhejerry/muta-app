@@ -74,7 +74,7 @@ class AuthDatasource {
     return response;
   }
 
-  Future<dynamic> verifyOtp({
+  Future<LoginResponseDto> verifyOtp({
     required String email,
     required String otp,
   }) async {
@@ -83,7 +83,7 @@ class AuthDatasource {
       path: AuthEndpoint.verifyOtp,
       data: data,
     );
-    return response;
+    return LoginResponseDto.fromJson(response['data']);
   }
 
   Future<dynamic> verifyPasswordOtp({

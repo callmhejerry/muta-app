@@ -17,6 +17,7 @@ class PaystackWebview extends StatefulWidget {
 
 class _PaystackWebviewState extends State<PaystackWebview> {
   late final WebViewController controller;
+  double progress = 0.0;
 
   @override
   void initState() {
@@ -26,7 +27,9 @@ class _PaystackWebviewState extends State<PaystackWebview> {
           ..setJavaScriptMode(JavaScriptMode.unrestricted)
           ..setNavigationDelegate(
             NavigationDelegate(
-              onProgress: (int progress) {},
+              onProgress: (int progress) {
+                this.progress = progress / 100;
+              },
               onPageStarted: (String url) {},
               onPageFinished: (String url) {},
               onHttpError: (HttpResponseError error) {},
@@ -49,7 +52,12 @@ class _PaystackWebviewState extends State<PaystackWebview> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Unlock MutaFit Premium')),
-      body: WebViewWidget(controller: controller),
+      body: Column(
+        children: [
+          LinearProgressIndicator(),
+          Expanded(child: WebViewWidget(controller: controller)),
+        ],
+      ),
     );
   }
 }

@@ -1,33 +1,108 @@
+import 'package:equatable/equatable.dart';
+import 'package:muta_app/features/muta_store/entities/product_entity.dart';
+
+class ProductVariantEntity extends Equatable {
+  final String id;
+  final String sku;
+  final String color;
+  final String size;
+  final int stock;
+  final num price;
+
+  final String? image;
+
+  const ProductVariantEntity({
+    required this.color,
+    required this.id,
+    required this.image,
+    required this.price,
+    required this.size,
+    required this.sku,
+    required this.stock,
+  });
+
+  factory ProductVariantEntity.fromJson(Map<String, dynamic> json) {
+    return ProductVariantEntity(
+      color: json['color'],
+      id: json['id'],
+      image: json['image'],
+      price: json['price'],
+      size: json['size'],
+      sku: json['sku'],
+      stock: json['stock'],
+    );
+  }
+
+  static List<ProductVariantEntity> toList(List variants) {
+    return variants.map((v) => ProductVariantEntity.fromJson(v)).toList();
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'sku': sku,
+      'color': color,
+      'size': size,
+      'stock': stock,
+      'price': price,
+      'image': image,
+    };
+  }
+
+  static final sample = ProductVariantEntity(
+    color: 'Blue',
+    id: "1232",
+    image: null,
+    price: 1200,
+    size: '20',
+    sku: 'fddfd',
+    stock: 2,
+  );
+
+  @override
+  List<Object?> get props => [sku];
+}
+
 class ProductDetailsEntity {
   final List<String> features;
-  final List<ProductColor> colors;
-  final List<String> sizes;
-  final List<String> images;
   final String category;
   final int stock;
   final num ratings;
+  final List<ProductVariantEntity> productVariants;
   final int reviews;
+  final ProductOptions options;
+
+  List<String?> get images =>
+      productVariants
+          .where((e) => e.image != null)
+          .map((v) => v.image)
+          .toList();
 
   ProductDetailsEntity({
-    required this.colors,
     required this.ratings,
     required this.reviews,
     required this.features,
-    required this.images,
     required this.category,
+    required this.options,
     required this.stock,
-    required this.sizes,
+    required this.productVariants,
   });
+
+  static final sample = ProductDetailsEntity(
+    ratings: 10,
+    reviews: 12,
+    features: ['omo', 'omo'],
+    category: "Bags",
+    stock: 20,
+    options: ProductOptions.sample,
+    productVariants: [],
+  );
 
   factory ProductDetailsEntity.fromJson(Map<String, dynamic> json) {
     return ProductDetailsEntity(
+      options: ProductOptions.fromJson(json['options']),
+      productVariants: ProductVariantEntity.toList(json['productVariants']),
       features: List<String>.from(json['features']),
-      colors:
-          (json['colors'] as List)
-              .map((e) => ProductColor.fromJson(e as Map<String, dynamic>))
-              .toList(),
-      sizes: List<String>.from(json['sizes']),
-      images: List<String>.from(json['images']),
       category: json['category'] as String,
       stock: json['stock'] as int,
       ratings: json['ratings'] as num,
@@ -37,12 +112,11 @@ class ProductDetailsEntity {
   Map<String, dynamic> toJson() {
     return {
       'features': features,
-      'colors': colors.map((e) => e.toJson()).toList(),
-      'sizes': sizes,
-      'images': images,
+      'productVariants': productVariants.map((pv) => pv.toJson()).toList(),
       'category': category,
       'stock': stock,
       'ratings': ratings,
+      'options': options.toJson(),
       'reviews': reviews,
     };
   }

@@ -190,7 +190,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
   (String firstName, String lastName) getFirstAndLastName() {
     String firstName = '';
     String lastName = '';
-    final names = state.name!.split(" ");
+    final names = state.name!.trim().split(RegExp(r'\s+'));
 
     if (names.length > 1) {
       firstName = names[0];
@@ -239,12 +239,18 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
       }
 
       if (context.mounted) {
-        context.goNamed(ProfileImageScreen.name);
+        context.goNamed(
+          ProfileImageScreen.name,
+          queryParameters: {"firstName": firstName},
+        );
       }
-    } on ValidationException catch (e) {
-      showErrorMessage(e.toString(), title: 'Validaton Error');
     } catch (e) {
-      showErrorMessage(e.toString());
+      if (e is ValidationException) {
+        showErrorMessage(e.toString(), title: 'Validaton Error');
+      } else {
+        showErrorMessage(e.toString());
+      }
+
       if (context.mounted) {
         context.pop();
       }

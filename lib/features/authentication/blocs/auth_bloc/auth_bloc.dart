@@ -24,7 +24,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
     : super(AuthBlocState(authState: AuthState.unknown, token: null)) {
     _authStreamSubscription = authRepository.onStateChanged.listen((authState) {
       emit(state.copyWith(authState: authState.$1));
-      FlutterNativeSplash.remove();
+
       if (authState.$1 == AuthState.unauthenticated) {
         AppRouter.router.goNamed(WelcomeScreen.name);
       } else if (authState.$1 == AuthState.authenticated) {
@@ -48,6 +48,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
             break;
         }
       }
+      FlutterNativeSplash.remove();
     });
     if (!OnboardingViewModel.isFirstTimeUser) {
       authRepository.getUser();

@@ -1,7 +1,7 @@
 enum FitnessLevel {
   beginner,
   intermediate,
-  advance;
+  advanced;
 
   // Method to convert the enum value to a String (for JSON serialization)
   String toJson() =>

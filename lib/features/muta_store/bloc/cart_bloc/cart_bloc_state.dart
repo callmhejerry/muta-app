@@ -3,12 +3,14 @@ import 'package:muta_app/features/muta_store/entities/cart_item_entity.dart';
 sealed class CartState {
   final List<CartItemEntity> items;
   final double totalAmount;
+  final bool hasMore;
   final int totalItems;
 
   CartState({
     required this.items,
     required this.totalAmount,
     required this.totalItems,
+    this.hasMore = false,
   });
 }
 

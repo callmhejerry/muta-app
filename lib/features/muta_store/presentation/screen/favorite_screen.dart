@@ -60,7 +60,11 @@ class FavoriteProductScreen extends StatelessWidget {
                 itemCount: ProductEntity.samples.length,
                 itemBuilder: (context, index) {
                   final product = ProductEntity.samples[index];
-                  return MutaStoreItemCardWidget(productEntity: product);
+                  return MutaStoreItemCardWidget(
+                    productEntity: product,
+                    cartItemEntity: null,
+                    price: null,
+                  );
                 },
               ),
               SliverGap(30),

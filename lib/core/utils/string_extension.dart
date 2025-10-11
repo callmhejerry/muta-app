@@ -1,5 +1,21 @@
 import 'dart:ui';
 
+import 'package:flutter/material.dart';
+
+final Map<String, Color> colorNameMap = {
+  'red': Colors.red,
+  'blue': Colors.blue,
+  'green': Colors.green,
+  'yellow': Colors.yellow,
+  'black': Colors.black,
+  'white': Colors.white,
+  'orange': Colors.orange,
+  'pink': Colors.pink,
+  'purple': Colors.purple,
+  'grey': Colors.grey,
+  // Add others as needed
+};
+
 extension StringExtension on String {
   Color toColor() {
     String hex = replaceAll('#', '');
@@ -15,5 +31,10 @@ extension StringExtension on String {
     }
 
     return Color(int.parse(hex, radix: 16));
+  }
+
+  Color parseColor() {
+    final key = trim().toLowerCase();
+    return colorNameMap[key] ?? Colors.grey; // default/fallback color
   }
 }

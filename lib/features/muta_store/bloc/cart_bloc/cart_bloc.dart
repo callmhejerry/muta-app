@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
 import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
@@ -54,34 +55,45 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
   }
 
-  void _onAddToCart(AddToCart event, Emitter<CartState> emit) {
+  Future _onAddToCart(AddToCart event, Emitter<CartState> emit) async {
     try {
-      final cartItemId = CartItemEntity.generateCartItemId(
-        event.product.id,
-        event.selectedColor,
-        event.selectedSize,
-      );
+      final cartItem = event.productVariantEntity;
 
       final existingItemIndex = _cartItems.indexWhere(
-        (item) => item.id == cartItemId,
+        (item) => item.variantEntity == cartItem,
       );
 
       if (existingItemIndex >= 0) {
         // Update existing item quantity
         final existingItem = _cartItems[existingItemIndex];
+        final quantityToUpdateWith = existingItem.quantity + event.quantity;
+
+        if (quantityToUpdateWith > cartItem.stock) {
+          showInfoMessage(
+            "You cant't add more than the available stock",
+            title: "Out of stock",
+          );
+          return;
+        }
+
         _cartItems[existingItemIndex] = existingItem.copyWith(
-          quantity: existingItem.quantity + event.quantity,
+          quantity: quantityToUpdateWith,
         );
+        // update backend
+        // _updateItemsOnRemoteCart(
+        //   cartItem: existingItem,
+        //   previousQuantity: existingItem.quantity,
+        //   quantity: quantityToUpdateWith,
+        // );
       } else {
         // Add new item to cart
         final newItem = CartItemEntity(
-          id: cartItemId,
-          product: event.product,
-          selectedColor: event.selectedColor,
-          selectedSize: event.selectedSize,
-          quantity: event.quantity,
+          variantEntity: event.productVariantEntity,
+          product: event.productEntity,
         );
         _cartItems.add(newItem);
+
+        // _addItemsToRemoteCart(cartItem: newItem, quantity: event.quantity);
       }
 
       emit(
@@ -103,9 +115,54 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
   }
 
+  Future<void> _updateItemsOnRemoteCart({
+    required CartItemEntity cartItem,
+    required int previousQuantity,
+    required int quantity,
+  }) async {
+    try {
+      await cartRepository.updateCartItem(
+        productId: cartItem.product.id,
+        quantity: quantity,
+      );
+    } catch (e) {
+      showErrorMessage(
+        "Failed to update item quantity.Please try again",
+        title: "Opps something happened",
+      );
+      add(
+        UpdateCartItemQuantity(
+          productVariantEntity: cartItem.variantEntity,
+          quantity: previousQuantity,
+          updateBackend: false,
+        ),
+      );
+    }
+  }
+
+  Future<void> _addItemsToRemoteCart({
+    required CartItemEntity cartItem,
+    required int quantity,
+  }) async {
+    try {
+      await cartRepository.addItemToCart(
+        productId: cartItem.product.id,
+        quantity: quantity,
+      );
+    } catch (e) {
+      showErrorMessage(
+        "Failed to add items to cart. please try again",
+        title: "Opps something happened",
+      );
+      add(RemoveFromCart(cartItem.variantEntity, false));
+    }
+  }
+
   void _onRemoveFromCart(RemoveFromCart event, Emitter<CartState> emit) {
     try {
-      _cartItems.removeWhere((item) => item.id == event.cartItemId);
+      _cartItems.removeWhere(
+        (item) => item.variantEntity == event.productVariantEntity,
+      );
 
       emit(
         CartLoaded(
@@ -126,22 +183,31 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
   }
 
-  void _onUpdateCartItemQuantity(
+  Future<void> _onUpdateCartItemQuantity(
     UpdateCartItemQuantity event,
     Emitter<CartState> emit,
-  ) {
+  ) async {
     try {
       if (event.quantity <= 0) {
-        add(RemoveFromCart(event.cartItemId));
+        add(RemoveFromCart(event.productVariantEntity, event.updateBackend));
         return;
       }
 
       final itemIndex = _cartItems.indexWhere(
-        (item) => item.id == event.cartItemId,
+        (item) => item.variantEntity == event.productVariantEntity,
       );
+
+      if (event.quantity > event.productVariantEntity.stock) {
+        showInfoMessage(
+          "You cant't add more than the available stock",
+          title: "Out of stock",
+        );
+        return;
+      }
+
       if (itemIndex >= 0) {
         _cartItems[itemIndex] = _cartItems[itemIndex].copyWith(
-          quantity: event.quantity,
+          quantity: event.quantity.clamp(0, event.productVariantEntity.stock),
         );
       }
 
@@ -152,6 +218,13 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           totalItems: _calculateTotalItems(),
         ),
       );
+      if (event.updateBackend) {
+        await _updateItemsOnRemoteCart(
+          cartItem: _cartItems[itemIndex],
+          previousQuantity: _cartItems[itemIndex].quantity,
+          quantity: event.quantity.clamp(0, event.productVariantEntity.stock),
+        );
+      }
     } catch (e) {
       emit(
         CartError(
@@ -170,7 +243,10 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   double _calculateTotalAmount() {
-    return _cartItems.fold(0.0, (total, item) => total + item.totalPrice);
+    return _cartItems.fold(
+      0.0,
+      (total, item) => total + (item.variantEntity.price * item.quantity),
+    );
   }
 
   int _calculateTotalItems() {
@@ -185,14 +261,11 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   }
 
   // Helper method to get quantity for specific product variant
-  int getProductVariantQuantity(String productId, String? color, String? size) {
+  int getProductVariantQuantity(String variantId) {
     try {
-      final cartItemId = CartItemEntity.generateCartItemId(
-        productId,
-        color,
-        size,
+      final item = _cartItems.firstWhere(
+        (item) => item.variantEntity.id == variantId,
       );
-      final item = _cartItems.firstWhere((item) => item.id == cartItemId);
       return item.quantity;
     } catch (e) {
       return 0;

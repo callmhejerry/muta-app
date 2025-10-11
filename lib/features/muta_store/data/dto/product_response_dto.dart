@@ -2,130 +2,171 @@ import 'package:muta_app/features/muta_store/entities/product_details_entity.dar
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
 class ProductResponseDto {
-  final List<String> keyFeatures;
-  final double rating;
-  final int numReviews;
   final String id;
   final String title;
-  final int price;
+  final double price;
   final String category;
-  final List<String> color;
-  final List<String> size;
-  final int stock;
   final String description;
-  final ImageDto image;
-  final String createdAt;
-  final String updatedAt;
-  final int v;
-  final List<dynamic> images;
-  final List<dynamic> reviews;
+  final List<String> keyFeatures;
+  final List<Variation> variations;
+  final List<ProductImage> images;
+  final double rating;
+  final int numReviews;
+  final List<Review> reviews;
 
   ProductResponseDto({
-    required this.keyFeatures,
-    required this.rating,
-    required this.numReviews,
     required this.id,
     required this.title,
     required this.price,
     required this.category,
-    required this.color,
-    required this.size,
-    required this.stock,
     required this.description,
-    required this.image,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.v,
+    required this.keyFeatures,
+    required this.variations,
     required this.images,
+    required this.rating,
+    required this.numReviews,
     required this.reviews,
   });
 
   factory ProductResponseDto.fromJson(Map<String, dynamic> json) {
     return ProductResponseDto(
-      keyFeatures: List<String>.from(json['keyFeatures']),
+      id: json['_id'],
+      title: json['title'],
+      price: (json['price'] as num).toDouble(),
+      category: json['category'],
+      description: json['description'],
+      keyFeatures: List<String>.from(json['keyFeatures'] ?? []),
+      variations:
+          (json['variations'] as List<dynamic>)
+              .map((v) => Variation.fromJson(v))
+              .toList(),
+      images:
+          (json['images'] as List<dynamic>)
+              .map((i) => ProductImage.fromJson(i))
+              .toList(),
       rating: (json['rating'] as num).toDouble(),
-      numReviews: json['numReviews'] as int,
-      id: json['_id'] as String,
-      title: json['title'] as String,
-      price: json['price'] as int,
-      category: json['category'] as String,
-      color: List<String>.from(json['color']),
-      size: List<String>.from(json['size']),
-      stock: json['stock'] as int,
-      description: json['description'] as String,
-      image: ImageDto.fromJson(json['image']),
-      createdAt: json['createdAt'] as String,
-      updatedAt: json['updatedAt'] as String,
-      v: json['__v'] as int,
-      images: json['images'] as List<dynamic>,
-      reviews: json['reviews'] as List<dynamic>,
+      numReviews: json['numReviews'],
+      reviews:
+          (json['reviews'] as List<dynamic>)
+              .map((r) => Review.fromJson(r))
+              .toList(),
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'keyFeatures': keyFeatures,
-      'rating': rating,
-      'numReviews': numReviews,
-      '_id': id,
-      'title': title,
-      'price': price,
-      'category': category,
-      'color': color,
-      'size': size,
-      'stock': stock,
-      'description': description,
-      'image': image.toJson(),
-      'createdAt': createdAt,
-      'updatedAt': updatedAt,
-      '__v': v,
-      'images': images,
-      'reviews': reviews,
-    };
-  }
+  ProductOptions getOptions(List<Variation> variants) {
+    final colors = <String>{};
+    final sizes = <String>{};
 
-  static List<ProductResponseDto> toList(List products) {
-    return products
-        .map((product) => ProductResponseDto.fromJson(product))
-        .toList();
+    for (var variant in variants) {
+      colors.add(variant.color);
+      sizes.add(variant.size);
+    }
+
+    return ProductOptions(colors: colors.toList(), sizes: sizes.toList());
   }
 
   ProductEntity toProductEntity() {
     return ProductEntity(
       description: description,
+      isFavorite: false,
       name: title,
-      price: price.toDouble(),
-      productImage: image.imageUrl,
+      price: price,
+      productImage: images.firstOrNull?.imageUrl,
       productDetailsEntity: ProductDetailsEntity(
-        colors:
-            color.map((c) => ProductColor(name: c, hexCode: "FF22FF")).toList(),
+        options: getOptions(variations),
+        productVariants: variations.map((v) => v.toVariantEntity()).toList(),
         ratings: rating,
         reviews: numReviews,
         features: keyFeatures,
-        images: List<String>.from(images),
         category: category,
-        stock: stock,
-        sizes: size,
+        stock: variations.firstOrNull?.stock ?? 0,
       ),
       id: id,
     );
   }
+
+  static List<ProductResponseDto> toList(List products) {
+    return products.map((p) => ProductResponseDto.fromJson(p)).toList();
+  }
 }
 
-class ImageDto {
-  final String imageUrl;
-  final String publicId;
+class Variation {
+  final String color;
+  final String size;
+  final int stock;
+  final double price;
+  final String sku;
+  final List<ProductImage> images;
+  final String id;
 
-  ImageDto({required this.imageUrl, required this.publicId});
+  Variation({
+    required this.color,
+    required this.size,
+    required this.stock,
+    required this.price,
+    required this.sku,
+    required this.id,
+    required this.images,
+  });
 
-  factory ImageDto.fromJson(Map<String, dynamic> json) {
-    return ImageDto(
-      imageUrl: json['imageUrl'] as String,
-      publicId: json['publicId'] as String,
+  factory Variation.fromJson(Map<String, dynamic> json) {
+    return Variation(
+      color: json['color'],
+      id: json['_id'] ?? '',
+      size: json['size'],
+      stock: json['stock'],
+      price: (json['price'] as num).toDouble(),
+      sku: json['sku'],
+      images:
+          (json['images'] as List<dynamic>)
+              .map((i) => ProductImage.fromJson(i))
+              .toList(),
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {'imageUrl': imageUrl, 'publicId': publicId};
+  ProductVariantEntity toVariantEntity() {
+    return ProductVariantEntity(
+      color: color,
+      id: id,
+      image: images.firstOrNull?.imageUrl,
+      price: price,
+      size: size,
+      sku: sku,
+      stock: stock,
+    );
+  }
+}
+
+class ProductImage {
+  final String imageUrl;
+  final String publicId;
+
+  ProductImage({required this.imageUrl, required this.publicId});
+
+  factory ProductImage.fromJson(Map<String, dynamic> json) {
+    return ProductImage(imageUrl: json['imageUrl'], publicId: json['publicId']);
+  }
+}
+
+class Review {
+  final String user;
+  final String comment;
+  final double rating;
+  final DateTime createdAt;
+
+  Review({
+    required this.user,
+    required this.comment,
+    required this.rating,
+    required this.createdAt,
+  });
+
+  factory Review.fromJson(Map<String, dynamic> json) {
+    return Review(
+      user: json['user'],
+      comment: json['comment'],
+      rating: (json['rating'] as num).toDouble(),
+      createdAt: DateTime.parse(json['createdAt']),
+    );
   }
 }
