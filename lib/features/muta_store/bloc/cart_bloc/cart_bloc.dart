@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
@@ -20,6 +21,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       _cartItems.clear();
       emit(CartInitial());
     });
+    on<CartBlocEventSortCartItemByRating>(_sortOrderByRating);
+    on<CartBlocEventSortCartItemsByPrice>(_sortOrderByPrice);
   }
 
   Future<void> _onLoadCart(LoadCart event, Emitter<CartState> emit) async {
@@ -80,11 +83,11 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           quantity: quantityToUpdateWith,
         );
         // update backend
-        // _updateItemsOnRemoteCart(
-        //   cartItem: existingItem,
-        //   previousQuantity: existingItem.quantity,
-        //   quantity: quantityToUpdateWith,
-        // );
+        _updateItemsOnRemoteCart(
+          cartItem: existingItem,
+          previousQuantity: existingItem.quantity,
+          quantity: quantityToUpdateWith,
+        );
       } else {
         // Add new item to cart
         final newItem = CartItemEntity(
@@ -93,7 +96,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         );
         _cartItems.add(newItem);
 
-        // _addItemsToRemoteCart(cartItem: newItem, quantity: event.quantity);
+        _addItemsToRemoteCart(cartItem: newItem, quantity: event.quantity);
       }
 
       emit(
@@ -124,6 +127,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       await cartRepository.updateCartItem(
         productId: cartItem.product.id,
         quantity: quantity,
+        variantId: cartItem.variantEntity.id,
       );
     } catch (e) {
       showErrorMessage(
@@ -148,6 +152,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       await cartRepository.addItemToCart(
         productId: cartItem.product.id,
         quantity: quantity,
+        variantId: cartItem.variantEntity.id,
       );
     } catch (e) {
       showErrorMessage(
@@ -158,8 +163,16 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
   }
 
-  void _onRemoveFromCart(RemoveFromCart event, Emitter<CartState> emit) {
+  Future<void> _onRemoveFromCart(
+    RemoveFromCart event,
+    Emitter<CartState> emit,
+  ) async {
+    CartItemEntity? itemToRemove;
+
     try {
+      itemToRemove = _cartItems.firstWhere(
+        (ct) => ct.variantEntity.id == event.productVariantEntity.id,
+      );
       _cartItems.removeWhere(
         (item) => item.variantEntity == event.productVariantEntity,
       );
@@ -171,7 +184,16 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           totalItems: _calculateTotalItems(),
         ),
       );
+      if (event.updateBackend) {
+        await cartRepository.removeItemFromCart(
+          productId: itemToRemove.product.id,
+          variantId: itemToRemove.variantEntity.id,
+        );
+      }
     } catch (e) {
+      if (itemToRemove != null) {
+        _cartItems.add(itemToRemove);
+      }
       emit(
         CartError(
           message: 'Failed to remove item from cart',
@@ -275,5 +297,47 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   // Check if product is in cart
   bool isProductInCart(String productId) {
     return _cartItems.any((item) => item.product.id == productId);
+  }
+
+  void _sortOrderByPrice(
+    CartBlocEventSortCartItemsByPrice event,
+    Emitter<CartState> emit,
+  ) {
+    _cartItems.sort((a, b) {
+      if (event.sortOrder == SortOrder.asc) {
+        return a.variantEntity.price.compareTo(b.variantEntity.price);
+      }
+      return b.variantEntity.price.compareTo(a.variantEntity.price);
+    });
+    emit(
+      CartLoaded(
+        items: List.from(_cartItems),
+        totalAmount: _calculateTotalAmount(),
+        totalItems: _calculateTotalItems(),
+      ),
+    );
+  }
+
+  void _sortOrderByRating(
+    CartBlocEventSortCartItemByRating event,
+    Emitter<CartState> emit,
+  ) {
+    _cartItems.sort((a, b) {
+      if (event.sortOrder == SortOrder.asc) {
+        return a.product.productDetailsEntity.ratings.compareTo(
+          b.product.productDetailsEntity.ratings,
+        );
+      }
+      return b.product.productDetailsEntity.ratings.compareTo(
+        a.product.productDetailsEntity.ratings,
+      );
+    });
+    emit(
+      CartLoaded(
+        items: List.from(_cartItems),
+        totalAmount: _calculateTotalAmount(),
+        totalItems: _calculateTotalItems(),
+      ),
+    );
   }
 }

@@ -14,9 +14,14 @@ class CartDatasource {
 
   Future<dynamic> updateCart({
     required String productId,
+    required String variantId,
     required int quantity,
   }) async {
-    final data = {'productId': productId, 'quantity': quantity};
+    final data = {
+      'productId': productId,
+      'quantity': quantity,
+      'variationId': variantId,
+    };
 
     final response = await appClient.put(
       path: CartEndpoint.updateCart,
@@ -26,8 +31,11 @@ class CartDatasource {
     return response;
   }
 
-  Future<dynamic> removeFromCart({required String productId}) async {
-    final data = {'productId': productId};
+  Future<dynamic> removeFromCart({
+    required String productId,
+    required String variantId,
+  }) async {
+    final data = {'productId': productId, 'variationId': variantId};
 
     final response = await appClient.put(
       path: CartEndpoint.removeFromCart,
@@ -40,8 +48,13 @@ class CartDatasource {
   Future<dynamic> addToCart({
     required String productId,
     required int quantity,
+    required String variantid,
   }) async {
-    final data = {'productId': productId, 'quantity': quantity};
+    final data = {
+      'productId': productId,
+      'quantity': quantity,
+      'variationId': variantid,
+    };
 
     final response = await appClient.post(
       path: CartEndpoint.addToCart,

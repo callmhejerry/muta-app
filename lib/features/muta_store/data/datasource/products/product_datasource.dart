@@ -14,6 +14,13 @@ class ProductDatasource {
     return ProductResponseDto.toList(response['data']['message']);
   }
 
+  Future<List<ProductResponseDto>> getFavoriteProducts() async {
+    final response = await appClient.get(
+      path: ProductEndpoint.getFavoriteProducts,
+    );
+    return ProductResponseDto.toList(response['data']['message'][0]['product']);
+  }
+
   Future<ProductResponseDto> getProductById({required String productId}) async {
     final response = await appClient.get(
       path: ProductEndpoint.getProductById(productId),

@@ -16,6 +16,7 @@ import 'package:muta_app/features/home/blocs/recommended_workout_plans_bloc/reco
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
@@ -137,6 +138,9 @@ Future<void> main() async {
           create:
               (context) =>
                   PaymentSubscriptionBloc(subscriptionRepository: sl()),
+        ),
+        BlocProvider(
+          create: (context) => FavoriteProductBloc(productRepository: sl()),
         ),
       ],
       child: const MutaApp(),

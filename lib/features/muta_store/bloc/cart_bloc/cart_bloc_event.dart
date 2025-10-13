@@ -1,3 +1,4 @@
+import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/features/muta_store/entities/product_details_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
@@ -32,6 +33,17 @@ class UpdateCartItemQuantity extends CartEvent {
     required this.updateBackend,
     required this.quantity,
   });
+}
+
+class CartBlocEventSortCartItemsByPrice extends CartEvent {
+  final SortOrder sortOrder;
+
+  CartBlocEventSortCartItemsByPrice({required this.sortOrder});
+}
+
+class CartBlocEventSortCartItemByRating extends CartEvent {
+  final SortOrder sortOrder;
+  CartBlocEventSortCartItemByRating({required this.sortOrder});
 }
 
 class ClearCart extends CartEvent {}

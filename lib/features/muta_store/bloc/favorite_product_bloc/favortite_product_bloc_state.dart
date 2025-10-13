@@ -1,26 +1,26 @@
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
-class FavortiteProductBlocState {
+class FavoriteProductBlocState {
   final StateStatus stateStatus;
   final dynamic error;
   final String? errorMessage;
   List<ProductEntity> favoriteProducts;
 
-  FavortiteProductBlocState({
+  FavoriteProductBlocState({
     required this.error,
     required this.errorMessage,
     required this.favoriteProducts,
     required this.stateStatus,
   });
 
-  FavortiteProductBlocState copyWith({
+  FavoriteProductBlocState copyWith({
     String? errorMessage,
     StateStatus? stateStatus,
     dynamic error,
     List<ProductEntity>? favoriteProducts,
   }) {
-    return FavortiteProductBlocState(
+    return FavoriteProductBlocState(
       error: error ?? this.error,
       errorMessage: errorMessage ?? this.errorMessage,
       favoriteProducts: favoriteProducts ?? this.favoriteProducts,

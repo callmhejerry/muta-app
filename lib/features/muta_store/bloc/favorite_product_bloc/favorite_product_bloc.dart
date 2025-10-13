@@ -1,14 +1,18 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favortite_product_bloc_state.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
+import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:rxdart/rxdart.dart';
 
 EventTransformer<FavoriteProductBlocEventAddOrRemoveProductToFavorites>
 debouncePerProduct<E extends FavoriteProductBlocEvent>(Duration d) {
   return (events, mapper) {
     // Group by productId so each product stream is debounced independently
+
     final grouped = events.groupBy((e) => e.productEntity.id);
     // For each product group: debounce -> map -> merge back
     return grouped.flatMap(
@@ -20,12 +24,14 @@ debouncePerProduct<E extends FavoriteProductBlocEvent>(Duration d) {
 }
 
 class FavoriteProductBloc
-    extends Bloc<FavoriteProductBlocEvent, FavortiteProductBlocState> {
+    extends Bloc<FavoriteProductBlocEvent, FavoriteProductBlocState> {
   ProductRepository productRepository;
+
+  List<ProductEntity> favoriteProducts = [];
 
   FavoriteProductBloc({required this.productRepository})
     : super(
-        FavortiteProductBlocState(
+        FavoriteProductBlocState(
           error: null,
           errorMessage: null,
           favoriteProducts: [],
@@ -38,38 +44,107 @@ class FavoriteProductBloc
       _addOrRemoveProductFromFavorites,
       transformer: debouncePerProduct(Duration(milliseconds: 500)),
     );
+    on<FavoriteProductBlocEventSortOrderByPrice>(_sortOrderByPrice);
+    on<FavoriteProductBlocEventSortOrderByRating>(_sortOrderByRating);
   }
 
   Future<void> _getFavoriteProducts(
     FavoriteProductBlocEventGetFavoriteProducts event,
-    Emitter<FavortiteProductBlocState> emit,
+    Emitter<FavoriteProductBlocState> emit,
   ) async {
     if (state.stateStatus == StateStatus.loading) return;
 
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-    } catch (e) {}
+      final favorites = await productRepository.getFavoriteProducts();
+      favoriteProducts = favorites;
+      emit(state.copyWith(favoriteProducts: favorites));
+    } catch (e) {
+      if (state.favoriteProducts.isNotEmpty) {
+        showErrorMessage(
+          e.toString(),
+          title: "Failed to get favorite products",
+        );
+      }
+      emit(
+        state.copyWith(
+          error: e,
+          errorMessage: e.toString(),
+          stateStatus: StateStatus.error,
+        ),
+      );
+    }
   }
 
   Future<void> _addOrRemoveProductFromFavorites(
     FavoriteProductBlocEventAddOrRemoveProductToFavorites event,
-    Emitter<FavortiteProductBlocState> emit,
+    Emitter<FavoriteProductBlocState> emit,
   ) async {
-    final previousFavoriteValue = event.productEntity.isFavorite;
+    if (event.shouldAdd) {
+      _addProductToFavorite(event.productEntity);
+    } else {
+      _removeProductFromFavorite(event.productEntity);
+    }
+    emit(state.copyWith(favoriteProducts: favoriteProducts));
+  }
+
+  Future<void> _addProductToFavorite(ProductEntity productEntity) async {
     try {
-      if (event.shouldAdd) {
-        event.productEntity.toggleFavorite(true);
-        await productRepository.addProductToFavorite(
-          productId: event.productEntity.id,
-        );
-      } else {
-        event.productEntity.toggleFavorite(false);
-        await productRepository.removeProductFromFavorite(
-          productId: event.productEntity.id,
+      favoriteProducts.add(productEntity);
+      await productRepository.addProductToFavorite(productId: productEntity.id);
+    } catch (e) {
+      favoriteProducts.removeWhere((p) => p.id == productEntity.id);
+      productEntity.toggleFavorite(false);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to add ${productEntity.name} to favorites",
+      );
+    }
+  }
+
+  Future<void> _removeProductFromFavorite(ProductEntity productEntity) async {
+    try {
+      favoriteProducts.removeWhere((t) => t.id == productEntity.id);
+      await productRepository.removeProductFromFavorite(
+        productId: productEntity.id,
+      );
+    } catch (e) {
+      favoriteProducts.add(productEntity);
+      productEntity.toggleFavorite(true);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to remove ${productEntity.name} from favorites",
+      );
+    }
+  }
+
+  void _sortOrderByPrice(
+    FavoriteProductBlocEventSortOrderByPrice event,
+    Emitter<FavoriteProductBlocState> emit,
+  ) {
+    favoriteProducts.sort((a, b) {
+      if (event.sortOrder == SortOrder.asc) {
+        return a.price.compareTo(b.price);
+      }
+      return b.price.compareTo(a.price);
+    });
+    emit(state.copyWith(favoriteProducts: favoriteProducts));
+  }
+
+  void _sortOrderByRating(
+    FavoriteProductBlocEventSortOrderByRating event,
+    Emitter<FavoriteProductBlocState> emit,
+  ) {
+    favoriteProducts.sort((a, b) {
+      if (event.sortOrder == SortOrder.asc) {
+        return a.productDetailsEntity.ratings.compareTo(
+          b.productDetailsEntity.ratings,
         );
       }
-    } catch (e) {
-      event.productEntity.toggleFavorite(previousFavoriteValue);
-    }
+      return b.productDetailsEntity.ratings.compareTo(
+        a.productDetailsEntity.ratings,
+      );
+    });
+    emit(state.copyWith(favoriteProducts: favoriteProducts));
   }
 }

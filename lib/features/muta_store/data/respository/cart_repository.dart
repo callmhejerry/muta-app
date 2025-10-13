@@ -8,18 +8,38 @@ class CartRepository {
 
   CartRepository({required this.cartDatasource});
 
+  Future<void> removeItemFromCart({
+    required String productId,
+    required String variantId,
+  }) async {
+    await cartDatasource.removeFromCart(
+      productId: productId,
+      variantId: variantId,
+    );
+  }
+
   Future<void> addItemToCart({
     required String productId,
     required int quantity,
+    required String variantId,
   }) async {
-    await cartDatasource.addToCart(productId: productId, quantity: quantity);
+    await cartDatasource.addToCart(
+      productId: productId,
+      quantity: quantity,
+      variantid: variantId,
+    );
   }
 
   Future<void> updateCartItem({
     required String productId,
     required int quantity,
+    required String variantId,
   }) async {
-    await cartDatasource.updateCart(productId: productId, quantity: quantity);
+    await cartDatasource.updateCart(
+      productId: productId,
+      quantity: quantity,
+      variantId: variantId,
+    );
   }
 
   Future<List<CartItemEntity>> getCartItems() async {

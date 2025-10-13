@@ -1,3 +1,4 @@
+import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
 sealed class FavoriteProductBlocEvent {}
@@ -16,4 +17,16 @@ class FavoriteProductBlocEventAddOrRemoveProductToFavorites
     required this.productEntity,
     required this.shouldAdd,
   });
+}
+
+class FavoriteProductBlocEventSortOrderByPrice
+    extends FavoriteProductBlocEvent {
+  final SortOrder sortOrder;
+  FavoriteProductBlocEventSortOrderByPrice({required this.sortOrder});
+}
+
+class FavoriteProductBlocEventSortOrderByRating
+    extends FavoriteProductBlocEvent {
+  final SortOrder sortOrder;
+  FavoriteProductBlocEventSortOrderByRating({required this.sortOrder});
 }

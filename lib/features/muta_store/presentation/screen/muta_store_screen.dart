@@ -10,12 +10,13 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc_state.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
+import 'package:muta_app/features/muta_store/presentation/widgets/favorite_product_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 
 class MutaStoreScreen extends StatefulWidget {
@@ -29,12 +30,15 @@ class MutaStoreScreen extends StatefulWidget {
 
 class _MutaStoreScreenState extends State<MutaStoreScreen> {
   late final MutaStoreBloc mutaStoreBloc;
+  late final FavoriteProductBloc favoriteProductBloc;
 
   @override
   void initState() {
     super.initState();
     mutaStoreBloc = context.read<MutaStoreBloc>();
+    favoriteProductBloc = context.read<FavoriteProductBloc>();
     mutaStoreBloc.getProductsAndCategories();
+    favoriteProductBloc.add(FavoriteProductBlocEventGetFavoriteProducts());
   }
 
   @override
@@ -43,22 +47,7 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
       appBar: AppBar(
         title: Text('Muta Store'),
         actions: [
-          InkWell(
-            onTap: () {
-              context.pushNamed(FavoriteProductScreen.name);
-            },
-            child: Badge(
-              backgroundColor: Colors.deepOrange,
-              label: Text('3'),
-              offset: Offset(3, 11),
-              textStyle: TextStyle(
-                color: Colors.white,
-                fontSize: 8,
-                fontWeight: FontWeight.w600,
-              ),
-              child: Icon(Icons.favorite_outline),
-            ),
-          ),
+          FavoriteProductBadge(),
           Gap(20),
           CartItemsBadge(),
           Gap(20),
@@ -130,7 +119,7 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                 SliverToBoxAdapter(
                   child: TextField(
                     decoration: searchInputDecoration(
-                      hintText: 'Search workout plans',
+                      hintText: 'Search products',
                     ),
                   ),
                 ),

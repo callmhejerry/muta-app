@@ -17,9 +17,16 @@ class ProductRepository {
     return response.toProductEntity();
   }
 
-  Future<dynamic> addProductToFavorite({required String productId}) async {}
+  Future<dynamic> addProductToFavorite({required String productId}) async {
+    await productDatasource.addProductToFavorites(productId: productId);
+  }
 
-  Future<dynamic> removeProductFromFavorite({
-    required String productId,
-  }) async {}
+  Future<List<ProductEntity>> getFavoriteProducts() async {
+    final response = await productDatasource.getFavoriteProducts();
+    return response.map((p) => p.toProductEntity()).toList();
+  }
+
+  Future<dynamic> removeProductFromFavorite({required String productId}) async {
+    await productDatasource.removeProductFromFavorites(productId: productId);
+  }
 }

@@ -4,9 +4,12 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
+import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc_event.dart';
 import 'package:muta_app/features/muta_store/entities/cart_item_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
+import 'package:provider/provider.dart';
 
 class MutaStoreItemCardWidget extends StatelessWidget {
   final ProductEntity productEntity;
@@ -122,20 +125,43 @@ class MutaStoreItemCardWidget extends StatelessWidget {
             Positioned(
               top: 10,
               right: 10,
-              child: Container(
-                height: 24,
-                width: 24,
-                // padding: EdgeInsets.all(5),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: .5),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.favorite_border,
-                  color: Colors.white,
-                  size: 14,
-                ),
+              child: ListenableBuilder(
+                listenable: productEntity,
+                builder: (context, _) {
+                  return InkWell(
+                    onTap: () {
+                      final favBloc = context.read<FavoriteProductBloc>();
+                      final shouldAdd = !productEntity.isFavorite;
+                      productEntity.toggleFavorite(shouldAdd);
+                      favBloc.add(
+                        FavoriteProductBlocEventAddOrRemoveProductToFavorites(
+                          productEntity: productEntity,
+                          shouldAdd: shouldAdd,
+                        ),
+                      );
+                    },
+                    child: Container(
+                      height: 24,
+                      width: 24,
+                      // padding: EdgeInsets.all(5),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: .5),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        productEntity.isFavorite
+                            ? Icons.favorite
+                            : Icons.favorite_border,
+                        color:
+                            productEntity.isFavorite
+                                ? Colors.red
+                                : Colors.white,
+                        size: 14,
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ],

@@ -13,6 +13,7 @@ import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
 import 'package:muta_app/features/muta_store/entities/product_details_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
+import 'package:muta_app/features/muta_store/presentation/widgets/favorite_product_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/product_screen_widgets.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
 import 'package:muta_app/features/muta_store/utils/get_product_variant.dart';
@@ -241,17 +242,7 @@ class _ProductScreenState extends State<ProductScreen> {
       appBar: AppBar(
         surfaceTintColor: Colors.white,
         actions: [
-          Badge(
-            backgroundColor: Colors.deepOrange,
-            label: Text('3'),
-            offset: Offset(3, 11),
-            textStyle: TextStyle(
-              color: Colors.white,
-              fontSize: 8,
-              fontWeight: FontWeight.w600,
-            ),
-            child: Icon(Icons.favorite_outline),
-          ),
+          FavoriteProductBadge(),
           Gap(20),
           CartItemsBadge(),
           Gap(20),
@@ -396,7 +387,8 @@ class _ProductScreenState extends State<ProductScreen> {
                     valueListenable: selectedProductVariant,
                     builder: (context, value, child) {
                       return Text(
-                        '₦${value?.price ?? productEntity.price}',
+                        value?.price.formatToNaira() ??
+                            productEntity.price.formatToNaira(),
                         style: TextStyle(
                           fontSize: 27,
                           color: AppColors.neutrals,

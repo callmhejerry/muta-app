@@ -33,7 +33,7 @@ class _CartScreenState extends State<OrderHistoryScreen> {
             popupMenuController: popupMenuController,
             relativePosition: Offset(-150, 35), // Fixed position
             width: 176,
-            height: 246,
+            height: 275,
             backgroundColor: Colors.white,
             borderRadius: 7,
             border: Border.all(color: Color(0xffD1D5DB)),
@@ -44,7 +44,10 @@ class _CartScreenState extends State<OrderHistoryScreen> {
                 blurRadius: 4,
               ),
             ],
-            content: SortProductsPopupMenu(),
+            content: SortProductsPopupMenu(
+              onSortOrderByPrice: (sortOrder) {},
+              onSortOrderByRating: (sortOrder) {},
+            ),
             child: Padding(
               padding: const EdgeInsets.all(4.0),
               child: SvgPicture.asset('assets/svgs/sort.svg'),

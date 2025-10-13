@@ -10,6 +10,7 @@ import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
@@ -27,6 +28,13 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   final popupMenuController = CustomPopupMenuController();
+  late final CartBloc cartBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    cartBloc = context.read<CartBloc>();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +71,7 @@ class _CartScreenState extends State<CartScreen> {
                   relativePosition: Offset(-150, 35), // Fixed position
                   width: 176,
                   height: 275,
+
                   backgroundColor: Colors.white,
                   borderRadius: 7,
                   border: Border.all(color: Color(0xffD1D5DB)),
@@ -73,7 +82,20 @@ class _CartScreenState extends State<CartScreen> {
                       blurRadius: 4,
                     ),
                   ],
-                  content: SortProductsPopupMenu(),
+                  content: SortProductsPopupMenu(
+                    onSortOrderByPrice: (sortOrder) {
+                      cartBloc.add(
+                        CartBlocEventSortCartItemsByPrice(sortOrder: sortOrder),
+                      );
+                      popupMenuController.removeOverlay();
+                    },
+                    onSortOrderByRating: (sortOrder) {
+                      cartBloc.add(
+                        CartBlocEventSortCartItemByRating(sortOrder: sortOrder),
+                      );
+                      popupMenuController.removeOverlay();
+                    },
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.all(4.0),
                     child: SvgPicture.asset('assets/svgs/sort.svg'),
