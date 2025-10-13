@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:muta_app/features/muta_store/entities/product_category_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_details_entity.dart';
 
 class ProductOptions {
@@ -83,7 +84,7 @@ class ProductEntity extends ChangeNotifier {
     productDetailsEntity: ProductDetailsEntity(
       options: ProductOptions.sample,
       ratings: 4.5,
-      category: "Shoes",
+      category: ProductCategoryEntity(id: "", title: "title"),
       stock: 43,
       reviews: 343233243,
       productVariants: [

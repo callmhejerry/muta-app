@@ -466,7 +466,7 @@ class _ProductScreenState extends State<ProductScreen> {
                     valueListenable: selectedProductVariant,
                     builder: (context, value, child) {
                       return Text(
-                        'Category: ${productEntity.productDetailsEntity.category} | Quantity in stock: ${value?.stock ?? 0}',
+                        'Category: ${productEntity.productDetailsEntity.category.title} | Quantity in stock: ${value?.stock ?? 0}',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,

@@ -1,12 +1,21 @@
 import 'package:muta_app/features/muta_store/data/datasource/products/product_datasource.dart';
+import 'package:muta_app/features/muta_store/entities/product_category_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
 class ProductRepository {
   final ProductDatasource productDatasource;
   ProductRepository({required this.productDatasource});
 
-  Future<List<ProductEntity>> getAllProducts() async {
-    final response = await productDatasource.getAllProducts();
+  Future<List<ProductCategoryEntity>> getProductCategories() async {
+    final response = await productDatasource.getAllProductCategories();
+
+    return response.map((pc) => pc.toProductCategoryEntity()).toList();
+  }
+
+  Future<List<ProductEntity>> getAllProducts({String? categoryId}) async {
+    final response = await productDatasource.getAllProducts(
+      categoryId: categoryId,
+    );
     return response.map((r) => r.toProductEntity()).toList();
   }
 

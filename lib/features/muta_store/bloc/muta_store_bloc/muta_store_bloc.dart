@@ -20,14 +20,7 @@ class MutaStoreBloc extends Cubit<MutaStoreBlocState> {
       }
 
       final products = await productRepository.getAllProducts();
-      final categories = [
-        "Workout Equipment",
-        'Fitness Apparel',
-        'Nutrition & Supplements',
-        'Accessories',
-        'Coaching',
-        'Shoes',
-      ];
+      final categories = await productRepository.getProductCategories();
 
       hasMore = products.isNotEmpty;
       pageSize++;

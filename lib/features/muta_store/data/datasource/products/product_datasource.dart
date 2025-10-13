@@ -8,8 +8,14 @@ class ProductDatasource {
 
   ProductDatasource({required this.appClient});
 
-  Future<List<ProductResponseDto>> getAllProducts() async {
-    final response = await appClient.get(path: ProductEndpoint.getAllProducts);
+  Future<List<ProductResponseDto>> getAllProducts({String? categoryId}) async {
+    final query = {
+      if (categoryId != null && categoryId.isNotEmpty) 'category': categoryId,
+    };
+    final response = await appClient.get(
+      path: ProductEndpoint.getAllProducts,
+      queryParameters: query,
+    );
 
     return ProductResponseDto.toList(response['data']['message']);
   }
@@ -53,6 +59,20 @@ class ProductDatasource {
       path: ProductEndpoint.getProductCategories,
     );
 
-    return ProductCategoryResponseDto.toList(response);
+    return ProductCategoryResponseDto.toList(response['data']['message']);
+  }
+
+  Future<dynamic> rateProduct({
+    required String productId,
+    required num rating,
+    String? review,
+  }) async {
+    final data = {'rating': rating, if (review != null) 'comment': review};
+
+    final respsonse = await appClient.post(
+      path: ProductEndpoint.rateProduct(productId),
+      data: data,
+    );
+    return respsonse;
   }
 }

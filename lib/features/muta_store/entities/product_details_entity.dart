@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:muta_app/features/muta_store/entities/product_category_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
 class ProductVariantEntity extends Equatable {
@@ -65,7 +66,7 @@ class ProductVariantEntity extends Equatable {
 
 class ProductDetailsEntity {
   final List<String> features;
-  final String category;
+  final ProductCategoryEntity category;
   final int stock;
   final num ratings;
   final List<ProductVariantEntity> productVariants;
@@ -92,7 +93,7 @@ class ProductDetailsEntity {
     ratings: 10,
     reviews: 12,
     features: ['omo', 'omo'],
-    category: "Bags",
+    category: ProductCategoryEntity(id: "", title: "title"),
     stock: 20,
     options: ProductOptions.sample,
     productVariants: [],
@@ -103,7 +104,7 @@ class ProductDetailsEntity {
       options: ProductOptions.fromJson(json['options']),
       productVariants: ProductVariantEntity.toList(json['productVariants']),
       features: List<String>.from(json['features']),
-      category: json['category'] as String,
+      category: ProductCategoryEntity.fromJson(json['category']),
       stock: json['stock'] as int,
       ratings: json['ratings'] as num,
       reviews: json['reviews'] as int,
@@ -113,7 +114,7 @@ class ProductDetailsEntity {
     return {
       'features': features,
       'productVariants': productVariants.map((pv) => pv.toJson()).toList(),
-      'category': category,
+      'category': category.toJson(),
       'stock': stock,
       'ratings': ratings,
       'options': options.toJson(),

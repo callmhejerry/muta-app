@@ -39,6 +39,7 @@ import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dar
 import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
@@ -501,6 +502,20 @@ abstract class AppRouter {
           return MutaStoreScreen();
         },
         routes: [
+          GoRoute(
+            path: ProductCategoriesScreen.path,
+            name: ProductCategoriesScreen.name,
+            builder: (context, state) {
+              final String categoryName =
+                  state.uri.queryParameters['categoryName']!;
+              final String categoryId =
+                  state.uri.queryParameters['categoryId']!;
+              return ProductCategoriesScreen(
+                categoryId: categoryId,
+                categoryName: categoryName,
+              );
+            },
+          ),
           GoRoute(
             path: FavoriteProductScreen.path,
             name: FavoriteProductScreen.name,

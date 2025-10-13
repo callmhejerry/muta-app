@@ -1,3 +1,4 @@
+import 'package:muta_app/features/muta_store/data/dto/product_category_response_dto.dart';
 import 'package:muta_app/features/muta_store/entities/product_details_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
@@ -5,7 +6,7 @@ class ProductResponseDto {
   final String id;
   final String title;
   final double price;
-  final String category;
+  final ProductCategoryResponseDto category;
   final String description;
   final List<String> keyFeatures;
   final List<Variation> variations;
@@ -33,7 +34,7 @@ class ProductResponseDto {
       id: json['_id'],
       title: json['title'],
       price: (json['price'] as num).toDouble(),
-      category: json['category'],
+      category: ProductCategoryResponseDto.fromJson(json['category']),
       description: json['description'],
       keyFeatures: List<String>.from(json['keyFeatures'] ?? []),
       variations:
@@ -78,7 +79,7 @@ class ProductResponseDto {
         ratings: rating,
         reviews: numReviews,
         features: keyFeatures,
-        category: category,
+        category: category.toProductCategoryEntity(),
         stock: variations.firstOrNull?.stock ?? 0,
       ),
       id: id,

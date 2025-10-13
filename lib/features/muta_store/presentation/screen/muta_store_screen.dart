@@ -15,6 +15,7 @@ import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc_state.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/favorite_product_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
@@ -150,7 +151,13 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                         final category = state.categories[index];
                         return InkWell(
                           onTap: () {
-                            /// todo: fetch products by categories
+                            context.pushNamed(
+                              ProductCategoriesScreen.name,
+                              queryParameters: {
+                                'categoryId': category.id,
+                                'categoryName': category.title,
+                              },
+                            );
                           },
                           child: Container(
                             height: 39,
@@ -162,7 +169,10 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                             alignment: Alignment.center,
                             padding: EdgeInsets.symmetric(vertical: 11),
                             child: FittedBox(
-                              child: Text(category, style: AppText.tinyText),
+                              child: Text(
+                                category.title,
+                                style: AppText.tinyText,
+                              ),
                             ),
                           ),
                         );
@@ -300,9 +310,7 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(7),
-                              border: Border.all(
-                                color: Color(0xffE5E7F3),
-                              ),
+                              border: Border.all(color: Color(0xffE5E7F3)),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
