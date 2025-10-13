@@ -12,10 +12,10 @@ class MutaStoreBloc extends Cubit<MutaStoreBlocState> {
   int pageSize = 1;
   bool hasMore = true;
 
-  Future<void> getProductsAndCategories() async {
-    if (state is MutaStoreLoadingState) return;
+  Future<void> getProductsAndCategories({bool force = false}) async {
+    if (!force && state is MutaStoreLoadingState) return;
     try {
-      if (state is! MutaStoreLoadedState) {
+      if (!force && state is! MutaStoreLoadedState) {
         emit(MutaStoreLoadingState());
       }
 
@@ -43,6 +43,13 @@ class MutaStoreBloc extends Cubit<MutaStoreBlocState> {
     } catch (e) {
       emit(MutaStoreErrorState(error: e, errorMessage: e.toString()));
     }
+  }
+
+  Future<void> refreshStore() async {
+    pageSize = 1;
+    hasMore = true;
+    emit(MutaStoreLoadingState());
+    await getProductsAndCategories(force: true);
   }
 
   Future<void> getMoreProducts() async {

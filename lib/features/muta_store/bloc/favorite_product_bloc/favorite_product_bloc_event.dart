@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
 sealed class FavoriteProductBlocEvent {}
 
 class FavoriteProductBlocEventGetFavoriteProducts
-    extends FavoriteProductBlocEvent {}
+    extends FavoriteProductBlocEvent {
+  Completer<List<ProductEntity>>? completer;
+  FavoriteProductBlocEventGetFavoriteProducts({this.completer});
+}
 
 class FavoriteProductBlocEventGetMoreProducts
     extends FavoriteProductBlocEvent {}

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/enums/state_status.dart';
@@ -53,12 +55,30 @@ class FavoriteProductBloc
     Emitter<FavoriteProductBlocState> emit,
   ) async {
     if (state.stateStatus == StateStatus.loading) return;
+    await _loadFavoriteProducts(emit, completer: event.completer);
+  }
 
+  Future<dynamic> refreshFavorites() async {
+    if (state.stateStatus == StateStatus.loading) return;
+    final Completer<List<ProductEntity>> completer = Completer();
+    add(FavoriteProductBlocEventGetFavoriteProducts(completer: completer));
+    return completer.future;
+  }
+
+  Future<void> _loadFavoriteProducts(
+    Emitter<FavoriteProductBlocState> emit, {
+    Completer<List<ProductEntity>>? completer,
+  }) async {
+    emit(state.copyWith(stateStatus: StateStatus.loading));
     try {
-      emit(state.copyWith(stateStatus: StateStatus.loading));
       final favorites = await productRepository.getFavoriteProducts();
       favoriteProducts = favorites;
-      emit(state.copyWith(favoriteProducts: favorites));
+      if (completer != null) {
+        completer.complete(favorites);
+      }
+      final status =
+          favorites.isEmpty ? StateStatus.empty : StateStatus.success;
+      emit(state.copyWith(favoriteProducts: favorites, stateStatus: status));
     } catch (e) {
       if (state.favoriteProducts.isNotEmpty) {
         showErrorMessage(
@@ -66,6 +86,7 @@ class FavoriteProductBloc
           title: "Failed to get favorite products",
         );
       }
+      completer?.completeError(e);
       emit(
         state.copyWith(
           error: e,
