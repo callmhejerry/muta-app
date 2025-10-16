@@ -75,4 +75,16 @@ class ProductDatasource {
     );
     return respsonse;
   }
+
+  Future<List<ProductResponseDto>> searchProduct({
+    required String query,
+  }) async {
+    final param = {'title': query};
+    final response = await appClient.get(
+      path: ProductEndpoint.searchForProduct,
+      queryParameters: param,
+    );
+
+    return ProductResponseDto.toList(response['data']['message']);
+  }
 }

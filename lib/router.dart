@@ -17,6 +17,7 @@ import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_answered_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
+import 'package:muta_app/features/chats/bloc/chat_bloc/chat_bloc.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
@@ -34,6 +35,7 @@ import 'package:muta_app/features/home/user_app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
@@ -541,7 +543,20 @@ abstract class AppRouter {
             path: SelectPaymentScreen.path,
             name: SelectPaymentScreen.name,
             builder: (context, state) {
-              return SelectPaymentScreen();
+              final int totalItems = int.parse(
+                state.uri.queryParameters['totalItems']!,
+              );
+              final num amount = num.parse(
+                state.uri.queryParameters['amount']!,
+              );
+
+              return BlocProvider(
+                create: (context) => CheckoutBloc(repository: sl()),
+                child: SelectPaymentScreen(
+                  amount: amount,
+                  totalItems: totalItems,
+                ),
+              );
             },
           ),
         ],
@@ -600,7 +615,28 @@ abstract class AppRouter {
         path: ChatScreen.path,
         name: ChatScreen.name,
         builder: (context, state) {
-          return ChatScreen();
+          final data = state.extra as Map<String, dynamic>;
+          final String receiverId = data['receiverId']!;
+          final String chatId = data['chatId']!;
+          final String receiverName = data['receiverName']!;
+          final String? image = data['image'];
+          final bool isVerified = (data['isVerified']) ?? false;
+
+          return BlocProvider(
+            create:
+                (context) => ChatBloc(
+                  chatRepository: sl(),
+                  receiverId: receiverId,
+                  roomId: chatId,
+                ),
+            child: ChatScreen(
+              chatId: chatId,
+              image: image,
+              isVerified: isVerified,
+              receiverId: receiverId,
+              receiverName: receiverName,
+            ),
+          );
         },
       ),
 

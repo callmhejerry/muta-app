@@ -9,7 +9,7 @@ class CartDatasource {
 
   Future<CartResponseDto> getCart() async {
     final response = await appClient.get(path: CartEndpoint.getCart);
-    return CartResponseDto.fromJson(response);
+    return CartResponseDto.fromJson(response['data']['cart']);
   }
 
   Future<dynamic> updateCart({

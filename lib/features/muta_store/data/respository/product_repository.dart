@@ -38,4 +38,9 @@ class ProductRepository {
   Future<dynamic> removeProductFromFavorite({required String productId}) async {
     await productDatasource.removeProductFromFavorites(productId: productId);
   }
+
+  Future<List<ProductEntity>> searchProduct({required String query}) async {
+    final response = await productDatasource.searchProduct(query: query);
+    return response.map((p) => p.toProductEntity()).toList();
+  }
 }

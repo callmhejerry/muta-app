@@ -130,10 +130,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         variantId: cartItem.variantEntity.id,
       );
     } catch (e) {
-      showErrorMessage(
-        "Failed to update item quantity.Please try again",
-        title: "Opps something happened",
-      );
+      showErrorMessage(e.toString(), title: "Opps something happened");
       add(
         UpdateCartItemQuantity(
           productVariantEntity: cartItem.variantEntity,
@@ -227,6 +224,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         return;
       }
 
+      final previousQuantity = _cartItems[itemIndex].quantity;
+
       if (itemIndex >= 0) {
         _cartItems[itemIndex] = _cartItems[itemIndex].copyWith(
           quantity: event.quantity.clamp(0, event.productVariantEntity.stock),
@@ -243,7 +242,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       if (event.updateBackend) {
         await _updateItemsOnRemoteCart(
           cartItem: _cartItems[itemIndex],
-          previousQuantity: _cartItems[itemIndex].quantity,
+          previousQuantity: previousQuantity,
           quantity: event.quantity.clamp(0, event.productVariantEntity.stock),
         );
       }

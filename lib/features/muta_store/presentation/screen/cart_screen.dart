@@ -34,6 +34,7 @@ class _CartScreenState extends State<CartScreen> {
   void initState() {
     super.initState();
     cartBloc = context.read<CartBloc>();
+    cartBloc.add(LoadCart());
   }
 
   @override
@@ -57,7 +58,13 @@ class _CartScreenState extends State<CartScreen> {
                           style: AppText.buttonText,
                         ),
                         onTap: () {
-                          context.pushNamed(SelectPaymentScreen.name);
+                          context.pushNamed(
+                            SelectPaymentScreen.name,
+                            queryParameters: {
+                              'totalItems': state.totalItems.toString(),
+                              'amount': state.totalAmount.toString(),
+                            },
+                          );
                         },
                       ),
                     ),
@@ -71,7 +78,6 @@ class _CartScreenState extends State<CartScreen> {
                   relativePosition: Offset(-150, 35), // Fixed position
                   width: 176,
                   height: 275,
-
                   backgroundColor: Colors.white,
                   borderRadius: 7,
                   border: Border.all(color: Color(0xffD1D5DB)),

@@ -5,6 +5,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
@@ -142,6 +143,7 @@ Future<void> main() async {
         BlocProvider(
           create: (context) => FavoriteProductBloc(productRepository: sl()),
         ),
+        BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
       ],
       child: const MutaApp(),
     ),

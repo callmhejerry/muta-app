@@ -14,11 +14,13 @@ class ProductResponseDto {
   final double rating;
   final int numReviews;
   final List<Review> reviews;
+  final bool isFavorite;
 
   ProductResponseDto({
     required this.id,
     required this.title,
     required this.price,
+    required this.isFavorite,
     required this.category,
     required this.description,
     required this.keyFeatures,
@@ -32,9 +34,13 @@ class ProductResponseDto {
   factory ProductResponseDto.fromJson(Map<String, dynamic> json) {
     return ProductResponseDto(
       id: json['_id'],
+      isFavorite: json['isFavorite'] ?? false,
       title: json['title'],
       price: (json['price'] as num).toDouble(),
-      category: ProductCategoryResponseDto.fromJson(json['category']),
+      category:
+          json['category'] is String
+              ? ProductCategoryResponseDto(title: "", id: json['category'])
+              : ProductCategoryResponseDto.fromJson(json['category']),
       description: json['description'],
       keyFeatures: List<String>.from(json['keyFeatures'] ?? []),
       variations:
@@ -69,7 +75,7 @@ class ProductResponseDto {
   ProductEntity toProductEntity() {
     return ProductEntity(
       description: description,
-      isFavorite: false,
+      isFavorite: isFavorite,
       name: title,
       price: price,
       productImage: images.firstOrNull?.imageUrl,

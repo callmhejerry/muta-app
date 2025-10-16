@@ -65,15 +65,15 @@ class WebSocketClient {
     });
 
     s.onError((err) {
-      print('WebSocket socket error: $err');
+      debugPrint('WebSocket socket error: $err');
     });
 
     s.onReconnectAttempt((attempt) {
-      print('Websocket reconnect attempt #$attempt');
+      debugPrint('Websocket reconnect attempt #$attempt');
     });
 
     s.onReconnect((_) {
-      print('Websocket reconnected');
+      debugPrint('Websocket reconnected');
     });
 
     s.onReconnectError((err) {
@@ -81,7 +81,7 @@ class WebSocketClient {
     });
 
     s.onDisconnect((reason) {
-      print('Websocket disconnected: $reason');
+      debugPrint('Websocket disconnected: $reason');
     });
 
     // Optional: tune heartbeat (depends on server defaults)
@@ -177,7 +177,6 @@ class WebSocketClient {
     });
     _socket?.on('isTyping', _userTypingController.add);
     _socket?.on("messageLiked", (data) {
-      print('Websocket (messageLiked): $data');
       _messageLikeController.add(data);
     });
   }

@@ -1,8 +1,5 @@
 import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasource.dart';
 import 'package:muta_app/features/muta_store/entities/cart_item_entity.dart';
-import 'package:muta_app/features/muta_store/entities/product_category_entity.dart';
-import 'package:muta_app/features/muta_store/entities/product_details_entity.dart';
-import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 
 class CartRepository {
   final CartDatasource cartDatasource;
@@ -48,24 +45,8 @@ class CartRepository {
     final cartItems =
         response.cartItems.map((cartItem) {
           return CartItemEntity(
-            variantEntity: ProductVariantEntity.sample,
-            product: ProductEntity(
-              isFavorite: false,
-              description: "",
-              name: cartItem.product.title,
-              price: cartItem.product.price.toDouble(),
-              productImage: cartItem.product.image.imageUrl,
-              productDetailsEntity: ProductDetailsEntity(
-                options: ProductOptions.sample,
-                ratings: 0,
-                reviews: 0,
-                features: [],
-                productVariants: [],
-                category: ProductCategoryEntity(id: "id", title: "title"),
-                stock: 20,
-              ),
-              id: cartItem.product.id,
-            ),
+            variantEntity: cartItem.selectedProductVariant.toVariantEntity(),
+            product: cartItem.product.toProductEntity(),
             quantity: cartItem.quantity,
           );
         }).toList();

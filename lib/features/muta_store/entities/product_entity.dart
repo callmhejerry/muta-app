@@ -53,7 +53,7 @@ class ProductEntity extends ChangeNotifier {
     return ProductEntity(
       id: json['id'] as String,
       name: json['name'] as String,
-      isFavorite: true,
+      isFavorite: json['isFavorite'],
       description: json['description'] as String,
       price: json['price'],
       productImage: json['productImage'] as String?,
@@ -68,6 +68,7 @@ class ProductEntity extends ChangeNotifier {
       'id': id,
       'name': name,
       'description': description,
+      'isFavorite': isFavorite,
       'price': price,
       'productImage': productImage,
       'productDetailsEntity': productDetailsEntity.toJson(),

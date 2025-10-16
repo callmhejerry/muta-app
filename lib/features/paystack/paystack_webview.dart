@@ -34,7 +34,7 @@ class _PaystackWebviewState extends State<PaystackWebview> {
               onPageFinished: (String url) {},
               onHttpError: (HttpResponseError error) {},
               onUrlChange: (change) {
-                print(change.url);
+                debugPrint(change.url);
               },
               onWebResourceError: (WebResourceError error) {},
               onNavigationRequest: (NavigationRequest request) {

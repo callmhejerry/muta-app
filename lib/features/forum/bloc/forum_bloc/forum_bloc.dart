@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_event.dart';
@@ -84,7 +85,7 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
 
       final lastMessage = _allMessages.isEmpty ? null : _allMessages.first;
 
-      print("getting latest message after ${lastMessage?.content}");
+      debugPrint("getting latest message after ${lastMessage?.content}");
 
       final messages = await _repository.getLatestMessages(
         afterTime: lastMessage?.createdAt.toIso8601String(),

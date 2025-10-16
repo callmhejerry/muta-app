@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -14,23 +15,40 @@ class ChatListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(ChatScreen.name);
+        context.pushNamed(
+          ChatScreen.name,
+          extra: {
+            'receiverId': chat.receiverId,
+            'receiverName': chat.receiverName,
+            'isVerified': chat.isVerified,
+            'chatId': chat.chatId,
+            'image': chat.image,
+          },
+        );
       },
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
+
           spacing: 14,
           children: [
             CircleAvatar(
               radius: 40 / 2,
-              backgroundImage: AssetImage(
-                chat.image ?? 'assets/images/avatar.png',
-              ),
+              backgroundImage:
+                  chat.image != null
+                      ? Image(
+                        image: CachedNetworkImageProvider(chat.image!),
+                        errorBuilder:
+                            (context, error, stackTrace) =>
+                                Image.asset('assets/images/avatar.png'),
+                      ).image
+                      : AssetImage('assets/images/avatar.png'),
             ),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                // mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 2,
                 children: [
                   Row(
@@ -41,7 +59,7 @@ class ChatListTile extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                chat.name,
+                                chat.receiverName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -51,7 +69,7 @@ class ChatListTile extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            if (chat.isVerified)
+                            if (chat.isVerified == true)
                               Icon(
                                 Icons.verified,
                                 color: AppColors.secondaryColor,
@@ -70,12 +88,13 @@ class ChatListTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Text(
-                    chat.lastMessage,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.tinyText,
-                  ),
+                  if (chat.lastMessage != null)
+                    Text(
+                      chat.lastMessage!,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.tinyText,
+                    ),
                 ],
               ),
             ),

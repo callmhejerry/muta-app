@@ -1,0 +1,49 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc_state.dart';
+import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
+
+class CheckoutBloc extends Cubit<CheckoutBlocState> {
+  OrdersRepository repository;
+  CheckoutBloc({required this.repository})
+    : super(
+        CheckoutBlocState(
+          error: null,
+          errorMessage: null,
+          paymentMethod: null,
+          stateStatus: StateStatus.initial,
+        ),
+      );
+
+  Future<void> placeOrder({
+    required String fullName,
+    required String address,
+    required String phoneNumber,
+    required String region,
+    required String city,
+  }) async {
+    if (state.stateStatus == StateStatus.loading) return;
+    try {
+      emit(state.copyWith(stateStatus: StateStatus.loading));
+      await repository.createOrder(
+        paymentMethod: 'paystack',
+        fullName: fullName,
+        address: address,
+        phoneNumber: phoneNumber,
+        city: city,
+        region: region,
+      );
+      emit(state.copyWith(stateStatus: StateStatus.success));
+    } catch (e) {
+      showErrorMessage(e.toString(), title: 'Failed to place order');
+      emit(
+        state.copyWith(
+          error: e,
+          errorMessage: e.toString(),
+          stateStatus: StateStatus.error,
+        ),
+      );
+    }
+  }
+}

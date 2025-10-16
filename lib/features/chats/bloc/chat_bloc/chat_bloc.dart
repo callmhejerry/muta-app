@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/chats/bloc/chat_bloc_event.dart';
-import 'package:muta_app/features/chats/bloc/chat_bloc_state.dart';
+import 'package:muta_app/features/chats/bloc/chat_bloc/chat_bloc_event.dart';
+import 'package:muta_app/features/chats/bloc/chat_bloc/chat_bloc_state.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
@@ -36,10 +36,55 @@ class ChatBloc extends Bloc<ChatBlocEvent, ChatBlocState> {
        ) {
     on<ChatBlocEventAddReceivedMessages>(_addReceivedMessagesToAllMessages);
     on<ChatBlocEventSendMessage>(_sendMessage);
+    on<ChatBlocEventLoadNewMessage>(_loadNewMessage);
+    on<ChatBlocEventReceiveMessage>(_handleIncomingMessages);
 
     add(ChatBlocEventAddReceivedMessages(receivedMessages: receivedMessages));
+
     registerListeners();
     currentUser = sl.get<UserRepository>().user!;
+    joinChat();
+  }
+
+  Future<void> _loadNewMessage(
+    ChatBlocEventLoadNewMessage event,
+    Emitter<ChatBlocState> emit,
+  ) async {
+    if (state.stateStatus == StateStatus.loading) return;
+    try {
+      emit(state.copyWith(stateStatus: StateStatus.loading));
+
+      final messages = await chatRepository.getLatestMessages(
+        chatId: roomId,
+        afterTime: null,
+      );
+
+      emit(
+        state.copyWith(messages: messages, stateStatus: StateStatus.success),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          error: e,
+          errorMessage: e.toString(),
+          stateStatus: StateStatus.error,
+        ),
+      );
+    }
+  }
+
+  void _handleIncomingMessages(
+    ChatBlocEventReceiveMessage event,
+    Emitter<ChatBlocState> emit,
+  ) {
+    final allMessage = state.messages;
+
+    allMessage.insert(0, event.chatMessage);
+    emit(state.copyWith(messages: allMessage));
+  }
+
+  void joinChat() {
+    chatRepository.joinChat(chatId: roomId);
   }
 
   void _sendMessage(
@@ -54,6 +99,7 @@ class ChatBloc extends Bloc<ChatBlocEvent, ChatBlocState> {
       messageStatus: ChatMessageStatus.sending,
     );
     final allMessage = state.messages;
+
     allMessage.insert(0, chatMessage);
 
     emit(state.copyWith(messages: allMessage));
@@ -88,7 +134,9 @@ class ChatBloc extends Bloc<ChatBlocEvent, ChatBlocState> {
   void registerListeners() {
     incomingMessageSubscription = chatRepository
         .incomingMessageStream(roomId: roomId)
-        .listen((data) {});
+        .listen((data) {
+          add(ChatBlocEventReceiveMessage(chatMessage: data));
+        });
   }
 
   @override

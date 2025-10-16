@@ -1,5 +1,5 @@
 abstract class ChatEndpoint {
-  static const getChats = '';
+  static const getChats = '/chat/get-chats';
   static const createChat = '/chat/create-private-chat';
   static String getChatMessages(String roomId) =>
       '/chat/get-chat-messages/$roomId';

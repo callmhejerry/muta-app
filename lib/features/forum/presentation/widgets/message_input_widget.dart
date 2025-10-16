@@ -13,7 +13,7 @@ class MessageInput extends StatelessWidget {
   });
 
   final TextEditingController messageController;
-  final FocusNode messageFocusNode;
+  final FocusNode? messageFocusNode;
   final VoidCallback onSend;
   final bool isLoading;
 

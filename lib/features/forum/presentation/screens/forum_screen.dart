@@ -5,7 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_event.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_state.dart';
@@ -130,7 +130,7 @@ class _ForumScreenState extends State<ForumScreen> {
           // TODO: ONLY SHOW THIS FOR PREMUIM USERS
           InkWell(
             onTap: () {
-              context.pushNamed(CoachExploreScreen.name);
+              context.pushNamed(ChatListScreen.name);
             },
             child: SvgPicture.asset('assets/svgs/people-group.svg'),
           ),

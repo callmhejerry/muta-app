@@ -7,6 +7,8 @@ import 'package:muta_app/features/analysis/data/repository/analysis_repository.d
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/chats/data/chat_datasource.dart';
+import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
 import 'package:muta_app/features/diet/data/repository/diet_repository.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
@@ -18,8 +20,10 @@ import 'package:muta_app/features/home/data/data_source/health_nugget_datasource
 import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
 import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasource.dart';
+import 'package:muta_app/features/muta_store/data/datasource/orders/order_datasource.dart';
 import 'package:muta_app/features/muta_store/data/datasource/products/product_datasource.dart';
 import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
+import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
 import 'package:muta_app/features/notification/data/datasource/notification_datasource.dart';
 import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
@@ -98,6 +102,13 @@ void registerDataSources() {
   sl.registerLazySingleton<ForumDatasource>(
     () => ForumDatasource(appClient: sl()),
   );
+
+  sl.registerLazySingleton<OrderDatasource>(
+    () => OrderDatasource(appClient: sl()),
+  );
+  sl.registerLazySingleton<ChatDatasource>(
+    () => ChatDatasource(appClient: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -140,6 +151,9 @@ void registerRepositories() {
   sl.registerLazySingleton<CartRepository>(
     () => CartRepository(cartDatasource: sl()),
   );
+  sl.registerLazySingleton<OrdersRepository>(
+    () => OrdersRepository(datasource: sl()),
+  );
   sl.registerLazySingleton<IWorkoutPlanRepository>(
     () => WorkoutPlanRepository(workoutPlanDatasource: sl()),
   );
@@ -161,6 +175,10 @@ void registerRepositories() {
   );
   sl.registerLazySingleton<ISubscriptionRepository>(
     () => SubscriptionRepository(subscriptionDatasource: sl()),
+  );
+
+  sl.registerLazySingleton<IChatRepository>(
+    () => ChatRepository(chatDatasource: sl()),
   );
 }
 

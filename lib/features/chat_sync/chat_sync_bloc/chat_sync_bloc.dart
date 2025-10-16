@@ -31,7 +31,7 @@ class ChatSyncBloc extends Bloc<ChatSyncBlocEvent, ChatSyncState> {
     state.isSyncingPrivateChat = true;
     emit(state);
 
-    try {} catch (e) {}
+    try {} catch (_) {}
   }
 
   void _onSyncForumChat(

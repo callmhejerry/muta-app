@@ -72,7 +72,7 @@ class _CartScreenState extends State<OrderHistoryScreen> {
                 itemBuilder: (context, index) {
                   final orderItem =
                       List.generate(
-                        6,
+                        4,
                         (index) => OrderItemEntity.sample,
                       )[index];
                   return OrderItemCardWidget(orderItem: orderItem);

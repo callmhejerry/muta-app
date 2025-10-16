@@ -1,6 +1,9 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/features/chats/data/chat_endpoint.dart';
+import 'package:muta_app/features/chats/data/models/chat_message_response_dto.dart';
+import 'package:muta_app/features/chats/data/models/private_chat_response_dto.dart';
+import 'package:muta_app/features/chats/data/models/private_message_response_dto.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
 
 class ChatDatasource {
@@ -14,9 +17,7 @@ class ChatDatasource {
     required String receiverId, // the coach id,
   }) async {}
 
-  Future<dynamic> getChats() async {}
-
-  Future<dynamic> getChatMessages({
+  Future<List<ChatMessageResponseDto>> getChatMessages({
     required String chatId,
     String? beforeTime,
     String? afterTime,
@@ -33,15 +34,25 @@ class ChatDatasource {
       queryParameters: param,
     );
 
-    return response;
+    return ChatMessageResponseDto.fromList(response['data']['message']);
   }
 
-  Stream<ChatMessageEntity> incomingNewMessageStream({
-    required String roomId,
-  }) =>
-      webSocketClient.receiveMessageStream.map((m) => ChatMessageEntity.sample);
+  Future<List<PrivateChatResponseDto>> getPrivateChats() async {
+    final response = await appClient.get(path: ChatEndpoint.getChats);
+    return PrivateChatResponseDto.toList(response['data']['message']);
+  }
 
-  Future<dynamic> sendMessage({
+  Stream<PrivateMessageResponseDto> incomingNewMessageStream({
+    required String roomId,
+  }) => webSocketClient.receiveMessageStream
+      .where((m) => m['roomId'] == roomId)
+      .map((m) => PrivateMessageResponseDto.fromJson(m['message']));
+
+  void joinForum({required String chatId}) {
+    webSocketClient.emit("joinRoom", chatId);
+  }
+
+  Future<PrivateMessageResponseDto> sendMessage({
     required ChatMessageEntity message,
     required String receiverId,
     required String roomId,
@@ -57,6 +68,12 @@ class ChatDatasource {
       data: data,
     );
 
-    return response;
+    webSocketClient.emit('sendMessage', {
+      'roomId': roomId,
+      'type': 'text',
+      'message': response['data']['message'],
+    });
+
+    return PrivateMessageResponseDto.fromJson(response['data']['message']);
   }
 }

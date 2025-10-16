@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
@@ -54,7 +55,15 @@ class ChatScreenHeader extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 20,
-                    backgroundImage: AssetImage('assets/images/coach.png'),
+                    backgroundImage:
+                        image != null
+                            ? Image(
+                              image: CachedNetworkImageProvider(image!),
+                              errorBuilder:
+                                  (context, error, stackTrace) =>
+                                      Image.asset('assets/images/avatar.png'),
+                            ).image
+                            : AssetImage('assets/images/avatar.png'),
                   ),
                   Expanded(
                     child: Row(

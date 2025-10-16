@@ -8,4 +8,5 @@ abstract class ProductEndpoint {
   static const getProductCategories = '/products/get-all-product-categories';
   static String rateProduct(String productId) =>
       '/products/review-product/$productId';
+  static const searchForProduct = '/products/search-product-title';
 }

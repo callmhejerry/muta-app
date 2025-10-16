@@ -1,26 +1,31 @@
 class ChatListTileEntity {
-  final String name;
-  final String lastMessage;
-  final DateTime time;
+  final String chatId;
+  final String receiverName;
+  final String? lastMessage;
+  final DateTime? lastMessageTime;
   final String? image;
-  final bool isVerified;
+  final bool? isVerified;
+  final String receiverId;
 
   const ChatListTileEntity({
-    required this.name,
+    required this.receiverId,
+    required this.receiverName,
     required this.lastMessage,
-    required this.time,
+    required this.chatId,
+    required this.lastMessageTime,
     this.image,
     this.isVerified = false,
   });
 
   String get formattedTime {
+    if (lastMessage == null) return '';
     final now = DateTime.now();
-    if (now.difference(time).inDays > 0) {
-      return '${time.month}/${time.day}';
-    } else if (now.difference(time).inHours > 0) {
-      return '${now.difference(time).inHours}h ago';
-    } else if (now.difference(time).inMinutes > 0) {
-      return '${now.difference(time).inMinutes}m ago';
+    if (now.difference(lastMessageTime!).inDays > 0) {
+      return '${lastMessageTime!.month}/${lastMessageTime!.day}';
+    } else if (now.difference(lastMessageTime!).inHours > 0) {
+      return '${now.difference(lastMessageTime!).inHours}h ago';
+    } else if (now.difference(lastMessageTime!).inMinutes > 0) {
+      return '${now.difference(lastMessageTime!).inMinutes}m ago';
     } else {
       return 'Just now';
     }
@@ -29,17 +34,21 @@ class ChatListTileEntity {
   static List<ChatListTileEntity> sampleData() {
     return [
       ChatListTileEntity(
-        name: 'Chinedu Jeremiah',
+        chatId: '',
+        receiverId: '',
+        receiverName: 'Chinedu Jeremiah',
         lastMessage:
-            'Usually 3, but sometimes I skip breakfast if I’m running late.',
-        time: DateTime.now().subtract(Duration(minutes: 5)),
+            'Usually 3, but somelastMessageTimes I skip breakfast if I’m running late.',
+        lastMessageTime: DateTime.now().subtract(Duration(minutes: 5)),
         image: 'assets/images/coach.png',
         isVerified: true,
       ),
       ChatListTileEntity(
-        name: 'Jane Doe',
+        chatId: '',
+        receiverId: '',
+        receiverName: 'Jane Doe',
         lastMessage: 'Looking forward to our session tomorrow!',
-        time: DateTime.now().subtract(Duration(hours: 1)),
+        lastMessageTime: DateTime.now().subtract(Duration(hours: 1)),
         image: 'assets/images/coach.png',
       ),
     ];
