@@ -206,7 +206,10 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
     ForumSendMessage event,
     Emitter<ForumState> emit,
   ) async {
+    if (state.forumModel == null) return;
+
     final message = ForumMessageEntity(
+      forumId: state.forumModel!.id,
       id: "",
       content: event.content,
       createdAt: DateTime.now(),

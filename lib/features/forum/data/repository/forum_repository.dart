@@ -58,6 +58,7 @@ class ForumRepositoryImpl implements ForumRepository {
 
     return response.map((m) {
       return ForumMessageEntity(
+        forumId: m.roomId,
         id: m.id,
         content: m.message,
         createdAt: m.createdAt,

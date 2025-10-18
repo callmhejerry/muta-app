@@ -1,11 +1,13 @@
 import 'package:muta_app/features/muta_store/data/datasource/orders/order_datasource.dart';
+import 'package:muta_app/features/muta_store/data/dto/place_order_response_dto.dart';
+import 'package:muta_app/features/muta_store/entities/order_entity.dart';
 
 class OrdersRepository {
   final OrderDatasource datasource;
 
   OrdersRepository({required this.datasource});
 
-  Future<void> createOrder({
+  Future<PlaceOrderResponseDto> createOrder({
     required String paymentMethod,
     required String fullName,
     required String address,
@@ -13,7 +15,7 @@ class OrdersRepository {
     required String city,
     required String region,
   }) async {
-    await datasource.createOrder(
+    return await datasource.createOrder(
       paymentMethod: paymentMethod,
       fullname: fullName,
       address: address,
@@ -21,5 +23,15 @@ class OrdersRepository {
       region: region,
       city: city,
     );
+  }
+
+  Future<List<OrderEntity>> getOrders() async {
+    final resposne = await datasource.getOrders();
+    return resposne.map((e) => e.toOrderItemEntity()).toList();
+  }
+
+  Future<dynamic> cancelOrder({required String orderId}) async {
+    final resposne = await datasource.cancelOrder(orderId: orderId);
+    return resposne;
   }
 }

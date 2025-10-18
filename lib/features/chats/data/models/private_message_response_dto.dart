@@ -58,6 +58,7 @@ class PrivateMessageResponseDto {
   ChatMessageEntity toEntity() {
     return ChatMessageEntity(
       createdAt: createdAt,
+      chatId: roomId,
       id: id,
       message: message,
       senderId: senderId,

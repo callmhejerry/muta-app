@@ -7,7 +7,6 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc_state.dart';
-import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
 import 'package:muta_app/features/chats/presentation/widgets/chat_list_tile.dart';
 
 class ChatListScreen extends StatefulWidget {

@@ -24,6 +24,7 @@ class ProductDatasource {
     final response = await appClient.get(
       path: ProductEndpoint.getFavoriteProducts,
     );
+    if ((response['data']['message'] as List).isEmpty) return [];
     return ProductResponseDto.toList(response['data']['message'][0]['product']);
   }
 

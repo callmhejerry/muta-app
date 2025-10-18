@@ -92,6 +92,7 @@ class ChatBloc extends Bloc<ChatBlocEvent, ChatBlocState> {
     Emitter<ChatBlocState> emit,
   ) async {
     final chatMessage = ChatMessageEntity(
+      chatId: roomId,
       createdAt: DateTime.now(),
       id: '',
       message: event.message,

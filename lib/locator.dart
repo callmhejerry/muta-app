@@ -7,6 +7,9 @@ import 'package:muta_app/features/analysis/data/repository/analysis_repository.d
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
+import 'package:muta_app/features/calls/data/service/agora_service.dart';
+import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/chats/data/chat_datasource.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
@@ -109,6 +112,9 @@ void registerDataSources() {
   sl.registerLazySingleton<ChatDatasource>(
     () => ChatDatasource(appClient: sl()),
   );
+  sl.registerLazySingleton<CallDatasource>(
+    () => CallDatasource(appClient: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -180,6 +186,10 @@ void registerRepositories() {
   sl.registerLazySingleton<IChatRepository>(
     () => ChatRepository(chatDatasource: sl()),
   );
+
+  sl.registerLazySingleton<ICallRepository>(
+    () => CallRepository(callDatasource: sl()),
+  );
 }
 
 void registerServices() {
@@ -189,4 +199,5 @@ void registerServices() {
   sl.registerLazySingleton<LoaderService>(
     () => LoaderService(AppRouter.rootNavigatorKey),
   );
+  sl.registerLazySingleton<AgoraService>(() => AgoraService());
 }

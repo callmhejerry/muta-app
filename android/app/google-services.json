@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:559789789701:android:6b55746fcca02f55df426c",
+        "mobilesdk_app_id": "1:559789789701:android:f0043a55088032b7df426c",
         "android_client_info": {
-          "package_name": "com.example.muta_app"
+          "package_name": "com.mutafit.app"
         }
       },
       "oauth_client": [
@@ -34,7 +34,43 @@
               "client_id": "559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mutafit.app"
+                "bundle_id": "com.mutafit.app.dev"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:559789789701:android:3c34082c28a217c7df426c",
+        "android_client_info": {
+          "package_name": "com.mutafit.app.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIPQyIBjD-UW2BYV7iNGMKKqVeEAwJjd8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mutafit.app.dev"
               }
             }
           ]

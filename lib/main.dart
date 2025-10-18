@@ -5,6 +5,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc.dart';
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
@@ -19,6 +20,7 @@ import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challe
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
@@ -102,6 +104,11 @@ Future<void> main() async {
         ),
         BlocProvider(
           create: (context) {
+            return OrderBloc(repository: sl());
+          },
+        ),
+        BlocProvider(
+          create: (context) {
             return CartBloc(cartRepository: sl());
           },
         ),
@@ -144,6 +151,10 @@ Future<void> main() async {
           create: (context) => FavoriteProductBloc(productRepository: sl()),
         ),
         BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+        BlocProvider(
+          create:
+              (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+        ),
       ],
       child: const MutaApp(),
     ),

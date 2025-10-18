@@ -3,7 +3,9 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 
 class CancelOrderDialog extends StatelessWidget {
-  const CancelOrderDialog({super.key});
+  final VoidCallback no;
+  final VoidCallback yes;
+  const CancelOrderDialog({super.key, required this.no, required this.yes});
 
   @override
   Widget build(BuildContext context) {
@@ -23,45 +25,51 @@ class CancelOrderDialog extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Container(
-                  height: 45,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      right: BorderSide(
-                        color: AppColors.neutrals.withValues(alpha: .2),
-                        width: 0.5,
+                child: InkWell(
+                  onTap: yes,
+                  child: Container(
+                    height: 45,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        right: BorderSide(
+                          color: AppColors.neutrals.withValues(alpha: .2),
+                          width: 0.5,
+                        ),
                       ),
                     ),
-                  ),
-                  child: Text(
-                    'No',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xff4D4D4D),
+                    child: Text(
+                      'No',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xff4D4D4D),
+                      ),
                     ),
                   ),
                 ),
               ),
               Expanded(
-                child: Container(
-                  height: 40,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      left: BorderSide(
-                        color: AppColors.neutrals.withValues(alpha: .2),
-                        width: 0.5,
+                child: InkWell(
+                  onTap: yes,
+                  child: Container(
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        left: BorderSide(
+                          color: AppColors.neutrals.withValues(alpha: .2),
+                          width: 0.5,
+                        ),
                       ),
                     ),
-                  ),
-                  child: Text(
-                    'Yes, cancel',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xffE50606),
+                    child: Text(
+                      'Yes, cancel',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xffE50606),
+                      ),
                     ),
                   ),
                 ),

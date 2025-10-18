@@ -9,4 +9,6 @@ abstract class Constants {
 
   static String privateChatLastSavedMessageKey(String chatId) =>
       'last_private_chat_message_$chatId';
+  static const paystackPubKey =
+      'pk_test_16d87474868d34c1067978c800613f2696a1559a';
 }

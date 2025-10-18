@@ -99,15 +99,25 @@ class AgoraService {
     await engine.setEnableSpeakerphone(false);
   }
 
-  void setupEventHandlers() {
+  void setupEventHandlers({
+    void Function(RtcConnection, int)? onJoinChannelSuccess,
+    void Function(RtcConnection, int, int)? onUserJoined,
+    void Function(RtcConnection, int, UserOfflineReasonType)? onUserOffline,
+  }) {
     engine.registerEventHandler(
       RtcEngineEventHandler(
         onError: (err, msg) {},
         onJoinChannelSuccess: (connection, elapsed) {
           debugPrint("Local user ${connection.localUid} joined");
+          if (onJoinChannelSuccess != null) {
+            onJoinChannelSuccess(connection, elapsed);
+          }
         },
         onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
           debugPrint("Remote user $remoteUid joined");
+          if (onUserJoined != null) {
+            onUserJoined(connection, remoteUid, elapsed);
+          }
         },
         onUserOffline: (
           RtcConnection connection,
@@ -115,6 +125,9 @@ class AgoraService {
           UserOfflineReasonType reason,
         ) {
           debugPrint("Remote user $remoteUid left");
+          if (onUserOffline != null) {
+            onUserOffline(connection, remoteUid, reason);
+          }
         },
       ),
     );

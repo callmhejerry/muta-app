@@ -10,6 +10,7 @@ class PlaceOrderResponseDto {
   final DateTime createdAt;
   final DateTime updatedAt;
   final int version;
+  final PaymentInfo paymentInfo;
 
   PlaceOrderResponseDto({
     required this.id,
@@ -23,24 +24,34 @@ class PlaceOrderResponseDto {
     required this.createdAt,
     required this.updatedAt,
     required this.version,
+    required this.paymentInfo,
   });
 
-  factory PlaceOrderResponseDto.fromJson(Map<String, dynamic> json) {
+  factory PlaceOrderResponseDto.fromJson(
+    Map<String, dynamic> json,
+    Map<String, dynamic> paymentInfo,
+  ) {
     return PlaceOrderResponseDto(
       id: json['_id'] as String,
       userId: json['userId'] as String,
-      items: (json['items'] as List<dynamic>)
-          .map((item) => PlaceOrderItemDto.fromJson(item))
-          .toList(),
-      shippingAddress:
-          ShippingAddressDto.fromJson(json['shippingAddress'] as Map<String, dynamic>),
+      items:
+          (json['items'] as List<dynamic>)
+              .map((item) => PlaceOrderItemDto.fromJson(item))
+              .toList(),
+      shippingAddress: ShippingAddressDto.fromJson(
+        json['shippingAddress'] as Map<String, dynamic>,
+      ),
       totalAmount: (json['totalAmount'] as num).toInt(),
       paymentStatus: json['paymentStatus'] as String,
       paymentMethod: json['paymentMethod'] as String,
       orderStatus: json['orderStatus'] as String,
+      paymentInfo: PaymentInfo.fromJson(paymentInfo['data']),
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),
-      version: json['__v'] is int ? json['__v'] as int : int.tryParse('${json['__v']}') ?? 0,
+      version:
+          json['__v'] is int
+              ? json['__v'] as int
+              : int.tryParse('${json['__v']}') ?? 0,
     );
   }
 
@@ -130,5 +141,25 @@ class ShippingAddressDto {
       'city': city,
       'deliveryNote': deliveryNote,
     };
+  }
+}
+
+class PaymentInfo {
+  final String authorizationUrl;
+  final String accessCode;
+  final String reference;
+
+  PaymentInfo({
+    required this.accessCode,
+    required this.authorizationUrl,
+    required this.reference,
+  });
+
+  factory PaymentInfo.fromJson(Map<String, dynamic> json) {
+    return PaymentInfo(
+      accessCode: json['access_code'],
+      authorizationUrl: json['authorization_url'],
+      reference: json['reference'],
+    );
   }
 }

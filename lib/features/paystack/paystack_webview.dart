@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class PaystackWebview extends StatefulWidget {
@@ -17,7 +19,13 @@ class PaystackWebview extends StatefulWidget {
 
 class _PaystackWebviewState extends State<PaystackWebview> {
   late final WebViewController controller;
-  double progress = 0.0;
+  ValueNotifier<double> progress = ValueNotifier(0.0);
+
+  @override
+  void dispose() {
+    progress.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -28,13 +36,16 @@ class _PaystackWebviewState extends State<PaystackWebview> {
           ..setNavigationDelegate(
             NavigationDelegate(
               onProgress: (int progress) {
-                this.progress = progress / 100;
+                this.progress.value = progress / 100;
               },
               onPageStarted: (String url) {},
               onPageFinished: (String url) {},
               onHttpError: (HttpResponseError error) {},
               onUrlChange: (change) {
-                debugPrint(change.url);
+                if (change.url?.contains("muta") == true) {
+                  widget.onComplete(true);
+                  context.pop();
+                }
               },
               onWebResourceError: (WebResourceError error) {},
               onNavigationRequest: (NavigationRequest request) {
@@ -54,7 +65,15 @@ class _PaystackWebviewState extends State<PaystackWebview> {
       appBar: AppBar(title: const Text('Unlock MutaFit Premium')),
       body: Column(
         children: [
-          LinearProgressIndicator(),
+          ValueListenableBuilder(
+            valueListenable: progress,
+            builder: (context, value, child) {
+              return LinearProgressIndicator(
+                color: AppColors.primaryColor,
+                value: value,
+              );
+            },
+          ),
           Expanded(child: WebViewWidget(controller: controller)),
         ],
       ),

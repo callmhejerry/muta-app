@@ -32,6 +32,7 @@ class ChatMessageResponseDto {
 
   ChatMessageEntity toEntity() {
     return ChatMessageEntity(
+      chatId: chatId,
       createdAt: createdAt,
       id: messageId,
       message: message,

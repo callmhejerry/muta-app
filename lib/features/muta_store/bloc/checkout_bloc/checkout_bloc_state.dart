@@ -1,4 +1,5 @@
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/features/muta_store/data/dto/place_order_response_dto.dart';
 
 enum PaymentMethod { paystack, payOnDelivery }
 
@@ -7,11 +8,13 @@ class CheckoutBlocState {
   final dynamic error;
   final String? errorMessage;
   final PaymentMethod? paymentMethod;
+  final PaymentInfo? paymentInfo;
 
   CheckoutBlocState({
     required this.error,
     required this.errorMessage,
     required this.paymentMethod,
+    required this.paymentInfo,
     required this.stateStatus,
   });
 
@@ -20,8 +23,10 @@ class CheckoutBlocState {
     dynamic error,
     String? errorMessage,
     PaymentMethod? paymentMethod,
+    PaymentInfo? paymentInfo,
   }) {
     return CheckoutBlocState(
+      paymentInfo: paymentInfo ?? this.paymentInfo,
       error: error ?? this.error,
       errorMessage: errorMessage ?? this.errorMessage,
       paymentMethod: paymentMethod ?? this.paymentMethod,

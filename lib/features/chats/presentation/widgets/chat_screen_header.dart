@@ -1,10 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc.dart';
+import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_answered_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
@@ -13,16 +16,19 @@ class ChatScreenHeader extends StatelessWidget {
   final String name;
   final String? image;
   final bool isVerified;
+  final String receiverId;
 
   const ChatScreenHeader({
     super.key,
     this.name = 'Chinedu Jeremiah',
     this.image,
     this.isVerified = true,
+    required this.receiverId,
   });
 
   @override
   Widget build(BuildContext context) {
+    final callBloc = context.read<CallBloc>();
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 17),
@@ -95,6 +101,13 @@ class ChatScreenHeader extends StatelessWidget {
             children: [
               InkWell(
                 onTap: () {
+                  callBloc.makeVoiceCall(
+                    callRecipient: CallUserEntity(
+                      userId: receiverId,
+                      userName: name,
+                      imageUrl: image,
+                    ),
+                  );
                   context.pushNamed(VoiceCallScreen.name);
                 },
                 child: SvgPicture.asset('assets/svgs/call.svg'),
@@ -102,6 +115,13 @@ class ChatScreenHeader extends StatelessWidget {
               Gap(20),
               InkWell(
                 onTap: () {
+                  callBloc.makeVideoCall(
+                    callRecipient: CallUserEntity(
+                      userId: receiverId,
+                      userName: name,
+                      imageUrl: image,
+                    ),
+                  );
                   context.pushNamed(VideoCallAnsweredScreen.name);
                 },
                 child: SvgPicture.asset('assets/svgs/video.svg'),

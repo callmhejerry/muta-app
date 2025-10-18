@@ -10,6 +10,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc_state.dart';
+import 'package:muta_app/features/paystack/paystack_webview.dart';
 import 'package:provider/provider.dart';
 
 const Map<String, List<String>> _nigeriaStatesAndCities = {
@@ -119,292 +120,308 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
     final cityValid = selectedCity != null && selectedCity!.isNotEmpty;
     final isEnabled =
         fullNameValid && phoneValid && addressValid && stateValid && cityValid;
-    print(isEnabled);
     return isEnabled;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Select Payment'),
-        leading: IconButton(
-          onPressed: () {
-            context.pop();
-          },
-          icon: Icon(Icons.arrow_back),
+    return BlocListener<CheckoutBloc, CheckoutBlocState>(
+      listener: (context, state) {
+        if (state.stateStatus == StateStatus.success &&
+            state.paymentInfo != null) {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) {
+                return PaystackWebview(
+                  authorizationUrl: state.paymentInfo!.authorizationUrl,
+                  onComplete: (isSuccess) {},
+                );
+              },
+            ),
+          );
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('Select Payment'),
+          leading: IconButton(
+            onPressed: () {
+              context.pop();
+            },
+            icon: Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: EdgeInsets.all(15),
-                decoration: BoxDecoration(
-                  color: Color(0xffFCFCFC),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Color(0xffE5E7EB)),
-                ),
-                child: Column(
-                  spacing: 18,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "ORDER SUMMARY",
-                      style: AppText.smallText.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Divider(height: 0, color: Color(0xffE5E7EB)),
-                    Row(
-                      children: [
-                        Text(
-                          "Item's total (${widget.totalItems})",
-                          style: AppText.bodyBase,
-                        ),
-                        Gap(20),
-                        Spacer(),
-                        Text(
-                          widget.amount.formatToNaira(),
-                          style: AppText.smallText.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Text("Delivery fees", style: AppText.bodyBase),
-                        Gap(20),
-                        Spacer(),
-                        Text(
-                          '#1,000',
-                          style: AppText.smallText.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Divider(height: 0, color: Color(0xffE5E7EB)),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Total',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 17,
-                          ),
-                        ),
-                        Text(
-                          (widget.amount + 1000).formatToNaira(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Gap(16),
-              Container(
-                padding: EdgeInsets.all(15),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  color: Color(0xffFCFCFC),
-                  border: Border.all(color: Color(0xffE5E7EB)),
-                ),
-                child: Form(
-                  key: formKey,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                    color: Color(0xffFCFCFC),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Color(0xffE5E7EB)),
+                  ),
                   child: Column(
+                    spacing: 18,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "1. ENTER YOUR DELIVERY ADDRESS",
+                        "ORDER SUMMARY",
                         style: AppText.smallText.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Gap(18),
-                      AppTextField(
-                        hintText: "Full Name",
-                        controller: _fullNameController,
-                      ),
-                      Gap(14),
-                      AppTextField(
-                        hintText: "Phone Number",
-                        controller: _phoneNumberController,
-                      ),
-                      Gap(14),
-                      AppTextField(
-                        hintText: "Enter Delivery Address",
-                        controller: _deliveryAddressController,
-                      ),
-                      Gap(14),
-                      SizedBox(
-                        height: 46,
-                        child: DropdownButtonFormField<String>(
-                          initialValue:
-                              selectedState != null &&
-                                      _states.contains(selectedState)
-                                  ? selectedState
-                                  : null,
-                          items:
-                              _states
-                                  .map(
-                                    (state) => DropdownMenuItem(
-                                      value: state,
-                                      child: Text(state),
-                                    ),
-                                  )
-                                  .toList(),
-                          style: AppText.bodyBase,
-                          onChanged: (value) {
-                            setState(() {
-                              selectedState = value;
-                              selectedCity = null;
-                            });
-                          },
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            hintStyle: AppText.bodyBase.copyWith(
-                              color: Color(0xff9CA3AF),
-                            ),
-                            hintText: 'State',
-                            isDense: true,
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: AppColors.primaryColor,
-                                width: 1.5,
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: Color(0xffD1D5DB),
-                                width: 1.5,
-                              ),
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: Color(0xffD1D5DB),
-                                width: 1.5,
-                              ),
-                            ),
-                            fillColor: Color(0xffF3F4F6),
-                            filled: true,
+                      Divider(height: 0, color: Color(0xffE5E7EB)),
+                      Row(
+                        children: [
+                          Text(
+                            "Item's total (${widget.totalItems})",
+                            style: AppText.bodyBase,
                           ),
-                        ),
-                      ),
-                      Gap(14),
-                      SizedBox(
-                        height: 46,
-                        child: DropdownButtonFormField<String>(
-                          initialValue:
-                              selectedCity != null &&
-                                      selectedState != null &&
-                                      (_nigeriaStatesAndCities[selectedState!]
-                                              ?.contains(selectedCity) ??
-                                          false)
-                                  ? selectedCity
-                                  : null,
-                          items:
-                              (selectedState == null
-                                      ? const <String>[]
-                                      : _nigeriaStatesAndCities[selectedState!] ??
-                                          const <String>[])
-                                  .map(
-                                    (city) => DropdownMenuItem(
-                                      value: city,
-                                      child: Text(city),
-                                    ),
-                                  )
-                                  .toList(),
-                          style: AppText.bodyBase,
-                          onChanged:
-                              selectedState == null
-                                  ? null
-                                  : (value) {
-                                    setState(() {
-                                      selectedCity = value;
-                                    });
-                                  },
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            hintStyle: AppText.bodyBase.copyWith(
-                              color: Color(0xff9CA3AF),
+                          Gap(20),
+                          Spacer(),
+                          Text(
+                            widget.amount.formatToNaira(),
+                            style: AppText.smallText.copyWith(
+                              fontWeight: FontWeight.w600,
                             ),
-                            hintText: 'Town / City',
-                            isDense: true,
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: Color(0xffD1D5DB),
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: AppColors.primaryColor,
-                                width: 1.5,
-                              ),
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide(
-                                color: Color(0xffD1D5DB),
-                                width: 1.5,
-                              ),
-                            ),
-                            fillColor: Color(0xffF3F4F6),
-                            filled: true,
                           ),
-                        ),
+                        ],
                       ),
-                      Gap(14),
-                      AppTextField(
-                        hintText: 'Delivery Note (Optional)',
-                        controller: _deliveryNoteController,
+                      Row(
+                        children: [
+                          Text("Delivery fees", style: AppText.bodyBase),
+                          Gap(20),
+                          Spacer(),
+                          Text(
+                            '#1,000',
+                            style: AppText.smallText.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Divider(height: 0, color: Color(0xffE5E7EB)),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Total',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 17,
+                            ),
+                          ),
+                          Text(
+                            (widget.amount + 1000).formatToNaira(),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 20,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
-              ),
-
-              Gap(30),
-              IgnorePointer(
-                ignoring: !_isPlaceOrderEnabled,
-                child: BlocBuilder<CheckoutBloc, CheckoutBlocState>(
-                  builder: (context, state) {
-                    return AppPrimaryButton(
-                      showLoading: state.stateStatus == StateStatus.loading,
-                      isDisabled: !_isPlaceOrderEnabled,
-                      child: Text('Place Order', style: AppText.buttonText),
-                      onTap: () {
-                        if (!_isPlaceOrderEnabled) return;
-                        final checkoutBloc = context.read<CheckoutBloc>();
-                        checkoutBloc.placeOrder(
-                          fullName: _fullNameController.text,
-                          address: _deliveryAddressController.text,
-                          phoneNumber: _phoneNumberController.text,
-                          region: selectedCity!,
-                          city: selectedState!,
-                        );
-                      },
-                    );
-                  },
+                Gap(16),
+                Container(
+                  padding: EdgeInsets.all(15),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    color: Color(0xffFCFCFC),
+                    border: Border.all(color: Color(0xffE5E7EB)),
+                  ),
+                  child: Form(
+                    key: formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "1. ENTER YOUR DELIVERY ADDRESS",
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Gap(18),
+                        AppTextField(
+                          hintText: "Full Name",
+                          controller: _fullNameController,
+                        ),
+                        Gap(14),
+                        AppTextField(
+                          hintText: "Phone Number",
+                          controller: _phoneNumberController,
+                        ),
+                        Gap(14),
+                        AppTextField(
+                          hintText: "Enter Delivery Address",
+                          controller: _deliveryAddressController,
+                        ),
+                        Gap(14),
+                        SizedBox(
+                          height: 46,
+                          child: DropdownButtonFormField<String>(
+                            initialValue:
+                                selectedState != null &&
+                                        _states.contains(selectedState)
+                                    ? selectedState
+                                    : null,
+                            items:
+                                _states
+                                    .map(
+                                      (state) => DropdownMenuItem(
+                                        value: state,
+                                        child: Text(state),
+                                      ),
+                                    )
+                                    .toList(),
+                            style: AppText.bodyBase,
+                            onChanged: (value) {
+                              setState(() {
+                                selectedState = value;
+                                selectedCity = null;
+                              });
+                            },
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              hintStyle: AppText.bodyBase.copyWith(
+                                color: Color(0xff9CA3AF),
+                              ),
+                              hintText: 'State',
+                              isDense: true,
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: AppColors.primaryColor,
+                                  width: 1.5,
+                                ),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Color(0xffD1D5DB),
+                                  width: 1.5,
+                                ),
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Color(0xffD1D5DB),
+                                  width: 1.5,
+                                ),
+                              ),
+                              fillColor: Color(0xffF3F4F6),
+                              filled: true,
+                            ),
+                          ),
+                        ),
+                        Gap(14),
+                        SizedBox(
+                          height: 46,
+                          child: DropdownButtonFormField<String>(
+                            initialValue:
+                                selectedCity != null &&
+                                        selectedState != null &&
+                                        (_nigeriaStatesAndCities[selectedState!]
+                                                ?.contains(selectedCity) ??
+                                            false)
+                                    ? selectedCity
+                                    : null,
+                            items:
+                                (selectedState == null
+                                        ? const <String>[]
+                                        : _nigeriaStatesAndCities[selectedState!] ??
+                                            const <String>[])
+                                    .map(
+                                      (city) => DropdownMenuItem(
+                                        value: city,
+                                        child: Text(city),
+                                      ),
+                                    )
+                                    .toList(),
+                            style: AppText.bodyBase,
+                            onChanged:
+                                selectedState == null
+                                    ? null
+                                    : (value) {
+                                      setState(() {
+                                        selectedCity = value;
+                                      });
+                                    },
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              hintStyle: AppText.bodyBase.copyWith(
+                                color: Color(0xff9CA3AF),
+                              ),
+                              hintText: 'Town / City',
+                              isDense: true,
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Color(0xffD1D5DB),
+                                  width: 1.5,
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: AppColors.primaryColor,
+                                  width: 1.5,
+                                ),
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(
+                                  color: Color(0xffD1D5DB),
+                                  width: 1.5,
+                                ),
+                              ),
+                              fillColor: Color(0xffF3F4F6),
+                              filled: true,
+                            ),
+                          ),
+                        ),
+                        Gap(14),
+                        AppTextField(
+                          hintText: 'Delivery Note (Optional)',
+                          controller: _deliveryNoteController,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-              Gap(20),
-            ],
+
+                Gap(30),
+                IgnorePointer(
+                  ignoring: !_isPlaceOrderEnabled,
+                  child: BlocBuilder<CheckoutBloc, CheckoutBlocState>(
+                    builder: (context, state) {
+                      return AppPrimaryButton(
+                        showLoading: state.stateStatus == StateStatus.loading,
+                        isDisabled: !_isPlaceOrderEnabled,
+                        child: Text('Place Order', style: AppText.buttonText),
+                        onTap: () {
+                          if (!_isPlaceOrderEnabled) return;
+                          final checkoutBloc = context.read<CheckoutBloc>();
+                          checkoutBloc.placeOrder(
+                            fullName: _fullNameController.text,
+                            address: _deliveryAddressController.text,
+                            phoneNumber: _phoneNumberController.text,
+                            region: selectedCity!,
+                            city: selectedState!,
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+                Gap(20),
+              ],
+            ),
           ),
         ),
       ),

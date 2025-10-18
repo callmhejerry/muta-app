@@ -66,6 +66,7 @@ class _ChatScreenState extends State<ChatScreen> {
         child: Column(
           children: [
             ChatScreenHeader(
+              receiverId: widget.receiverId,
               image: widget.image,
               isVerified: widget.isVerified,
               name: widget.receiverName,

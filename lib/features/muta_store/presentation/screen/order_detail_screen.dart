@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
+import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cancel_order_dialog.dart';
+import 'package:provider/provider.dart';
+
+import '../../entities/order_entity.dart';
+import '../../entities/order_status.dart';
 
 class OrderDetailScreen extends StatelessWidget {
-  const OrderDetailScreen({super.key});
+  final OrderEntity orderEntity;
+  const OrderDetailScreen({super.key, required this.orderEntity});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +57,10 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '13 May 2024',
+                          // '13 May 2024',
+                          DateFormat(
+                            'dd MMM yyyy',
+                          ).format(orderEntity.dateOrdered),
                           style: TextStyle(
                             fontSize: 14,
                             color: Color(0xff262626),
@@ -69,7 +80,7 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Nike Joyride Run FlyKnit',
+                          orderEntity.items[0].productEntity.name,
                           style: TextStyle(
                             fontSize: 14,
                             color: Color(0xff262626),
@@ -89,7 +100,7 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '2',
+                          orderEntity.quantity.toString(),
                           style: TextStyle(
                             fontSize: 14,
                             color: Color(0xff262626),
@@ -108,7 +119,7 @@ class OrderDetailScreen extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Row(children: [Text('Pending')]),
+                        Row(children: [Text(orderEntity.status.name)]),
                       ],
                     ),
                     Divider(height: 40, color: Color(0xffD9D9D9)),
@@ -122,7 +133,7 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '₦100,000',
+                          orderEntity.totalAmount.formatToNaira(),
                           style: TextStyle(
                             fontSize: 14,
                             color: Color(0xff262626),
@@ -162,7 +173,7 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Pay on Delivery',
+                          orderEntity.paymentMethod,
                           style: TextStyle(
                             fontSize: 14,
                             color: Color(0xff262626),
@@ -182,7 +193,7 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '₦101,000',
+                          (1000 + orderEntity.totalAmount).formatToNaira(),
                           style: AppText.smallText.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Color(0xff262626),
@@ -196,54 +207,35 @@ class OrderDetailScreen extends StatelessWidget {
                 ),
               ),
               Gap(22),
-              AppPrimaryButton(
-                child: Text("Rate Order", style: AppText.buttonText),
-                onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    backgroundColor: Colors.white,
-                    useSafeArea: true,
-                    isDismissible: true,
-                    constraints: BoxConstraints(
-                      maxHeight: MediaQuery.sizeOf(context).height * .9,
+              if (orderEntity.status == OrderStatus.pending)
+                AppSecondaryButton(
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return CancelOrderDialog(
+                          no: () {
+                            context.pop();
+                          },
+                          yes: () {
+                            final orderBloc = context.read<OrderBloc>();
+                            orderBloc.cancelOrder(orderId: orderEntity.id);
+                            context.pop();
+                          },
+                        );
+                      },
+                    );
+                  },
+                  color: Color(0xffFF5252),
+                  child: Text(
+                    "Cancel Order",
+                    style: AppText.secButtonText.copyWith(
+                      color: Color(0xffFF5252),
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(45),
-                        topRight: Radius.circular(45),
-                      ),
-                    ),
-                    builder: (context) {
-                      return RateBottomSheet(
-                        onSubmit:
-                            ({required double rating, String? review}) async {},
-                        type: 'order',
-                      );
-                    },
-                  );
-                },
-              ),
-              Gap(22),
-              // TODO only show this when the order is in pending
-              AppSecondaryButton(
-                onTap: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return CancelOrderDialog();
-                    },
-                  );
-                },
-                color: Color(0xffFF5252),
-                child: Text(
-                  "Cancel Order",
-                  style: AppText.secButtonText.copyWith(
-                    color: Color(0xffFF5252),
                   ),
                 ),
-              ),
 
-              Gap(17),
+              if (orderEntity.status == OrderStatus.pending) Gap(17),
             ],
           ),
         ),

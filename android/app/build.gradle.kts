@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.muta_app"
+    namespace = "com.mutafit.app"
     compileSdk = 36
     ndkVersion = "29.0.14033849"
 
@@ -25,13 +25,35 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.muta_app"
+        applicationId = "com.mutafit.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+    
+    flavorDimensions += "default"
+
+    productFlavors {
+        create("dev"){
+            dimension = "default"
+            applicationIdSuffix = ".dev"
+            resValue(
+                type = "string",
+                name = "app_name",
+                value = "Muta Fit(dev)")
+        }
+
+        create("prod"){
+            dimension = "default"
+            applicationIdSuffix = ".prod"
+            resValue(
+                type = "string",
+                name = "app_name",
+                value = "Muta Fit")
+        }
     }
 
     buildTypes {

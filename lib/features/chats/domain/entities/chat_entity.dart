@@ -4,6 +4,7 @@ enum ChatMessageStatus { sending, sent, failed }
 
 class ChatMessageEntity extends ChangeNotifier {
   String id;
+  final String chatId;
   final String message;
   final DateTime createdAt;
   final String senderId;
@@ -11,6 +12,7 @@ class ChatMessageEntity extends ChangeNotifier {
 
   ChatMessageEntity({
     required this.createdAt,
+    required this.chatId,
     required this.id,
     required this.message,
     required this.senderId,
@@ -30,6 +32,7 @@ class ChatMessageEntity extends ChangeNotifier {
 
   factory ChatMessageEntity.fromJson(Map<String, dynamic> json) {
     return ChatMessageEntity(
+      chatId: json['chatId'],
       createdAt: DateTime.parse(json['createdAt']),
       id: json['id'],
       message: json['message'],
@@ -55,6 +58,7 @@ class ChatMessageEntity extends ChangeNotifier {
   }
 
   static ChatMessageEntity sample = ChatMessageEntity(
+    chatId: 'sdfdf',
     createdAt: DateTime.now(),
     id: "1232",
     message: "Hey there a new message just arrived",

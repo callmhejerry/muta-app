@@ -4,6 +4,7 @@ enum ForumMessageEntityStatus { sending, sent, failed }
 
 class ForumMessageEntity extends ChangeNotifier {
   String id;
+  final String forumId;
   final String content;
   final DateTime createdAt;
   final String authorId;
@@ -15,6 +16,7 @@ class ForumMessageEntity extends ChangeNotifier {
   bool isLiked;
 
   ForumMessageEntity({
+    required this.forumId,
     required this.id,
     required this.content,
     required this.createdAt,
@@ -29,6 +31,7 @@ class ForumMessageEntity extends ChangeNotifier {
 
   factory ForumMessageEntity.fromJson(Map<String, dynamic> json) {
     return ForumMessageEntity(
+      forumId: json['forumId'],
       id: json['id'],
       content: json['content'],
       createdAt: DateTime.parse(json['createdAt']),
@@ -82,6 +85,7 @@ class ForumMessageEntity extends ChangeNotifier {
     ForumMessageEntityStatus? messageStatus,
   }) {
     return ForumMessageEntity(
+      forumId: forumId,
       id: id ?? this.id,
       messageStatus: messageStatus ?? this.messageStatus,
       content: content ?? this.content,
@@ -115,6 +119,7 @@ class ForumMessageEntity extends ChangeNotifier {
   }
 
   static ForumMessageEntity sample = ForumMessageEntity(
+    forumId: '121',
     id: '1',
     content: 'This is a sample tweet for the forum.',
     createdAt: DateTime.now(),
@@ -128,6 +133,7 @@ class ForumMessageEntity extends ChangeNotifier {
   static List<ForumMessageEntity> sampleList = [
     ForumMessageEntity(
       id: '1',
+      forumId: '32',
       messageStatus: ForumMessageEntityStatus.sending,
       content: 'This is a sample tweet for the forum.',
       createdAt: DateTime.now(),
@@ -137,6 +143,7 @@ class ForumMessageEntity extends ChangeNotifier {
       reactionsCount: 10,
     ),
     ForumMessageEntity(
+      forumId: 'ere',
       id: '2',
       messageStatus: ForumMessageEntityStatus.sending,
       content: 'Another sample tweet for testing purposes.',

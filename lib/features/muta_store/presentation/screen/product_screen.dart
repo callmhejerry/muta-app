@@ -19,6 +19,8 @@ import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_bad
 import 'package:muta_app/features/muta_store/utils/get_product_variant.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
+import '../widgets/order_items_badge.dart';
+
 class ProductScreen extends StatefulWidget {
   static const name = 'product';
   static const path = '/product';
@@ -246,17 +248,7 @@ class _ProductScreenState extends State<ProductScreen> {
           Gap(20),
           CartItemsBadge(),
           Gap(20),
-          Badge(
-            backgroundColor: Colors.deepOrange,
-            label: Text('3'),
-            offset: Offset(5, 8),
-            textStyle: TextStyle(
-              color: Colors.white,
-              fontSize: 8,
-              fontWeight: FontWeight.w600,
-            ),
-            child: SvgPicture.asset('assets/svgs/order.svg'),
-          ),
+          OrderItemsBadge(),
           Gap(20),
         ],
       ),

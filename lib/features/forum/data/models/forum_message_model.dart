@@ -64,6 +64,7 @@ class ForumMessageModel {
 
   ForumMessageEntity toEntity() {
     return ForumMessageEntity(
+      forumId: roomId,
       id: id,
       content: message,
       createdAt: createdAt,

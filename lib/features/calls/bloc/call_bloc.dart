@@ -6,10 +6,18 @@ import 'package:muta_app/features/calls/data/service/agora_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/locator.dart';
 
 class CallBloc extends Cubit<CallBlocState> {
   final ICallRepository callRepository;
   final AgoraService agoraService;
+
+  int? localUserId;
+  int? remoteUserId;
+  late final UserEntity currentUser;
+
   CallBloc({required this.callRepository, required this.agoraService})
     : super(
         CallBlocState(
@@ -23,7 +31,9 @@ class CallBloc extends Cubit<CallBlocState> {
           localVideoWidget: null,
           remoteVideoWidget: null,
         ),
-      );
+      ) {
+    currentUser = sl.get<UserRepository>().user!;
+  }
 
   Future<void> joinACall({required CallEntity call}) async {
     try {
@@ -36,8 +46,11 @@ class CallBloc extends Cubit<CallBlocState> {
         ),
       );
 
-      await callRepository.joinCall(call: call);
-      await setupAgora(channelId: call.channelId, token: call.token);
+      CallEntity joinedCall = await callRepository.joinCall(call: call);
+      if (joinedCall.token == null) {
+        throw 'Token is unavailable';
+      }
+      await setupAgora(channelId: call.channelId, token: joinedCall.token!);
 
       emit(state.copyWith(callState: CallState.connected));
     } catch (e) {
@@ -62,9 +75,14 @@ class CallBloc extends Cubit<CallBlocState> {
         throw "Unable to make video call because permissions were denied";
       }
 
-      final call = await callRepository.makeVoiceCall();
+      final call = await callRepository.makeVoiceCall(
+        callerId: currentUser.id,
+        receiverId: callRecipient.userId,
+      );
 
-      await setupAgora(channelId: call.channelId, token: call.token);
+      if (call.token == null) throw "Token is unavailable";
+
+      await setupAgora(channelId: call.channelId, token: call.token!);
 
       emit(state.copyWith(call: call));
     } catch (e) {
@@ -89,9 +107,14 @@ class CallBloc extends Cubit<CallBlocState> {
         throw "Unable to make video call because permissions were denied";
       }
 
-      final call = await callRepository.makeVoiceCall();
+      final call = await callRepository.makeVoiceCall(
+        receiverId: callRecipient.userId,
+        callerId: currentUser.id,
+      );
 
-      await setupAgora(channelId: call.channelId, token: call.token);
+      if (call.token == null) throw "Token is unavailable";
+
+      await setupAgora(channelId: call.channelId, token: call.token!);
       emit(state.copyWith(call: call));
     } catch (e) {
       showErrorMessage(e.toString());
@@ -105,7 +128,16 @@ class CallBloc extends Cubit<CallBlocState> {
   }) async {
     await agoraService.initializeEngine();
     await agoraService.initializeLocalView();
-    agoraService.setupEventHandlers();
+    agoraService.setupEventHandlers(
+      onJoinChannelSuccess: (connection, _) {
+        localUserId = connection.localUid;
+      },
+      onUserJoined: (connection, userId, _) {
+        remoteUserId = userId;
+      },
+      onUserOffline:
+          (connection, userId, UserOfflineReasonType userOfflineReasonType) {},
+    );
 
     await agoraService.joinChannel(channelId: channelId, token: token, uid: 0);
   }

@@ -16,11 +16,13 @@ import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite
 import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc_state.dart';
+import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/favorite_product_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
+import 'package:muta_app/features/muta_store/presentation/widgets/order_items_badge.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MutaStoreScreen extends StatefulWidget {
@@ -36,14 +38,17 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
   late final MutaStoreBloc mutaStoreBloc;
   late final FavoriteProductBloc favoriteProductBloc;
   late final CartBloc cartBloc;
+  late final OrderBloc orderBloc;
 
   @override
   void initState() {
     super.initState();
     mutaStoreBloc = context.read<MutaStoreBloc>();
     cartBloc = context.read<CartBloc>();
+    orderBloc = context.read<OrderBloc>();
 
     cartBloc.add(LoadCart());
+    orderBloc.getOrders();
     favoriteProductBloc = context.read<FavoriteProductBloc>();
     mutaStoreBloc.getProductsAndCategories();
     favoriteProductBloc.add(FavoriteProductBlocEventGetFavoriteProducts());
@@ -59,22 +64,7 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
           Gap(20),
           CartItemsBadge(),
           Gap(20),
-          InkWell(
-            onTap: () {
-              context.pushNamed(OrderHistoryScreen.name);
-            },
-            child: Badge(
-              backgroundColor: Colors.deepOrange,
-              label: Text('3'),
-              offset: Offset(5, 8),
-              textStyle: TextStyle(
-                color: Colors.white,
-                fontSize: 8,
-                fontWeight: FontWeight.w600,
-              ),
-              child: SvgPicture.asset('assets/svgs/order.svg'),
-            ),
-          ),
+          OrderItemsBadge(),
           Gap(20),
         ],
       ),

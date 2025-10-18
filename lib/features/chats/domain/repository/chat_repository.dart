@@ -7,7 +7,7 @@ import 'package:muta_app/locator.dart';
 abstract interface class IChatRepository {
   Future<List<ChatMessageEntity>> getLatestMessages({
     required String chatId,
-    required DateTime? afterTime,
+    required String? afterTime,
   });
 
   Future<List<ChatMessageEntity>> getOlderMessages({
@@ -35,11 +35,11 @@ class ChatRepository implements IChatRepository {
   @override
   Future<List<ChatMessageEntity>> getLatestMessages({
     required String chatId,
-    required DateTime? afterTime,
+    required String? afterTime,
   }) async {
     final response = await chatDatasource.getChatMessages(
       chatId: chatId,
-      afterTime: afterTime?.toIso8601String(),
+      afterTime: afterTime,
     );
 
     return response.map((e) => e.toEntity()).toList();
