@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -275,11 +274,12 @@ class _ProductScreenState extends State<ProductScreen> {
                           color: Color(0xffF3F4F6),
                           child: CachedNetworkImage(
                             imageUrl: images[index] ?? '',
-                            fit: BoxFit.fitHeight,
+                            fit: BoxFit.cover,
+
                             errorWidget:
                                 (context, url, error) => Image.asset(
                                   'assets/images/shoe.jpg',
-                                  fit: BoxFit.fitHeight,
+                                  fit: BoxFit.cover,
                                 ),
                           ),
                         );

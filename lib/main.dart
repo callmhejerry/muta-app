@@ -43,7 +43,9 @@ Future<void> main() async {
     AppConfig.getUserType(),
   ]);
   sl.get<RemoteConfigService>().initialize();
+
   NotificationService.initialize();
+
   // FlutterNativeSplash.remove();
   runApp(
     MultiBlocProvider(

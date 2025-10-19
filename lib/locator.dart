@@ -35,6 +35,7 @@ import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart
 import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/shared/service/loader_service.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_datasource.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/subscription_repository.dart';
@@ -200,4 +201,7 @@ void registerServices() {
     () => LoaderService(AppRouter.rootNavigatorKey),
   );
   sl.registerLazySingleton<AgoraService>(() => AgoraService());
+  sl.registerLazySingleton<PushNotificationService>(
+    () => PushNotificationService(userRepository: sl()),
+  );
 }

@@ -17,10 +17,13 @@ class SearchProductBloc extends Cubit<SearchProductBlocState> {
       );
 
   Future<void> search({required String query}) async {
+    if (query.trim().isEmpty) return;
     if (state.stateStatus == StateStatus.loading) return;
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      final response = await productRepository.searchProduct(query: query);
+      final response = await productRepository.searchProduct(
+        query: query.trim(),
+      );
       emit(
         state.copyWith(
           products: response,

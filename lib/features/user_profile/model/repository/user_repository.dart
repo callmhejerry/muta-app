@@ -88,7 +88,7 @@ class UserRepository {
     required FitnessLevel fitnessLevel,
     required List<String> focusArea,
     String? height,
-    String? weight,
+    double? weight,
   }) async {
     await userDatasource.completeOnboarding(
       name: name,
@@ -114,5 +114,15 @@ class UserRepository {
 
   Future<dynamic> updateDeviceToken({required String deviceToken}) async {
     return await userDatasource.updateDeviceToken(deviceToken: deviceToken);
+  }
+
+  Future<dynamic> changePassword({
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    return await userDatasource.changePassword(
+      newPassword: newPassword,
+      oldPassword: oldPassword,
+    );
   }
 }

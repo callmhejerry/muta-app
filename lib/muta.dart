@@ -6,6 +6,8 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
+import 'package:muta_app/features/shared/service/push_notification_service.dart';
+import 'package:muta_app/locator.dart';
 
 import 'package:muta_app/router.dart';
 import 'package:provider/provider.dart';
@@ -23,6 +25,7 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     // WidgetsBinding.instance.addObserver(this);
+    sl.get<PushNotificationService>().initialize();
   }
 
   @override

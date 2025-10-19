@@ -29,13 +29,13 @@ class WelcomeScreen extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
                   children: [
-                    Gap(93),
+                    Spacer(flex: 93),
                     SvgPicture.asset('assets/logo/app_logo.svg'),
                     SvgPicture.asset('assets/logo/app_logo_long.svg'),
 
                     Spacer(),
                     Text('Continue as', style: AppText.bodyLarge),
-                    Gap(35),
+                    Spacer(flex: 35),
                     AppPrimaryButton(
                       onTap: () {
                         AppConfig.setUserType(UserType.user);
@@ -43,7 +43,7 @@ class WelcomeScreen extends StatelessWidget {
                       },
                       child: Text('User', style: AppText.buttonText),
                     ),
-                    Gap(9),
+                    Spacer(flex: 9),
                     SizedBox(
                       width: 274 / 390 * MediaQuery.sizeOf(context).width,
                       child: Text(
@@ -60,7 +60,7 @@ class WelcomeScreen extends StatelessWidget {
                       },
                       child: Text('Coach', style: AppText.buttonText),
                     ),
-                    Gap(9),
+                    Spacer(flex: 9),
                     SizedBox(
                       width: 274 / 390 * MediaQuery.sizeOf(context).width,
                       child: Text(
@@ -69,7 +69,7 @@ class WelcomeScreen extends StatelessWidget {
                         style: AppText.smallText,
                       ),
                     ),
-                    Gap(23),
+                    Spacer(flex: 23),
                   ],
                 ),
               ),

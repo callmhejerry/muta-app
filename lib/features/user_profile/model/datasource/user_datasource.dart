@@ -75,7 +75,7 @@ class UserDatasource {
     required int age,
     required List<String> focusArea,
     required FitnessLevel fitnessLevel,
-    String? weight,
+    double? weight,
     String? height,
   }) async {
     final data = {
@@ -89,8 +89,7 @@ class UserDatasource {
         FitnessLevel.beginner => 'beginner',
         FitnessLevel.intermediate => 'intermediate',
       },
-      if (weight != null)
-        'weight': {'unit': 'kg', 'value': double.parse(weight)},
+      if (weight != null) 'weight': {'unit': 'kg', 'value': weight},
       if (height != null && height.isNotEmpty)
         'height': {'unit': 'ft', 'value': feetInchesToFeet(height)},
     };
@@ -105,5 +104,14 @@ class UserDatasource {
       data: data,
     );
     return response;
+  }
+
+  Future<dynamic> changePassword({
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    final data = {'oldPassword': oldPassword, 'newPassword': newPassword};
+
+    return await appClient.put(path: UserEndpoint.changePassword, data: data);
   }
 }

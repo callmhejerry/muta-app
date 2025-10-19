@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'dart:math';
 
 class AppPrimaryButton extends StatelessWidget {
   final bool isDisabled;
@@ -24,12 +25,10 @@ class AppPrimaryButton extends StatelessWidget {
       opacity: isDisabled ? .5 : 1,
       child: InkWell(
         onTap: onTap,
-
         borderRadius: BorderRadius.circular(63),
         child: Container(
-          height: height,
+          height: min(height, height / 847 * MediaQuery.sizeOf(context).height),
           width: double.infinity,
-
           decoration: BoxDecoration(
             border: Border.all(
               color: Colors.white.withValues(alpha: .2),

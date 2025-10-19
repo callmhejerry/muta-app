@@ -7,6 +7,7 @@ import 'package:muta_app/core/constants.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -65,6 +66,9 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
 
 class PushNotificationService {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
+  final UserRepository userRepository;
+
+  PushNotificationService({required this.userRepository});
 
   Future<void> initialize() async {
     try {
@@ -85,6 +89,10 @@ class PushNotificationService {
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
 
       FirebaseMessaging.onBackgroundMessage(handleBackgroundMessages);
+      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+        userRepository.updateDeviceToken(deviceToken: newToken);
+      });
+      getDeviceToken();
     } catch (_) {}
   }
 
@@ -98,6 +106,10 @@ class PushNotificationService {
   Future<String?> getDeviceToken() async {
     try {
       String? token = await messaging.getToken();
+      if (token != null) {
+        await userRepository.updateDeviceToken(deviceToken: token);
+      }
+      print(token);
       return token;
     } catch (e) {
       return null;

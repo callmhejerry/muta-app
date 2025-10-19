@@ -234,7 +234,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
           fitnessLevel: state.fitnessLevel,
           focusArea: state.fitnessGoal,
           height: state.height,
-          weight: state.weight.toString(),
+          weight: state.weight,
         );
       }
 
@@ -245,14 +245,13 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
         );
       }
     } catch (e) {
+      if (context.mounted) {
+        context.pop();
+      }
       if (e is ValidationException) {
         showErrorMessage(e.toString(), title: 'Validaton Error');
       } else {
         showErrorMessage(e.toString());
-      }
-
-      if (context.mounted) {
-        context.pop();
       }
     }
   }

@@ -8,10 +8,12 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
+import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc_state.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
 import 'package:muta_app/features/paystack/paystack_webview.dart';
-import 'package:provider/provider.dart';
 
 const Map<String, List<String>> _nigeriaStatesAndCities = {
   'Abia': ['Aba', 'Umuahia', 'Ohafia', 'Arochukwu', 'Bende'],
@@ -129,12 +131,21 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
       listener: (context, state) {
         if (state.stateStatus == StateStatus.success &&
             state.paymentInfo != null) {
+          context.read<CartBloc>().add(LoadCart());
           Navigator.of(context).push(
             MaterialPageRoute(
               builder: (context) {
                 return PaystackWebview(
+                  appBarName: 'Pay with paystack',
                   authorizationUrl: state.paymentInfo!.authorizationUrl,
-                  onComplete: (isSuccess) {},
+                  onComplete: (isSuccess) {
+                    context.pushReplacementNamed(
+                      PaymentConfirmedScreen.name,
+                      queryParameters: {
+                        'amount': (widget.amount + 1000).toString(),
+                      },
+                    );
+                  },
                 );
               },
             ),

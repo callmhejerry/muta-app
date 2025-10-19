@@ -36,13 +36,16 @@ import 'package:muta_app/features/home/presentation/screens/daily_challenge_scre
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/search_product_bloc/search_product_bloc.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/search_product_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
@@ -51,6 +54,7 @@ import 'package:muta_app/features/subscription/presentation/screens/gift_subscri
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
+import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
@@ -177,7 +181,12 @@ abstract class AppRouter {
                 parentNavigatorKey: rootNavigatorKey,
                 path: ChangePasswordScreen.coachPath,
                 name: ChangePasswordScreen.coachName,
-                builder: (context, state) => const ChangePasswordScreen(),
+                builder:
+                    (context, state) => BlocProvider(
+                      create:
+                          (context) => ChangePasswordBloc(userRepository: sl()),
+                      child: const ChangePasswordScreen(),
+                    ),
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
@@ -329,7 +338,12 @@ abstract class AppRouter {
                 parentNavigatorKey: rootNavigatorKey,
                 path: ChangePasswordScreen.path,
                 name: ChangePasswordScreen.name,
-                builder: (context, state) => const ChangePasswordScreen(),
+                builder:
+                    (context, state) => BlocProvider(
+                      create:
+                          (context) => ChangePasswordBloc(userRepository: sl()),
+                      child: const ChangePasswordScreen(),
+                    ),
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
@@ -505,6 +519,16 @@ abstract class AppRouter {
         },
         routes: [
           GoRoute(
+            path: SearchProductScreen.path,
+            name: SearchProductScreen.name,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => SearchProductBloc(productRepository: sl()),
+                child: SearchProductScreen(),
+              );
+            },
+          ),
+          GoRoute(
             path: ProductCategoriesScreen.path,
             name: ProductCategoriesScreen.name,
             builder: (context, state) {
@@ -537,6 +561,14 @@ abstract class AppRouter {
             name: OrderHistoryScreen.name,
             builder: (context, state) {
               return OrderHistoryScreen();
+            },
+          ),
+          GoRoute(
+            path: PaymentConfirmedScreen.path,
+            name: PaymentConfirmedScreen.name,
+            builder: (context, state) {
+              final String amount = state.uri.queryParameters['amount']!;
+              return PaymentConfirmedScreen(amount: amount);
             },
           ),
           GoRoute(

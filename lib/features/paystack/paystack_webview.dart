@@ -5,10 +5,12 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 class PaystackWebview extends StatefulWidget {
   final String authorizationUrl;
+  final String appBarName;
   final Function(bool) onComplete;
 
   const PaystackWebview({
     super.key,
+    this.appBarName = "",
     required this.authorizationUrl,
     required this.onComplete,
   });
@@ -43,8 +45,8 @@ class _PaystackWebviewState extends State<PaystackWebview> {
               onHttpError: (HttpResponseError error) {},
               onUrlChange: (change) {
                 if (change.url?.contains("muta") == true) {
-                  widget.onComplete(true);
                   context.pop();
+                  widget.onComplete(true);
                 }
               },
               onWebResourceError: (WebResourceError error) {},
@@ -62,7 +64,7 @@ class _PaystackWebviewState extends State<PaystackWebview> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Unlock MutaFit Premium')),
+      appBar: AppBar(title: Text(widget.appBarName)),
       body: Column(
         children: [
           ValueListenableBuilder(

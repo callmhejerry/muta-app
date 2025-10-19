@@ -17,8 +17,8 @@ import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc_state.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/search_product_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/favorite_product_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
@@ -119,6 +119,10 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                   SliverGap(24),
                   SliverToBoxAdapter(
                     child: TextField(
+                      canRequestFocus: false,
+                      onTap: () {
+                        context.pushNamed(SearchProductScreen.name);
+                      },
                       decoration: searchInputDecoration(
                         hintText: 'Search products',
                       ),
