@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:muta_app/core/constants.dart';
+import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
@@ -90,7 +92,9 @@ class PushNotificationService {
 
       FirebaseMessaging.onBackgroundMessage(handleBackgroundMessages);
       FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
-        userRepository.updateDeviceToken(deviceToken: newToken);
+        try {
+          userRepository.updateDeviceToken(deviceToken: newToken);
+        } catch (_) {}
       });
       getDeviceToken();
     } catch (_) {}
@@ -109,12 +113,27 @@ class PushNotificationService {
       if (token != null) {
         await userRepository.updateDeviceToken(deviceToken: token);
       }
-      print(token);
+      debugPrint("[PushNotificationService] Device Token: $token");
       return token;
     } catch (e) {
       return null;
     }
   }
 
-  Future<void> handleForegroundMessages(RemoteMessage message) async {}
+  Future<void> handleForegroundMessages(RemoteMessage message) async {
+    if (kDebugMode) {
+      print("[PushNotificationService] Foreground message received");
+      print("[PushNotificationService] Message data: ${message.data}");
+      print(
+        "[PushNotificationService] Message notification: ${message.notification}, Message type: ${message.messageType}",
+      );
+    }
+
+    try {
+      if (message.data['notificationType'] == "call") {
+        final call = CallResponseDto.fromJson(message.data);
+        CallNotificationService.showIncomingCall(call: call.toCallEntity());
+      }
+    } catch (_) {}
+  }
 }

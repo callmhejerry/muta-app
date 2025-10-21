@@ -220,7 +220,7 @@ class _ForumScreenState extends State<ForumScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(state.message),
+                        Text(state.message, textAlign: TextAlign.center),
                         ElevatedButton(
                           onPressed:
                               () =>

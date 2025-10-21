@@ -102,16 +102,24 @@ class VoiceCallScreen extends StatelessWidget {
                           Column(
                             spacing: 4,
                             children: [
-                              Container(
-                                height: 52,
-                                width: 52,
-                                decoration: BoxDecoration(
-                                  color: Color(0xffEEEFF2),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: SvgPicture.asset(
-                                    'assets/svgs/speaker.svg',
+                              InkWell(
+                                onTap: () {
+                                  context.read<CallBloc>().toggleSpeaker();
+                                },
+                                child: Opacity(
+                                  opacity: state.isSpeakerOn ? 1.0 : 0.5,
+                                  child: Container(
+                                    height: 52,
+                                    width: 52,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xffEEEFF2),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Center(
+                                      child: SvgPicture.asset(
+                                        'assets/svgs/speaker.svg',
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -123,32 +131,46 @@ class VoiceCallScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          Container(
-                            height: 80,
-                            width: 80,
-                            decoration: BoxDecoration(
-                              color: Color(0xffFF3236),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: SvgPicture.asset(
-                                'assets/svgs/end-call.svg',
+                          ClipOval(
+                            child: InkWell(
+                              onTap: () {
+                                context.read<CallBloc>().endCall();
+                              },
+                              child: Container(
+                                height: 80,
+                                width: 80,
+                                decoration: BoxDecoration(
+                                  color: Color(0xffFF3236),
+                                ),
+                                child: Center(
+                                  child: SvgPicture.asset(
+                                    'assets/svgs/end-call.svg',
+                                  ),
+                                ),
                               ),
                             ),
                           ),
                           Column(
                             spacing: 4,
                             children: [
-                              Container(
-                                height: 52,
-                                width: 52,
-                                decoration: BoxDecoration(
-                                  color: Color(0xffEEEFF2),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: SvgPicture.asset(
-                                    'assets/svgs/mute.svg',
+                              InkWell(
+                                onTap: () {
+                                  context.read<CallBloc>().toggleMute();
+                                },
+                                child: Opacity(
+                                  opacity: state.isMuted ? 0.5 : 1.0,
+                                  child: Container(
+                                    height: 52,
+                                    width: 52,
+                                    decoration: BoxDecoration(
+                                      color: Color(0xffEEEFF2),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Center(
+                                      child: SvgPicture.asset(
+                                        'assets/svgs/mute.svg',
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),

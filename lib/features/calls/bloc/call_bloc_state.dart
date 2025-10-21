@@ -12,7 +12,7 @@ enum CallState {
   joining,
 }
 
-enum CallType { video, voice, unknown }
+enum CallType { video, audio, unknown }
 
 class CallBlocState {
   final CallState callState;
@@ -56,8 +56,8 @@ class CallBlocState {
       callRecipient: callRecipient ?? this.callRecipient,
       isMuted: isMuted ?? this.isMuted,
       isSpeakerOn: isSpeakerOn ?? this.isSpeakerOn,
-      localVideoWidget: localVideoWidget??this.localVideoWidget,
-      remoteVideoWidget: remoteVideoWidget?? this.remoteVideoWidget,
+      localVideoWidget: localVideoWidget ?? this.localVideoWidget,
+      remoteVideoWidget: remoteVideoWidget ?? this.remoteVideoWidget,
     );
   }
 }

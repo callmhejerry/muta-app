@@ -7,7 +7,7 @@ class ForumMessageEntity extends ChangeNotifier {
   final String forumId;
   final String content;
   final DateTime createdAt;
-  final String authorId;
+  final String? authorId;
   String authorName;
   final String? authorImage;
   int reactionsCount;

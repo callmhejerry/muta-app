@@ -34,13 +34,17 @@ class CallEntity {
     };
   }
 
-  static CallEntity fromJson(Map<String, dynamic> json) {
+  static CallEntity fromJson(Map json) {
     return CallEntity(
       channelId: json['channelId'],
       token: json['token'],
       callId: json['callId'],
-      callInitiator: CallUserEntity.fromJson(json['callInitiator']),
-      callRecipient: CallUserEntity.fromJson(json['callRecipient']),
+      callInitiator: CallUserEntity.fromJson(
+        Map<String, dynamic>.from(json['callInitiator']),
+      ),
+      callRecipient: CallUserEntity.fromJson(
+        Map<String, dynamic>.from(json['callRecipient']),
+      ),
       callType: CallType.values.byName(json['callType']),
       callStatus: CallStatus.values.byName(json['callStatus']),
     );

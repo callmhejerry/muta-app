@@ -110,7 +110,7 @@ class ChatSyncBloc extends Bloc<ChatSyncBlocEvent, ChatSyncState> {
           });
 
       privateChatStreamSub.add(privateChatSub);
-    } catch (e) {}
+    } catch (_) {}
   }
 
   void _onSyncPrivateChat(

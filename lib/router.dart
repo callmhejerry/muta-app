@@ -14,7 +14,6 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/video_call_answered_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/chats/bloc/chat_bloc/chat_bloc.dart';
@@ -36,6 +35,7 @@ import 'package:muta_app/features/home/presentation/screens/daily_challenge_scre
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/product_category_bloc/product_category_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/search_product_bloc/search_product_bloc.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
@@ -536,9 +536,13 @@ abstract class AppRouter {
                   state.uri.queryParameters['categoryName']!;
               final String categoryId =
                   state.uri.queryParameters['categoryId']!;
-              return ProductCategoriesScreen(
-                categoryId: categoryId,
-                categoryName: categoryName,
+              return BlocProvider(
+                create:
+                    (context) => ProductCategoryBloc(productRepository: sl()),
+                child: ProductCategoriesScreen(
+                  categoryId: categoryId,
+                  categoryName: categoryName,
+                ),
               );
             },
           ),
@@ -685,13 +689,6 @@ abstract class AppRouter {
         name: VideoCallScreen.name,
         builder: (context, state) {
           return VideoCallScreen();
-        },
-      ),
-      GoRoute(
-        path: VideoCallAnsweredScreen.path,
-        name: VideoCallAnsweredScreen.name,
-        builder: (context, state) {
-          return VideoCallAnsweredScreen();
         },
       ),
 

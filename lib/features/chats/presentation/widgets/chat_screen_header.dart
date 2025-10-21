@@ -8,7 +8,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
-import 'package:muta_app/features/calls/presentation/screens/video_call_answered_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 
@@ -122,7 +122,7 @@ class ChatScreenHeader extends StatelessWidget {
                       imageUrl: image,
                     ),
                   );
-                  context.pushNamed(VideoCallAnsweredScreen.name);
+                  context.pushNamed(VideoCallScreen.name);
                 },
                 child: SvgPicture.asset('assets/svgs/video.svg'),
               ),

@@ -11,6 +11,11 @@ class WebSocketClient {
 
   bool get isConnected => _socket?.connected ?? false;
 
+  void reconnect() {
+    if (isConnected) return;
+    _socket?.connect();
+  }
+
   /// Connect (idempotent). Throws on failure.
   Future<void> connect({
     required String url, // e.g. https://muta-app-backend.onrender.com
@@ -66,6 +71,7 @@ class WebSocketClient {
 
     s.onError((err) {
       debugPrint('WebSocket socket error: $err');
+      // s.connect();
     });
 
     s.onReconnectAttempt((attempt) {
@@ -77,7 +83,7 @@ class WebSocketClient {
     });
 
     s.onReconnectError((err) {
-      print('Websocket reconnect error: $err');
+      debugPrint('Websocket reconnect error: $err');
     });
 
     s.onDisconnect((reason) {
@@ -94,7 +100,7 @@ class WebSocketClient {
     try {
       await _connectCompleter!.future;
     } catch (e) {
-      print(e);
+      debugPrint(e.toString());
     } finally {
       _connectCompleter = null; // reset after first connect completes
     }

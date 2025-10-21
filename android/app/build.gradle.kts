@@ -33,6 +33,16 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+    packagingOptions {
+        jniLibs {
+            excludes += setOf(
+                "lib/armeabi-v7a/libagora_ai_denoise_extension.so",
+                "lib/arm64-v8a/libagora_ai_denoise_extension.so",
+                "lib/armeabi-v7a/libagora_spatial_audio_extension.so",
+                "lib/arm64-v8a/libagora_spatial_audio_extension.so"
+            )
+        }
+    }
     
     flavorDimensions += "default"
 

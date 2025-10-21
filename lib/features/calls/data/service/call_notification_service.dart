@@ -43,7 +43,7 @@ class CallNotificationService {
   static int convertCallTypeToIntforCallNotification(CallType callType) {
     return switch (callType) {
       CallType.video => 1,
-      CallType.voice => 0,
+      CallType.audio => 0,
       CallType.unknown => 0,
     };
   }
@@ -152,7 +152,7 @@ class CallNotificationService {
   }
 
   static CallEntity getCallFromEvent(CallEvent callEvent) {
-    final body = Map<String, dynamic>.from(callEvent.body);
+    final body = Map<String, dynamic>.from(callEvent.body['extra']);
     final call = CallEntity.fromJson(body);
     return call;
   }

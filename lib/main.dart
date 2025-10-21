@@ -6,6 +6,7 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc.dart';
+
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
@@ -68,6 +69,7 @@ Future<void> main() async {
           },
         ),
         BlocProvider(
+          lazy: false,
           create: (context) {
             return HealthNuggetBloc(healthNuggetRepository: sl());
           },
@@ -154,6 +156,7 @@ Future<void> main() async {
         ),
         BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
         BlocProvider(
+          lazy: false,
           create:
               (context) => CallBloc(agoraService: sl(), callRepository: sl()),
         ),

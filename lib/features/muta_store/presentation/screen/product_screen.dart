@@ -114,8 +114,6 @@ class _ProductScreenState extends State<ProductScreen> {
             )
             : null;
     selectedProductVariant.value = variant;
-
-    print("Selected Color is ${productColors[selectedColorIndex.value]}");
   }
 
   void productVariantListner() {}

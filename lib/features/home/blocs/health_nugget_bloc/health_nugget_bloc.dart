@@ -1,18 +1,35 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
+import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
 
 class HealthNuggetBloc extends Cubit<HealthNuggetBlocState> {
   final HealthNuggetRepository healthNuggetRepository;
+
+  late final StreamSubscription<HealthNuggetEntity>
+  _healthNuggetStreamSubscription;
+
   HealthNuggetBloc({required this.healthNuggetRepository})
     : super(
         HealthNuggetBlocState(
           healthNuggetEntity: null,
           stateStatus: StateStatus.initial,
         ),
-      );
+      ) {
+    _healthNuggetStreamSubscription = healthNuggetRepository.healthNuggetStream
+        .listen((healthNuggetEntity) {
+          emit(
+            state.copyWith(
+              healthNuggetEntity: healthNuggetEntity,
+              stateStatus: StateStatus.success,
+            ),
+          );
+        });
+  }
 
   Future<void> getHealthNugget() async {
     if (state.stateStatus == StateStatus.loading) return;
@@ -104,5 +121,11 @@ class HealthNuggetBloc extends Cubit<HealthNuggetBlocState> {
       );
       showErrorMessage(e.toString());
     }
+  }
+
+  @override
+  Future<void> close() {
+    _healthNuggetStreamSubscription.cancel();
+    return super.close();
   }
 }

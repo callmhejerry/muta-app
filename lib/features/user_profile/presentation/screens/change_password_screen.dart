@@ -8,7 +8,6 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_state.dart';
-import 'package:provider/provider.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   static const name = 'change-password';

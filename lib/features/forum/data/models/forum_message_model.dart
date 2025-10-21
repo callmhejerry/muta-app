@@ -7,7 +7,7 @@ class ForumMessageModel {
   final DateTime createdAt;
   final DateTime updatedAt;
   final String messageType;
-  final MessageSender sender;
+  final MessageSender? sender;
   final String message;
   final int likesCount;
   final bool isLikedByMe;
@@ -32,7 +32,10 @@ class ForumMessageModel {
       id: json['_id'] ?? '',
       messageType: json['type'] ?? 'text',
       message: json['message'] ?? '',
-      sender: MessageSender.fromJson(json['senderId']),
+      sender:
+          json['senderId'] != null
+              ? MessageSender.fromJson(json['senderId'])
+              : null,
       readBy: MessageSender.fromList(json['readBy']),
       roomId: json['roomId'] ?? '',
       isLikedByMe: json['isLikedByMe'] ?? false,
@@ -68,9 +71,9 @@ class ForumMessageModel {
       id: id,
       content: message,
       createdAt: createdAt,
-      authorId: sender.id,
-      authorName: sender.firstName,
-      authorImage: sender.image,
+      authorId: sender?.id,
+      authorName: sender?.firstName ?? "Unknown",
+      authorImage: sender?.image,
       reactionsCount: likesCount,
       messageStatus: ForumMessageEntityStatus.sent,
     );

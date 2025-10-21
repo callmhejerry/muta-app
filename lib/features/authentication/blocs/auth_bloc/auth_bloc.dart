@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:muta_app/client/network_binding.dart';
 import 'package:muta_app/client/web_socket_client.dart' show WebSocketClient;
 import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/app_config.dart';
@@ -37,6 +38,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
               userId: user.id,
               url: AppConfig.wsUrl,
             );
+            NetworkBinding.start(sl<WebSocketClient>());
           }
         }
         switch (AppConfig.userType) {

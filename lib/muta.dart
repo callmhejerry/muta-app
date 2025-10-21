@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/theme/app_theme.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
@@ -24,15 +26,17 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    // WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addObserver(this);
     sl.get<PushNotificationService>().initialize();
+    CallNotificationService.init();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     switch (state) {
       case AppLifecycleState.resumed:
-        getDailyAndWeeklyChallenge();
+        // getDailyAndWeeklyChallenge();
+        sl.get<WebSocketClient>().reconnect();
         break;
       default:
     }

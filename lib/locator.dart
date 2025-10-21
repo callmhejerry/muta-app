@@ -9,6 +9,7 @@ import 'package:muta_app/features/authentication/model/datasource/auth_datasourc
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
+import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/chats/data/chat_datasource.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
@@ -201,6 +202,9 @@ void registerServices() {
     () => LoaderService(AppRouter.rootNavigatorKey),
   );
   sl.registerLazySingleton<AgoraService>(() => AgoraService());
+  sl.registerLazySingleton<CallNotificationService>(
+    () => CallNotificationService(),
+  );
   sl.registerLazySingleton<PushNotificationService>(
     () => PushNotificationService(userRepository: sl()),
   );
