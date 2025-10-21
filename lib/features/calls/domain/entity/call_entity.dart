@@ -7,6 +7,7 @@ class CallEntity {
   final String callId;
   final String channelId;
   final String? token;
+  final int agoraUid;
   final CallUserEntity callInitiator;
   final CallUserEntity callRecipient;
   final CallType callType;
@@ -17,6 +18,7 @@ class CallEntity {
     required this.token,
     required this.callId,
     required this.callInitiator,
+    required this.agoraUid,
     required this.callRecipient,
     required this.callType,
     required this.callStatus,
@@ -30,6 +32,7 @@ class CallEntity {
       'callInitiator': callInitiator.toJson(),
       'callRecipient': callRecipient.toJson(),
       'callType': callType.name,
+      'agoraUid': agoraUid,
       'callStatus': callStatus.name,
     };
   }
@@ -37,6 +40,7 @@ class CallEntity {
   static CallEntity fromJson(Map json) {
     return CallEntity(
       channelId: json['channelId'],
+      agoraUid: json['agoraUid'],
       token: json['token'],
       callId: json['callId'],
       callInitiator: CallUserEntity.fromJson(

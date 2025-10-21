@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/constants.dart';
@@ -25,8 +23,8 @@ class AgoraService {
       await engine.enableVideo();
       await engine.startPreview();
     }
-    await engine.enableAudio();
-    await engine.enableLocalAudio(true);
+    // await engine.enableAudio();
+    // await engine.enableLocalAudio(true);
 
     // await engine.setEnableSpeakerphone(false);
     // await engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
@@ -76,10 +74,6 @@ class AgoraService {
     required int uid,
   }) async {
     print("[Agora] joining call with channel id $channelId with token $token");
-    // 50a1d194-9667-4458-abf6-97831e031487
-    // 50a1d194-9667-4458-abf6-97831e031487
-    //
-
     await engine.joinChannel(
       token: token,
       channelId: channelId,
@@ -90,7 +84,7 @@ class AgoraService {
         publishCustomAudioTrack: true,
         publishCameraTrack: true,
         publishMicrophoneTrack: true,
-        // channelProfile: ChannelProfileType.channelProfileCommunication,
+        channelProfile: ChannelProfileType.channelProfileCommunication,
         clientRoleType: ClientRoleType.clientRoleBroadcaster,
       ),
     );
@@ -124,6 +118,7 @@ class AgoraService {
   }) {
     engine.registerEventHandler(
       RtcEngineEventHandler(
+        onConnectionStateChanged: (connection, state, reason) {},
         onError: (err, msg) {
           print("[Agora] Error: $err, message: $msg");
           showErrorMessage(msg, title: err.name);

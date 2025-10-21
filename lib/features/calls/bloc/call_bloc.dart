@@ -21,6 +21,10 @@ class CallBloc extends Cubit<CallBlocState> {
   final ICallRepository callRepository;
   final AgoraService agoraService;
 
+  static const channelName = "testing";
+  static const token =
+      "007eJxTYOhyvN80cb30mXXnXwnEG2f4+8QwKrAwct3Oznx11W/x++MKDEapJmZmlkkGxqYWaSZGpqmW5kbJaSmpJpaJyYYpFimGHJ3fMxoCGRnOVpixMDJAIIjPzlCSWlySmZfOwAAAdEkgLA==";
+
   int? localUserId;
   int? remoteUserId;
   late UserEntity? currentUser;
@@ -86,7 +90,9 @@ class CallBloc extends Cubit<CallBlocState> {
       if (call.token == null) {
         throw 'Token is unavailable';
       }
+
       await setupAgora(
+        agoraUid: call.agoraUid,
         channelId: call.channelId,
         token: call.token!,
         callType: call.callType,
@@ -129,6 +135,7 @@ class CallBloc extends Cubit<CallBlocState> {
 
       await setupAgora(
         channelId: call.channelId,
+        agoraUid: call.agoraUid,
         token: call.token!,
         callType: CallType.audio,
       );
@@ -169,6 +176,7 @@ class CallBloc extends Cubit<CallBlocState> {
 
       await setupAgora(
         channelId: call.channelId,
+        agoraUid: call.agoraUid,
         token: call.token!,
         callType: CallType.video,
       );
@@ -182,6 +190,7 @@ class CallBloc extends Cubit<CallBlocState> {
   Future<void> setupAgora({
     required String channelId,
     required String token,
+    required int agoraUid,
     required CallType callType,
   }) async {
     await agoraService.initializeEngine();
@@ -189,19 +198,36 @@ class CallBloc extends Cubit<CallBlocState> {
     agoraService.setupEventHandlers(
       onJoinChannelSuccess: (connection, _) {
         localUserId = connection.localUid;
+        if (localUserId != null && state.callType == CallType.video) {
+          emit(
+            state.copyWith(
+              localVideoWidget: agoraService.getLocalUserVideo(
+                userId: localUserId!,
+              ),
+            ),
+          );
+        }
       },
       onUserJoined: (connection, userId, _) {
         remoteUserId = userId;
         print("User joined: $userId");
-        emit(state.copyWith(callState: CallState.connected));
+        emit(
+          state.copyWith(
+            callState: CallState.connected,
+            remoteVideoWidget: agoraService.getRemoteUserVideo(
+              userId: userId,
+              channel: channelName,
+            ),
+          ),
+        );
       },
       onUserOffline:
           (connection, userId, UserOfflineReasonType userOfflineReasonType) {},
     );
 
     await agoraService.joinChannel(
-      channelId: channelId,
-      token: token,
+      channelId: channelName,
+      token: CallBloc.token,
       uid: 0,
       callType: callType,
     );

@@ -43,11 +43,6 @@ class NotificationRepository implements INotificationRepository {
   }
 
   @override
-  Future sendDeviceId({required String deviceId}) async {
-    await userDatasource.updateDeviceToken(deviceToken: deviceId);
-  }
-
-  @override
   Future markAllNotificationsAsRead() async {
     await notificationDatasource.markAllNotificationAsRead();
   }

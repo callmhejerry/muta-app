@@ -9,6 +9,5 @@ abstract interface class INotificationRepository {
   Future<dynamic> markNotificationsAsRead({
     required List<String> notificationIds,
   });
-  Future<dynamic> sendDeviceId({required String deviceId});
   Future<dynamic> markAllNotificationsAsRead();
 }

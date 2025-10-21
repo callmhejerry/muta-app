@@ -8,6 +8,7 @@ class CallResponseDto {
   final String? token;
   final String callId;
   final String channelId;
+  final int agoraUid;
   final CallParticipantDto caller;
   final CallParticipantDto receiver;
   final String callType;
@@ -16,6 +17,7 @@ class CallResponseDto {
   CallResponseDto({
     this.token,
     required this.callId,
+    required this.agoraUid,
     required this.channelId,
     required this.caller,
     required this.receiver,
@@ -27,6 +29,10 @@ class CallResponseDto {
     return CallResponseDto(
       token: json['token'],
       callId: json['callId'],
+      agoraUid:
+          json['agoraUid'] is String
+              ? int.parse(json['agoraUid'])
+              : json['agoraUid'],
       channelId: json['channelId'],
       caller:
           json['caller'] is String
@@ -44,6 +50,7 @@ class CallResponseDto {
   CallEntity toCallEntity() {
     return CallEntity(
       token: token,
+      agoraUid: agoraUid,
       callId: callId,
       channelId: channelId,
       callInitiator: caller.toCallUserEntity(),
