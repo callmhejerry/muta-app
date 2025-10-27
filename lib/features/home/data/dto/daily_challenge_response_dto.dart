@@ -39,7 +39,7 @@ class DailyChallengeResponseDto {
   DailyChallengeEntity? toDailyChallengeEntity() {
     if (dailyChallenge == null) return null;
     return DailyChallengeEntity(
-      date: DateTime.parse(dailyChallenge!.startDate),
+      date: DateTime.parse(dailyChallenge!.startDate).toLocal(),
       id: dailyChallenge!.id,
       difficulty: dailyChallenge!.difficulty,
       durationInMinutes: dailyChallenge!.duration,

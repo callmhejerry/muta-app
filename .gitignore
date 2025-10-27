@@ -44,3 +44,7 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 /env/prod.json
+/env/dev.json
+/firebase.json
+/google-services.json
+firepit-log.txt

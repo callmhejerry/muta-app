@@ -14,11 +14,13 @@ import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/authentication/screens/verify_reset_password_screen.dart';
 import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc.dart';
+import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
-import 'package:muta_app/features/chats/bloc/chat_bloc/chat_bloc.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
+import 'package:muta_app/features/coach/bloc/coach_verification_bloc/coach_verification_bloc.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
@@ -58,10 +60,11 @@ import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/coach_personal_overview_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/coach_verification_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
@@ -136,6 +139,18 @@ abstract class AppRouter {
             builder: (context, state) {
               return ChatListScreen(showBackArrow: false);
             },
+            routes: [
+              GoRoute(
+                path: CallHistoryScreen.path,
+                name: CallHistoryScreen.name,
+                builder: (context, state) {
+                  return BlocProvider(
+                    create: (context) => CallHistoryBloc(callRepository: sl()),
+                    child: CallHistoryScreen(),
+                  );
+                },
+              ),
+            ],
           ),
           GoRoute(
             path: ForumScreen.coachPath,
@@ -179,15 +194,27 @@ abstract class AppRouter {
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
-                path: ChangePasswordScreen.coachPath,
-                name: ChangePasswordScreen.coachName,
-                builder:
-                    (context, state) => BlocProvider(
-                      create:
-                          (context) => ChangePasswordBloc(userRepository: sl()),
-                      child: const ChangePasswordScreen(),
-                    ),
+                path: SecurityScreen.coachPath,
+                name: SecurityScreen.coachName,
+                routes: [
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: ChangePasswordScreen.coachPath,
+                    name: ChangePasswordScreen.coachName,
+                    builder:
+                        (context, state) => BlocProvider(
+                          create:
+                              (context) =>
+                                  ChangePasswordBloc(userRepository: sl()),
+                          child: const ChangePasswordScreen(),
+                        ),
+                  ),
+                ],
+                builder: (context, state) {
+                  return SecurityScreen();
+                },
               ),
+
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 path: UpdatePhoneNumberScreen.coachPath,
@@ -198,7 +225,16 @@ abstract class AppRouter {
                 parentNavigatorKey: rootNavigatorKey,
                 path: CoachVerificationScreen.path,
                 name: CoachVerificationScreen.name,
-                builder: (context, state) => const CoachVerificationScreen(),
+                builder:
+                    (context, state) => BlocProvider(
+                      create:
+                          (context) => CoachVerificationBloc(
+                            coachVerificationRepo: sl(),
+                            filePickerService: sl(),
+                            fileUploadDatasource: sl(),
+                          ),
+                      child: const CoachVerificationScreen(),
+                    ),
               ),
             ],
           ),
@@ -335,15 +371,26 @@ abstract class AppRouter {
                 builder: (context, state) => const SupportScreen(),
               ),
               GoRoute(
+                path: SecurityScreen.path,
                 parentNavigatorKey: rootNavigatorKey,
-                path: ChangePasswordScreen.path,
-                name: ChangePasswordScreen.name,
-                builder:
-                    (context, state) => BlocProvider(
-                      create:
-                          (context) => ChangePasswordBloc(userRepository: sl()),
-                      child: const ChangePasswordScreen(),
-                    ),
+                name: SecurityScreen.name,
+                builder: (context, state) {
+                  return SecurityScreen();
+                },
+                routes: [
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: ChangePasswordScreen.path,
+                    name: ChangePasswordScreen.name,
+                    builder:
+                        (context, state) => BlocProvider(
+                          create:
+                              (context) =>
+                                  ChangePasswordBloc(userRepository: sl()),
+                          child: const ChangePasswordScreen(),
+                        ),
+                  ),
+                ],
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
@@ -651,28 +698,9 @@ abstract class AppRouter {
         path: ChatScreen.path,
         name: ChatScreen.name,
         builder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          final String receiverId = data['receiverId']!;
-          final String chatId = data['chatId']!;
-          final String receiverName = data['receiverName']!;
-          final String? image = data['image'];
-          final bool isVerified = (data['isVerified']) ?? false;
+          final chatId = state.uri.queryParameters['chatId']!;
 
-          return BlocProvider(
-            create:
-                (context) => ChatBloc(
-                  chatRepository: sl(),
-                  receiverId: receiverId,
-                  roomId: chatId,
-                ),
-            child: ChatScreen(
-              chatId: chatId,
-              image: image,
-              isVerified: isVerified,
-              receiverId: receiverId,
-              receiverName: receiverName,
-            ),
-          );
+          return ChatScreen(chatId: chatId);
         },
       ),
 

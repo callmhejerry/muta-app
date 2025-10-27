@@ -1,5 +1,7 @@
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
+import 'package:muta_app/features/calls/domain/entity/call_update.dart';
 
 abstract interface class ICallRepository {
   Future<CallEntity> makeVoiceCall({
@@ -10,25 +12,21 @@ abstract interface class ICallRepository {
     required String receiverId,
     required String callerId,
   });
-  Future<dynamic> endCall({required CallEntity call});
-  Future<dynamic> declineCall({required CallEntity call});
   Future<dynamic> joinCall({required CallEntity call});
-  Future<dynamic> missCall({required CallEntity call});
+  Future<dynamic> updateCallStatus({
+    required CallEntity call,
+    required CallStatus callStatus,
+  });
+
+  Stream<CallUpdate> get onCallUpdate;
+
+  Future<List<CallHistoryEntity>> getCallHistory();
 }
 
 class CallRepository implements ICallRepository {
   final CallDatasource callDatasource;
 
   CallRepository({required this.callDatasource});
-  @override
-  Future declineCall({required CallEntity call}) async {
-    return await callDatasource.declineCall(sessionId: call.channelId);
-  }
-
-  @override
-  Future endCall({required CallEntity call}) async {
-    return await callDatasource.endCall(sessionId: call.channelId);
-  }
 
   @override
   Future<dynamic> joinCall({required CallEntity call}) async {
@@ -62,7 +60,22 @@ class CallRepository implements ICallRepository {
   }
 
   @override
-  Future missCall({required CallEntity call}) async {
-    return await callDatasource.missCall(sessionId: call.channelId);
+  Future updateCallStatus({
+    required CallEntity call,
+    required CallStatus callStatus,
+  }) async {
+    await callDatasource.updateCallStatus(
+      sessionId: call.channelId,
+      status: callStatus,
+    );
   }
+
+  @override
+  Future<List<CallHistoryEntity>> getCallHistory() async {
+    final response = await callDatasource.getCallHistory();
+    return response.map((c) => c.toCallHistoryEntity()).toList();
+  }
+
+  @override
+  Stream<CallUpdate> get onCallUpdate => callDatasource.onCallStatusUpdate;
 }

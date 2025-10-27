@@ -12,6 +12,7 @@ import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
+import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router.dart';
@@ -29,6 +30,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
       if (authState.$1 == AuthState.unauthenticated) {
         AppRouter.router.goNamed(WelcomeScreen.name);
       } else if (authState.$1 == AuthState.authenticated) {
+        sl.get<PushNotificationService>().initialize();
         if (authState.$2 != null) {
           // authRepository.setAuthKey(authState.$2!);
           final user = sl.get<UserRepository>().user;

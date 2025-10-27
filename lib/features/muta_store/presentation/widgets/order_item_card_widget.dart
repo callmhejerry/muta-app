@@ -4,10 +4,10 @@ import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:muta_app/features/muta_store/entities/order_entity.dart';
 import 'package:muta_app/features/muta_store/entities/order_status.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_detail_screen.dart';
+import 'package:muta_app/features/muta_store/utils/show_rating_bottom_sheet.dart';
 
 class OrderItemCardWidget extends StatelessWidget {
   final OrderEntity orderItem;
@@ -118,32 +118,10 @@ class OrderItemCardWidget extends StatelessWidget {
                               InkWell(
                                 onTap: () {
                                   if (useRateOrder) {
-                                    showModalBottomSheet(
-                                      context: context,
-                                      backgroundColor: Colors.white,
-                                      useSafeArea: true,
-                                      isDismissible: true,
-                                      constraints: BoxConstraints(
-                                        maxHeight:
-                                            MediaQuery.sizeOf(context).height *
-                                            .9,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.only(
-                                          topLeft: Radius.circular(45),
-                                          topRight: Radius.circular(45),
-                                        ),
-                                      ),
-                                      builder: (context) {
-                                        return RateBottomSheet(
-                                          onSubmit:
-                                              ({
-                                                required double rating,
-                                                String? review,
-                                              }) async {},
-                                          type: 'order',
-                                        );
-                                      },
+                                    showRatingBottomSheet(
+                                      context,
+                                      productId:
+                                          selectedProduct.productEntity.id,
                                     );
                                   } else {
                                     Navigator.of(context).push(

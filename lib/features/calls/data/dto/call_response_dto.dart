@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:muta_app/features/calls/bloc/call_bloc_state.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 
@@ -28,7 +28,7 @@ class CallResponseDto {
   factory CallResponseDto.fromJson(Map<String, dynamic> json) {
     return CallResponseDto(
       token: json['token'],
-      callId: json['callId'],
+      callId: json['callId'] ?? json['_id'],
       agoraUid:
           json['agoraUid'] is String
               ? int.parse(json['agoraUid'])

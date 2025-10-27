@@ -13,7 +13,7 @@ class ReceiveMessageModel {
 
   factory ReceiveMessageModel.fromJson(Map<String, dynamic> json) {
     return ReceiveMessageModel(
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       message: json['message'],
       roomId: json['roomId'],
       userId: json['userId'],

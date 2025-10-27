@@ -60,19 +60,66 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
   void saveCoach({
     required String? name,
     required String? gender,
-    required String? yearsOfExp,
+    required int? yearsOfExp,
     required String? location,
     required List<String> specialty,
-  }) {}
+  }) async {
+    if (state.stateStatus == StateStatus.loading) return;
+    try {
+      emit(state.copyWith(stateStatus: StateStatus.loading));
+      final nameSplit = name?.split(RegExp(r"\s+"));
+      final firstName = nameSplit?[0];
+      final lasName = nameSplit?[1];
+
+      await userRepository.updateCoachProfile(
+        firstName: firstName,
+        lasName: lasName,
+        gender: gender,
+        location: location,
+        specialty: specialty,
+        yearsOfExperience: yearsOfExp,
+      );
+
+      emit(state.copyWith(stateStatus: StateStatus.success));
+      showInfoMessage('Saved');
+    } catch (e) {
+      showErrorMessage(e.toString(), title: "Failed to update infomation");
+      emit(state.copyWith(stateStatus: StateStatus.error));
+    }
+  }
 
   void save({
     required String? name,
     required String? gender,
-    required String? age,
+    required int? age,
     required String? weight,
     required String? height,
     required List<String> fitnessGoals,
-  }) async {}
+  }) async {
+    if (state.stateStatus == StateStatus.loading) return;
+    try {
+      emit(state.copyWith(stateStatus: StateStatus.loading));
+      final nameSplit = name?.split(RegExp(r"\s+"));
+      final firstName = nameSplit?[0];
+      final lasName = nameSplit?[1];
+
+      await userRepository.updateUserProfile(
+        firstName: firstName,
+        lasName: lasName,
+        gender: gender,
+        focusArea: fitnessGoals,
+        age: age,
+        height: height,
+        weight: double.tryParse(weight ?? ''),
+      );
+
+      emit(state.copyWith(stateStatus: StateStatus.success));
+      showInfoMessage('Saved');
+    } catch (e) {
+      showErrorMessage(e.toString(), title: "Failed to update infomation");
+      emit(state.copyWith(stateStatus: StateStatus.error));
+    }
+  }
 
   @override
   Future<void> close() {

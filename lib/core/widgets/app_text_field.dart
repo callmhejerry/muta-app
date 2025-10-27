@@ -13,6 +13,7 @@ class AppTextField extends StatefulWidget {
     this.title,
     this.controller,
     this.validator,
+    this.keyboardType,
     this.obsureText = false,
   });
 
@@ -22,6 +23,7 @@ class AppTextField extends StatefulWidget {
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final Widget? title;
+  final TextInputType? keyboardType;
 
   final TextEditingController? controller;
   final bool obsureText;
@@ -111,6 +113,7 @@ class AppTextFieldState extends State<AppTextField> {
                 child: TextFormField(
                   obscureText: widget.obsureText,
                   controller: widget.controller,
+                  keyboardType: widget.keyboardType,
                   onTapOutside: (event) {
                     FocusManager.instance.primaryFocus?.unfocus();
                   },

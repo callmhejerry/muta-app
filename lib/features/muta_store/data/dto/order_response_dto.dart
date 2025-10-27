@@ -124,7 +124,7 @@ class OrderResponseDto {
       return value;
     }
     if (value is String && value.isNotEmpty) {
-      return DateTime.parse(value);
+      return DateTime.parse(value).toLocal();
     }
     return DateTime.now();
   }

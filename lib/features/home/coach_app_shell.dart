@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
@@ -47,6 +48,7 @@ class _CoachAppShellState extends State<CoachAppShell> {
   void initState() {
     super.initState();
     // Initialize the current index based on the initial route
+    CallNotificationService.handleCallOpenApp();
     final initialRoute = GoRouter.of(context).state.matchedLocation;
 
     if (initialRoute.contains(CoachOverviewScreen.path)) {

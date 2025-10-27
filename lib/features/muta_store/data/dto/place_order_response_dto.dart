@@ -46,8 +46,8 @@ class PlaceOrderResponseDto {
       paymentMethod: json['paymentMethod'] as String,
       orderStatus: json['orderStatus'] as String,
       paymentInfo: PaymentInfo.fromJson(paymentInfo['data']),
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      createdAt: DateTime.parse(json['createdAt'] as String).toLocal(),
+      updatedAt: DateTime.parse(json['updatedAt'] as String).toLocal(),
       version:
           json['__v'] is int
               ? json['__v'] as int

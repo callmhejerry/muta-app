@@ -1,8 +1,7 @@
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/constants.dart';
-import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/calls/bloc/call_bloc_state.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class AgoraService {
@@ -23,11 +22,6 @@ class AgoraService {
       await engine.enableVideo();
       await engine.startPreview();
     }
-    // await engine.enableAudio();
-    // await engine.enableLocalAudio(true);
-
-    // await engine.setEnableSpeakerphone(false);
-    // await engine.setClientRole(role: ClientRoleType.clientRoleBroadcaster);
   }
 
   Widget getLocalUserVideo({required int userId}) {
@@ -73,7 +67,6 @@ class AgoraService {
     required CallType callType,
     required int uid,
   }) async {
-    print("[Agora] joining call with channel id $channelId with token $token");
     await engine.joinChannel(
       token: token,
       channelId: channelId,
@@ -114,37 +107,22 @@ class AgoraService {
   void setupEventHandlers({
     void Function(RtcConnection, int)? onJoinChannelSuccess,
     void Function(RtcConnection, int, int)? onUserJoined,
+    void Function(ErrorCodeType, String)? onError,
     void Function(RtcConnection, int, UserOfflineReasonType)? onUserOffline,
+    void Function(
+      RtcConnection,
+      ConnectionStateType,
+      ConnectionChangedReasonType,
+    )?
+    onConnectionStateChanged,
   }) {
     engine.registerEventHandler(
       RtcEngineEventHandler(
-        onConnectionStateChanged: (connection, state, reason) {},
-        onError: (err, msg) {
-          print("[Agora] Error: $err, message: $msg");
-          showErrorMessage(msg, title: err.name);
-        },
-        onJoinChannelSuccess: (connection, elapsed) {
-          debugPrint("[Agora] Local user ${connection.localUid} joined");
-          if (onJoinChannelSuccess != null) {
-            onJoinChannelSuccess(connection, elapsed);
-          }
-        },
-        onUserJoined: (RtcConnection connection, int remoteUid, int elapsed) {
-          debugPrint("[Agora] Remote user $remoteUid joined");
-          if (onUserJoined != null) {
-            onUserJoined(connection, remoteUid, elapsed);
-          }
-        },
-        onUserOffline: (
-          RtcConnection connection,
-          int remoteUid,
-          UserOfflineReasonType reason,
-        ) {
-          debugPrint("[Agora] Remote user $remoteUid left");
-          if (onUserOffline != null) {
-            onUserOffline(connection, remoteUid, reason);
-          }
-        },
+        onConnectionStateChanged: onConnectionStateChanged,
+        onError: onError,
+        onJoinChannelSuccess: onJoinChannelSuccess,
+        onUserJoined: onUserJoined,
+        onUserOffline: onUserOffline,
       ),
     );
   }

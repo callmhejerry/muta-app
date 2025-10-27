@@ -35,4 +35,24 @@ extension StringExtension on String {
     final key = trim().toLowerCase();
     return colorNameMap[key] ?? Colors.grey; // default/fallback color
   }
+
+  String truncateFileName({int maxLength = 20}) {
+    // Separate name and extension
+    final dotIndex = lastIndexOf('.');
+    if (dotIndex == -1 || dotIndex == 0) {
+      // No extension or hidden file (e.g. .gitignore)
+      return length > maxLength ? '${substring(0, maxLength - 3)}...' : this;
+    }
+
+    final name = substring(0, dotIndex);
+    final ext = substring(dotIndex); // includes the dot
+
+    // How many chars of the name we can keep
+    final allowed = maxLength - ext.length - 3; // for "..."
+    if (allowed <= 0) return '...$ext';
+
+    return name.length > allowed
+        ? '${name.substring(0, allowed)}...$ext'
+        : this;
+  }
 }

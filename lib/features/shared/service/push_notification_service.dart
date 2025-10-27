@@ -1,17 +1,15 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:muta_app/core/constants.dart';
+import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 @pragma('vm:entry-point')
 Future<void> handleBackgroundMessages(RemoteMessage message) async {
@@ -21,9 +19,9 @@ Future<void> handleBackgroundMessages(RemoteMessage message) async {
 
 void handleBackgroundMessageForCalls(RemoteMessage message) async {
   final payload = message.data;
-  if (payload['notificationType'] == "Call") {
+  if (payload['notificationType'] == "call") {
     // get call from payload
-    final call = CallEntity.fromJson(payload['call']);
+    final call = CallResponseDto.fromJson(payload);
 
     // register data sources and repositories
     registerDataSources();
@@ -33,7 +31,10 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
     CallNotificationService.onCallDeclined.listen((call) {
       try {
         final ICallRepository callRepository = sl.get<ICallRepository>();
-        callRepository.endCall(call: call);
+        callRepository.updateCallStatus(
+          call: call,
+          callStatus: CallStatus.rejected,
+        );
       } catch (_) {
         // TODO: log in remote logger
       }
@@ -41,11 +42,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
 
     CallNotificationService.onCallAccepted.listen((call) async {
       try {
-        final sharedPref = await SharedPreferences.getInstance();
-        await sharedPref.setString(
-          Constants.acceptedCallKey,
-          jsonEncode(call.toJson()),
-        );
+        await CallStorage.saveCall(call.toJson());
       } catch (_) {
         // TODO: log in remote logger
       }
@@ -54,14 +51,17 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
     CallNotificationService.onMissedCallStream.listen((call) {
       try {
         final ICallRepository callRepository = sl.get<ICallRepository>();
-        callRepository.missCall(call: call);
+        callRepository.updateCallStatus(
+          call: call,
+          callStatus: CallStatus.missed,
+        );
       } catch (_) {
         //TODO log in remote logger
       }
     });
 
     if (Platform.isAndroid) {
-      await CallNotificationService.showIncomingCall(call: call);
+      await CallNotificationService.showIncomingCall(call: call.toCallEntity());
     }
   }
 }
@@ -91,9 +91,9 @@ class PushNotificationService {
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
 
       FirebaseMessaging.onBackgroundMessage(handleBackgroundMessages);
-      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
         try {
-          userRepository.updateDeviceToken(deviceToken: newToken);
+          await userRepository.updateDeviceToken(deviceToken: newToken);
         } catch (_) {}
       });
       getDeviceToken();

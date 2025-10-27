@@ -13,6 +13,8 @@ import 'package:muta_app/features/calls/data/service/call_notification_service.d
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/chats/data/chat_datasource.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
+import 'package:muta_app/features/coach/data/coach_verification_datasource.dart';
+import 'package:muta_app/features/coach/domain/repo/coach_verification.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
 import 'package:muta_app/features/diet/data/repository/diet_repository.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
@@ -47,6 +49,7 @@ import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/workout_plan_repository.dart';
+import 'package:muta_app/features/shared/service/file_picker_service.dart';
 import 'package:muta_app/router.dart';
 
 final sl = GetIt.instance;
@@ -115,7 +118,10 @@ void registerDataSources() {
     () => ChatDatasource(appClient: sl()),
   );
   sl.registerLazySingleton<CallDatasource>(
-    () => CallDatasource(appClient: sl()),
+    () => CallDatasource(appClient: sl(), webSocketClient: sl()),
+  );
+  sl.registerLazySingleton<CoachVerificationDatasource>(
+    () => CoachVerificationDatasource(appClient: sl()),
   );
 }
 
@@ -192,11 +198,15 @@ void registerRepositories() {
   sl.registerLazySingleton<ICallRepository>(
     () => CallRepository(callDatasource: sl()),
   );
+  sl.registerLazySingleton<ICoachVerificationRepo>(
+    () => CoachVerificationRepo(coachVerificationDatasource: sl()),
+  );
 }
 
 void registerServices() {
   sl.registerLazySingleton<RemoteConfigService>(() => RemoteConfigService());
   sl.registerLazySingleton<ImageService>(() => ImageService());
+  sl.registerLazySingleton<FilePickerService>(() => FilePickerService());
   sl.registerLazySingleton<NotificationService>(() => NotificationService());
   sl.registerLazySingleton<LoaderService>(
     () => LoaderService(AppRouter.rootNavigatorKey),

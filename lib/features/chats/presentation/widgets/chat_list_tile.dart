@@ -13,94 +13,105 @@ class ChatListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        context.pushNamed(
-          ChatScreen.name,
-          extra: {
-            'receiverId': chat.receiverId,
-            'receiverName': chat.receiverName,
-            'isVerified': chat.isVerified,
-            'chatId': chat.chatId,
-            'image': chat.image,
+    return ListenableBuilder(
+      listenable: chat,
+      builder: (context, child) {
+        return InkWell(
+          onTap: () {
+            context.pushNamed(
+              ChatScreen.name,
+              queryParameters: {'chatId': chat.chatId},
+            );
           },
-        );
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          spacing: 14,
-          children: [
-            CircleAvatar(
-              radius: 40 / 2,
-              backgroundImage:
-                  chat.image != null
-                      ? Image(
-                        image: CachedNetworkImageProvider(chat.image!),
-                        errorBuilder:
-                            (context, error, stackTrace) =>
-                                Image.asset('assets/images/avatar.png'),
-                      ).image
-                      : AssetImage('assets/images/avatar.png'),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                // mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 2,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Row(
-                          spacing: 4,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                chat.receiverName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.brandBlack,
-                                ),
-                              ),
+          child: Container(
+            color: chat.unreadMessageCount != null ? Color(0xffEFF6FF) : null,
+            padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 14,
+              children: [
+                CircleAvatar(
+                  radius: 40 / 2,
+                  backgroundImage:
+                      chat.receiver.image?.imageUrl != null
+                          ? Image(
+                            image: CachedNetworkImageProvider(
+                              chat.receiver.image!.imageUrl!,
                             ),
-                            if (chat.isVerified == true)
-                              Icon(
-                                Icons.verified,
-                                color: AppColors.secondaryColor,
-                                size: 16,
-                              ),
+                            errorBuilder:
+                                (context, error, stackTrace) =>
+                                    Image.asset('assets/images/avatar.png'),
+                          ).image
+                          : AssetImage('assets/images/avatar.png'),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    // mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 2,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Row(
+                              spacing: 4,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    '${chat.receiver.firstName} ${chat.receiver.lastName}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.brandBlack,
+                                    ),
+                                  ),
+                                ),
+                                if (chat.receiver.isVerified == true)
+                                  Icon(
+                                    Icons.verified,
+                                    color: AppColors.secondaryColor,
+                                    size: 16,
+                                  ),
+                              ],
+                            ),
+                          ),
+                          Gap(20),
+                          Text(
+                            chat.formattedTime,
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (chat.chatMessages != null &&
+                          chat.chatMessages!.isNotEmpty)
+                        Row(
+                          spacing: chat.unreadMessageCount != null ? 12 : 0,
+                          children: [
+                            Text(
+                              chat.chatMessages!.first.message,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.tinyText,
+                            ),
+                            if (chat.unreadMessageCount != null) ...[
+                              Spacer(),
+                              Badge.count(count: chat.unreadMessageCount!),
+                            ],
                           ],
                         ),
-                      ),
-                      Gap(20),
-                      Text(
-                        chat.formattedTime,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
                     ],
                   ),
-                  if (chat.lastMessage != null)
-                    Text(
-                      chat.lastMessage!,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.tinyText,
-                    ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

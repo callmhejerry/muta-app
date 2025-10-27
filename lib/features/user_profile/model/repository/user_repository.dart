@@ -60,6 +60,49 @@ class UserRepository {
     return user!;
   }
 
+  Future<dynamic> updateCoachProfile({
+    String? firstName,
+    String? lasName,
+    String? location,
+    int? yearsOfExperience,
+    List<String>? specialty,
+    String? gender,
+  }) async {
+    final response = await userDatasource.updateCoachProfile(
+      firstName: firstName,
+      gender: gender,
+      lastName: lasName,
+      location: location,
+      specialty: specialty,
+      yearsOfExperience: yearsOfExperience,
+    );
+    final user = response.toUserEntity();
+    await saveUser(user);
+  }
+
+  Future<dynamic> updateUserProfile({
+    String? firstName,
+    String? lasName,
+    String? gender,
+    int? age,
+    List<String>? focusArea,
+    String? height,
+    double? weight,
+  }) async {
+    final response = await userDatasource.updateUserProfile(
+      age: age,
+      firstName: firstName,
+      focusArea: focusArea,
+      gender: gender,
+      height: height,
+      lastName: lasName,
+      weight: weight,
+    );
+    final user = response.toUserEntity();
+
+    await saveUser(user);
+  }
+
   Future<UserEntity> completeCoachOnboarding({
     required String firstName,
     required String lastName,

@@ -76,8 +76,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   suffixIcon: IconButton(
                     icon: Icon(value ? Icons.visibility_off : Icons.visibility),
                     onPressed: () {
-                      isConfirmPasswordObscure.value =
-                          !isConfirmPasswordObscure.value;
+                      isNewPasswordObscure.value = !isNewPasswordObscure.value;
                     },
                   ),
                   hintText: "Enter your new password",

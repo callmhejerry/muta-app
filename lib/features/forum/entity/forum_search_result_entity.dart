@@ -14,7 +14,7 @@ class ForumSearchResultEntity {
   factory ForumSearchResultEntity.fromJson(Map<String, dynamic> json) {
     return ForumSearchResultEntity(
       content: json['message'],
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       messageId: json['_id'],
       sender:
           json['senderId']['firstName'] ??

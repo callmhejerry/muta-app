@@ -8,6 +8,7 @@ class ChatMessageEntity extends ChangeNotifier {
   final String message;
   final DateTime createdAt;
   final String senderId;
+  final List<String> readBy;
   ChatMessageStatus messageStatus;
 
   ChatMessageEntity({
@@ -17,6 +18,7 @@ class ChatMessageEntity extends ChangeNotifier {
     required this.message,
     required this.senderId,
     required this.messageStatus,
+    required this.readBy,
   });
 
   void updateChatMessageStatus({
@@ -33,8 +35,9 @@ class ChatMessageEntity extends ChangeNotifier {
   factory ChatMessageEntity.fromJson(Map<String, dynamic> json) {
     return ChatMessageEntity(
       chatId: json['chatId'],
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       id: json['id'],
+      readBy: json['readBy'],
       message: json['message'],
       senderId: json['senderId'],
       messageStatus: ChatMessageStatus.values.byName(json['messageStatus']),
@@ -48,6 +51,7 @@ class ChatMessageEntity extends ChangeNotifier {
       'message': message,
       'senderId': senderId,
       'messageStatus': messageStatus.name,
+      'readBy': readBy,
     };
   }
 
@@ -58,6 +62,7 @@ class ChatMessageEntity extends ChangeNotifier {
   }
 
   static ChatMessageEntity sample = ChatMessageEntity(
+    readBy: [],
     chatId: 'sdfdf',
     createdAt: DateTime.now(),
     id: "1232",

@@ -393,7 +393,7 @@ class _ProductScreenState extends State<ProductScreen> {
                     children: [
                       Icon(Icons.star, color: Colors.amber),
                       Text(
-                        '${productEntity.productDetailsEntity.ratings} | ${productEntity.productDetailsEntity.reviews.formatNumber()} reviews',
+                        '${productEntity.productDetailsEntity.ratings.toStringAsFixed(1)} | ${productEntity.productDetailsEntity.reviews.formatNumber()} reviews',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,

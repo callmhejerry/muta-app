@@ -2,10 +2,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
-import 'package:muta_app/features/calls/bloc/call_bloc.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
+import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
@@ -30,13 +32,20 @@ import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
-// import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:muta_app/muta.dart';
 import 'package:muta_app/features/shared/service/remote_config_service.dart';
+import 'package:path_provider/path_provider.dart';
+
+import 'features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
 
 Future<void> main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  HydratedBloc.storage = await HydratedStorage.build(
+    storageDirectory: HydratedStorageDirectory(
+      (await getTemporaryDirectory()).path,
+    ),
+  );
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   setupLocator();
   await Future.wait([
@@ -44,7 +53,6 @@ Future<void> main() async {
     AppConfig.getUserType(),
   ]);
   sl.get<RemoteConfigService>().initialize();
-
   NotificationService.initialize();
 
   // FlutterNativeSplash.remove();
@@ -159,6 +167,23 @@ Future<void> main() async {
           lazy: false,
           create:
               (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+        ),
+        BlocProvider(
+          lazy: false,
+          create:
+              (context) => ForumSyncBloc(
+                chatRepository: sl(),
+                forumRepository: sl(),
+                webSocketClient: sl(),
+              ),
+        ),
+        BlocProvider(
+          lazy: false,
+          create:
+              (context) => PrivateChatSyncBloc(
+                chatRepository: sl(),
+                webSocketClient: sl(),
+              ),
         ),
       ],
       child: const MutaApp(),

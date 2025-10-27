@@ -23,11 +23,12 @@ abstract class AppConfig {
         userType = UserType.user;
         return userType;
       } else {
-        return switch (result) {
+        userType = switch (result) {
           'user' => UserType.user,
           'coach' => UserType.coach,
           _ => UserType.user,
         };
+        return userType;
       }
     } catch (e) {
       userType = UserType.user;

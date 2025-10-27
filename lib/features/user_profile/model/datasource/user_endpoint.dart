@@ -6,4 +6,5 @@ abstract class UserEndpoint {
   static const logHeight = '/users/log-height';
   static const updateDeviceToken = "/users/update-device-token";
   static const changePassword = "/users/change-password";
+  static const updateUser = "/users/update-user";
 }

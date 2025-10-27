@@ -6,7 +6,7 @@ class SleepLogEntity {
 
   factory SleepLogEntity.fromJson(Map<String, dynamic> json) {
     return SleepLogEntity(
-      date: DateTime.parse(json['date']),
+      date: DateTime.parse(json['date']).toLocal(),
       hours: json['hours'],
     );
   }

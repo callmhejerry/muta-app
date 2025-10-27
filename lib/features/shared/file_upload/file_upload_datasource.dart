@@ -7,8 +7,12 @@ class FileUploadDatasource {
 
   Future<(String imageUrl, String publicId)> uploadSingleImage({
     required String imageUrl,
+    void Function(int, int)? onSendProgress,
   }) async {
-    final headers = {'Content-Type': Headers.multipartFormDataContentType};
+    final headers = {
+      'Content-Type': Headers.multipartFormDataContentType,
+      Headers.acceptHeader: Headers.jsonContentType,
+    };
 
     final data = {'file': await MultipartFile.fromFile(imageUrl)};
 
@@ -16,6 +20,7 @@ class FileUploadDatasource {
       path: '/utils/image-upload-single',
       data: FormData.fromMap(data),
       options: Options(headers: headers),
+      onSendProgress: onSendProgress,
     );
 
     return (

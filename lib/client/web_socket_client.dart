@@ -1,5 +1,9 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:flutter/foundation.dart';
+import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
+import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entity/call_update.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 class WebSocketClient {
@@ -52,7 +56,7 @@ class WebSocketClient {
 
     // --- Listeners
     registerEventListerners();
-    s.onConnect((_) {
+    s.onConnect((data) {
       // You’re online
       if (!(_connectCompleter?.isCompleted ?? true)) {
         _connectCompleter!.complete();
@@ -60,6 +64,7 @@ class WebSocketClient {
       if (kDebugMode) {
         print("Websocket: Connected");
       }
+      _onConnect.add(data);
     });
 
     s.onConnectError((err) {
@@ -72,14 +77,18 @@ class WebSocketClient {
     s.onError((err) {
       debugPrint('WebSocket socket error: $err');
       // s.connect();
+      Future.delayed(Duration(seconds: 3), () {
+        reconnect();
+      });
     });
 
     s.onReconnectAttempt((attempt) {
       debugPrint('Websocket reconnect attempt #$attempt');
     });
 
-    s.onReconnect((_) {
+    s.onReconnect((data) {
       debugPrint('Websocket reconnected');
+      _onReconnect.add(data);
     });
 
     s.onReconnectError((err) {
@@ -88,6 +97,9 @@ class WebSocketClient {
 
     s.onDisconnect((reason) {
       debugPrint('Websocket disconnected: $reason');
+      Future.delayed(Duration(seconds: 2), () {
+        reconnect();
+      });
     });
 
     // Optional: tune heartbeat (depends on server defaults)
@@ -156,6 +168,10 @@ class WebSocketClient {
       StreamController.broadcast();
   final StreamController<dynamic> _messageLikeController =
       StreamController.broadcast();
+  final StreamController<CallUpdate> _callStatusUpdate =
+      StreamController.broadcast();
+  final StreamController<dynamic> _onConnect = StreamController.broadcast();
+  final StreamController<dynamic> _onReconnect = StreamController.broadcast();
 
   Stream<dynamic> get userJoinedStream => _userJoinedController.stream;
   Stream<dynamic> get messageReadStream => _messageReadController.stream;
@@ -165,6 +181,9 @@ class WebSocketClient {
   Stream<dynamic> get userTypingStream => _userTypingController.stream;
   Stream<dynamic> get nudgeReceivedStream => _nudgeReceivedController.stream;
   Stream<dynamic> get messageLike => _messageLikeController.stream;
+  Stream<CallUpdate> get callUpdateStatus => _callStatusUpdate.stream;
+  Stream<dynamic> get onConnect => _onConnect.stream;
+  Stream<dynamic> get onReconnect => _onReconnect.stream;
 
   void registerEventListerners() {
     _socket?.on("userJoined", (data) {
@@ -173,6 +192,18 @@ class WebSocketClient {
 
     _socket?.on("messagesRead", (data) {
       _messageReadController.add(data);
+    });
+
+    _socket?.on("callStatusUpdated", (data) {
+      log(
+        "[Websocket Client] received a event $data from [update call] channel",
+      );
+      _callStatusUpdate.add(
+        CallUpdate(
+          callId: data['_id'],
+          callStatus: CallStatus.values.byName(data['status']),
+        ),
+      );
     });
 
     _socket?.on("call_ended", _callEndedController.add);

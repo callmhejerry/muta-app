@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 
 class ApplicationSubmittedBottomSheet extends StatelessWidget {
   const ApplicationSubmittedBottomSheet({super.key});
@@ -49,7 +50,9 @@ class ApplicationSubmittedBottomSheet extends StatelessWidget {
               SvgPicture.asset('assets/svgs/big-check.svg'),
               Gap(41),
               AppPrimaryButton(
-                onTap: () {},
+                onTap: () {
+                  context.goNamed(CoachOverviewScreen.name);
+                },
                 child: Text("Back to Overview", style: AppText.buttonText),
               ),
 

@@ -28,6 +28,57 @@ class UserDatasource {
     return LogWeightAndHeightResponseDto.fromJson(response['data']);
   }
 
+  Future<UserResponseDto> updateCoachProfile({
+    String? firstName,
+    String? lastName,
+    String? location,
+    String? gender,
+    int? yearsOfExperience,
+    List<String>? specialty,
+  }) async {
+    final data = {
+      if (gender != null && gender.isNotEmpty) 'gender': gender,
+      if (firstName != null && firstName.isNotEmpty) 'firstName': firstName,
+      if (lastName != null && lastName.isNotEmpty) 'lastName': lastName,
+      if (location != null && location.isNotEmpty) 'location': location,
+      if (yearsOfExperience != null) 'yearsOfExperience': yearsOfExperience,
+      if (specialty != null) 'specialty': specialty,
+    };
+
+    final response = await appClient.put(
+      path: UserEndpoint.updateUser,
+      data: data,
+    );
+    return UserResponseDto.fromJson(response['data']['data']);
+  }
+
+  Future<UserResponseDto> updateUserProfile({
+    String? firstName,
+    String? lastName,
+    String? gender,
+    List<String>? focusArea,
+    int? age,
+    double? weight,
+    String? height,
+  }) async {
+    final data = {
+      if (gender != null && gender.isNotEmpty) 'gender': gender,
+      if (firstName != null && firstName.isNotEmpty) 'firstName': firstName,
+      if (lastName != null && lastName.isNotEmpty) 'lastName': lastName,
+      if (age != null && age > 0) 'age': age,
+      if (focusArea != null) 'focusArea': focusArea,
+      if (weight != null) 'weight': {'unit': 'kg', 'value': weight},
+      if (height != null && height.isNotEmpty)
+        'height': {'unit': 'ft', 'value': feetInchesToFeet(height)},
+    };
+
+    final response = await appClient.put(
+      path: UserEndpoint.updateUser,
+      data: data,
+    );
+    return UserResponseDto.fromJson(response['data']['data']);
+  }
+
   Future<UserResponseDto> getUserAccount() async {
     final response = await appClient.get(
       path: UserEndpoint.getAccount,

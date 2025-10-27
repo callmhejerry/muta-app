@@ -10,6 +10,7 @@ class PrivateMessageResponseDto {
   final String message;
   final int likesCount;
   final bool isLikedByMe;
+  final List<String> readBy;
 
   PrivateMessageResponseDto({
     required this.id,
@@ -20,20 +21,29 @@ class PrivateMessageResponseDto {
     required this.senderId,
     required this.message,
     required this.likesCount,
+    required this.readBy,
     required this.isLikedByMe,
   });
 
   factory PrivateMessageResponseDto.fromJson(Map<String, dynamic> json) {
+    final readyBy =
+        json['readBy'] is List
+            ? List<String>.from(json['readBy'])
+            : List<Map<String, dynamic>>.from(
+              json['readBy'],
+            ).map<String>((rb) => rb['_id']).toList();
+
     return PrivateMessageResponseDto(
       likesCount: json['likeCount'] ?? 0,
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       id: json['_id'] ?? '',
+      readBy: readyBy,
       messageType: json['type'] ?? 'text',
       message: json['message'] ?? '',
       senderId: json['senderId'],
       roomId: json['roomId'] ?? '',
       isLikedByMe: json['isLikedByMe'] ?? false,
-      updatedAt: DateTime.parse(json['updatedAt']),
+      updatedAt: DateTime.parse(json['updatedAt']).toLocal(),
     );
   }
 
@@ -43,6 +53,7 @@ class PrivateMessageResponseDto {
 
   PrivateMessageResponseDto copyWith({String? message}) {
     return PrivateMessageResponseDto(
+      readBy: readBy,
       id: id,
       roomId: roomId,
       createdAt: createdAt,
@@ -57,6 +68,7 @@ class PrivateMessageResponseDto {
 
   ChatMessageEntity toEntity() {
     return ChatMessageEntity(
+      readBy: readBy,
       createdAt: createdAt,
       chatId: roomId,
       id: id,

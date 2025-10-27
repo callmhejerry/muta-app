@@ -40,10 +40,10 @@ class ActiveDietResponseDto {
             return DailyMealBreakdownDto.fromJson(e as Map<String, dynamic>);
           },
         ),
-        endDate: DateTime.parse(json['endDate']),
+        endDate: DateTime.parse(json['endDate']).toLocal(),
         id: json['_id'],
         progress: json['progress'],
-        startDate: DateTime.parse(json['startDate']),
+        startDate: DateTime.parse(json['startDate']).toLocal(),
         status: json['status'],
       );
     } on FormatException {

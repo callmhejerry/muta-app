@@ -6,25 +6,20 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/calls/bloc/call_bloc.dart';
+import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
+import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/view_user_profile_screen.dart';
 
 class ChatScreenHeader extends StatelessWidget {
-  final String name;
-  final String? image;
-  final bool isVerified;
-  final String receiverId;
+  final UserEntity user;
 
-  const ChatScreenHeader({
-    super.key,
-    this.name = 'Chinedu Jeremiah',
-    this.image,
-    this.isVerified = true,
-    required this.receiverId,
-  });
+  const ChatScreenHeader({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +48,43 @@ class ChatScreenHeader extends StatelessWidget {
           ),
           Gap(16),
           InkWell(
-            onTap: () => context.pushNamed(CoachProfileScreen.name),
+            onTap: () {
+              switch (AppConfig.userType) {
+                case UserType.coach:
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return ViewUserProfileScreen(user: user);
+                      },
+                    ),
+                  );
+                  break;
+                case UserType.user:
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) {
+                        return CoachProfileScreen(
+                          fullname: '${user.firstName} ${user.lastName}',
+                          gender: user.profileEntity.gender,
+                          image: user.image?.imageUrl,
+                          isVerified: user.isVerified,
+                          location:
+                              (user.profileEntity as CoachProfileEntity)
+                                  .location,
+                          specialties:
+                              (user.profileEntity as CoachProfileEntity)
+                                  .specialty,
+                          yearsOfExperience:
+                              (user.profileEntity as CoachProfileEntity)
+                                  .yearsOfExperience
+                                  .toString(),
+                        );
+                      },
+                    ),
+                  );
+              }
+            },
             child: SizedBox(
               width: MediaQuery.sizeOf(context).width * (156 / 390),
               child: Row(
@@ -62,9 +93,11 @@ class ChatScreenHeader extends StatelessWidget {
                   CircleAvatar(
                     radius: 20,
                     backgroundImage:
-                        image != null
+                        user.image?.imageUrl != null
                             ? Image(
-                              image: CachedNetworkImageProvider(image!),
+                              image: CachedNetworkImageProvider(
+                                user.image!.imageUrl!,
+                              ),
                               errorBuilder:
                                   (context, error, stackTrace) =>
                                       Image.asset('assets/images/avatar.png'),
@@ -77,13 +110,13 @@ class ChatScreenHeader extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            name,
+                            "${user.firstName ?? ""} ${user.lastName ?? ""}",
                             maxLines: 1,
                             overflow: TextOverflow.clip,
                             style: AppText.bodyLarge,
                           ),
                         ),
-                        if (isVerified)
+                        if (user.isVerified)
                           Icon(
                             Icons.verified,
                             color: AppColors.secondaryColor,
@@ -103,9 +136,10 @@ class ChatScreenHeader extends StatelessWidget {
                 onTap: () {
                   callBloc.makeVoiceCall(
                     callRecipient: CallUserEntity(
-                      userId: receiverId,
-                      userName: name,
-                      imageUrl: image,
+                      userId: user.id,
+                      userName:
+                          "${user.firstName ?? ""} ${user.lastName ?? ""}",
+                      imageUrl: user.image?.imageUrl,
                     ),
                   );
                   context.pushNamed(VoiceCallScreen.name);
@@ -117,9 +151,10 @@ class ChatScreenHeader extends StatelessWidget {
                 onTap: () {
                   callBloc.makeVideoCall(
                     callRecipient: CallUserEntity(
-                      userId: receiverId,
-                      userName: name,
-                      imageUrl: image,
+                      userId: user.id,
+                      userName:
+                          "${user.firstName ?? ""} ${user.lastName ?? ""}",
+                      imageUrl: user.image?.imageUrl,
                     ),
                   );
                   context.pushNamed(VideoCallScreen.name);
@@ -129,7 +164,41 @@ class ChatScreenHeader extends StatelessWidget {
               Gap(20),
               InkWell(
                 onTap: () {
-                  context.pushNamed(CoachProfileScreen.name);
+                  switch (AppConfig.userType) {
+                    case UserType.coach:
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return ViewUserProfileScreen(user: user);
+                          },
+                        ),
+                      );
+                      break;
+                    case UserType.user:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return CoachProfileScreen(
+                              fullname: '${user.firstName} ${user.lastName}',
+                              gender: user.profileEntity.gender,
+                              image: user.image?.imageUrl,
+                              isVerified: user.isVerified,
+                              location:
+                                  (user.profileEntity as CoachProfileEntity)
+                                      .location,
+                              specialties:
+                                  (user.profileEntity as CoachProfileEntity)
+                                      .specialty,
+                              yearsOfExperience:
+                                  (user.profileEntity as CoachProfileEntity)
+                                      .yearsOfExperience
+                                      .toString(),
+                            );
+                          },
+                        ),
+                      );
+                  }
                 },
                 child: Icon(Icons.more_horiz, color: AppColors.brandBlack),
               ),

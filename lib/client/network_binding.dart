@@ -10,7 +10,7 @@ class NetworkBinding {
   static void start(WebSocketClient socket) {
     _sub?.cancel();
     _sub = Connectivity().onConnectivityChanged.listen((result) {
-      final online = result.contains(ConnectivityResult.none);
+      final online = !result.contains(ConnectivityResult.none);
       if (online && !socket.isConnected) {
         // Trigger a connect/reconnect attempt
         socket.reconnect();

@@ -124,7 +124,7 @@ class AnalysisRepository implements IAnalysisrepository {
     return result.map((e) {
       return SleepLogEntity(
         hours: e.hours.toInt(),
-        date: DateTime.parse(e.date),
+        date: DateTime.parse(e.date).toLocal(),
       );
     }).toList();
   }

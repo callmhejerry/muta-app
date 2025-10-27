@@ -91,7 +91,7 @@ class CoachProfileEntity extends ProfileEntity {
     return CoachProfileEntity(
       gender: json['gender'],
       location: json['location'],
-      specialty: json['specialty'],
+      specialty: List<String>.from(json['specialty']),
       yearsOfExperience: json['yearsOfExperience'],
     );
   }

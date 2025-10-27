@@ -28,7 +28,7 @@ class ForumMessageModel {
   factory ForumMessageModel.fromJson(Map<String, dynamic> json) {
     return ForumMessageModel(
       likesCount: json['likeCount'] ?? 0,
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       id: json['_id'] ?? '',
       messageType: json['type'] ?? 'text',
       message: json['message'] ?? '',
@@ -39,7 +39,7 @@ class ForumMessageModel {
       readBy: MessageSender.fromList(json['readBy']),
       roomId: json['roomId'] ?? '',
       isLikedByMe: json['isLikedByMe'] ?? false,
-      updatedAt: DateTime.parse(json['updatedAt']),
+      updatedAt: DateTime.parse(json['updatedAt']).toLocal(),
     );
   }
 

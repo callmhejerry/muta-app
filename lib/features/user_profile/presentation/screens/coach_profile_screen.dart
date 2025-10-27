@@ -8,9 +8,9 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/coach_personal_overview_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/coach_verification_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_personal_overview_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_verification_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/logout_dialog.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
@@ -129,7 +129,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                     icon: SvgPicture.asset('assets/svgs/padlock.svg'),
                     title: 'Security',
                     onTap: () {
-                      context.pushNamed(ChangePasswordScreen.name);
+                      context.pushNamed(SecurityScreen.name);
                     },
                   ),
                   Divider(color: Color(0xffEDEDED), height: 0),

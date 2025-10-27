@@ -54,7 +54,11 @@ android {
                 "**/libagora_face_detection_extension.so",
                 "**/libagora_face_capture_extension.so",
                 "**/libagora_screen_capture_extension.so",
-                "**/libagora_video_quality_analyzer_extension.so"
+                "**/libagora_video_quality_analyzer_extension.so",
+                "**/libagora_video_av1_decoder_extension.so",
+                "**/libagora_video_av1_encoder_extension.so",
+                "**/libagora_video_decoder_extension.so",
+                "**/libagora_video_encoder_extension.so"
             )
         }
     }

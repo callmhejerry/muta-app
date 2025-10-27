@@ -34,7 +34,7 @@ class ForumMessageEntity extends ChangeNotifier {
       forumId: json['forumId'],
       id: json['id'],
       content: json['content'],
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       authorId: json['authorId'],
       authorName: json['authorName'],
       authorImage: json['authorImage'],

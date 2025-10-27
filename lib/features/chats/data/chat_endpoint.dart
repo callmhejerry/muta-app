@@ -4,5 +4,6 @@ abstract class ChatEndpoint {
   static String getChatMessages(String roomId) =>
       '/chat/get-chat-messages/$roomId';
   static String sendMessage = '/chat/send-message';
+  static String getUnreadMessages = '/chat/get-unread-messages';
   // static const searchMessage = '/chat/search-message';
 }

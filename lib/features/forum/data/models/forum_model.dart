@@ -15,7 +15,7 @@ class ForumModel {
 
   factory ForumModel.fromJson(Map<String, dynamic> json) {
     return ForumModel(
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       id: json['_id'],
       name: json['name'],
       participants: Participant.fromList(json['participants']),

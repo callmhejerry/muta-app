@@ -45,6 +45,7 @@ class AppClient {
     Object? data,
     Options? options,
     Map<String, dynamic>? queryParameters,
+    void Function(int, int)? onSendProgress,
   }) async {
     try {
       final response = await _dio.post(
@@ -52,6 +53,7 @@ class AppClient {
         data: data,
         options: options,
         queryParameters: queryParameters,
+        onSendProgress: onSendProgress,
       );
       return response.data;
     } on DioException catch (e) {

@@ -96,6 +96,10 @@ class UserResponseDto {
     );
   }
 
+  static List<UserResponseDto> toList(List users) {
+    return users.map((user) => UserResponseDto.fromJson(user)).toList();
+  }
+
   UserEntity toUserEntity() {
     final UserType userType = switch (this.userType.toLowerCase()) {
       'user' => UserType.user,

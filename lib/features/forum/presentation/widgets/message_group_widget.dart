@@ -63,9 +63,9 @@ class MessageGroup extends StatelessWidget {
       return 'Today';
     } else if (messageDate == yesterday) {
       return 'Yesterday';
-    } else {
-      return '${date.day}/${date.month}/${date.year}';
     }
+
+    return DateFormat('MMMM d, yyyy').format(date);
   }
 }
 

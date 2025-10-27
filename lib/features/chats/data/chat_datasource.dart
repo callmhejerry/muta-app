@@ -17,6 +17,19 @@ class ChatDatasource {
     required String receiverId, // the coach id,
   }) async {}
 
+  Future<int> getUnreadMessages({required String chatId}) async {
+    final param = {'roomId': chatId};
+    final response = await appClient.get(
+      path: ChatEndpoint.getUnreadMessages,
+      queryParameters: param,
+    );
+    return (response['data']['message'] as List).length;
+  }
+
+  void markMessageAsRead({required String chatId}) {
+    webSocketClient.emit('markAsRead', {'roomId': chatId});
+  }
+
   Future<List<ChatMessageResponseDto>> getChatMessages({
     required String chatId,
     String? beforeTime,

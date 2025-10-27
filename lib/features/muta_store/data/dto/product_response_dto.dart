@@ -173,7 +173,7 @@ class Review {
       user: json['user'],
       comment: json['comment'],
       rating: (json['rating'] as num).toDouble(),
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
     );
   }
 }

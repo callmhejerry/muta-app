@@ -152,7 +152,7 @@ class MealPlanResponseDto {
   factory MealPlanResponseDto.fromJson(Map<String, dynamic> json) {
     return MealPlanResponseDto(
       mealTitle: json['mealTitle'] as String,
-      crabs: json['crabs'] as int,
+      crabs: json['carbs'] as int,
       protein: json['protein'] as int,
       fats: json['fats'] as int,
       mealType: json['mealType'],
@@ -212,7 +212,10 @@ class DailyMealBreakdownDto {
   }) {
     return DailyMealBreakdownDto(
       id: json['_id'] as String,
-      date: json['dayDate'] != null ? DateTime.parse(json['dayDate']) : null,
+      date:
+          json['dayDate'] != null
+              ? DateTime.parse(json['dayDate']).toLocal()
+              : null,
       dayLabel: json['dayLabel'],
       index: index,
       meals: MealPlanResponseDto.fromList(json['meals']),

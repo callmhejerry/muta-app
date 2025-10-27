@@ -43,4 +43,16 @@ class ProductRepository {
     final response = await productDatasource.searchProduct(query: query);
     return response.map((p) => p.toProductEntity()).toList();
   }
+
+  Future<dynamic> rateProduct({
+    required String productId,
+    required num rating,
+    String? review,
+  }) async {
+    return await productDatasource.rateProduct(
+      productId: productId,
+      rating: rating,
+      review: review,
+    );
+  }
 }

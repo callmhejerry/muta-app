@@ -385,6 +385,7 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                             workoutDetailsBloc
                                                 .markWorkoutAsComplete(
                                                   dailyWorkout,
+                                                  context: context,
                                                 );
                                           },
                                         ),

@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_event.dart';
@@ -16,6 +15,7 @@ import 'package:muta_app/features/forum/presentation/widgets/message_group_widge
 import 'package:muta_app/features/forum/presentation/widgets/message_input_widget.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ForumScreen extends StatefulWidget {
   static const coachName = 'coach-forum';
@@ -128,12 +128,13 @@ class _ForumScreenState extends State<ForumScreen> {
         title: Text('Forum'),
         actions: [
           // TODO: ONLY SHOW THIS FOR PREMUIM USERS
-          InkWell(
-            onTap: () {
-              context.pushNamed(ChatListScreen.name);
-            },
-            child: SvgPicture.asset('assets/svgs/people-group.svg'),
-          ),
+          if (AppConfig.userType == UserType.user)
+            InkWell(
+              onTap: () {
+                context.pushNamed(ChatListScreen.name);
+              },
+              child: SvgPicture.asset('assets/svgs/people-group.svg'),
+            ),
           Gap(20),
           BlocBuilder<ForumBloc, ForumState>(
             builder: (context, state) {
@@ -213,7 +214,7 @@ class _ForumScreenState extends State<ForumScreen> {
             child: BlocBuilder<ForumBloc, ForumState>(
               builder: (context, state) {
                 if (state is ForumLoading && state.groupedMessages.isEmpty) {
-                  return Center(child: CircularProgressIndicator());
+                  return const _ForumMessagesLoadingSkeleton();
                 }
                 if (state is ForumError) {
                   return Center(
@@ -256,11 +257,19 @@ class _ForumScreenState extends State<ForumScreen> {
 
                           if (state is ForumLoaded && state.isLoadingOlder) {
                             return Padding(
-                              padding: EdgeInsets.all(16.0),
+                              padding: const EdgeInsets.all(16.0),
                               child: Center(
-                                child: SpinKitFadingCircle(
-                                  color: AppColors.primaryColor,
-                                  size: 24,
+                                child: Shimmer.fromColors(
+                                  baseColor: Colors.grey.shade300,
+                                  highlightColor: Colors.grey.shade100,
+                                  child: Container(
+                                    height: 24,
+                                    width: 24,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey.shade300,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
                                 ),
                               ),
                             );
@@ -268,7 +277,7 @@ class _ForumScreenState extends State<ForumScreen> {
 
                           return null;
                         },
-                        separatorBuilder: (context, index) => Gap(24),
+                        separatorBuilder: (context, index) => const Gap(24),
                         itemCount:
                             state.groupedMessages.length +
                             ((state is ForumLoaded && state.isLoadingOlder)
@@ -296,6 +305,47 @@ class _ForumScreenState extends State<ForumScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ForumMessagesLoadingSkeleton extends StatelessWidget {
+  const _ForumMessagesLoadingSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final baseColor = Colors.grey.shade300;
+    final highlightColor = Colors.grey.shade100;
+    final bubbleHeights = [48.0, 56.0, 52.0, 44.0, 60.0];
+    final bubbleWidths = [0.72, 0.56, 0.68, 0.6, 0.8];
+
+    return ListView.separated(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      itemCount: bubbleHeights.length,
+      separatorBuilder: (_, __) => const Gap(24),
+      itemBuilder: (context, index) {
+        final isSender = index.isEven;
+        final height = bubbleHeights[index % bubbleHeights.length];
+        final widthFactor = bubbleWidths[index % bubbleWidths.length];
+
+        return Align(
+          alignment: isSender ? Alignment.centerRight : Alignment.centerLeft,
+          child: FractionallySizedBox(
+            widthFactor: widthFactor,
+            child: Shimmer.fromColors(
+              baseColor: baseColor,
+              highlightColor: highlightColor,
+              child: Container(
+                height: height,
+                decoration: BoxDecoration(
+                  color: baseColor,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

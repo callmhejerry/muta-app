@@ -8,7 +8,6 @@ import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
-import 'package:muta_app/router.dart';
 
 import 'workout_details_bloc_state.dart';
 
@@ -136,32 +135,32 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
     }
   }
 
-  Future<void> rateWorkoutPlan() async {
-    final context = AppRouter.rootNavigatorKey.currentContext;
-    if (context != null) {
-      showModalBottomSheet(
-        context: context,
-        builder: (context) {
-          return RateBottomSheet(
-            type: "plan",
-            onSubmit: ({required double rating, String? review}) async {
-              await workoutPlanRepository.rateWorkoutPlan(
-                workoutPlanId: state.workoutPlanEntity.id,
-                rating: rating,
-                review: review,
-              );
+  Future<void> rateWorkoutPlan({required BuildContext context}) async {
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return RateBottomSheet(
+          type: "plan",
+          onSubmit: ({required double rating, String? review}) async {
+            await workoutPlanRepository.rateWorkoutPlan(
+              workoutPlanId: state.workoutPlanEntity.id,
+              rating: rating,
+              review: review,
+            );
 
-              if (context.mounted) {
-                context.pop();
-              }
-            },
-          );
-        },
-      );
-    }
+            if (context.mounted) {
+              context.pop();
+            }
+          },
+        );
+      },
+    );
   }
 
-  Future<void> markWorkoutAsComplete(DailyWorkoutPlanEntity dayWorkout) async {
+  Future<void> markWorkoutAsComplete(
+    DailyWorkoutPlanEntity dayWorkout, {
+    required BuildContext context,
+  }) async {
     var shouldShowRateWorkoutDialog = true;
     for (var dw in state.workoutPlanDays) {
       if (dw.id == dayWorkout.id) {
@@ -172,7 +171,7 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
     }
 
     if (shouldShowRateWorkoutDialog) {
-      await rateWorkoutPlan();
+      await rateWorkoutPlan(context: context);
     }
   }
 }

@@ -8,7 +8,6 @@ import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart'
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
-import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/locator.dart';
 
 import 'package:muta_app/router.dart';
@@ -27,7 +26,6 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    sl.get<PushNotificationService>().initialize();
     CallNotificationService.init();
   }
 
@@ -37,6 +35,7 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
       case AppLifecycleState.resumed:
         // getDailyAndWeeklyChallenge();
         sl.get<WebSocketClient>().reconnect();
+        CallNotificationService.handleCallOpenApp();
         break;
       default:
     }

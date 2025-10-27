@@ -7,8 +7,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/calls/bloc/call_bloc.dart';
-import 'package:muta_app/features/calls/bloc/call_bloc_state.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 
 class VoiceCallScreen extends StatelessWidget {
   static const name = 'voice-call';
@@ -20,8 +20,12 @@ class VoiceCallScreen extends StatelessWidget {
     return BlocConsumer<CallBloc, CallBlocState>(
       listener: (context, state) {
         if (state.callState == CallState.callFailed ||
-            state.callState == CallState.callEnded) {
-          context.pop();
+            state.callState == CallState.callEnded ||
+            state.callState == CallState.missed) {
+          Future.delayed(Duration(milliseconds: 2500), () {
+            if (!context.mounted) return;
+            context.pop();
+          });
         }
       },
       builder: (context, state) {
@@ -82,8 +86,10 @@ class VoiceCallScreen extends StatelessWidget {
                         CallState.joining => "Connecting...",
                         CallState.callEnded => "Call Ended",
                         CallState.callFailed => "Call Failed",
+                        CallState.reconnecting => "Reconnecting...",
                         CallState.ringing => "Ringing",
                         CallState.connected => "Connected",
+                        CallState.missed => "Unavailable",
                         _ => 'call state',
                       }, style: AppText.bodyBase.copyWith(color: Colors.white)),
                       Gap(8),

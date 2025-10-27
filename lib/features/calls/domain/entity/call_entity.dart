@@ -1,7 +1,15 @@
-import 'package:muta_app/features/calls/bloc/call_bloc_state.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 
-enum CallStatus { incoming, outgoing, missed, declined }
+enum CallStatus {
+  incoming,
+  outgoing,
+  missed,
+  rejected,
+  ringing,
+  answered,
+  ended,
+}
 
 class CallEntity {
   final String callId;

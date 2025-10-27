@@ -28,7 +28,7 @@ class ActiveWorkoutPlanResponseDto {
       updatedAt: DateTime.tryParse(json['updatedAt']) ?? DateTime.now(),
       createdAt: DateTime.tryParse(json['createdAt']) ?? DateTime.now(),
       status: json['status'],
-      startAt: DateTime.parse(json['startDate']),
+      startAt: DateTime.parse(json['startDate']).toLocal(),
       daysCompleted: json['daysCompleted'] ?? 0,
       dailyWorkoutProgress: WorkoutPlanProgramDto.toList(json['planRounds']),
       workoutPlan: WorkoutplanResponseDto.fromJson(json['workoutPlanId']),

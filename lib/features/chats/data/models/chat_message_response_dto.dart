@@ -6,6 +6,7 @@ class ChatMessageResponseDto {
   final String senderId;
   final DateTime createdAt;
   final String chatId;
+  final List<String> readBy;
 
   ChatMessageResponseDto({
     required this.createdAt,
@@ -13,17 +14,25 @@ class ChatMessageResponseDto {
     required this.message,
     required this.chatId,
     required this.senderId,
+    required this.readBy,
   });
 
   factory ChatMessageResponseDto.fromJson(Map<String, dynamic> json) {
+    final readyBy =
+        List<Map<String, dynamic>>.from(
+          json['readBy'],
+        ).map<String>((rb) => rb['_id']).toList();
+
     return ChatMessageResponseDto(
       chatId: json['roomId'],
-      createdAt: DateTime.parse(json['createdAt']),
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
       messageId: json['_id'],
       message: json['message'],
       senderId: json['senderId']['_id'],
+      readBy: readyBy,
     );
   }
+
   static List<ChatMessageResponseDto> fromList(List messages) {
     return messages
         .map((message) => ChatMessageResponseDto.fromJson(message))
@@ -32,6 +41,7 @@ class ChatMessageResponseDto {
 
   ChatMessageEntity toEntity() {
     return ChatMessageEntity(
+      readBy: readBy,
       chatId: chatId,
       createdAt: createdAt,
       id: messageId,
