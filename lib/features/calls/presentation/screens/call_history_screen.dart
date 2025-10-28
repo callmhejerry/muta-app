@@ -48,7 +48,7 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
                     spacing: 10,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SvgPicture.asset('assets/svgs/no-notifcation.svg'),
+                      SvgPicture.asset('assets/svgs/no-notification.svg'),
                       Text("No call history"),
                     ],
                   ),

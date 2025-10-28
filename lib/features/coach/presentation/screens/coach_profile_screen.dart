@@ -103,60 +103,6 @@ class CoachProfileScreen extends StatelessWidget {
                         ),
                     ],
                   ),
-                  // Gap(11),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.center,
-                  //   children: [
-                  //     Row(
-                  //       children: [
-                  //         Text(
-                  //           'Online',
-                  //           style: AppText.tinyText.copyWith(
-                  //             color: AppColors.secondaryColor,
-                  //             fontWeight: FontWeight.w500,
-                  //           ),
-                  //         ),
-                  //         Gap(4),
-                  //         Icon(
-                  //           Icons.circle,
-                  //           color: AppColors.secondaryColor,
-                  //           size: 8,
-                  //         ),
-                  //       ],
-                  //     ),
-                  //     Container(
-                  //       height: 17,
-                  //       width: 1,
-                  //       color: Color(0xffD1D5DB),
-                  //       margin: EdgeInsets.symmetric(horizontal: 13),
-                  //     ),
-                  //     Row(
-                  //       spacing: 5,
-                  //       children: [
-                  //         Icon(Icons.star, color: Color(0xffFFA726), size: 16),
-                  //         Text(
-                  //           '4.8',
-                  //           style: AppText.tinyText.copyWith(
-                  //             color: AppColors.neutrals,
-                  //             fontWeight: FontWeight.w500,
-                  //           ),
-                  //         ),
-                  //       ],
-                  //     ),
-                  //     Container(
-                  //       height: 17,
-                  //       width: 1,
-                  //       color: Color(0xffD1D5DB),
-                  //       margin: EdgeInsets.symmetric(horizontal: 13),
-                  //     ),
-                  //     // InkWell(
-                  //     //   onTap: () {
-                  //     //     context.pushNamed(ChatScreen.name);
-                  //     //   },
-                  //     //   child: SvgPicture.asset('assets/svgs/chats.svg'),
-                  //     // ),
-                  //   ],
-                  // ),
                 ],
               ),
 
