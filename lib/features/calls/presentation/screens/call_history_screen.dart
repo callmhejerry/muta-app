@@ -84,8 +84,13 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
             return Padding(
               padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 16,
                 children: [
-                  Text(state.errorMessage ?? "Opps something went wrong"),
+                  Text(
+                    state.errorMessage ?? "Opps something went wrong",
+                    textAlign: TextAlign.center,
+                  ),
                   FilledButton(
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primaryColor,

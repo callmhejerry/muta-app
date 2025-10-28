@@ -93,7 +93,7 @@ class CallUserDto {
     return CallUserDto(
       firstName: json['firstName'] ?? "",
       id: json['_id'],
-      imageUrl: json['iamge']['imageUrl'],
+      imageUrl: json['image']['imageUrl'],
       lastName: json['lastName'] ?? '',
     );
   }

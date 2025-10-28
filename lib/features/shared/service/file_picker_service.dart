@@ -2,6 +2,7 @@
 
 import 'dart:async';
 import 'dart:typed_data';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:file_picker/file_picker.dart';
 
@@ -65,23 +66,29 @@ class FilePickerServiceImpl implements FilePickerService {
   FilePickerServiceImpl({FilePicker? filePicker})
     : _picker = filePicker ?? FilePicker.platform;
 
-  // internal permission check helper
   Future<void> _ensurePermissionsIfNeeded() async {
     if (kIsWeb) return;
     if (!Platform.isAndroid && !Platform.isIOS) return;
 
-    // On Android we request storage access; on iOS, FilePicker handles most photo access, but request just in case
-    final Permission permissionToAsk =
-        Platform.isAndroid ? Permission.storage : Permission.photos;
+    if (Platform.isIOS) {
+      // iOS grants sandbox access implicitly
+      return;
+    }
 
-    final status = await permissionToAsk.status;
-    if (status.isDenied || status.isRestricted) {
-      final result = await permissionToAsk.request();
-      if (!result.isGranted) {
-        throw FilePickerException(
-          'Required permission not granted: $permissionToAsk',
-        );
+    if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      if (androidInfo.version.sdkInt <= 32) {
+        request(Permission.storage);
+      } else {
+        //  use [Permission.photos.status]
       }
+    }
+  }
+
+  Future<void> request(Permission perm) async {
+    final status = await perm.request();
+    if (!status.isGranted) {
+      throw FilePickerException('Permission not granted: ${perm.toString()}');
     }
   }
 

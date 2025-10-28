@@ -32,7 +32,13 @@ class CallHistoryBloc extends Cubit<CallHistoryBlocState> with HydratedMixin {
     } catch (e) {
       if (state.callHistories == null) {
         if (isClosed) return;
-        emit(state.copyWith(error: e, errorMessage: e.toString()));
+        emit(
+          state.copyWith(
+            error: e,
+            errorMessage: e.toString(),
+            stateStatus: StateStatus.error,
+          ),
+        );
       } else {
         showErrorMessage(e.toString(), title: "Error");
       }
