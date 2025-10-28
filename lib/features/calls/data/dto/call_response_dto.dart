@@ -65,18 +65,30 @@ class CallParticipantDto {
   final String userId;
   final String name;
   final String? image;
+  final int? agoraUid;
 
-  CallParticipantDto({required this.userId, required this.name, this.image});
+  CallParticipantDto({
+    required this.userId,
+    required this.name,
+    this.image,
+    required this.agoraUid,
+  });
 
   factory CallParticipantDto.fromJson(Map<String, dynamic> json) {
     return CallParticipantDto(
       userId: json['userId'],
       name: json['firstName'],
       image: json['image']['imageUrl'],
+      agoraUid: json['agoraUid'],
     );
   }
 
   CallUserEntity toCallUserEntity() {
-    return CallUserEntity(userId: userId, userName: name, imageUrl: image);
+    return CallUserEntity(
+      userId: userId,
+      userName: name,
+      imageUrl: image,
+      agoraUid: agoraUid,
+    );
   }
 }

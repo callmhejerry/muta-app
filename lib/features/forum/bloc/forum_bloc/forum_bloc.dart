@@ -78,6 +78,7 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
 
       final forum = state.forumModel ?? await _repository.getForum();
 
+      // TODO: CHECK THIS AGAIN
       _repository.joinRoom(roomId: forum.id);
       if (!hasSubscribed) {
         _startListening(roomId: forum.id);

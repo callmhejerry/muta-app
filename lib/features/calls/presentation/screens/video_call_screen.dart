@@ -10,6 +10,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_answered_screen.dart';
+import 'package:muta_app/features/calls/presentation/widgets/calls_control_widget.dart';
 
 class VideoCallScreen extends StatelessWidget {
   static const name = 'video-call';
@@ -119,83 +120,18 @@ class VideoCallRingingScreen extends StatelessWidget {
                   ),
                 ),
                 Gap(95),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      spacing: 4,
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            context.read<CallBloc>().toggleSpeaker();
-                          },
-                          child: Opacity(
-                            opacity: callState.isSpeakerOn ? 1.0 : 0.5,
-                            child: Container(
-                              height: 52,
-                              width: 52,
-                              decoration: BoxDecoration(
-                                color: Color(0xffEEEFF2),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Center(
-                                child: SvgPicture.asset(
-                                  'assets/svgs/speaker.svg',
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Text(
-                          'Speaker',
-                          style: AppText.tinyText.copyWith(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                    ClipOval(
-                      child: InkWell(
-                        onTap: () {
-                          context.read<CallBloc>().endCall();
-                        },
-                        child: Container(
-                          height: 80,
-                          width: 80,
-                          decoration: BoxDecoration(color: Color(0xffFF3236)),
-                          child: Center(
-                            child: SvgPicture.asset('assets/svgs/end-call.svg'),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Column(
-                      spacing: 4,
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            context.read<CallBloc>().toggleMute();
-                          },
-                          child: Opacity(
-                            opacity: callState.isMuted ? 0.5 : 1.0,
-                            child: Container(
-                              height: 52,
-                              width: 52,
-                              decoration: BoxDecoration(
-                                color: Color(0xffEEEFF2),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Center(
-                                child: SvgPicture.asset('assets/svgs/mute.svg'),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Text(
-                          'Mute',
-                          style: AppText.tinyText.copyWith(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  ],
+                CallControlsWidget(
+                  onTapEndCall: () {
+                    context.read<CallBloc>().endCall();
+                  },
+                  isSpeakerOn: callState.isSpeakerOn,
+                  isMuted: callState.isMuted,
+                  onTapMicAction: () {
+                    context.read<CallBloc>().toggleMute();
+                  },
+                  onTapSpeakerAction: () {
+                    context.read<CallBloc>().toggleSpeaker();
+                  },
                 ),
               ],
             ),

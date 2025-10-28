@@ -136,6 +136,7 @@ class ChatScreenHeader extends StatelessWidget {
                 onTap: () {
                   callBloc.makeVoiceCall(
                     callRecipient: CallUserEntity(
+                      agoraUid: null,
                       userId: user.id,
                       userName:
                           "${user.firstName ?? ""} ${user.lastName ?? ""}",
@@ -151,6 +152,7 @@ class ChatScreenHeader extends StatelessWidget {
                 onTap: () {
                   callBloc.makeVideoCall(
                     callRecipient: CallUserEntity(
+                      agoraUid: null,
                       userId: user.id,
                       userName:
                           "${user.firstName ?? ""} ${user.lastName ?? ""}",

@@ -206,7 +206,7 @@ void registerRepositories() {
 void registerServices() {
   sl.registerLazySingleton<RemoteConfigService>(() => RemoteConfigService());
   sl.registerLazySingleton<ImageService>(() => ImageService());
-  sl.registerLazySingleton<FilePickerService>(() => FilePickerService());
+  sl.registerLazySingleton<FilePickerService>(() => FilePickerServiceImpl());
   sl.registerLazySingleton<NotificationService>(() => NotificationService());
   sl.registerLazySingleton<LoaderService>(
     () => LoaderService(AppRouter.rootNavigatorKey),

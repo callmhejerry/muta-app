@@ -7,7 +7,7 @@ import 'package:muta_app/features/shared/service/file_picker_service.dart';
 
 class UploadBox extends StatelessWidget {
   final String title;
-  final PickedFileData? file;
+  final PickedFile? file;
   final void Function()? onTap;
   final ValueNotifier<double>? uploadProgress;
   final bool isPicking;

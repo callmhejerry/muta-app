@@ -1,0 +1,218 @@
+import 'package:agora_rtc_engine/agora_rtc_engine.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart'
+    show CallBlocState, CallState, CallType;
+import 'package:muta_app/features/calls/data/service/agora_service.dart';
+import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
+import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/locator.dart';
+
+class CallBloc extends Cubit<CallBlocState> {
+  final AgoraService agoraService;
+  final ICallRepository callRepository;
+
+  CallBloc({required this.agoraService, required this.callRepository})
+    : super(
+        CallBlocState(
+          remoteVideoWidget: null,
+          callRecipient: null,
+          callState: CallState.unknown,
+          isMuted: false,
+          isSpeakerOn: false,
+          localVideoWidget: null,
+          callType: null,
+          call: null,
+        ),
+      );
+
+  Future<bool> checkPermission() async {
+    final permission = await agoraService.requestPermissionForVideoCall();
+    if (!permission) {
+      showInfoMessage(
+        "Please allow permission in permission setting before you can proceed to call",
+        title: "Permission Denied",
+      );
+    }
+    return permission;
+  }
+
+  Future<void> makeVoiceCall({required CallUserEntity callRecipient}) async {
+    if (state.callState == CallState.calling) return;
+    try {
+      emit(
+        state.copyWith(
+          callRecipient: callRecipient,
+          callState: CallState.calling,
+          callType: CallType.audio,
+        ),
+      );
+      if (!await checkPermission()) return;
+
+      final currentUser = sl.get<UserRepository>().user;
+      if (currentUser == null) throw "Could not find current user";
+
+      final call = await callRepository.makeVoiceCall(
+        receiverId: callRecipient.userId,
+        callerId: currentUser.id,
+      );
+
+      await setUpAgora(call: call);
+    } catch (e) {
+      await agoraService.leaveChannel();
+      emit(state.copyWith(callState: CallState.callFailed));
+      showErrorMessage(e.toString(), title: "Call Failed");
+    }
+  }
+
+  void makeVideoCall({required CallUserEntity callRecipient}) {}
+
+  Future setUpAgora({required CallEntity call}) async {
+    if (call.token == null) throw "Token is required";
+
+    await agoraService.initializeEngine();
+    await agoraService.initializeLocalView(callType: call.callType);
+    agoraService.setupEventHandlers(
+      onConnectionStateChanged: (
+        connection,
+        connectionStateType,
+        connectionReason,
+      ) async {
+        switch (connectionStateType) {
+          case ConnectionStateType.connectionStateReconnecting:
+            emit(state.copyWith(callState: CallState.reconnecting));
+            break;
+          case ConnectionStateType.connectionStateFailed:
+            await agoraService.leaveChannel();
+            emit(state.copyWith(callState: CallState.callFailed));
+            showErrorMessage(
+              "Failed to establish connection",
+              title: "Call Failed",
+            );
+            break;
+          default:
+        }
+      },
+      onError: (ErrorCodeType errorCodeType, error) {
+        showErrorMessage(error, title: "Error code${errorCodeType.value()}");
+      },
+      onJoinChannelSuccess: (connection, timeElasped) {
+        emit(
+          state.copyWith(
+            localVideoWidget:
+                state.callType == CallType.video
+                    ? agoraService.getLocalUserVideo(userId: call.agoraUid)
+                    : null,
+          ),
+        );
+      },
+      onUserJoined: (connection, userId, timeElasped) {
+        emit(
+          state.copyWith(
+            remoteVideoWidget:
+                state.callType == CallType.video
+                    ? agoraService.getRemoteUserVideo(
+                      userId: userId,
+                      channel: call.channelId,
+                    )
+                    : null,
+            callState: CallState.connected,
+          ),
+        );
+      },
+      onUserOffline: (
+        connection,
+        userId,
+        UserOfflineReasonType offlineReason,
+      ) async {
+        late String reason;
+        final String remoteUserName = state.callRecipient?.userName ?? "user";
+
+        switch (offlineReason) {
+          case UserOfflineReasonType.userOfflineQuit:
+            reason = "$remoteUserName ended the call";
+          case UserOfflineReasonType.userOfflineDropped:
+            reason = "$remoteUserName switched went offline";
+          case UserOfflineReasonType.userOfflineBecomeAudience:
+            reason = "$remoteUserName went offline";
+        }
+        await agoraService.leaveChannel();
+        emit(state.copyWith(callState: CallState.callEnded));
+        showInfoMessage(reason, title: "Call Ended");
+      },
+    );
+
+    await agoraService.joinChannel(
+      token: call.token!,
+      channelId: call.channelId,
+      callType: call.callType,
+      uid: call.agoraUid,
+    );
+  }
+
+  Future toggleSpeaker() async {
+    final speakerState = state.isSpeakerOn;
+    try {
+      if (state.callState == CallState.connected) {
+        emit(state.copyWith(isSpeakerOn: !speakerState));
+        if (speakerState) {
+          await agoraService.turnOffSpeaker();
+        } else {
+          agoraService.turnOnSpeaker();
+        }
+      }
+    } catch (e) {
+      showErrorMessage("Failed to turn ${speakerState ? "off" : "on"} speaker");
+      emit(state.copyWith(isSpeakerOn: speakerState));
+    }
+  }
+
+  Future<void> toggleMute() async {
+    final mic = state.isMuted;
+    try {
+      if (state.callState == CallState.connected) {
+        emit(state.copyWith(isMuted: !mic));
+        if (mic) {
+          await agoraService.unmuteAudio();
+        } else {
+          agoraService.muteAudio();
+        }
+      }
+    } catch (e) {
+      showErrorMessage("Failed to turn ${mic ? "unmute" : "mute"} mic");
+      emit(state.copyWith(isMuted: mic));
+    }
+  }
+
+  void resetState() {
+    emit(
+      CallBlocState(
+        call: null,
+        remoteVideoWidget: null,
+        callRecipient: null,
+        callState: CallState.unknown,
+        isMuted: false,
+        isSpeakerOn: false,
+        localVideoWidget: null,
+        callType: null,
+      ),
+    );
+  }
+
+  Future<void> endCall() async {
+    try {
+      await agoraService.leaveChannel();
+      if (state.call != null) {
+        await callRepository.updateCallStatus(
+          call: state.call!,
+          callStatus: CallStatus.ended,
+        );
+      }
+    } catch (_) {
+    } finally {
+      emit(state.copyWith(callState: CallState.callEnded));
+    }
+  }
+}

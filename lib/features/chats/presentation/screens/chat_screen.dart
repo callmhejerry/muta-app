@@ -147,6 +147,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             PrivateChatSyncBlocEventSendChatMessage(
                               message: messageController.text.trim(),
                               chatId: chat!.chatId,
+                              receiverId: chat!.receiver.id,
                             ),
                           );
                           messageController.clear();
