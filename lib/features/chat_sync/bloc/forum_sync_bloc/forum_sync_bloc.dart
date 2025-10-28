@@ -14,8 +14,6 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     required this.forumRepository,
     required this.webSocketClient,
   }) : super(ForumSyncBlocState()) {
-    on<ForumSyncBlocEvent>((event, emit) {
-      // TODO: implement event handler
-    });
+    on<ForumSyncBlocEvent>((event, emit) {});
   }
 }
