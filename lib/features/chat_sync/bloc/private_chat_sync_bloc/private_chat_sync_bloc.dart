@@ -38,6 +38,10 @@ class PrivateChatSyncBloc
     on<PrivateChatSyncBlocEventHandleIncomingMessage>(_handleIncomingMessage);
     on<PrivateChatSyncBlocEventSendChatMessage>(_sendMessage);
     on<PrivateChatSyncBlocEventResendChatMessage>(_resendMessage);
+
+    webSocketClient.onConnect.listen((_) {
+      add(PrivateChatSyncBlocEventSyncPrivateChat());
+    });
   }
 
   // resend private message
@@ -148,7 +152,13 @@ class PrivateChatSyncBloc
         messageSubscription.add(messageSub);
       }
     } catch (e) {
-      emit(state.copyWith(error: e, errorMessage: e.toString()));
+      emit(
+        state.copyWith(
+          error: e,
+          errorMessage: e.toString(),
+          privateChatSyncStatus: StateStatus.error,
+        ),
+      );
     }
   }
 

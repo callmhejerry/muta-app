@@ -88,6 +88,7 @@ class VoiceCallScreen extends StatelessWidget {
                         CallState.callFailed => "Call Failed",
                         CallState.reconnecting => "Reconnecting...",
                         CallState.ringing => "Ringing",
+                        CallState.declined => "Declined",
                         CallState.connected => "Connected",
                         CallState.missed => "Unavailable",
                         _ => 'call state',

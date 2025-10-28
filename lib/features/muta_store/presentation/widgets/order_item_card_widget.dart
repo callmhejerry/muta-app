@@ -118,11 +118,11 @@ class OrderItemCardWidget extends StatelessWidget {
                               InkWell(
                                 onTap: () {
                                   if (useRateOrder) {
-                                    // showRatingBottomSheet(
-                                    //   context,
-                                    //   productId:
-                                    //       selectedProduct.productEntity.id,
-                                    // );
+                                    showRatingBottomSheet(
+                                      context,
+                                      productId:
+                                          selectedProduct.productEntity.id,
+                                    );
                                   } else {
                                     Navigator.of(context).push(
                                       MaterialPageRoute(

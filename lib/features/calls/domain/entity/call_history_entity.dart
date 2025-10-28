@@ -13,9 +13,11 @@ class CallHistoryEntity {
   final DateTime? startTime;
   final DateTime? endTime;
   final CallType callType;
+  final bool hasRead;
 
   CallHistoryEntity({
     required this.callId,
+    required this.hasRead,
     required this.callStatus,
     required this.caller,
     required this.channelId,
@@ -26,4 +28,46 @@ class CallHistoryEntity {
     required this.startTime,
     required this.callType,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'callId': callId,
+      'channelId': channelId,
+      'callStatus': callStatus.name,
+      'caller': caller.toJson(),
+      'receiver': receiver.toJson(),
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+      'startTime': startTime?.toIso8601String(),
+      'endTime': endTime?.toIso8601String(),
+      'callType': callType.name,
+      'hasRead': hasRead,
+    };
+  }
+
+  factory CallHistoryEntity.fromJson(Map<String, dynamic> json) {
+    return CallHistoryEntity(
+      hasRead: json['hasRead'],
+      callId: json['callId'],
+      callStatus: CallStatus.values.byName(json['callStatus']),
+      caller: CallUserEntity.fromJson(json['caller']),
+      channelId: json['channelId'],
+      createdAt:
+          json['createdAt'] != null
+              ? DateTime.tryParse(json['createdAt'])
+              : null,
+      receiver: CallUserEntity.fromJson(json['receiver']),
+      updatedAt:
+          json['updatedAt'] != null
+              ? DateTime.tryParse(json['updatedAt'])
+              : null,
+      endTime:
+          json['endTime'] != null ? DateTime.tryParse(json['endTime']) : null,
+      startTime:
+          json['startTime'] != null
+              ? DateTime.tryParse(json['startTime'])
+              : null,
+      callType: CallType.values.byName(json['callType']),
+    );
+  }
 }

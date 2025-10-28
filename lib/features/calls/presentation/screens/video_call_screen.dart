@@ -107,6 +107,7 @@ class VideoCallRingingScreen extends StatelessWidget {
                   CallState.callFailed => "Call Failed",
                   CallState.ringing => "Ringing",
                   CallState.connected => "Connected",
+                  CallState.declined => "Declined",
                   CallState.missed => "Unavailable",
                   _ => '...',
                 }, style: AppText.bodyBase.copyWith(color: Colors.white)),

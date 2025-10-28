@@ -1,10 +1,13 @@
+import 'dart:async';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart'
     show CallBlocState, CallState, CallType;
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
+import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entity/call_update.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
@@ -13,6 +16,12 @@ import 'package:muta_app/locator.dart';
 class CallBloc extends Cubit<CallBlocState> {
   final AgoraService agoraService;
   final ICallRepository callRepository;
+
+  late StreamSubscription callAcceptSubscription;
+  late StreamSubscription callMissedSubcription;
+  late StreamSubscription callDeclinedSubscription;
+
+  late StreamSubscription<CallUpdate> callUpdateSubscription;
 
   CallBloc({required this.agoraService, required this.callRepository})
     : super(
@@ -26,7 +35,52 @@ class CallBloc extends Cubit<CallBlocState> {
           callType: null,
           call: null,
         ),
-      );
+      ) {
+    callAcceptSubscription = CallNotificationService.onCallAccepted.listen((
+      call,
+    ) {
+      joinCall(call: call);
+    });
+    callMissedSubcription = CallNotificationService.onMissedCallStream.listen(
+      missCall,
+    );
+    callDeclinedSubscription = CallNotificationService.onCallDeclined.listen(
+      declineCall,
+    );
+    callUpdateSubscription = callRepository.onCallUpdate.listen(onCallUpdate);
+  }
+
+  void onCallUpdate(CallUpdate callUpdate) {
+    if (state.call == null) return;
+    if (state.call!.callId != callUpdate.callId) return;
+
+    switch (callUpdate.callStatus) {
+      case CallStatus.ringing:
+        emit(state.copyWith(callState: CallState.ringing));
+        break;
+      case CallStatus.missed:
+        agoraService.leaveChannel();
+        emit(state.copyWith(callState: CallState.missed));
+      case CallStatus.rejected:
+        agoraService.leaveChannel();
+        emit(state.copyWith(callState: CallState.declined));
+      default:
+    }
+  }
+
+  Future<void> missCall(CallEntity call) async {
+    await callRepository.updateCallStatus(
+      call: call,
+      callStatus: CallStatus.missed,
+    );
+  }
+
+  Future<void> declineCall(CallEntity call) async {
+    await callRepository.updateCallStatus(
+      call: call,
+      callStatus: CallStatus.rejected,
+    );
+  }
 
   Future<bool> checkPermission() async {
     final permission = await agoraService.requestPermissionForVideoCall();
@@ -37,6 +91,37 @@ class CallBloc extends Cubit<CallBlocState> {
       );
     }
     return permission;
+  }
+
+  Future<void> joinCall({required CallEntity call}) async {
+    if (state.call != null && state.call?.callId != call.callId) {
+      agoraService.leaveChannel();
+      resetState();
+    }
+
+    if (state.callState == CallState.joining) return;
+
+    try {
+      emit(
+        state.copyWith(
+          call: call,
+          callRecipient: call.callInitiator,
+          callType: call.callType,
+          callState: CallState.joining,
+        ),
+      );
+
+      if (!await checkPermission()) return;
+
+      final currentUser = sl.get<UserRepository>().user;
+      if (currentUser == null) throw "Could not find current user";
+
+      await setUpAgora(call: call);
+    } catch (e) {
+      await agoraService.leaveChannel();
+      emit(state.copyWith(callState: CallState.callFailed));
+      showErrorMessage(e.toString(), title: "Call Failed");
+    }
   }
 
   Future<void> makeVoiceCall({required CallUserEntity callRecipient}) async {
@@ -67,7 +152,33 @@ class CallBloc extends Cubit<CallBlocState> {
     }
   }
 
-  void makeVideoCall({required CallUserEntity callRecipient}) {}
+  Future<void> makeVideoCall({required CallUserEntity callRecipient}) async {
+    if (state.callState == CallState.calling) return;
+    try {
+      emit(
+        state.copyWith(
+          callRecipient: callRecipient,
+          callState: CallState.calling,
+          callType: CallType.video,
+        ),
+      );
+      if (!await checkPermission()) return;
+
+      final currentUser = sl.get<UserRepository>().user;
+      if (currentUser == null) throw "Could not find current user";
+
+      final call = await callRepository.makeVideoCall(
+        receiverId: callRecipient.userId,
+        callerId: currentUser.id,
+      );
+
+      await setUpAgora(call: call);
+    } catch (e) {
+      await agoraService.leaveChannel();
+      emit(state.copyWith(callState: CallState.callFailed));
+      showErrorMessage(e.toString(), title: "Call Failed");
+    }
+  }
 
   Future setUpAgora({required CallEntity call}) async {
     if (call.token == null) throw "Token is required";
@@ -214,5 +325,13 @@ class CallBloc extends Cubit<CallBlocState> {
     } finally {
       emit(state.copyWith(callState: CallState.callEnded));
     }
+  }
+
+  @override
+  Future<void> close() {
+    callAcceptSubscription.cancel();
+    callDeclinedSubscription.cancel();
+    callMissedSubcription.cancel();
+    return super.close();
   }
 }

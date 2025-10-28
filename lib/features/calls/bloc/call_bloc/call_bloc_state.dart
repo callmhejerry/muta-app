@@ -58,4 +58,5 @@ enum CallState {
   calling,
   joining,
   ringing,
+  declined,
 }

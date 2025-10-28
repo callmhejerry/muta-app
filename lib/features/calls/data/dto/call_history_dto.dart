@@ -61,6 +61,7 @@ class CallHistoryDto {
 
   CallHistoryEntity toCallHistoryEntity() {
     return CallHistoryEntity(
+      hasRead: false,
       callType: CallType.values.byName(callType),
       callId: callId,
       callStatus: CallStatus.values.byName(status),
