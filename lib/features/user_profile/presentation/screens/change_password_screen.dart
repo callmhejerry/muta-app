@@ -55,6 +55,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: Column(
           children: [
+            Gap(40),
             AppTextField(
               controller: currentPasswordController,
               title: Text('Current password'),
