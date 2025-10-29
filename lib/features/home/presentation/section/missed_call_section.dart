@@ -1,0 +1,204 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
+import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
+import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
+import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
+import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:shimmer/shimmer.dart';
+
+class MissedCallsSection extends StatelessWidget {
+  final List<CallHistoryEntity>? missedAudioCalls;
+  final CallType callType;
+  final UserEntity userEntity;
+  final StateStatus stateStatus;
+
+  const MissedCallsSection({
+    super.key,
+    required this.missedAudioCalls,
+    required this.userEntity,
+    required this.callType,
+    required this.stateStatus,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (stateStatus == StateStatus.loading && missedAudioCalls == null) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Shimmer.fromColors(
+              baseColor: Colors.grey[300]!,
+              highlightColor: Colors.grey[100]!,
+              child: Container(
+                height: 129,
+                width: double.infinity,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(7),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (missedAudioCalls == null || missedAudioCalls!.isEmpty) {
+      return SizedBox.shrink();
+    }
+
+    late CallUserEntity caller;
+    if (missedAudioCalls!.first.receiver.userId == userEntity.id) {
+      caller = missedAudioCalls!.first.receiver;
+    } else {
+      caller = missedAudioCalls!.first.caller;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Missed Voice Calls (${missedAudioCalls!.length})",
+                style: AppText.smallText.copyWith(fontWeight: FontWeight.w600),
+              ),
+              InkWell(
+                onTap: () {
+                  context.pushNamed(CallHistoryScreen.name);
+                },
+                child: Text(
+                  "Go to Calls",
+                  style: AppText.smallText.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Gap(8),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          margin: const EdgeInsets.symmetric(horizontal: 20.0),
+          decoration: BoxDecoration(
+            color: Color(0xffF5FAFF),
+            borderRadius: BorderRadius.circular(7),
+            border: Border.all(color: AppColors.primaryColor30),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 16,
+            children: [
+              Row(
+                spacing: 14,
+                children: [
+                  CircleAvatar(radius: 40 / 2),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [
+                        Text(
+                          caller.userName,
+                          style: AppText.bodyBase.copyWith(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        // Text('1:53 PM, June 17', style: AppText.tinyText),
+                        if (missedAudioCalls!.first.createdAt != null)
+                          Text(
+                            DateFormat(
+                              'hh:mm a, MMM dd',
+                            ).format(missedAudioCalls!.first.createdAt!),
+                            style: AppText.tinyText,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                spacing: 11,
+                children: [
+                  Expanded(
+                    child: AppSecondaryButton(
+                      height: 32,
+                      onTap: () {},
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: 5,
+                        children: [
+                          Text(
+                            'Call back',
+                            style: AppText.tinyText.copyWith(
+                              color: AppColors.primaryColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            'assets/svgs/call-filled.svg',
+                            height: 12,
+                            width: 12,
+                            colorFilter: ColorFilter.mode(
+                              AppColors.primaryColor,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: AppSecondaryButton(
+                      height: 32,
+                      onTap: () {},
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        spacing: 5,
+                        children: [
+                          Text(
+                            'Chat',
+                            style: AppText.tinyText.copyWith(
+                              color: AppColors.primaryColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            'assets/svgs/chat-active.svg',
+                            height: 12,
+                            width: 12,
+                            colorFilter: ColorFilter.mode(
+                              AppColors.primaryColor,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -1,4 +1,4 @@
-import 'package:muta_app/features/coach/data/coach_verification_datasource.dart';
+import 'package:muta_app/features/coach/data/datasources/coach_verification_datasource.dart';
 
 abstract class ICoachVerificationRepo {
   Future<bool> submitVerificationApplication({

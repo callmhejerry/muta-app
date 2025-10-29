@@ -15,6 +15,7 @@ class CoachVerificationDatasource {
   }) async {
     final data = {
       'firstName': firstName,
+      'yearsOfExperience': yearsOfExperience,
       'lastName': lastName,
       'governmentIssuedId': {'imageUrl': id.fileUrl, 'publicId': id.filedId},
       'coachCertificate': {'imageUrl': cert.fileUrl, 'publicId': cert.filedId},

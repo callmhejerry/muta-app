@@ -1,5 +1,6 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/client/web_socket_client.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_endpoint.dart';
 import 'package:muta_app/features/calls/data/dto/call_history_dto.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
@@ -67,6 +68,28 @@ class CallDatasource {
     final response = await appClient.get(path: CallEndpoint.getCallHistory);
     return CallHistoryDto.listFromJson(response['data']['message']);
   }
+
+  Future<List<CallHistoryDto>> getMissedCalls({
+    required CallType? callType,
+  }) async {
+    final query =
+        callType != null
+            ? {
+              'callType': switch (callType) {
+                CallType.audio => "audio",
+                CallType.video => "video",
+                _ => "",
+              },
+            }
+            : null;
+    final response = await appClient.get(
+      path: CallEndpoint.missedCalls,
+      queryParameters: query,
+    );
+    return CallHistoryDto.listFromJson(response['data']['message']);
+  }
+
+  Future<dynamic> markCallsAsRead() async {}
 
   // Future<dynamic> declineCall({required String sessionId}) async {
   //   final data = {'sessionId': sessionId};

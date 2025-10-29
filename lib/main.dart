@@ -10,9 +10,11 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
+import 'package:muta_app/features/coach/bloc/coach_overview_bloc/coach_overview_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
+import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
@@ -111,6 +113,11 @@ Future<void> main() async {
         ),
         BlocProvider(
           create: (context) {
+            return CoachNavigationBloc();
+          },
+        ),
+        BlocProvider(
+          create: (context) {
             return MutaStoreBloc(productRepository: sl());
           },
         ),
@@ -184,6 +191,15 @@ Future<void> main() async {
                 chatRepository: sl(),
                 webSocketClient: sl(),
               ),
+        ),
+        BlocProvider(
+          create: (context) {
+            return CoachOverviewBloc(
+              coachDashboardRepository: sl(),
+              healthNuggetRepository: sl(),
+              callRepository: sl(),
+            );
+          },
         ),
       ],
       child: const MutaApp(),

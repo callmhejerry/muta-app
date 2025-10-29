@@ -12,7 +12,6 @@ import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/perso
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc_state.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/widget/focus_goals_bottom_sheet.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/specialty_bottom_sheet.dart';
 
 class CoachPersonalOverviewScreen extends StatefulWidget {

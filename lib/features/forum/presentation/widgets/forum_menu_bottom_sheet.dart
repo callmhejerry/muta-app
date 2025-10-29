@@ -116,7 +116,7 @@ class _ForumMenuBottomSheetState extends State<ForumMenuBottomSheet>
                 child: Text('Leave Forum', style: AppText.bodyBase),
               ),
             ),
-            // TODO: ONLY SHOW THIS WHEN THE USER IS ALREADY PART OF THE FORUM
+
             Divider(color: Color(0xffD1D5DB), height: 0),
             InkWell(
               child: Padding(

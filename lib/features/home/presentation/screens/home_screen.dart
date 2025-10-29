@@ -687,7 +687,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                         return Container(
                                           width: 280,
                                           clipBehavior: Clip.antiAlias,
-
                                           decoration: BoxDecoration(
                                             color: Colors.white,
                                             borderRadius: BorderRadius.circular(

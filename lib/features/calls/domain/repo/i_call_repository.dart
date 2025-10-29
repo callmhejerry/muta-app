@@ -1,3 +1,4 @@
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
@@ -21,6 +22,8 @@ abstract interface class ICallRepository {
   Stream<CallUpdate> get onCallUpdate;
 
   Future<List<CallHistoryEntity>> getCallHistory();
+  Future<List<CallHistoryEntity>> getMissedCalls({required CallType? callType});
+  Future<bool> markCallsAsRead();
 }
 
 class CallRepository implements ICallRepository {
@@ -78,4 +81,17 @@ class CallRepository implements ICallRepository {
 
   @override
   Stream<CallUpdate> get onCallUpdate => callDatasource.onCallStatusUpdate;
+
+  @override
+  Future<List<CallHistoryEntity>> getMissedCalls({
+    required CallType? callType,
+  }) async {
+    final response = await callDatasource.getMissedCalls(callType: callType);
+    return response.map((call) => call.toCallHistoryEntity()).toList();
+  }
+
+  @override
+  Future<bool> markCallsAsRead() async {
+    return true;
+  }
 }

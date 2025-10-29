@@ -6,4 +6,6 @@ abstract class CallEndpoint {
   static const missCall = '/calls/miss-call';
   static const updateCallStatus = '/calls/update-status';
   static String getCallHistory = '/calls/get-user-call-logs';
+  static const missedCalls = '/calls/get-user-missed-calls';
+  static const markCallsAsRead = "/calls/mark-call-as-read/{callId}";
 }
