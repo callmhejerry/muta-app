@@ -24,9 +24,11 @@ class VideoCallScreen extends StatelessWidget {
         listener: (context, state) {
           if (state.callState == CallState.callFailed ||
               state.callState == CallState.callEnded ||
+              state.callState == CallState.unknown ||
               state.callState == CallState.missed) {
-            Future.delayed(Duration(milliseconds: 2500), () {
+            Future.delayed(Duration(milliseconds: 2000), () {
               if (!context.mounted) return;
+              context.read<CallBloc>().resetState();
               context.pop();
             });
           }
@@ -109,7 +111,7 @@ class VideoCallRingingScreen extends StatelessWidget {
                   CallState.connected => "Connected",
                   CallState.declined => "Declined",
                   CallState.missed => "Unavailable",
-                  _ => '...',
+                  CallState.unknown => "No Response",
                 }, style: AppText.bodyBase.copyWith(color: Colors.white)),
                 Gap(8),
                 Text(

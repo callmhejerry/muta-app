@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -66,10 +67,22 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                               Positioned.fill(
                                 left: 0,
                                 right: 0,
-                                child: Image.asset(
-                                  'assets/images/dead-lift.jpg',
-                                  fit: BoxFit.cover,
-                                ),
+                                child:
+                                    workoutPlan.image != null
+                                        ? CachedNetworkImage(
+                                          imageUrl: workoutPlan.image!,
+                                          fit: BoxFit.cover,
+                                          errorWidget: (context, url, error) {
+                                            return Image.asset(
+                                              'assets/images/dead-lift.jpg',
+                                              fit: BoxFit.cover,
+                                            );
+                                          },
+                                        )
+                                        : Image.asset(
+                                          'assets/images/dead-lift.jpg',
+                                          fit: BoxFit.cover,
+                                        ),
                               ),
                               Positioned.fill(
                                 child: Container(
@@ -167,17 +180,49 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                       ],
                                     ),
                                   ),
-                                  ClipOval(
-                                    child: Container(
-                                      height: 40,
-                                      width: 40,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.primaryColor,
-                                      ),
-                                      child: Center(
-                                        child: Icon(
-                                          Icons.play_arrow,
-                                          color: Colors.white,
+                                  InkWell(
+                                    onTap: () {
+                                      switch (state.workoutPlanStatus) {
+                                        case WorkoutPlanStatus.inProgress:
+                                        case WorkoutPlanStatus.completed:
+                                          workoutDetailsBloc
+                                              .restartWorkoutPlan();
+                                          break;
+                                        case WorkoutPlanStatus.notStarted:
+                                          workoutDetailsBloc.joinWorkoutPlan();
+                                          break;
+                                        default:
+                                      }
+                                    },
+                                    child: ClipOval(
+                                      child: Container(
+                                        height: 40,
+                                        width: 40,
+                                        decoration: BoxDecoration(
+                                          color: switch (state
+                                              .workoutPlanStatus) {
+                                            WorkoutPlanStatus.initial =>
+                                              AppColors.primaryColor,
+                                            WorkoutPlanStatus.notStarted =>
+                                              AppColors.primaryColor,
+                                            WorkoutPlanStatus.inProgress =>
+                                              Colors.red,
+                                            WorkoutPlanStatus.completed =>
+                                              AppColors.primaryColor,
+                                          },
+                                        ),
+                                        child: Center(
+                                          child: Icon(switch (state
+                                              .workoutPlanStatus) {
+                                            WorkoutPlanStatus.initial =>
+                                              Icons.play_arrow,
+                                            WorkoutPlanStatus.notStarted =>
+                                              Icons.play_arrow,
+                                            WorkoutPlanStatus.inProgress =>
+                                              Icons.stop,
+                                            WorkoutPlanStatus.completed =>
+                                              Icons.repeat,
+                                          }, color: Colors.white),
                                         ),
                                       ),
                                     ),

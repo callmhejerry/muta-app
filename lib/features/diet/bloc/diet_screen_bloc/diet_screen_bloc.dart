@@ -10,11 +10,11 @@ import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 
 enum DietFeedKind implements IFeedKind {
+  all,
   recommended,
   popular,
   active,
-  completed,
-  all;
+  completed;
 
   String get name {
     switch (this) {
@@ -37,7 +37,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
   DietScreenBloc({required this.dietRepository}) : super(_initial());
 
   static DietScreenBlocState _initial() {
-    final defaultKey = FeedKey(DietFeedKind.all, SortOrder.asc);
+    final defaultKey = FeedKey(DietFeedKind.recommended, SortOrder.asc);
     final browse = BrowseMode(
       currentKey: defaultKey,
       feeds: {defaultKey: const PagingCache(status: StateStatus.initial)},

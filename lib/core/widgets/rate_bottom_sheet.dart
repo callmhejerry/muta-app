@@ -57,12 +57,12 @@ class _RateBottomSheetState extends State<RateBottomSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Gap(42),
+            Spacer(flex: 42),
             Text(
               'Rate ${widget.type}',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            Gap(11),
+            Spacer(flex: 11),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Text(
@@ -71,7 +71,7 @@ class _RateBottomSheetState extends State<RateBottomSheet> {
                 style: AppText.bodyBase.copyWith(color: AppColors.neutrals),
               ),
             ),
-            Gap(23),
+            Spacer(flex: 23),
             RatingBar(
               initialRating: 0,
               minRating: 0,
@@ -88,7 +88,7 @@ class _RateBottomSheetState extends State<RateBottomSheet> {
                 this.rating.value = rating;
               },
             ),
-            Spacer(),
+            Spacer(flex: 42),
             ClipRRect(
               borderRadius: BorderRadiusGeometry.circular(8),
               child: TextFormField(
@@ -110,7 +110,7 @@ class _RateBottomSheetState extends State<RateBottomSheet> {
                 ),
               ),
             ),
-            Gap(41),
+            Spacer(flex: 41),
             ValueListenableBuilder(
               valueListenable: rating,
               builder: (context, rating, _) {
@@ -138,7 +138,7 @@ class _RateBottomSheetState extends State<RateBottomSheet> {
                 );
               },
             ),
-            Gap(4),
+            Spacer(flex: 4),
           ],
         ),
       ),

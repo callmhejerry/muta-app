@@ -15,6 +15,9 @@ import 'package:muta_app/locator.dart';
 class CallHistoryScreen extends StatefulWidget {
   static const name = "call-history-screen";
   static const path = "call-history";
+  static const coachPath = 'coach/call-history';
+  static const coachName = 'coach-call-history-screen';
+
   const CallHistoryScreen({super.key});
 
   @override
@@ -81,26 +84,28 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
           }
 
           if (state.stateStatus == StateStatus.error) {
-            return Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 16,
-                children: [
-                  Text(
-                    state.errorMessage ?? "Opps something went wrong",
-                    textAlign: TextAlign.center,
-                  ),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor,
+            return Center(
+              child: Padding(
+                padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 16,
+                  children: [
+                    Text(
+                      state.errorMessage ?? "Opps something went wrong",
+                      textAlign: TextAlign.center,
                     ),
-                    onPressed: () {
-                      callHistoryBloc.getCallHistory();
-                    },
-                    child: Text("Try again"),
-                  ),
-                ],
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.primaryColor,
+                      ),
+                      onPressed: () {
+                        callHistoryBloc.getCallHistory();
+                      },
+                      child: Text("Try again"),
+                    ),
+                  ],
+                ),
               ),
             );
           }

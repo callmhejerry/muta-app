@@ -39,11 +39,13 @@ class QuickStatCard extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    Text(
-                      'Current Weight',
-                      style: AppText.tinyText.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.4,
+                    FittedBox(
+                      child: Text(
+                        'Current Weight',
+                        style: AppText.tinyText.copyWith(
+                          fontWeight: FontWeight.w600,
+                          height: 1.4,
+                        ),
                       ),
                     ),
                     Gap(5),

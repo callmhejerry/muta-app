@@ -111,10 +111,14 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
 
     // If custom relative position is provided, use it
     if (widget.relativePosition != null) {
-      return Offset(
-        childPosition.dx + widget.relativePosition!.dx,
-        childPosition.dy + widget.relativePosition!.dy,
-      );
+      final displacedHeight = childPosition.dy + popupHeight;
+      final screenHeight = MediaQuery.sizeOf(context).height;
+      final positionY =
+          displacedHeight + 50 > screenHeight
+              ? childPosition.dy - popupHeight
+              : childPosition.dy + widget.relativePosition!.dy;
+
+      return Offset(childPosition.dx + widget.relativePosition!.dx, positionY);
     }
 
     // Otherwise, use alignment-based positioning
@@ -224,7 +228,6 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
                   child: Container(
                     width: widget.width,
                     height: widget.height,
-
                     decoration: BoxDecoration(
                       color: widget.backgroundColor,
                       border: widget.border,

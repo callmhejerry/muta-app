@@ -176,7 +176,8 @@ class _FavoriteProductScreenState extends State<FavoriteProductScreen> {
                           );
                         },
                       ),
-                    if (state.stateStatus == StateStatus.empty)
+                    if (state.stateStatus == StateStatus.empty ||
+                        state.favoriteProducts.isEmpty)
                       SliverFillRemaining(
                         hasScrollBody: false,
                         child: Center(

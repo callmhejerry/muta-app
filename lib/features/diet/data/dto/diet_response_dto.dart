@@ -152,7 +152,7 @@ class MealPlanResponseDto {
   factory MealPlanResponseDto.fromJson(Map<String, dynamic> json) {
     return MealPlanResponseDto(
       mealTitle: json['mealTitle'] as String,
-      crabs: json['carbs'] as int,
+      crabs: json['carbs'] ?? json['crabs'] ?? 0,
       protein: json['protein'] as int,
       fats: json['fats'] as int,
       mealType: json['mealType'],

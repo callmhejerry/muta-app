@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
@@ -7,11 +8,15 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class MissedCallsSection extends StatelessWidget {
@@ -108,7 +113,20 @@ class MissedCallsSection extends StatelessWidget {
               Row(
                 spacing: 14,
                 children: [
-                  CircleAvatar(radius: 40 / 2),
+                  CircleAvatar(
+                    radius: 40 / 2,
+                    backgroundImage:
+                        caller.imageUrl != null
+                            ? Image(
+                              errorBuilder: (context, error, stackTrace) {
+                                return Image.asset('assets/images/avatar.png');
+                              },
+                              image: CachedNetworkImageProvider(
+                                caller.imageUrl!,
+                              ),
+                            ).image
+                            : AssetImage('assets/images/avatar.png'),
+                  ),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,7 +158,30 @@ class MissedCallsSection extends StatelessWidget {
                   Expanded(
                     child: AppSecondaryButton(
                       height: 32,
-                      onTap: () {},
+                      onTap: () {
+                        final callBloc = context.read<CallBloc>();
+                        if (callType == CallType.audio) {
+                          callBloc.makeVoiceCall(
+                            callRecipient: CallUserEntity(
+                              agoraUid: null,
+                              userId: caller.userId,
+                              userName: caller.userName,
+                              imageUrl: caller.imageUrl,
+                            ),
+                          );
+                          context.pushNamed(VoiceCallScreen.name);
+                        } else {
+                          callBloc.makeVideoCall(
+                            callRecipient: CallUserEntity(
+                              agoraUid: null,
+                              userId: caller.userId,
+                              userName: caller.userName,
+                              imageUrl: caller.imageUrl,
+                            ),
+                          );
+                          context.pushNamed(VideoCallScreen.name);
+                        }
+                      },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 5,

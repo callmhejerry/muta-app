@@ -150,7 +150,10 @@ class _CoachOverviewScreenState extends State<CoachOverviewScreen> {
                         spacing: 10,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("Something went wrong please try again"),
+                          Text(
+                            state.errorMessage ??
+                                "Something went wrong please try again",
+                          ),
                           FilledButton(
                             onPressed: () {
                               coachOverviewBloc.loadHomeScreen();

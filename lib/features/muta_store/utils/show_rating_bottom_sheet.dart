@@ -11,6 +11,12 @@ Future<void> showRatingBottomSheet(
 }) async {
   return showModalBottomSheet(
     context: context,
+    useSafeArea: true,
+    isScrollControlled: true,
+    // scrollControlDisabledMaxHeightRatio: .7,
+    constraints: BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * 0.60,
+    ),
     builder: (context) {
       return RateBottomSheet(
         type: "order",

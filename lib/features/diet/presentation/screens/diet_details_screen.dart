@@ -28,11 +28,21 @@ class DietDetailsScreen extends StatefulWidget {
 
 class _DietDetailsScreenState extends State<DietDetailsScreen> {
   late final DietPlanBloc dietPlanBloc;
+  late final ScrollController _scrollController;
 
   @override
   void initState() {
     super.initState();
     dietPlanBloc = context.read<DietPlanBloc>();
+    _scrollController = ScrollController();
+  }
+
+  void _scrollDown() {
+    _scrollController.animateTo(
+      _scrollController.position.maxScrollExtent,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeOut,
+    );
   }
 
   @override
@@ -45,6 +55,7 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
             children: [
               Positioned.fill(
                 child: CustomScrollView(
+                  controller: _scrollController,
                   slivers: [
                     SliverToBoxAdapter(
                       child: SizedBox(
@@ -175,6 +186,7 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                                   onTap: () {
                                     if (state.status ==
                                         DietPlanStatus.notStarted) {
+                                      _scrollDown();
                                       dietPlanBloc.startPlan();
                                     } else {
                                       dietPlanBloc.stopPlan(context: context);

@@ -113,16 +113,65 @@ import workmanager_apple
   }
 
   func onTimeOut(_ call: Call) {
-    let json = ["action": "TIMEOUT", "data": call.data.toJSON()] as [String: Any]
+		let sessionId = call.data.extra?["channelId"] as! String
+		let token = call.data.extra?["token"] as! String
+		let callStatus =
+		
     print("LOG: onTimeOut")
-    self.performRequest(parameters: json) { result in
-      switch result {
-      case .success(let data):
-        print("Received data: \(data)")
-
-      case .failure(let error):
-        print("Error: \(error.localizedDescription)")
-      }
-    }
+		self.updateCallStatus(sessionId: channelId, status: <#T##CallStatus#>, token: <#T##String#>)
   }
+	
+	func updateCallStatus(sessionId: String, status: CallStatus, token: String) async throws -> Any {
+			let statusValue: String
+			switch status {
+			case .answered: statusValue = "answered"
+			case .ringing:  statusValue = "ringing"
+			case .rejected: statusValue = "rejected"
+			case .missed:   statusValue = "missed"
+			case .ended:    statusValue = "ended"
+			}
+
+			let data: [String: Any] = [
+					"sessionId": sessionId,
+					"status": statusValue
+			]
+
+			guard let url = URL(string: CallEndpoint.updateCallStatus) else {
+				print("Bad url")
+				return
+			}
+
+			var request = URLRequest(url: url)
+			request.httpMethod = "POST"
+			request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+			request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+			request.httpBody = try JSONSerialization.data(withJSONObject: data)
+
+			let (responseData, response) = try await URLSession.shared.data(for: request)
+			
+			guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
+				print("Bad response with status code \(httpResponse.statusCode)")
+					throw URLError(.badServerResponse)
+			}
+
+			let json = try JSONSerialization.jsonObject(with: responseData)
+			return json
+	}
 }
+
+
+
+enum CallStatus: String, Codable {
+		case answered
+		case ringing
+		case rejected
+		case missed
+		case ended
+}
+
+
+struct CallEndpoint {
+		static let updateCallStatus = "https://muta-app-backend.onrender.com/api/calls/update-status"
+}
+
+

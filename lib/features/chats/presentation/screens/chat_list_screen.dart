@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
@@ -47,6 +48,10 @@ class _ChatListScreenState extends State<ChatListScreen> {
         actions: [
           IconButton(
             onPressed: () {
+              if (AppConfig.userType == UserType.coach) {
+                context.pushNamed(CallHistoryScreen.coachName);
+                return;
+              }
               context.pushNamed(CallHistoryScreen.name);
             },
             icon: SvgPicture.asset('assets/svgs/call.svg'),

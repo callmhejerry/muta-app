@@ -52,7 +52,7 @@ class AnalysisRepository implements IAnalysisrepository {
   }
 
   @override
-  Future<double> getCurrentWeight() async {
+  Future<double?> getCurrentWeight() async {
     final user = await userDatasource.getUserAccount();
     final userEntity = user.toUserEntity();
     if (userEntity.userType == UserType.coach) {
@@ -63,7 +63,7 @@ class AnalysisRepository implements IAnalysisrepository {
 
     final userWeight = userProfile.weight?['value'];
     if (userWeight == null) {
-      throw UnknownException("Invalid user weight ($userWeight)");
+      return null;
     }
 
     return double.parse(userWeight.toString());

@@ -8,5 +8,5 @@ class FeedKey with EquatableMixin {
   final SortOrder sort;
   const FeedKey(this.kind, this.sort);
   @override
-  List<Object> get props => [kind, sort];
+  List<Object> get props => [kind];
 }

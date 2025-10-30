@@ -174,10 +174,10 @@ class _DietScreenState extends State<DietScreen> {
                                     popupMenuController:
                                         categoryPopupMenuController,
                                     relativePosition: Offset(
-                                      20,
-                                      35,
+                                      0,
+                                      25,
                                     ), // Fixed position
-                                    width: 198,
+                                    // width: 198,
                                     height: 209 - 17,
                                     backgroundColor: Colors.white,
                                     borderRadius: 7,

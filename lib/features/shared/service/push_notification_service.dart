@@ -26,11 +26,17 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
     // register data sources and repositories
     registerDataSources();
     registerRepositories();
+    final ICallRepository callRepository = sl.get<ICallRepository>();
+
+    callRepository.updateCallStatus(
+      call: call.toCallEntity(),
+      callStatus: CallStatus.rejected,
+    );
 
     CallNotificationService.init();
+
     CallNotificationService.onCallDeclined.listen((call) {
       try {
-        final ICallRepository callRepository = sl.get<ICallRepository>();
         callRepository.updateCallStatus(
           call: call,
           callStatus: CallStatus.rejected,

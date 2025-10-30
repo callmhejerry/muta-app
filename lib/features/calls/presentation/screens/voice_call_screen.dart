@@ -21,9 +21,11 @@ class VoiceCallScreen extends StatelessWidget {
       listener: (context, state) {
         if (state.callState == CallState.callFailed ||
             state.callState == CallState.callEnded ||
-            state.callState == CallState.missed) {
-          Future.delayed(Duration(milliseconds: 2500), () {
+            state.callState == CallState.missed ||
+            state.callState == CallState.unknown) {
+          Future.delayed(Duration(milliseconds: 2000), () {
             if (!context.mounted) return;
+            context.read<CallBloc>().resetState();
             context.pop();
           });
         }
@@ -91,7 +93,7 @@ class VoiceCallScreen extends StatelessWidget {
                         CallState.declined => "Declined",
                         CallState.connected => "Connected",
                         CallState.missed => "Unavailable",
-                        _ => 'call state',
+                        CallState.unknown => 'No Response',
                       }, style: AppText.bodyBase.copyWith(color: Colors.white)),
                       Gap(8),
                       Text(

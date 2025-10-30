@@ -12,7 +12,7 @@ abstract interface class IAnalysisrepository {
   Future<int> getCompletedWorkoutPlans();
   Future<int?> getWaterInTake();
   Future<double?> getBmi();
-  Future<double> getCurrentWeight();
+  Future<double?> getCurrentWeight();
   Future<double> getWeightLoss();
   Future<List<SleepLogEntity>> getSleepData();
 

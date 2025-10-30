@@ -141,8 +141,8 @@ abstract class AppRouter {
             },
             routes: [
               GoRoute(
-                path: CallHistoryScreen.path,
-                name: CallHistoryScreen.name,
+                path: CallHistoryScreen.coachPath,
+                name: CallHistoryScreen.coachName,
                 builder: (context, state) {
                   return BlocProvider(
                     create: (context) => CallHistoryBloc(callRepository: sl()),
@@ -693,6 +693,18 @@ abstract class AppRouter {
         builder: (context, state) {
           return ChatListScreen();
         },
+        routes: [
+          GoRoute(
+            path: CallHistoryScreen.path,
+            name: CallHistoryScreen.name,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => CallHistoryBloc(callRepository: sl()),
+                child: CallHistoryScreen(),
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: ChatScreen.path,
