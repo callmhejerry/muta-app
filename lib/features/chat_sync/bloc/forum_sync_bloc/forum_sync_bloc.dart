@@ -34,7 +34,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
           chatMessageStatus: StateStatus.initial,
           forumChatEntity: null,
           stateStatus: StateStatus.initial,
-          unreadMessageCount: null,
+          unreadMessageCount: 0,
           groupedMessages: [],
         ),
       ) {
@@ -47,6 +47,8 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     on<ForumSyncBlocEventToggleLikeMessage>(_toggleLikeMessage);
     on<ForumSyncBlocEventOnSocketReconnect>(_onReconnection);
     on<ForumSyncBlocEventFetchOlderMessage>(_fetchOlderMessage);
+    on<ForumSyncBlocEventMarkMessageAsRead>(_markMessageAsRead);
+    on<ForumSyncBlocEventIsInChatView>(_isInChatView);
 
     reconnectSubscription = webSocketClient.onConnect.listen((_) {
       if (state.forumChatEntity == null) {
@@ -55,6 +57,22 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
         add(ForumSyncBlocEventOnSocketReconnect());
       }
     });
+  }
+
+  void _isInChatView(
+    ForumSyncBlocEventIsInChatView event,
+    Emitter<ForumSyncBlocState> emit,
+  ) {
+    emit(state.copyWith(isInChatView: event.isInChatView));
+  }
+
+  void _markMessageAsRead(
+    ForumSyncBlocEventMarkMessageAsRead event,
+    Emitter<ForumSyncBlocState> emit,
+  ) {
+    if (state.forumChatEntity == null) return;
+    webSocketClient.emit("markAsRead", {"roomId": state.forumChatEntity!.id});
+    emit(state.copyWith(unreadMessageCount: null));
   }
 
   void _fetchOlderMessage(
@@ -108,7 +126,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
             ),
           ...state.groupedMessages,
         ],
-        unreadMessageCount: unreadMessages,
+        unreadMessageCount: unreadMessages.length,
       ),
     );
   }
@@ -229,7 +247,12 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
   ) async {
     if (state.stateStatus == StateStatus.loading) return;
     try {
-      emit(state.copyWith(stateStatus: StateStatus.loading));
+      emit(
+        state.copyWith(
+          stateStatus: StateStatus.loading,
+          chatMessageStatus: StateStatus.loading,
+        ),
+      );
 
       final forum = await forumRepository.getForum();
 
@@ -260,7 +283,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
             ...state.groupedMessages,
           ],
           stateStatus: StateStatus.success,
-          unreadMessageCount: unreadMessages,
+          unreadMessageCount: unreadMessages.length,
         ),
       );
     } catch (e) {
@@ -280,7 +303,6 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     ForumSyncBlocEventFetchChatMessages event,
     Emitter<ForumSyncBlocState> emit,
   ) async {
-    if (state.chatMessageStatus == StateStatus.loading) return;
     try {
       if (state.groupedMessages.isEmpty) {
         emit(state.copyWith(chatMessageStatus: StateStatus.loading));
@@ -348,8 +370,37 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     Emitter<ForumSyncBlocState> emit,
   ) async {
     _allMessages.insert(0, event.forumMessageEntity);
+    var groupMessages = <GroupedMessages>[];
+    if (state.isInChatView) {
+      groupMessages = _groupMessagesByDate(_allMessages);
+    } else {
+      final latestGroupMessage = state.groupedMessages.firstOrNull;
+      if (latestGroupMessage != null && latestGroupMessage.isNew) {
+        groupMessages = List.from(state.groupedMessages);
+        groupMessages[0].messages.insert(0, event.forumMessageEntity);
+      } else {
+        groupMessages = [
+          GroupedMessages(
+            date: event.forumMessageEntity.createdAt,
+            messages: [event.forumMessageEntity],
+            isNew: true,
+          ),
+          ...state.groupedMessages,
+        ];
+      }
+    }
 
-    emit(state.copyWith(groupedMessages: _groupMessagesByDate(_allMessages)));
+    emit(
+      state.copyWith(
+        groupedMessages: groupMessages,
+        unreadMessageCount:
+            state.isInChatView ? 0 : (state.unreadMessageCount) + 1,
+      ),
+    );
+
+    if (state.isInChatView) {
+      add(ForumSyncBlocEventMarkMessageAsRead());
+    }
   }
 
   /// fetch unread message when the web socket disconnect

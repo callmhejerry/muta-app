@@ -40,3 +40,11 @@ class ForumSyncBlocEventOnSocketReconnect extends ForumSyncBlocEvent {
 }
 
 class ForumSyncBlocEventFetchOlderMessage extends ForumSyncBlocEvent {}
+
+class ForumSyncBlocEventMarkMessageAsRead extends ForumSyncBlocEvent {}
+
+class ForumSyncBlocEventIsInChatView extends ForumSyncBlocEvent {
+  final bool isInChatView;
+
+  ForumSyncBlocEventIsInChatView({required this.isInChatView});
+}

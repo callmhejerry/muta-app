@@ -5,14 +5,15 @@ import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
-import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
-import 'package:muta_app/features/forum/bloc/forum_bloc/forum_event.dart';
+import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
 import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
 import 'package:muta_app/features/forum/entity/grouped_messages.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_time_header.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:provider/provider.dart';
+
+import '../../../chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
 
 class MessageGroup extends StatelessWidget {
   final GroupedMessages groupedMessages;
@@ -42,8 +43,8 @@ class MessageGroup extends StatelessWidget {
             child: ForumMessageWidget(
               message: message,
               onLike: () {
-                context.read<ForumBloc>().add(
-                  ForumToggleLike(message: message),
+                context.read<ForumSyncBloc>().add(
+                  ForumSyncBlocEventToggleLikeMessage(message: message),
                 );
               },
             ),
@@ -87,8 +88,8 @@ class ForumMessageWidget extends StatelessWidget {
           onDoubleTap: onLike,
           onTap: () {
             if (message.messageStatus == ForumMessageEntityStatus.failed) {
-              context.read<ForumBloc>().add(
-                ForumResendMessage(message: message),
+              context.read<ForumSyncBloc>().add(
+                ForumSyncBlocEventResendMessage(forumMessageEntity: message),
               );
             }
           },

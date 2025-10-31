@@ -177,7 +177,7 @@ class PrivateChatSyncBloc
         chatRepository.getUnreadMessage(chatId: event.privateChat.chatId),
       ], eagerError: true);
 
-      final messages = futures[0] as List<ChatMessageEntity>;
+      final messages = futures[0];
       final unreadMessage = futures[1] as int;
 
       event.privateChat.changeStateStatus(StateStatus.success);

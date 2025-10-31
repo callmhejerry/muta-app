@@ -3,10 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
+import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
+import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_state.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
-import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
-import 'package:muta_app/features/forum/bloc/forum_bloc/forum_event.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_state.dart';
 import 'package:muta_app/features/forum/bloc/forum_search_bloc/forum_search_bloc.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_search_screen.dart';
@@ -45,7 +47,6 @@ class _ForumScreenState extends State<ForumScreen> {
     });
     scrollController = ScrollController();
     scrollController.addListener(_onScroll);
-    context.read<ForumBloc>().add(ForumInitialLoad());
   }
 
   @override
@@ -67,7 +68,7 @@ class _ForumScreenState extends State<ForumScreen> {
   //     // Load older messages when scrolled to top
   //     if (scrollController.position.pixels ==
   //         scrollController.position.maxScrollExtent) {
-  //       context.read<ForumBloc>().add(ForumLoadOlderMessages());
+  //       context.read<ForumSyncBloc>().add(ForumLoadOlderMessages());
   //     }
   //   }
   // }
@@ -89,13 +90,13 @@ class _ForumScreenState extends State<ForumScreen> {
   }
 
   void _onReachedEightyFivePercent() {
-    context.read<ForumBloc>().add(ForumLoadOlderMessages());
+    context.read<ForumSyncBloc>().add(ForumSyncBlocEventFetchOlderMessage());
   }
 
   void _sendMessage() {
     if (messageController.text.trim().isNotEmpty) {
-      context.read<ForumBloc>().add(
-        ForumSendMessage(content: messageController.text.trim()),
+      context.read<ForumSyncBloc>().add(
+        ForumSyncBlocEventSendMessage(message: messageController.text.trim()),
       );
       messageController.clear();
     }
@@ -136,9 +137,9 @@ class _ForumScreenState extends State<ForumScreen> {
               child: SvgPicture.asset('assets/svgs/people-group.svg'),
             ),
           Gap(20),
-          BlocBuilder<ForumBloc, ForumState>(
+          BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
             builder: (context, state) {
-              if (state.forumModel?.id != null) {
+              if (state.forumChatEntity?.id != null) {
                 return InkWell(
                   onTap: () {
                     Navigator.of(
@@ -151,7 +152,7 @@ class _ForumScreenState extends State<ForumScreen> {
                                 (context) =>
                                     ForumSearchBloc(forumRepository: sl()),
                             child: ForumSearchScreen(
-                              roomId: state.forumModel!.id,
+                              roomId: state.forumChatEntity!.id,
                             ),
                           );
                         },
@@ -211,21 +212,36 @@ class _ForumScreenState extends State<ForumScreen> {
           ),
 
           Expanded(
-            child: BlocBuilder<ForumBloc, ForumState>(
+            child: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
               builder: (context, state) {
-                if (state is ForumLoading && state.groupedMessages.isEmpty) {
+                if (state.chatMessageStatus == StateStatus.loading &&
+                    state.groupedMessages.isEmpty) {
                   return const _ForumMessagesLoadingSkeleton();
                 }
-                if (state is ForumError) {
+                if (state.chatMessageStatus == StateStatus.error) {
                   return Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(state.message, textAlign: TextAlign.center),
+                        Text(
+                          state.errorMessage ?? "Opps something went wrong",
+                          textAlign: TextAlign.center,
+                        ),
                         ElevatedButton(
-                          onPressed:
-                              () =>
-                                  context.read<ForumBloc>().add(ForumRefresh()),
+                          onPressed: () {
+                            final forumSyncBloc = context.read<ForumSyncBloc>();
+                            if (state.forumChatEntity == null) {
+                              forumSyncBloc.add(
+                                ForumSyncBlocEventSyncForumChat(),
+                              );
+                            } else {
+                              forumSyncBloc.add(
+                                ForumSyncBlocEventFetchChatMessages(
+                                  forumChatId: state.forumChatEntity!.id,
+                                ),
+                              );
+                            }
+                          },
                           child: const Text('Retry'),
                         ),
                       ],
@@ -249,13 +265,17 @@ class _ForumScreenState extends State<ForumScreen> {
                             return MessageGroup(
                               groupedMessages: group,
                               onLike:
-                                  (message) => context.read<ForumBloc>().add(
-                                    ForumToggleLike(message: message),
-                                  ),
+                                  (message) =>
+                                      context.read<ForumSyncBloc>().add(
+                                        ForumSyncBlocEventToggleLikeMessage(
+                                          message: message,
+                                        ),
+                                      ),
                             );
                           }
 
-                          if (state is ForumLoaded && state.isLoadingOlder) {
+                          if (state.chatMessageStatus == StateStatus.success &&
+                              state.isFetchingOlderMessage) {
                             return Padding(
                               padding: const EdgeInsets.all(16.0),
                               child: Center(
@@ -280,7 +300,8 @@ class _ForumScreenState extends State<ForumScreen> {
                         separatorBuilder: (context, index) => const Gap(24),
                         itemCount:
                             state.groupedMessages.length +
-                            ((state is ForumLoaded && state.isLoadingOlder)
+                            ((state.stateStatus == StateStatus.success &&
+                                    state.isFetchingOlderMessage)
                                 ? 1
                                 : 0),
                       ),
@@ -297,7 +318,7 @@ class _ForumScreenState extends State<ForumScreen> {
             messageController: messageController,
             messageFocusNode: messageFocusNode,
             onSend: _sendMessage,
-            isLoading: context.select<ForumBloc, bool>(
+            isLoading: context.select<ForumSyncBloc, bool>(
               (bloc) =>
                   bloc.state is ForumLoaded &&
                   (bloc.state as ForumLoaded).isSendingMessage,

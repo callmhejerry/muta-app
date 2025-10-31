@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
+import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
+import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_state.dart';
 import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
@@ -63,8 +65,26 @@ class _CoachAppShellState extends State<CoachAppShell> {
                 label: 'Chats',
               ),
               BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/Forum-active.svg'),
+                icon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
+                  builder: (context, state) {
+                    return Badge.count(
+                      alignment: Alignment.bottomRight,
+                      count: state.unreadMessageCount,
+                      isLabelVisible: state.unreadMessageCount <= 0,
+                      child: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
+                    );
+                  },
+                ),
+                activeIcon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
+                  builder: (context, state) {
+                    return Badge.count(
+                      alignment: Alignment.bottomRight,
+                      count: state.unreadMessageCount,
+                      isLabelVisible: state.unreadMessageCount <= 0,
+                      child: SvgPicture.asset('assets/svgs/Forum-active.svg'),
+                    );
+                  },
+                ),
                 label: 'Forum',
               ),
               BottomNavigationBarItem(
