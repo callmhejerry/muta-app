@@ -33,6 +33,16 @@ class CallDatasource {
     return CallResponseDto.fromJson(response['data']['message']);
   }
 
+  Future<dynamic> markCallNotificationAsRead({String? callId}) async {
+    final query = callId != null ? {'callId': callId} : null;
+    final response = await appClient.put(
+      path: CallEndpoint.markCallsAsRead,
+      queryParameters: query,
+    );
+
+    return response;
+  }
+
   // Future<dynamic> endCall({required String sessionId}) async {
   //   final data = {'sessionId': sessionId};
   //   final response = await appClient.post(

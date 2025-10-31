@@ -78,7 +78,6 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
 
       final forum = state.forumModel ?? await _repository.getForum();
 
-      // TODO: CHECK THIS AGAIN
       _repository.joinRoom(roomId: forum.id);
       if (!hasSubscribed) {
         _startListening(roomId: forum.id);
@@ -99,7 +98,11 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
         ForumLoaded(
           forumModel: forum,
           groupedMessages: [
-            ..._groupMessagesByDate(messages, isNew: true),
+            if (messages.isNotEmpty)
+              GroupedMessages(
+                date: messages.first.createdAt,
+                messages: messages,
+              ),
             ...state.groupedMessages,
           ],
         ),

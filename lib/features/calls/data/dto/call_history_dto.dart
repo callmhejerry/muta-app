@@ -14,6 +14,7 @@ class CallHistoryDto {
   final String sessionId;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  final bool isRead;
 
   CallHistoryDto({
     required this.callId,
@@ -26,10 +27,12 @@ class CallHistoryDto {
     required this.startTime,
     required this.status,
     required this.updatedAt,
+    required this.isRead,
   });
 
   factory CallHistoryDto.fromJson(Map<String, dynamic> json) {
     return CallHistoryDto(
+      isRead: json['isRead'],
       callId: json['_id'],
       callType: json['callType'],
       caller: CallUserDto.fromJson(json['callerId']),
@@ -61,7 +64,7 @@ class CallHistoryDto {
 
   CallHistoryEntity toCallHistoryEntity() {
     return CallHistoryEntity(
-      hasRead: false,
+      hasRead: isRead,
       callType: CallType.values.byName(callType),
       callId: callId,
       callStatus: CallStatus.values.byName(status),
@@ -103,7 +106,6 @@ class CallUserDto {
       userId: id,
       userName: "$firstName $lastName",
       imageUrl: imageUrl,
-      agoraUid: null,
     );
   }
 }

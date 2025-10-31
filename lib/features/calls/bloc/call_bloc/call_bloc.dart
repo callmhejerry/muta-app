@@ -69,7 +69,7 @@ class CallBloc extends Cubit<CallBlocState> {
         emit(state.copyWith(callState: CallState.missed));
         await agoraService.leaveChannel();
       case CallStatus.rejected:
-        agoraService.leaveChannel();
+        await agoraService.leaveChannel();
         emit(state.copyWith(callState: CallState.declined));
       default:
     }

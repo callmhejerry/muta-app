@@ -115,4 +115,16 @@ class ForumDatasource {
 
     return ForumSearchResultEntity.fromList(response['data']['message']);
   }
+
+  Future<List<ForumMessageModel>> getUnreadMessages({
+    required String chatId,
+  }) async {
+    final param = {'roomId': chatId};
+    final response = await appClient.get(
+      path: ForumEndpoint.getUnreadMessages,
+      queryParameters: param,
+    );
+
+    return ForumMessageModel.fromList(response['data']['message']);
+  }
 }

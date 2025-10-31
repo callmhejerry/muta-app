@@ -178,11 +178,8 @@ Future<void> main() async {
         BlocProvider(
           lazy: false,
           create:
-              (context) => ForumSyncBloc(
-                chatRepository: sl(),
-                forumRepository: sl(),
-                webSocketClient: sl(),
-              ),
+              (context) =>
+                  ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
         ),
         BlocProvider(
           lazy: false,

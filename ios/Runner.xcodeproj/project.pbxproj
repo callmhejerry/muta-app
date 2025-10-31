@@ -340,7 +340,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n# Path to the plist file for the current build configuration\nPLIST_PATH=\"${PROJECT_DIR}/${BUNDLE_IDENTIFIER}.plist\"\n\n# Path to the destination for the copied plist file\nPLIST_DESTINATION=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\n\n# Check if a valid plist path is defined\nif [ -f \"$PLIST_PATH\" ]; then\n    echo \"Copying Firebase config from $PLIST_PATH to $PLIST_DESTINATION\"\n    cp \"$PLIST_PATH\" \"$PLIST_DESTINATION\"\nelse\n    echo \"No Firebase config found for this build configuration at $PLIST_PATH\"\n    exit 1\nfi\n";
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n# Path to the plist file for the current build configuration\nPLIST_PATH=\"${PROJECT_DIR}/firebase/${FLAVOR}/GoogleService-Info.plist\"\necho \"This is the bundle identifier $BUNDLE_IDENTIFIER\"\necho \"Google plist file is supposed to be placed here: $PLIST_PATH\"\n# Path to the destination for the copied plist file\nPLIST_DESTINATION=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\n\n# Check if a valid plist path is defined\nif [ -f \"$PLIST_PATH\" ]; then\n    echo \"Copying Firebase config from $PLIST_PATH to $PLIST_DESTINATION\"\n    cp \"$PLIST_PATH\" \"$PLIST_DESTINATION\"\nelse\n    echo \"No Firebase config found for this build configuration at $PLIST_PATH\"\n    exit 1\nfi\n";
 		};
 		04D5E5502EA6826700FE0C4E /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -585,6 +585,7 @@
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = Y8L6RSBNZ9;
 				ENABLE_BITCODE = NO;
+				FLAVOR_APP_NAME = "Muta Fit (dev)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Muta Fit (dev)";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -683,6 +684,7 @@
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = Y8L6RSBNZ9;
 				ENABLE_BITCODE = NO;
+				FLAVOR_APP_NAME = "Muta Fit (dev)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Muta Fit (dev)";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -776,6 +778,7 @@
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = Y8L6RSBNZ9;
 				ENABLE_BITCODE = NO;
+				FLAVOR_APP_NAME = "Muta Fit (dev)";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Muta Fit (dev)";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -869,6 +872,8 @@
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = Y8L6RSBNZ9;
 				ENABLE_BITCODE = NO;
+				FLAVOR = prod;
+				FLAVOR_APP_NAME = "Muta Fit";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Muta Fit";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -1056,6 +1061,8 @@
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = Y8L6RSBNZ9;
 				ENABLE_BITCODE = NO;
+				FLAVOR = prod;
+				FLAVOR_APP_NAME = "Muta Fit";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Muta Fit";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -1081,6 +1088,8 @@
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = Y8L6RSBNZ9;
 				ENABLE_BITCODE = NO;
+				FLAVOR = prod;
+				FLAVOR_APP_NAME = "Muta Fit";
 				INFOPLIST_FILE = Runner/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Muta Fit";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;

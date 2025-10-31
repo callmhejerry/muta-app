@@ -5,11 +5,11 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class AgoraService {
-  late RtcEngine engine;
+  late RtcEngine? engine;
 
   Future<void> initializeEngine() async {
     engine = createAgoraRtcEngine();
-    await engine.initialize(
+    await engine?.initialize(
       RtcEngineContext(
         appId: Constants.agoraAppId,
         channelProfile: ChannelProfileType.channelProfileCommunication,
@@ -19,15 +19,16 @@ class AgoraService {
 
   Future<void> initializeLocalView({required CallType callType}) async {
     if (callType == CallType.video) {
-      await engine.enableVideo();
-      await engine.startPreview();
+      await engine?.enableVideo();
+      await engine?.startPreview();
     }
   }
 
-  Widget getLocalUserVideo({required int userId}) {
+  Widget? getLocalUserVideo({required int userId}) {
+    if (engine == null) return null;
     return AgoraVideoView(
       controller: VideoViewController(
-        rtcEngine: engine,
+        rtcEngine: engine!,
         canvas: VideoCanvas(
           uid: userId,
           renderMode: RenderModeType.renderModeHidden,
@@ -36,10 +37,11 @@ class AgoraService {
     );
   }
 
-  Widget getRemoteUserVideo({required int userId, required String? channel}) {
+  Widget? getRemoteUserVideo({required int userId, required String? channel}) {
+    if (engine == null) return null;
     return AgoraVideoView(
       controller: VideoViewController.remote(
-        rtcEngine: engine,
+        rtcEngine: engine!,
         canvas: VideoCanvas(uid: userId),
         connection: RtcConnection(channelId: channel), // Specifies the channel
       ),
@@ -67,7 +69,7 @@ class AgoraService {
     required CallType callType,
     required int uid,
   }) async {
-    await engine.joinChannel(
+    await engine?.joinChannel(
       token: token,
       channelId: channelId,
       uid: uid,
@@ -84,24 +86,24 @@ class AgoraService {
   }
 
   Future<void> leaveChannel() async {
-    await engine.leaveChannel();
-    await engine.release();
+    await engine?.leaveChannel();
+    await engine?.release();
   }
 
   Future<void> muteAudio() async {
-    engine.muteLocalAudioStream(true);
+    engine?.muteLocalAudioStream(true);
   }
 
   Future<void> unmuteAudio() async {
-    await engine.muteLocalAudioStream(false);
+    await engine?.muteLocalAudioStream(false);
   }
 
   Future<void> turnOnSpeaker() async {
-    await engine.setEnableSpeakerphone(true);
+    await engine?.setEnableSpeakerphone(true);
   }
 
   Future<void> turnOffSpeaker() async {
-    await engine.setEnableSpeakerphone(false);
+    await engine?.setEnableSpeakerphone(false);
   }
 
   void setupEventHandlers({
@@ -116,7 +118,7 @@ class AgoraService {
     )?
     onConnectionStateChanged,
   }) {
-    engine.registerEventHandler(
+    engine?.registerEventHandler(
       RtcEngineEventHandler(
         onConnectionStateChanged: onConnectionStateChanged,
         onError: onError,

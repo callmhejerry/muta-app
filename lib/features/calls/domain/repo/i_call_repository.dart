@@ -23,7 +23,7 @@ abstract interface class ICallRepository {
 
   Future<List<CallHistoryEntity>> getCallHistory();
   Future<List<CallHistoryEntity>> getMissedCalls({required CallType? callType});
-  Future<bool> markCallsAsRead();
+  Future<bool> markCallsAsRead({String? callId});
 }
 
 class CallRepository implements ICallRepository {
@@ -91,7 +91,8 @@ class CallRepository implements ICallRepository {
   }
 
   @override
-  Future<bool> markCallsAsRead() async {
+  Future<bool> markCallsAsRead({String? callId}) async {
+    await callDatasource.markCallNotificationAsRead(callId: callId);
     return true;
   }
 }

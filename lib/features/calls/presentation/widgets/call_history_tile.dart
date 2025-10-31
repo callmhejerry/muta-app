@@ -30,7 +30,6 @@ class CallHistoryTile extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 20,
-
             backgroundImage:
                 caller.imageUrl != null
                     ? Image(
@@ -44,6 +43,7 @@ class CallHistoryTile extends StatelessWidget {
           Gap(14),
           Expanded(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   caller.userName,
@@ -83,7 +83,6 @@ class CallHistoryTile extends StatelessWidget {
                   final callBloc = context.read<CallBloc>();
                   callBloc.makeVoiceCall(
                     callRecipient: CallUserEntity(
-                      agoraUid: null,
                       userId: caller.userId,
                       userName: caller.userName,
                       imageUrl: caller.imageUrl,
@@ -98,7 +97,6 @@ class CallHistoryTile extends StatelessWidget {
                   final callBloc = context.read<CallBloc>();
                   callBloc.makeVideoCall(
                     callRecipient: CallUserEntity(
-                      agoraUid: null,
                       userId: caller.userId,
                       userName: caller.userName,
                       imageUrl: caller.imageUrl,

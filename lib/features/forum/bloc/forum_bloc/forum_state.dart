@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'package:muta_app/features/forum/data/models/forum_model.dart';
+import 'package:muta_app/features/forum/entity/forum_chat_entity.dart';
 import 'package:muta_app/features/forum/entity/grouped_messages.dart';
 
 abstract class ForumState extends Equatable {
-  final ForumModel? forumModel;
+  final ForumChatEntity? forumModel;
   final List<GroupedMessages> groupedMessages;
   const ForumState({required this.forumModel, required this.groupedMessages});
 
@@ -32,7 +32,7 @@ class ForumLoading extends ForumState {
   });
 
   ForumLoading copyWith({
-    ForumModel? forumModel,
+    ForumChatEntity? forumModel,
     List<GroupedMessages>? groupedMessages,
   }) {
     return ForumLoading(
@@ -63,7 +63,7 @@ class ForumLoaded extends ForumState {
     bool? isLoadingOlder,
     bool? isSendingMessage,
     String? error,
-    ForumModel? forum,
+    ForumChatEntity? forum,
   }) {
     return ForumLoaded(
       forumModel: forum ?? forumModel,
@@ -96,7 +96,7 @@ class ForumError extends ForumState {
 
   ForumError copyWith({
     String? message,
-    ForumModel? forumModel,
+    ForumChatEntity? forumModel,
     List<GroupedMessages>? groupedMessages,
   }) {
     return ForumError(

@@ -1,9 +1,8 @@
 import 'dart:async';
 
 import 'package:muta_app/features/forum/data/datasource/forum_datasource.dart';
-
-import 'package:muta_app/features/forum/data/models/forum_model.dart';
 import 'package:muta_app/features/forum/data/models/like_response_model.dart';
+import 'package:muta_app/features/forum/entity/forum_chat_entity.dart';
 import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
 import 'package:muta_app/features/forum/entity/forum_search_result_entity.dart';
 
@@ -24,7 +23,7 @@ abstract class ForumRepository {
   });
   Future<bool> toggleLike({required String messageId, required bool isLiking});
 
-  Future<ForumModel> getForum();
+  Future<ForumChatEntity> getForum();
   void joinRoom({required String roomId});
 
   Future<List<ForumSearchResultEntity>> searchForMessage({
@@ -35,6 +34,11 @@ abstract class ForumRepository {
     required String groupId,
     required Map<String, dynamic> data,
   });
+
+  Future<List<ForumMessageEntity>> getUnreadMessages({
+    required String forumChatId,
+  });
+
   Stream<ForumMessageEntity> newMessagesStream(String roomId);
   Stream<ForumMessageEntity> get messageUpdatesStream;
   Stream<LikeResponseModel> get likeMessageStream;
@@ -131,8 +135,9 @@ class ForumRepositoryImpl implements ForumRepository {
   }
 
   @override
-  Future<ForumModel> getForum() async {
-    return await forumDatasource.getForum();
+  Future<ForumChatEntity> getForum() async {
+    final response = await forumDatasource.getForum();
+    return response.toForumChatEntity();
   }
 
   @override
@@ -151,4 +156,14 @@ class ForumRepositoryImpl implements ForumRepository {
   @override
   Stream<LikeResponseModel> get likeMessageStream =>
       forumDatasource.likeMessageStream;
+
+  @override
+  Future<List<ForumMessageEntity>> getUnreadMessages({
+    required String forumChatId,
+  }) async {
+    final response = await forumDatasource.getUnreadMessages(
+      chatId: forumChatId,
+    );
+    return response.map((fm) => fm.toEntity()).toList();
+  }
 }

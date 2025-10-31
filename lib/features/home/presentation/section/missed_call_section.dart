@@ -64,7 +64,7 @@ class MissedCallsSection extends StatelessWidget {
     }
 
     late CallUserEntity caller;
-    if (missedAudioCalls!.first.receiver.userId == userEntity.id) {
+    if (missedAudioCalls!.first.receiver.userId != userEntity.id) {
       caller = missedAudioCalls!.first.receiver;
     } else {
       caller = missedAudioCalls!.first.caller;
@@ -163,7 +163,6 @@ class MissedCallsSection extends StatelessWidget {
                         if (callType == CallType.audio) {
                           callBloc.makeVoiceCall(
                             callRecipient: CallUserEntity(
-                              agoraUid: null,
                               userId: caller.userId,
                               userName: caller.userName,
                               imageUrl: caller.imageUrl,
@@ -173,7 +172,6 @@ class MissedCallsSection extends StatelessWidget {
                         } else {
                           callBloc.makeVideoCall(
                             callRecipient: CallUserEntity(
-                              agoraUid: null,
                               userId: caller.userId,
                               userName: caller.userName,
                               imageUrl: caller.imageUrl,

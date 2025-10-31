@@ -21,6 +21,7 @@ class VoiceCallScreen extends StatelessWidget {
       listener: (context, state) {
         if (state.callState == CallState.callFailed ||
             state.callState == CallState.callEnded ||
+            state.callState == CallState.declined ||
             state.callState == CallState.missed ||
             state.callState == CallState.unknown) {
           Future.delayed(Duration(milliseconds: 2000), () {

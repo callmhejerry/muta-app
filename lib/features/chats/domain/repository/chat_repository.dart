@@ -25,7 +25,7 @@ abstract interface class IChatRepository {
   });
 
   Future<List<ChatListTileEntity>> getChatList();
-  Future<int> getUnreadMessage({required String chatId});
+  Future<List<ChatMessageEntity>> getUnreadMessage({required String chatId});
 
   void markMessageAsRead({required String chatId});
   void joinChat({required String chatId});
@@ -110,9 +110,11 @@ class ChatRepository implements IChatRepository {
   }
 
   @override
-  Future<int> getUnreadMessage({required String chatId}) async {
+  Future<List<ChatMessageEntity>> getUnreadMessage({
+    required String chatId,
+  }) async {
     final response = await chatDatasource.getUnreadMessages(chatId: chatId);
-    return response;
+    return response.map((cm) => cm.toEntity()).toList();
   }
 
   @override

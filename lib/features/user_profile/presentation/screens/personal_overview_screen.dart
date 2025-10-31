@@ -182,7 +182,7 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen>
                       PersonalTile(
                         title: 'Age',
                         onChanged: (value) {
-                          age = age;
+                          age = value;
                         },
                         validator: validateAge,
                         toggleEdit: personalOverviewBloc.toggleEditMode,

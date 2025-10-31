@@ -9,4 +9,5 @@ abstract class ForumEndpoint {
   static const searchMessage = '/chat/search-message';
   static String likeUnlike(String messageId) =>
       '/chat/like-unlike-message/$messageId';
+  static String getUnreadMessages = '/chat/get-unread-messages';
 }

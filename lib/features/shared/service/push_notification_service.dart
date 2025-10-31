@@ -46,7 +46,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
       }
     });
 
-    CallNotificationService.onCallAccepted.listen((call) async {
+    CallNotificationService.onCallAccepted.listen((_) async {
       try {
         await CallStorage.saveCall(call.toJson());
       } catch (_) {

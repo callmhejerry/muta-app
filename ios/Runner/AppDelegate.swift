@@ -1,9 +1,11 @@
+import AVFAudio
 import CallKit
 import Flutter
+import Foundation
+import PushKit
 import UIKit
 import flutter_callkit_incoming
 import flutter_local_notifications
-import workmanager_apple
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, PKPushRegistryDelegate, CallkitIncomingAppDelegate {
@@ -53,125 +55,134 @@ import workmanager_apple
     _ registry: PKPushRegistry, didReceiveIncomingPushWith payload: PKPushPayload,
     for type: PKPushType, completion: @escaping () -> Void
   ) {
-    print("didReceiveIncomingPushWith")
-    print(payload)
+    defer { completion() }  // ensure completion is always called
 
     guard type == .voIP else { return }
 
-    let id = payload.dictionaryPayload["callId"] as? String ?? ""
-    let nameCaller = payload.dictionaryPayload["caller"]["firstName"] as? String ?? ""
-    let handle = payload.dictionaryPayload["caller"]["firstName"] as? String ?? ""
-    let isVideo = payload.dictionaryPayload["callType"] as? String == "video"
+    let dict = payload.dictionaryPayload
+    let id = dict["callId"] as? String ?? dict["_id"] as? String ?? ""
+    let caller = dict["caller"] as? [String: Any]
+    let nameCaller = caller?["firstName"] as? String ?? ""
+    let handle = caller?["firstName"] as? String ?? ""
+    let isVideo = (dict["callType"] as? String) == "video"
+    let channelId = dict["channelId"] as? String ?? ""
+    let jwtToken = dict["jwtToken"] as? String?
 
     let data = flutter_callkit_incoming.Data(
       id: id, nameCaller: nameCaller, handle: handle, type: isVideo ? 1 : 0)
-    //set more data
-    data.extra = payload.dictionaryPayload
+    data.extra = dict as NSDictionary
     data.appName = "Muta Fit"
+
     SwiftFlutterCallkitIncomingPlugin.sharedInstance?.showCallkitIncoming(data, fromPushKit: true) {
-      completion()
+      if let token = jwtToken, !channelId.isEmpty {
+        Task {
+          await self.updateCallStatus(sessionId: channelId, status: .rejected, token: token)
+        }
+      }
+      // completion will be called by defer at method end
     }
   }
 
   func onAccept(_ call: Call, _ action: CXAnswerCallAction) {
-    let json = ["action": "ACCEPT", "data": call.data.toJSON()] as [String: Any]
-    print("LOG: onAccept")
-
-    if let jsonData = try? JSONSerialization.data(withJSONObject: data),
-      let jsonString = String(data: jsonData, encoding: .utf8)
-    {
-      UserDefaults.standard.set(jsonString, forKey: "last_call_data")
-    }
-
-    self.performRequest(parameters: json) { result in
-      switch result {
-      case .success(let data):
-        print("Received data: \(data)")
-        //Make sure call action.fulfill() when you are done(connected WebRTC - Start counting seconds)
-        action.fulfill()
-
-      case .failure(let error):
-        print("Error: \(error.localizedDescription)")
+    let data = call.data.extra
+    if JSONSerialization.isValidJSONObject(data) {
+      if let jsonData = try? JSONSerialization.data(withJSONObject: data),
+        let jsonString = String(data: jsonData, encoding: .utf8)
+      {
+        UserDefaults.standard.set(jsonString, forKey: "last_call_data")
       }
     }
   }
 
   func onDecline(_ call: Call, _ action: CXEndCallAction) {
-    let json = ["action": "DECLINE", "data": call.data.toJSON()] as [String: Any]
-    print("LOG: onDecline")
-    self.performRequest(parameters: json) { result in
-      switch result {
-      case .success(let data):
-        print("Received data: \(data)")
-        //Make sure call action.fulfill() when you are done
-        action.fulfill()
-
-      case .failure(let error):
-        print("Error: \(error.localizedDescription)")
+    let data = call.data.extra
+    if let channelId = data["channelId"] as? String,
+      let token = data["jwtToken"] as? String?
+    {
+      Task {
+        await self.updateCallStatus(sessionId: channelId, status: .rejected, token: token)
       }
+    } else {
+      print("onDecline: missing channelId or token")
     }
   }
 
+  func onEnd(_ call: Call, _ action: CXEndCallAction) {}
+
   func onTimeOut(_ call: Call) {
-		let sessionId = call.data.extra?["channelId"] as! String
-		let token = call.data.extra?["token"] as! String
-		let callStatus =
-		
-    print("LOG: onTimeOut")
-		self.updateCallStatus(sessionId: channelId, status: <#T##CallStatus#>, token: <#T##String#>)
+    let data = call.data.extra
+    if let channelId = data["channelId"] as? String,
+      let token = data["jwtToken"] as? String
+    {
+      Task {
+        await self.updateCallStatus(sessionId: channelId, status: .missed, token: token)
+      }
+    } else {
+      print("onTimeOut: missing channelId or token")
+    }
   }
-	
-	func updateCallStatus(sessionId: String, status: CallStatus, token: String) async throws -> Any {
-			let statusValue: String
-			switch status {
-			case .answered: statusValue = "answered"
-			case .ringing:  statusValue = "ringing"
-			case .rejected: statusValue = "rejected"
-			case .missed:   statusValue = "missed"
-			case .ended:    statusValue = "ended"
-			}
 
-			let data: [String: Any] = [
-					"sessionId": sessionId,
-					"status": statusValue
-			]
+  func updateCallStatus(sessionId: String, status: CallStatus, token: String) async {
+    let statusValue: String
+    switch status {
+    case .answered: statusValue = "answered"
+    case .ringing: statusValue = "ringing"
+    case .rejected: statusValue = "rejected"
+    case .missed: statusValue = "missed"
+    case .ended: statusValue = "ended"
+    }
 
-			guard let url = URL(string: CallEndpoint.updateCallStatus) else {
-				print("Bad url")
-				return
-			}
+    let body: [String: Any] = [
+      "sessionId": sessionId,
+      "status": statusValue,
+    ]
 
-			var request = URLRequest(url: url)
-			request.httpMethod = "POST"
-			request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-			request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-			request.httpBody = try JSONSerialization.data(withJSONObject: data)
+    guard let url = URL(string: CallEndpoint.updateCallStatus) else {
+      print("Bad url")
+      return
+    }
 
-			let (responseData, response) = try await URLSession.shared.data(for: request)
-			
-			guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
-				print("Bad response with status code \(httpResponse.statusCode)")
-					throw URLError(.badServerResponse)
-			}
+    var request = URLRequest(url: url)
+    request.httpMethod = "POST"
+    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+    do {
+      request.httpBody = try JSONSerialization.data(withJSONObject: body)
+      let (responseData, response) = try await URLSession.shared.data(for: request)
+      if let httpResponse = response as? HTTPURLResponse,
+        (200...299).contains(httpResponse.statusCode)
+      {
+        if let json = try? JSONSerialization.jsonObject(with: responseData) {
+          print("updateCallStatus success: \(json)")
+        }
+      } else {
+        let code = (response as? HTTPURLResponse)?.statusCode ?? -1
+        print("Bad response with status code \(code)")
+      }
+    } catch {
+      print("updateCallStatus error: \(error)")
+    }
+  }
 
-			let json = try JSONSerialization.jsonObject(with: responseData)
-			return json
-	}
+  func didActivateAudioSession(_ audioSession: AVAudioSession) {}
+
+  // Func Callback Toggle Audio Session
+  func didDeactivateAudioSession(_ audioSession: AVAudioSession) {}
 }
 
-
+// MARK: - Enums (adjust cases to your domain)
+enum CallType: String, Codable {
+  case audio, video
+}
 
 enum CallStatus: String, Codable {
-		case answered
-		case ringing
-		case rejected
-		case missed
-		case ended
+  case answered
+  case ringing
+  case rejected
+  case missed
+  case ended
 }
-
 
 struct CallEndpoint {
-		static let updateCallStatus = "https://muta-app-backend.onrender.com/api/calls/update-status"
+  static let updateCallStatus = "https://muta-app-backend.onrender.com/api/calls/update-status"
 }
-
-

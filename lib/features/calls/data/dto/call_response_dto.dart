@@ -13,6 +13,7 @@ class CallResponseDto {
   final CallParticipantDto receiver;
   final String callType;
   final String callStatus;
+  final String? jwtToken;
 
   CallResponseDto({
     this.token,
@@ -21,6 +22,7 @@ class CallResponseDto {
     required this.channelId,
     required this.caller,
     required this.receiver,
+    required this.jwtToken,
     required this.callType,
     required this.callStatus,
   });
@@ -28,6 +30,7 @@ class CallResponseDto {
   factory CallResponseDto.fromJson(Map<String, dynamic> json) {
     return CallResponseDto(
       token: json['token'],
+      jwtToken: json['jwtToken'],
       callId: json['callId'] ?? json['_id'],
       agoraUid:
           json['agoraUid'] is String
@@ -45,6 +48,20 @@ class CallResponseDto {
       callType: json['callType'],
       callStatus: json['callStatus'],
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'token': token,
+      'jwtToken': jwtToken,
+      'callId': callId,
+      'agoraUid': agoraUid,
+      'channelId': channelId,
+      'caller': caller.toJson(),
+      'receiver': receiver.toJson(),
+      'callType': callType,
+      'callStatus': callStatus,
+    };
   }
 
   CallEntity toCallEntity() {
@@ -65,21 +82,29 @@ class CallParticipantDto {
   final String userId;
   final String name;
   final String? image;
-  final int? agoraUid;
+  // final int? agoraUid;
 
   CallParticipantDto({
     required this.userId,
     required this.name,
     this.image,
-    required this.agoraUid,
+    // required this.agoraUid,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'userId': userId,
+      'firstName': name,
+      'image': {'imageUrl': image},
+    };
+  }
 
   factory CallParticipantDto.fromJson(Map<String, dynamic> json) {
     return CallParticipantDto(
       userId: json['userId'],
       name: json['firstName'],
       image: json['image']['imageUrl'],
-      agoraUid: json['agoraUid'],
+      // agoraUid: json['agoraUid'],
     );
   }
 
@@ -88,7 +113,7 @@ class CallParticipantDto {
       userId: userId,
       userName: name,
       imageUrl: image,
-      agoraUid: agoraUid,
+      // agoraUid: agoraUid,
     );
   }
 }

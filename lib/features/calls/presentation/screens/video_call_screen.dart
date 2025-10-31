@@ -25,6 +25,7 @@ class VideoCallScreen extends StatelessWidget {
           if (state.callState == CallState.callFailed ||
               state.callState == CallState.callEnded ||
               state.callState == CallState.unknown ||
+              state.callState == CallState.declined ||
               state.callState == CallState.missed) {
             Future.delayed(Duration(milliseconds: 2000), () {
               if (!context.mounted) return;

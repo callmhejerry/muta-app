@@ -4,6 +4,7 @@ import 'package:flutter_callkit_incoming/entities/entities.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
+import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 
 class CallNotificationService {
@@ -56,8 +57,8 @@ class CallNotificationService {
 
     // you can see if this is the best place to put this
     await CallStorage.clear();
-    final callData = CallEntity.fromJson(callJson);
-    _acceptedCallStreamController.add(callData);
+    final callData = CallResponseDto.fromJson(callJson);
+    _acceptedCallStreamController.add(callData.toCallEntity());
   }
 
   static Future<void> showIncomingCall({required CallEntity call}) async {

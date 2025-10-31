@@ -1,3 +1,5 @@
+import 'package:muta_app/features/forum/entity/forum_chat_entity.dart';
+
 class ForumModel {
   final String id;
   final String type;
@@ -20,6 +22,16 @@ class ForumModel {
       name: json['name'],
       participants: Participant.fromList(json['participants']),
       type: json['type'],
+    );
+  }
+
+  ForumChatEntity toForumChatEntity() {
+    return ForumChatEntity(
+      id: id,
+      createdAt: createdAt,
+      name: name,
+      participants: participants,
+      type: type,
     );
   }
 }

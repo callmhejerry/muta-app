@@ -15,6 +15,8 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 class AuthRepository {
   final GoogleSignIn googleSignIn = GoogleSignIn(
     scopes: ['email'],
+    clientId:
+        "559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com",
     serverClientId:
         '559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com',
   );

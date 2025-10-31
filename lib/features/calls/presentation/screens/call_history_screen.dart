@@ -59,6 +59,7 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
               );
             }
             return ListView.builder(
+              itemCount: state.callHistories!.length,
               itemBuilder: (context, index) {
                 final CallUserEntity caller;
                 final callHistory = state.callHistories![index];
