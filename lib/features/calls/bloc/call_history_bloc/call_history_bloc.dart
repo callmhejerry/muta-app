@@ -18,6 +18,12 @@ class CallHistoryBloc extends Cubit<CallHistoryBlocState> with HydratedMixin {
     hydrate();
   }
 
+  Future<void> markCallsAsRead() async {
+    try {
+      await callRepository.markCallsAsRead();
+    } catch (_) {}
+  }
+
   Future<void> getCallHistory() async {
     if (state.stateStatus == StateStatus.loading) return;
     try {
@@ -29,6 +35,7 @@ class CallHistoryBloc extends Cubit<CallHistoryBlocState> with HydratedMixin {
           stateStatus: StateStatus.success,
         ),
       );
+      markCallsAsRead();
     } catch (e) {
       if (state.callHistories == null) {
         if (isClosed) return;

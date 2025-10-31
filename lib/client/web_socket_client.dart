@@ -133,7 +133,6 @@ class WebSocketClient {
 
   void on(String event, void Function(dynamic) callback) {
     _socket?.on(event, (data) {
-      print("Websocket-on: $data");
       callback(data);
     });
   }
@@ -147,7 +146,6 @@ class WebSocketClient {
   }
 
   void emit(String event, [dynamic data]) {
-    print("Websocket: emiting event $event with data :$data");
     _socket?.emit(event, data);
   }
 
@@ -209,7 +207,6 @@ class WebSocketClient {
     _socket?.on("call_ended", _callEndedController.add);
     _socket?.on("userLeft", _userLeftController.add);
     _socket?.on("receiveMessage", (data) {
-      print("Websocket: received message :$data");
       _receiveMessageController.add(data);
     });
     _socket?.on('isTyping', _userTypingController.add);
