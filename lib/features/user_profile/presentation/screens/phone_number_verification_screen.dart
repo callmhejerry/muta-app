@@ -51,6 +51,7 @@ class _PhoneNumberVerificationScreenState
     return Scaffold(
       appBar: AppBar(title: Text("Phone Number"), elevation: 1),
       body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 20),
         child: BlocBuilder<VerifyPhoneNumberBloc, VerifiyPhoneNumberBlocState>(
           builder: (context, state) {
             return Form(
@@ -59,7 +60,7 @@ class _PhoneNumberVerificationScreenState
                 children: [
                   Gap(40),
                   Text(
-                    "Adding a phone number will help us reach out to you easily when making deliveries",
+                    "Adding a phone number will help us reach\nout to you easily when making deliveries",
                     textAlign: TextAlign.center,
                     style: AppText.smallText,
                   ),
@@ -69,7 +70,10 @@ class _PhoneNumberVerificationScreenState
                     hintText: "0700 000 0000",
                     validator: validateNigerianPhoneNumber,
                     keyboardType: TextInputType.phone,
-                    prefixIcon: SvgPicture.asset('assets/svgs/call.svg'),
+                    prefixIcon: SvgPicture.asset(
+                      'assets/svgs/call.svg',
+                      fit: BoxFit.scaleDown,
+                    ),
                   ),
                   Gap(30),
                   AppPrimaryButton(
@@ -92,12 +96,12 @@ class _PhoneNumberVerificationScreenState
                   Gap(90),
                   Opacity(
                     opacity:
-                        state.sendVerificationCode != StateStatus.success
+                        state.sendVerificationCode == StateStatus.success
                             ? 1
                             : 0.5,
                     child: AbsorbPointer(
                       absorbing:
-                          state.sendVerificationCode != StateStatus.success,
+                          state.sendVerificationCode == StateStatus.success,
                       child: Column(
                         children: [
                           Pinput(
@@ -124,10 +128,13 @@ class _PhoneNumberVerificationScreenState
                           ),
 
                           Gap(30),
-                          AppPremiumButton(
+                          AppPrimaryButton(
                             showLoading:
                                 state.verifyPhoneNumber == StateStatus.loading,
-                            child: Text("Verify phone number"),
+                            child: Text(
+                              "Verify phone number",
+                              style: AppText.buttonText,
+                            ),
                             onTap: () {
                               if (_otp != null &&
                                   formKey.currentState!.validate()) {

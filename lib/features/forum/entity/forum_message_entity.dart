@@ -31,7 +31,7 @@ class ForumMessageEntity extends ChangeNotifier {
 
   factory ForumMessageEntity.fromJson(Map<String, dynamic> json) {
     return ForumMessageEntity(
-      forumId: json['forumId'],
+      forumId: json['forumId'] ?? '',
       id: json['id'],
       content: json['content'],
       createdAt: DateTime.parse(json['createdAt']).toLocal(),
@@ -107,6 +107,7 @@ class ForumMessageEntity extends ChangeNotifier {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      'forumId': forumId,
       'content': content,
       'createdAt': createdAt.toIso8601String(),
       'authorId': authorId,

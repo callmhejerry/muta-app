@@ -37,6 +37,8 @@ class _ForumScreenState extends State<ForumScreen> {
   // final bool _isNearBottom = true;
   double _previousOffset = 0;
 
+  late final ForumSyncBloc forumSyncBloc;
+
   @override
   void initState() {
     super.initState();
@@ -47,12 +49,16 @@ class _ForumScreenState extends State<ForumScreen> {
     });
     scrollController = ScrollController();
     scrollController.addListener(_onScroll);
+    forumSyncBloc = context.read<ForumSyncBloc>();
+
+    forumSyncBloc.add(ForumSyncBlocEventIsInChatView(isInChatView: true));
   }
 
   @override
   void dispose() {
     messageFocusNode.dispose();
     scrollController.dispose();
+    forumSyncBloc.add(ForumSyncBlocEventIsInChatView(isInChatView: false));
     super.dispose();
   }
 

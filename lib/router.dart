@@ -68,7 +68,6 @@ import 'package:muta_app/features/user_profile/presentation/screens/personal_ove
 import 'package:muta_app/features/user_profile/presentation/screens/phone_number_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
@@ -189,6 +188,7 @@ abstract class AppRouter {
                 builder: (context, state) => const AccountSettingScreen(),
                 routes: [
                   GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
                     path: PhoneNumberVerificationScreen.coachPath,
                     name: PhoneNumberVerificationScreen.coachName,
                     builder: (context, state) {
@@ -232,12 +232,6 @@ abstract class AppRouter {
                 },
               ),
 
-              GoRoute(
-                parentNavigatorKey: rootNavigatorKey,
-                path: UpdatePhoneNumberScreen.coachPath,
-                name: UpdatePhoneNumberScreen.coachName,
-                builder: (context, state) => const UpdatePhoneNumberScreen(),
-              ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
                 path: CoachVerificationScreen.path,
@@ -380,6 +374,22 @@ abstract class AppRouter {
                 path: AccountSettingScreen.path,
                 name: AccountSettingScreen.name,
                 builder: (context, state) => const AccountSettingScreen(),
+                routes: [
+                  GoRoute(
+                    parentNavigatorKey: rootNavigatorKey,
+                    path: PhoneNumberVerificationScreen.path,
+                    name: PhoneNumberVerificationScreen.name,
+                    builder: (context, state) {
+                      return BlocProvider(
+                        create:
+                            (context) => VerifyPhoneNumberBloc(
+                              userRepository: sl<UserRepository>(),
+                            ),
+                        child: PhoneNumberVerificationScreen(),
+                      );
+                    },
+                  ),
+                ],
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
@@ -408,12 +418,6 @@ abstract class AppRouter {
                         ),
                   ),
                 ],
-              ),
-              GoRoute(
-                parentNavigatorKey: rootNavigatorKey,
-                path: UpdatePhoneNumberScreen.path,
-                name: UpdatePhoneNumberScreen.name,
-                builder: (context, state) => const UpdatePhoneNumberScreen(),
               ),
             ],
           ),

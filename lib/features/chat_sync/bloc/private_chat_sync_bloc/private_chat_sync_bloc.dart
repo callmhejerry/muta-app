@@ -178,7 +178,7 @@ class PrivateChatSyncBloc
       ], eagerError: true);
 
       final messages = futures[0];
-      final unreadMessage = futures[1] as int;
+      final unreadMessage = futures[1].length;
 
       event.privateChat.changeStateStatus(StateStatus.success);
       event.privateChat.updateChatMessages(messages);

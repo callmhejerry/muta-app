@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
@@ -110,25 +111,35 @@ class _ChatScreenState extends State<ChatScreen> {
 
                             if (chat!.stateStatus == StateStatus.error) {
                               return Center(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      chat!.errorMessage ??
-                                          'Something went wrong',
-                                      textAlign: TextAlign.center,
-                                    ),
-                                    FilledButton(
-                                      onPressed: () {
-                                        chatBloc.add(
-                                          PrivateChatSyncBlocEventSyncPrivateChatMessages(
-                                            privateChat: chat!,
-                                          ),
-                                        );
-                                      },
-                                      child: Text("Try again"),
-                                    ),
-                                  ],
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0,
+                                  ),
+                                  child: Column(
+                                    spacing: 10,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        chat!.errorMessage ??
+                                            'Something went wrong',
+                                        textAlign: TextAlign.center,
+                                      ),
+                                      FilledButton(
+                                        style: FilledButton.styleFrom(
+                                          backgroundColor:
+                                              AppColors.primaryColor,
+                                        ),
+                                        onPressed: () {
+                                          chatBloc.add(
+                                            PrivateChatSyncBlocEventSyncPrivateChatMessages(
+                                              privateChat: chat!,
+                                            ),
+                                          );
+                                        },
+                                        child: Text("Try again"),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               );
                             }

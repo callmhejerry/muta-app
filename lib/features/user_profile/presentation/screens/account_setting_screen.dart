@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/phone_number_verification_screen.dart';
 import 'package:muta_app/locator.dart';
 
 class AccountSettingScreen extends StatelessWidget {
@@ -79,10 +79,12 @@ class AccountSettingScreen extends StatelessWidget {
                             onPressed: () {
                               if (AppConfig.userType == UserType.coach) {
                                 context.pushNamed(
-                                  UpdatePhoneNumberScreen.coachName,
+                                  PhoneNumberVerificationScreen.coachName,
                                 );
                               } else {
-                                context.pushNamed(UpdatePhoneNumberScreen.name);
+                                context.pushNamed(
+                                  PhoneNumberVerificationScreen.name,
+                                );
                               }
                             },
                             icon: Icon(Icons.add, color: Color(0xff737373)),

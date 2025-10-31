@@ -22,9 +22,11 @@ class ForumDatasource {
       .map((data) => LikeResponseModel.fromJson(data));
 
   Stream<ForumMessageEntity> receiveGroupMessageStream(String id) =>
-      webSocketClient.receiveMessageStream
-          .where((m) => m['roomId'] == id)
-          .map((data) => ForumMessageEntity.fromJson(data['message']));
+      webSocketClient.receiveMessageStream.where((m) => m['roomId'] == id).map((
+        data,
+      ) {
+        return ForumMessageEntity.fromJson(data['message']);
+      });
 
   Stream<UserJoinedModel> get userJoinedStream => webSocketClient
       .userJoinedStream

@@ -64,6 +64,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     Emitter<ForumSyncBlocState> emit,
   ) {
     emit(state.copyWith(isInChatView: event.isInChatView));
+    add(ForumSyncBlocEventMarkMessageAsRead());
   }
 
   void _markMessageAsRead(
@@ -72,7 +73,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
   ) {
     if (state.forumChatEntity == null) return;
     webSocketClient.emit("markAsRead", {"roomId": state.forumChatEntity!.id});
-    emit(state.copyWith(unreadMessageCount: null));
+    emit(state.copyWith(unreadMessageCount: 0));
   }
 
   void _fetchOlderMessage(
