@@ -68,9 +68,13 @@ class _CoachAppShellState extends State<CoachAppShell> {
                 icon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
                   builder: (context, state) {
                     return Badge.count(
-                      alignment: Alignment.bottomRight,
+                      offset: Offset(20, 9),
+                      alignment: Alignment.topLeft,
+                      smallSize: 15,
+                      largeSize: 15,
+                      textStyle: TextStyle(fontSize: 9),
                       count: state.unreadMessageCount,
-                      isLabelVisible: state.unreadMessageCount <= 0,
+                      isLabelVisible: state.unreadMessageCount > 0,
                       child: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
                     );
                   },
@@ -78,9 +82,12 @@ class _CoachAppShellState extends State<CoachAppShell> {
                 activeIcon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
                   builder: (context, state) {
                     return Badge.count(
-                      alignment: Alignment.bottomRight,
+                      offset: Offset(20, 9),
+                      alignment: Alignment.topLeft,
+                      smallSize: 15,
+                      largeSize: 15,
                       count: state.unreadMessageCount,
-                      isLabelVisible: state.unreadMessageCount <= 0,
+                      isLabelVisible: state.unreadMessageCount > 0,
                       child: SvgPicture.asset('assets/svgs/Forum-active.svg'),
                     );
                   },
