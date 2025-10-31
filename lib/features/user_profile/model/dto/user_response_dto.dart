@@ -21,6 +21,7 @@ class UserResponseDto {
   final List<String>? focusArea;
   final String status;
   final String id;
+  final String? phoneNumber;
   final String email;
   final bool isRegistrationComplete;
   final bool isVerified;
@@ -44,6 +45,7 @@ class UserResponseDto {
     required this.createdAt,
     required this.email,
     required this.focusArea,
+    required this.phoneNumber,
     required this.id,
     required this.location,
     required this.isRegistrationComplete,
@@ -64,6 +66,7 @@ class UserResponseDto {
 
   factory UserResponseDto.fromJson(Map<String, dynamic> json) {
     return UserResponseDto(
+      phoneNumber: json['phoneNumber'],
       age: json['age'],
       createdAt: DateTime.tryParse(json['createdAt']),
       email: json['email'],
@@ -133,6 +136,7 @@ class UserResponseDto {
     }
 
     return UserEntity(
+      phoneNumber: phoneNumber,
       email: email,
       id: id,
       image:

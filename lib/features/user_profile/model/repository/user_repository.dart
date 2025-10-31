@@ -38,6 +38,25 @@ class UserRepository {
     }
   }
 
+  Future<void> sendPhoneNumberVerificationCode({
+    required String phoneNumber,
+  }) async {
+    await userDatasource.sendPhoneNumberVerificationCode(
+      phoneNumber: phoneNumber,
+    );
+  }
+
+  Future<void> updatePhoneNumber({
+    required String phoneNumber,
+    required String otp,
+  }) async {
+    await userDatasource.updatePhoneNumber(phoneNumber: phoneNumber, otp: otp);
+    if (user == null) return;
+
+    user!.copyWith(phoneNumber: phoneNumber);
+    await saveUser(user!);
+  }
+
   Future<UserEntity> getAccount({bool forceRefresh = false}) async {
     if (user != null && !forceRefresh) {
       return user!;

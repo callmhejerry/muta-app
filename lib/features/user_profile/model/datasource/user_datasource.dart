@@ -10,6 +10,30 @@ class UserDatasource {
   final AppClient appClient;
   UserDatasource({required this.appClient});
 
+  Future<dynamic> sendPhoneNumberVerificationCode({
+    required String phoneNumber,
+  }) async {
+    final data = {'phoneNumber': phoneNumber};
+
+    final response = await appClient.post(
+      path: UserEndpoint.sendPhoneNumberVerificationCode,
+      data: data,
+    );
+
+    return response;
+  }
+
+  Future<dynamic> updatePhoneNumber({
+    required String phoneNumber,
+    required String otp,
+  }) async {
+    final data = {'phoneNumber': phoneNumber, "code": otp};
+    return await appClient.post(
+      path: UserEndpoint.updatePhoneNumber,
+      data: data,
+    );
+  }
+
   Future<LogWeightAndHeightResponseDto> logWeight({required num weight}) async {
     final data = {'value': weight, 'unit': "kg"};
     final response = await appClient.post(

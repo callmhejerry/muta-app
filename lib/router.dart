@@ -58,12 +58,14 @@ import 'package:muta_app/features/subscription/presentation/screens/premuim_noti
 import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
 import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
+import 'package:muta_app/features/user_profile/bloc/verify_phone_number_bloc/verify_phone_number_bloc.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/phone_number_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/update_phone_number_screen.dart';
@@ -185,6 +187,21 @@ abstract class AppRouter {
                 path: AccountSettingScreen.coachPath,
                 name: AccountSettingScreen.coachName,
                 builder: (context, state) => const AccountSettingScreen(),
+                routes: [
+                  GoRoute(
+                    path: PhoneNumberVerificationScreen.coachPath,
+                    name: PhoneNumberVerificationScreen.coachName,
+                    builder: (context, state) {
+                      return BlocProvider(
+                        create:
+                            (context) => VerifyPhoneNumberBloc(
+                              userRepository: sl<UserRepository>(),
+                            ),
+                        child: PhoneNumberVerificationScreen(),
+                      );
+                    },
+                  ),
+                ],
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,

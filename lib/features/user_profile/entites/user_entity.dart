@@ -24,6 +24,7 @@ class UserEntity {
   final String id;
   final String? firstName;
   final String? lastName;
+  final String? phoneNumber;
   final String email;
   final ImageEntity? image;
   final bool isVerified;
@@ -32,6 +33,7 @@ class UserEntity {
   final ProfileEntity profileEntity;
 
   UserEntity({
+    required this.phoneNumber,
     required this.email,
     required this.id,
     required this.image,
@@ -62,6 +64,7 @@ class UserEntity {
 
     return UserEntity(
       id: json['id'] as String,
+      phoneNumber: json['phoneNumber'],
       firstName: json['firstName'] as String,
       lastName: json['lastName'],
       userType: userType,
@@ -81,6 +84,7 @@ class UserEntity {
     'firstName': firstName,
     'lastName': lastName,
     'email': email,
+    'phoneNumber': phoneNumber,
     'image': image?.toJson(),
     'userType': userType.name,
     'profileEntity': profileEntity.toJson(),
@@ -88,9 +92,15 @@ class UserEntity {
     'isRegistrationComplete': isRegistrationComplete,
   };
 
-  UserEntity copyWith({String? lastName, String? firstName, String? imageUrl}) {
+  UserEntity copyWith({
+    String? lastName,
+    String? firstName,
+    String? imageUrl,
+    String? phoneNumber,
+  }) {
     return UserEntity(
       email: email,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
       id: id,
       image: image?.copyWith(imageUrl),
       userType: userType,
