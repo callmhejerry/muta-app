@@ -380,6 +380,7 @@ class _ProductScreenState extends State<ProductScreen> {
                         value?.price.formatToNaira() ??
                             productEntity.price.formatToNaira(),
                         style: TextStyle(
+                          fontFamilyFallback: ['Inter', 'Roboto', 'AlbertSans'],
                           fontSize: 27,
                           color: AppColors.neutrals,
                           fontWeight: FontWeight.bold,

@@ -184,6 +184,11 @@ class _MutaStoreItemCardWidgetState extends State<MutaStoreItemCardWidget> {
                                         widget.productEntity.price
                                             .formatToNaira(),
                                     style: TextStyle(
+                                      fontFamilyFallback: [
+                                        'Inter',
+                                        'Roboto',
+                                        'AlbertSans',
+                                      ],
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,
                                       color: Color(0xff0A3E7A),

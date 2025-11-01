@@ -198,6 +198,11 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                             widget.amount.formatToNaira(),
                             style: AppText.smallText.copyWith(
                               fontWeight: FontWeight.w600,
+                              fontFamilyFallback: [
+                                'Inter',
+                                'Roboto',
+                                'AlbertSans',
+                              ],
                             ),
                           ),
                         ],
@@ -229,6 +234,11 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                           Text(
                             (widget.amount + 1000).formatToNaira(),
                             style: TextStyle(
+                              fontFamilyFallback: [
+                                'Inter',
+                                'Roboto',
+                                'AlbertSans',
+                              ],
                               fontWeight: FontWeight.w700,
                               fontSize: 20,
                             ),

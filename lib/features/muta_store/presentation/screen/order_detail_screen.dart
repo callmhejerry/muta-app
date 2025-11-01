@@ -134,6 +134,11 @@ class OrderDetailScreen extends StatelessWidget {
                         Text(
                           orderEntity.totalAmount.formatToNaira(),
                           style: TextStyle(
+                            fontFamilyFallback: [
+                              'Inter',
+                              'Roboto',
+                              'AlbertSans',
+                            ],
                             fontSize: 14,
                             color: Color(0xff262626),
                             fontWeight: FontWeight.w500,
@@ -194,6 +199,11 @@ class OrderDetailScreen extends StatelessWidget {
                         Text(
                           (1000 + orderEntity.totalAmount).formatToNaira(),
                           style: AppText.smallText.copyWith(
+                            fontFamilyFallback: [
+                              'Inter',
+                              'Roboto',
+                              'AlbertSans',
+                            ],
                             fontWeight: FontWeight.bold,
                             color: Color(0xff262626),
                           ),
