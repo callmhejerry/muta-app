@@ -39,10 +39,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Analysis'),
-        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.more_horiz))],
-      ),
+      appBar: AppBar(title: Text('Analysis')),
       body: BlocBuilder<AnalysisScreenBloc, AnalysisScreenBlocState>(
         builder: (context, state) {
           if (state.stateStatus == StateStatus.loading) {

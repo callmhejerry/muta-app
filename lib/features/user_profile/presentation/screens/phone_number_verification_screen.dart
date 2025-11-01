@@ -101,11 +101,13 @@ class _PhoneNumberVerificationScreenState
                             : 0.5,
                     child: AbsorbPointer(
                       absorbing:
-                          state.sendVerificationCode == StateStatus.success,
+                          !(state.sendVerificationCode == StateStatus.success),
                       child: Column(
                         children: [
                           Pinput(
-                            length: 4,
+                            length: 6,
+                            enabled: true,
+                            keyboardType: TextInputType.number,
                             mainAxisAlignment: MainAxisAlignment.center,
                             onCompleted: (value) {
                               _otp = value;

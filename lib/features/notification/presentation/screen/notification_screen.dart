@@ -157,6 +157,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             notification: notification,
                           );
                         } else {
+                          notificationBloc.markSingleNotificationAsRead(
+                            notification: notification,
+                          );
                           showNotificationDialog(
                             notification: notification,
                             context: context,
@@ -319,6 +322,7 @@ void showNotificationDialog({
                 children: [
                   Text(
                     notification.time,
+
                     style: AppText.tinyText.copyWith(color: AppColors.neutrals),
                   ),
                   InkWell(
@@ -336,6 +340,7 @@ void showNotificationDialog({
                   children: [
                     Text(
                       notification.title,
+                      textAlign: TextAlign.center,
                       style: AppText.smallText.copyWith(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,

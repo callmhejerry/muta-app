@@ -1,13 +1,13 @@
-import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 
-class NotificationEntity extends Equatable {
+class NotificationEntity extends ChangeNotifier {
   final String id;
   final String title;
   final String description;
   final String time;
-  final bool isRead;
+  bool isRead;
 
-  const NotificationEntity({
+  NotificationEntity({
     required this.description,
     required this.isRead,
     required this.time,
@@ -15,8 +15,10 @@ class NotificationEntity extends Equatable {
     required this.id,
   });
 
-  @override
-  List<Object?> get props => [id];
+  void markAsRead() {
+    isRead = true;
+    notifyListeners();
+  }
 
   NotificationEntity copyWith({bool? isRead}) {
     return NotificationEntity(

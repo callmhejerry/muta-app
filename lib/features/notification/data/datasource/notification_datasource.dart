@@ -18,7 +18,7 @@ class NotificationDatasource {
     required List<String> notificationIds,
   }) async {
     final data = {"notificationids": notificationIds};
-    await appClient.patch(
+    await appClient.post(
       path: NotificationEndpoint.markNotificationAsRead,
       data: data,
     );

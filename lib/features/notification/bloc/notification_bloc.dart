@@ -25,6 +25,17 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
          ),
        );
 
+  Future<void> markSingleNotificationAsRead({
+    required NotificationEntity notification,
+  }) async {
+    notification.markAsRead();
+    try {
+      await notificationRepository.markNotificationsAsRead(
+        notificationIds: [notification.id],
+      );
+    } catch (_) {}
+  }
+
   Future<void> getNotifications() async {
     if (state.stateStatus == StateStatus.loading) return;
     try {
