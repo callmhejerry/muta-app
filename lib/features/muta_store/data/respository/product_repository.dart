@@ -12,9 +12,15 @@ class ProductRepository {
     return response.map((pc) => pc.toProductCategoryEntity()).toList();
   }
 
-  Future<List<ProductEntity>> getAllProducts({String? categoryId}) async {
+  Future<List<ProductEntity>> getAllProducts({
+    String? categoryId,
+    int limit = 6,
+    int page = 1,
+  }) async {
     final response = await productDatasource.getAllProducts(
       categoryId: categoryId,
+      page: page,
+      limit: limit,
     );
     return response.map((r) => r.toProductEntity()).toList();
   }

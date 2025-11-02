@@ -275,40 +275,48 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                         padding: EdgeInsets.symmetric(
                                           horizontal: 8,
                                         ),
-                                        child: Column(
-                                          spacing: 4,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              "Day ${currentDayWorkout.dayNumber}",
-                                              style: AppText.tinyText.copyWith(
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                            Text(
-                                              DateFormat(
-                                                "MMM d",
-                                              ).format(currentDayWorkout.date),
-                                              style: TextStyle(
-                                                fontSize: 11,
-                                                color: AppColors.neutrals,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                            if (currentDayWorkout.isCompleted)
-                                              FittedBox(
-                                                child: Text(
-                                                  "Completed",
+                                        child: ListenableBuilder(
+                                          listenable: currentDayWorkout,
+                                          builder: (context, _) {
+                                            return Column(
+                                              spacing: 4,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  "Day ${currentDayWorkout.dayNumber}",
                                                   style: AppText.tinyText
                                                       .copyWith(
                                                         fontWeight:
                                                             FontWeight.w600,
-                                                        fontSize: 9,
                                                       ),
                                                 ),
-                                              ),
-                                          ],
+                                                Text(
+                                                  DateFormat("MMM d").format(
+                                                    currentDayWorkout.date,
+                                                  ),
+                                                  style: TextStyle(
+                                                    fontSize: 11,
+                                                    color: AppColors.neutrals,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                                if (currentDayWorkout
+                                                    .isCompleted)
+                                                  FittedBox(
+                                                    child: Text(
+                                                      "Completed",
+                                                      style: AppText.tinyText
+                                                          .copyWith(
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontSize: 9,
+                                                          ),
+                                                    ),
+                                                  ),
+                                              ],
+                                            );
+                                          },
                                         ),
                                       ),
                                     );
@@ -396,56 +404,62 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                       SliverGap(16),
 
                       SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: AppPrimaryButton(
-                            child: Text(switch (state.workoutPlanStatus) {
-                              WorkoutPlanStatus.inProgress =>
-                                'Continue Workout',
-                              WorkoutPlanStatus.notStarted =>
-                                'Join Workout Plan',
-                              WorkoutPlanStatus.completed => 'Restart Workout',
-                              _ => 'Start Workout',
-                            }, style: AppText.buttonText),
-                            onTap: () {
-                              if (state.workoutPlanStatus ==
-                                  WorkoutPlanStatus.inProgress) {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) {
-                                      return BlocProvider(
-                                        create:
-                                            (context) => WorkoutSessionBloc(
-                                              workoutPlanId:
-                                                  state.workoutPlanEntity.id,
-                                              workoutPlanRepository:
-                                                  sl<IWorkoutPlanRepository>(),
-                                              dailyWorkoutPlan:
-                                                  state.workoutPlanDays[state
-                                                      .selectedDayIndex],
-                                            ),
-                                        child: WorkoutDisplayScreen(
-                                          onWorkoutCompleted: (dailyWorkout) {
-                                            workoutDetailsBloc
-                                                .markWorkoutAsComplete(
-                                                  dailyWorkout,
-                                                  context: context,
-                                                );
-                                          },
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                );
-                              } else if (state.workoutPlanStatus ==
-                                  WorkoutPlanStatus.notStarted) {
-                                workoutDetailsBloc.joinWorkoutPlan();
-                              } else if (state.workoutPlanStatus ==
-                                  WorkoutPlanStatus.completed) {
-                                workoutDetailsBloc.restartWorkoutPlan();
-                              }
-                            },
+                        child: SafeArea(
+                          top: false,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: AppPrimaryButton(
+                              child: Text(switch (state.workoutPlanStatus) {
+                                WorkoutPlanStatus.inProgress =>
+                                  'Continue Workout',
+                                WorkoutPlanStatus.notStarted =>
+                                  'Join Workout Plan',
+                                WorkoutPlanStatus.completed =>
+                                  'Restart Workout',
+                                _ => 'Start Workout',
+                              }, style: AppText.buttonText),
+                              onTap: () {
+                                if (state.workoutPlanStatus ==
+                                    WorkoutPlanStatus.inProgress) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) {
+                                        return BlocProvider(
+                                          create:
+                                              (context) => WorkoutSessionBloc(
+                                                workoutPlanId:
+                                                    state.workoutPlanEntity.id,
+                                                workoutPlanRepository:
+                                                    sl<
+                                                      IWorkoutPlanRepository
+                                                    >(),
+                                                dailyWorkoutPlan:
+                                                    state.workoutPlanDays[state
+                                                        .selectedDayIndex],
+                                              ),
+                                          child: WorkoutDisplayScreen(
+                                            onWorkoutCompleted: (dailyWorkout) {
+                                              workoutDetailsBloc
+                                                  .markWorkoutAsComplete(
+                                                    dailyWorkout,
+                                                    context: context,
+                                                  );
+                                            },
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  );
+                                } else if (state.workoutPlanStatus ==
+                                    WorkoutPlanStatus.notStarted) {
+                                  workoutDetailsBloc.joinWorkoutPlan();
+                                } else if (state.workoutPlanStatus ==
+                                    WorkoutPlanStatus.completed) {
+                                  workoutDetailsBloc.restartWorkoutPlan();
+                                }
+                              },
+                            ),
                           ),
                         ),
                       ),

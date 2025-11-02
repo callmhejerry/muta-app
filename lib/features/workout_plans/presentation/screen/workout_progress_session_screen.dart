@@ -266,16 +266,16 @@ class _WorkoutSessionProgressScreenState
                                           .workoutPlanEntity
                                           .exercises[widget.state.currentIndex]
                                           .animation!,
-                                      loadingBuilder: (
-                                        context,
-                                        child,
-                                        loadingProgress,
-                                      ) {
-                                        return SizedBox.square(
-                                          dimension: 30,
-                                          child: CircularProgressIndicator(),
-                                        );
-                                      },
+                                      // loadingBuilder: (
+                                      //   context,
+                                      //   child,
+                                      //   loadingProgress,
+                                      // ) {
+                                      //   return SizedBox.square(
+                                      //     dimension: 30,
+                                      //     child: CircularProgressIndicator(),
+                                      //   );
+                                      // },
                                       errorBuilder: (
                                         context,
                                         error,

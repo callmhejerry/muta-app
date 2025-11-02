@@ -37,15 +37,17 @@ class ActiveWorkoutPlanResponseDto {
 
   ActiveWorkoutPlanEntity toEntity() {
     final currentDay = DateTime.now().difference(startAt).inDays;
-
     return ActiveWorkoutPlanEntity(
       currentDay: currentDay,
       workoutPlanEntity: workoutPlan.toWorkoutPlanEntity(),
       status: status,
-
       daysCompleted: daysCompleted,
       progress: List.generate(dailyWorkoutProgress.length, (index) {
-        return dailyWorkoutProgress[index].toDailyWorkoutPlan(index + 1);
+        return dailyWorkoutProgress[index].toDailyWorkoutPlan(
+          index + 1,
+          dailyWorkoutProgress[index].dayLabel,
+          dailyWorkoutProgress[index].dateLabel,
+        );
       }),
     );
   }

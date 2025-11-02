@@ -19,10 +19,13 @@ class MutaStoreBloc extends Cubit<MutaStoreBlocState> {
         emit(MutaStoreLoadingState());
       }
 
-      final products = await productRepository.getAllProducts();
+      final products = await productRepository.getAllProducts(
+        limit: 6,
+        page: 1,
+      );
       final categories = await productRepository.getProductCategories();
 
-      hasMore = products.isNotEmpty;
+      hasMore = products.length == 6;
       pageSize++;
 
       emit(
@@ -61,9 +64,12 @@ class MutaStoreBloc extends Cubit<MutaStoreBlocState> {
           ),
         );
 
-        final moreProducts = await productRepository.getAllProducts();
+        final moreProducts = await productRepository.getAllProducts(
+          limit: 6,
+          page: pageSize,
+        );
 
-        hasMore = moreProducts.isNotEmpty;
+        hasMore = moreProducts.length == 6;
         pageSize++;
 
         previousProducts.addAll(moreProducts);

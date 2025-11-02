@@ -8,6 +8,7 @@ import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
@@ -30,10 +31,14 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
 
     callRepository.updateCallStatus(
       call: call.toCallEntity(),
-      callStatus: CallStatus.rejected,
+      callStatus: CallStatus.ringing,
     );
 
     CallNotificationService.init();
+
+    if (Platform.isAndroid) {
+      await CallNotificationService.showIncomingCall(call: call.toCallEntity());
+    }
 
     CallNotificationService.onCallDeclined.listen((call) {
       try {
@@ -66,9 +71,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
       }
     });
 
-    if (Platform.isAndroid) {
-      await CallNotificationService.showIncomingCall(call: call.toCallEntity());
-    }
+    await Future.delayed(Duration(seconds: 30), () {});
   }
 }
 
@@ -139,6 +142,11 @@ class PushNotificationService {
       if (message.data['notificationType'] == "call") {
         final call = CallResponseDto.fromJson(message.data);
         CallNotificationService.showIncomingCall(call: call.toCallEntity());
+      }
+      if (message.notification != null) {
+        final title = message.notification!.title ?? '';
+        final body = message.notification!.body ?? '';
+        NotificationService.showNotification(title: title, body: body);
       }
     } catch (_) {}
   }

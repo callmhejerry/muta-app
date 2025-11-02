@@ -75,7 +75,11 @@ class WorkoutplanResponseDto {
       dailyWorkoutPlan: List<DailyWorkoutPlanEntity>.generate(
         planRounds.length,
         (index) {
-          return planRounds[index].toDailyWorkoutPlan(index + 1);
+          return planRounds[index].toDailyWorkoutPlan(
+            index + 1,
+            planRounds[index].dayLabel,
+            planRounds[index].dateLabel,
+          );
         },
       ),
       title: title,
@@ -91,12 +95,21 @@ class WorkoutplanResponseDto {
 class WorkoutPlanProgramDto {
   final String id;
   final List<WorkoutExerciseDto> workoutExercise;
+  final String? dayLabel;
+  final String? dateLabel;
 
-  WorkoutPlanProgramDto({required this.id, required this.workoutExercise});
+  WorkoutPlanProgramDto({
+    required this.id,
+    required this.workoutExercise,
+    required this.dateLabel,
+    required this.dayLabel,
+  });
 
   factory WorkoutPlanProgramDto.fromJson(Map<String, dynamic> json) {
     return WorkoutPlanProgramDto(
       id: json['_id'],
+      dateLabel: json['dayDate'],
+      dayLabel: json['dayLabel'],
       workoutExercise: WorkoutExerciseDto.toList(json['rounds']),
     );
   }
@@ -107,13 +120,19 @@ class WorkoutPlanProgramDto {
         .toList();
   }
 
-  DailyWorkoutPlanEntity toDailyWorkoutPlan(int dayNumber) {
+  DailyWorkoutPlanEntity toDailyWorkoutPlan(
+    int dayNumber,
+    String? dayLabel,
+    String? dateLabel,
+  ) {
     return DailyWorkoutPlanEntity(
       dayNumber: dayNumber,
+      dateLabel: null,
+      dayLabel: null,
       id: id,
       exercises:
           workoutExercise.map((ex) => ex.toWorkoutExerciseEntity()).toList(),
-      date: DateTime.now(), //todo: replace this with the actual date
+      date: DateTime.now().add(Duration(days: dayNumber - 1)),
     );
   }
 }

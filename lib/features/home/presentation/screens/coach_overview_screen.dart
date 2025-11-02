@@ -127,7 +127,9 @@ class _CoachOverviewScreenState extends State<CoachOverviewScreen> {
                         onTap: () {
                           context.pushNamed(NotificationScreen.name);
                         },
-                        child: Badge(
+                        child: Badge.count(
+                          count: 10,
+                          isLabelVisible: false,
                           child: Icon(
                             Icons.notifications_outlined,
                             color: Color(0xff777777),
@@ -207,10 +209,8 @@ class _CoachOverviewScreenState extends State<CoachOverviewScreen> {
                           Gap(24),
                         ],
 
-                        if (state.todaysActivity != null) ...[
-                          TodayActivitySection(state: state),
-                          Gap(24),
-                        ],
+                        TodayActivitySection(state: state),
+                        Gap(24),
 
                         if (user != null) ...[
                           MissedCallsSection(

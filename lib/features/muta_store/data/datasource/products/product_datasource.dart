@@ -8,9 +8,15 @@ class ProductDatasource {
 
   ProductDatasource({required this.appClient});
 
-  Future<List<ProductResponseDto>> getAllProducts({String? categoryId}) async {
+  Future<List<ProductResponseDto>> getAllProducts({
+    String? categoryId,
+    required int page,
+    required int limit,
+  }) async {
     final query = {
       if (categoryId != null && categoryId.isNotEmpty) 'category': categoryId,
+      'limit': limit,
+      'page': page,
     };
     final response = await appClient.get(
       path: ProductEndpoint.getAllProducts,

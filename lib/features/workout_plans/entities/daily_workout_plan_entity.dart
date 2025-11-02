@@ -4,6 +4,8 @@ import 'package:muta_app/features/workout_plans/entities/workout_exercise_entity
 class DailyWorkoutPlanEntity extends ChangeNotifier {
   final String id;
   final int dayNumber;
+  final String? dayLabel;
+  final String? dateLabel;
   final DateTime date;
   final List<WorkoutExerciseEntity> exercises;
 
@@ -25,6 +27,8 @@ class DailyWorkoutPlanEntity extends ChangeNotifier {
 
   DailyWorkoutPlanEntity({
     required this.dayNumber,
+    required this.dateLabel,
+    required this.dayLabel,
     required this.exercises,
     required this.date,
     required this.id,
@@ -42,7 +46,8 @@ class DailyWorkoutPlanEntity extends ChangeNotifier {
 
   static DailyWorkoutPlanEntity sample = DailyWorkoutPlanEntity(
     dayNumber: 0,
-
+    dateLabel: "Day 1",
+    dayLabel: "Day 2",
     id: '1232434343',
     exercises: List.generate(10, (index) {
       return WorkoutExerciseEntity.sample;
