@@ -176,7 +176,14 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
       shouldShowRateWorkoutDialog =
           shouldShowRateWorkoutDialog && dw.isCompleted;
     }
-
+    emit(
+      state.copyWith(
+        currentDayIndex:
+            state.currentDayIndex + 1 < state.workoutPlanDays.length
+                ? state.currentDayIndex + 1
+                : state.currentDayIndex,
+      ),
+    );
     if (shouldShowRateWorkoutDialog) {
       await rateWorkoutPlan(context: context);
     }

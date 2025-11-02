@@ -55,7 +55,9 @@ class _CartScreenState extends State<CartScreen> {
                       child: AppPrimaryButton(
                         child: Text(
                           'Checkout (${NumberFormat.currency(locale: 'en_NG', symbol: '₦').format(state.totalAmount)})',
-                          style: AppText.buttonText,
+                          style: AppText.buttonText.copyWith(
+                            fontFamilyFallback: ['Inter'],
+                          ),
                         ),
                         onTap: () {
                           context.pushNamed(

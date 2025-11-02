@@ -20,125 +20,135 @@ class NotificationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(color: Color(0xffFAFAFA)),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 18,
-          children: [
-            if (inSelectMode)
-              Container(
-                height: 44,
-                width: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border:
-                      isSelected ? null : Border.all(color: Color(0xff72B1F9)),
-                  color: isSelected ? AppColors.primaryColor30 : Colors.white,
-                ),
-                child:
-                    isSelected
-                        ? Center(
-                          child: Icon(
-                            Icons.check,
-                            color: AppColors.primaryColor,
-                          ),
-                        )
-                        : null,
-              )
-            else
-              Container(
-                height: 44,
-                width: 44,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xffDADADA),
-                ),
-                child: Center(
-                  child: SvgPicture.asset('assets/svgs/notification-flash.svg'),
-                ),
-              ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
+    return ListenableBuilder(
+      listenable: notificationEntity,
+      builder: (context, _) {
+        return InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(color: Color(0xffFAFAFA)),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 18,
+              children: [
+                if (inSelectMode)
+                  Container(
+                    height: 44,
+                    width: 44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border:
+                          isSelected
+                              ? null
+                              : Border.all(color: Color(0xff72B1F9)),
+                      color:
+                          isSelected ? AppColors.primaryColor30 : Colors.white,
+                    ),
+                    child:
+                        isSelected
+                            ? Center(
+                              child: Icon(
+                                Icons.check,
+                                color: AppColors.primaryColor,
+                              ),
+                            )
+                            : null,
+                  )
+                else
+                  Container(
+                    height: 44,
+                    width: 44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Color(0xffDADADA),
+                    ),
+                    child: Center(
+                      child: SvgPicture.asset(
+                        'assets/svgs/notification-flash.svg',
+                      ),
+                    ),
+                  ),
+                Expanded(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              notificationEntity.title,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                height: 1.5,
-                                fontSize: 15,
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  notificationEntity.title,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    height: 1.5,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                                Text(
+                                  notificationEntity.description,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w500,
+                                    height: 1.5,
+                                    fontSize: 14,
+                                    color: Color(0xff4b5563),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Gap(30),
+                          if (!notificationEntity.isRead)
+                            Container(
+                              height: 10,
+                              width: 10,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Color(0xffE56030),
                               ),
                             ),
-                            Text(
-                              notificationEntity.description,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w500,
-                                height: 1.5,
-                                fontSize: 14,
-                                color: Color(0xff4b5563),
-                              ),
-                            ),
-                          ],
-                        ),
+                        ],
                       ),
-                      Gap(30),
-                      if (!notificationEntity.isRead)
-                        Container(
-                          height: 10,
-                          width: 10,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Color(0xffE56030),
-                          ),
-                        ),
-                    ],
-                  ),
-                  Gap(11),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        notificationEntity.time,
-                        style: AppText.tinyText.copyWith(
-                          color: Color(0xff4b5563),
-                        ),
-                      ),
-                      InkWell(
-                        onTap: onTap,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 4,
-                            vertical: 2,
-                          ),
-                          child: Text(
-                            'View',
+                      Gap(11),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            notificationEntity.time,
                             style: AppText.tinyText.copyWith(
-                              color: AppColors.primaryColor,
+                              color: Color(0xff4b5563),
                             ),
                           ),
-                        ),
+                          InkWell(
+                            onTap: onTap,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 2,
+                              ),
+                              child: Text(
+                                'View',
+                                style: AppText.tinyText.copyWith(
+                                  color: AppColors.primaryColor,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
