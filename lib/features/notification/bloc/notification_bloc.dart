@@ -16,6 +16,7 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
     required this.loaderService,
   }) : super(
          NotificationBlocState(
+           unreadNotificationCount: null,
            error: null,
            errorMessage: null,
            inSelectMode: false,
@@ -24,6 +25,14 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
            stateStatus: StateStatus.initial,
          ),
        );
+
+  Future<void> getUnreadNotification() async {
+    try {
+      final unreadNotificationCount =
+          await notificationRepository.getUnreadNotificationCount();
+      emit(state.copyWith(unreadNotificationCount: unreadNotificationCount));
+    } catch (_) {}
+  }
 
   Future<void> markSingleNotificationAsRead({
     required NotificationEntity notification,

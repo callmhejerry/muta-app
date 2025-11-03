@@ -10,4 +10,6 @@ abstract interface class INotificationRepository {
     required List<String> notificationIds,
   });
   Future<dynamic> markAllNotificationsAsRead();
+
+  Future<int> getUnreadNotificationCount();
 }

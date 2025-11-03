@@ -48,4 +48,12 @@ class NotificationDatasource {
       data: data,
     );
   }
+
+  Future<int> getUnreadNotificationCount() async {
+    final response = await appClient.get(
+      path: NotificationEndpoint.unreadNotificationCount,
+    );
+
+    return response['data']['message'];
+  }
 }

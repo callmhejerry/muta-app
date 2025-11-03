@@ -16,6 +16,8 @@ import 'package:muta_app/features/home/presentation/widgets/current_plan_card.da
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
+import 'package:muta_app/features/notification/bloc/notification_bloc_state.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
@@ -126,12 +128,23 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () {
                           context.pushNamed(NotificationScreen.name);
                         },
-                        child: Badge(
-                          child: Icon(
-                            Icons.notifications_outlined,
-                            color: Color(0xff777777),
-                            size: 24,
-                          ),
+                        child: BlocBuilder<
+                          NotificationBloc,
+                          NotificationBlocState
+                        >(
+                          builder: (context, state) {
+                            return Badge.count(
+                              count: state.unreadNotificationCount ?? 0,
+                              isLabelVisible:
+                                  state.unreadNotificationCount != null &&
+                                  state.unreadNotificationCount! != 0,
+                              child: Icon(
+                                Icons.notifications_outlined,
+                                color: Color(0xff777777),
+                                size: 24,
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],

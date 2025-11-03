@@ -51,4 +51,9 @@ class NotificationRepository implements INotificationRepository {
   Future deleteAllNotification() async {
     await notificationDatasource.deleteAllNotifications();
   }
+
+  @override
+  Future<int> getUnreadNotificationCount() async {
+    return await notificationDatasource.getUnreadNotificationCount();
+  }
 }

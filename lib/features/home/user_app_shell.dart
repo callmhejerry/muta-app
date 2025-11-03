@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
+import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
@@ -26,6 +27,7 @@ class _UserAppShellState extends State<UserAppShell> {
     super.initState();
     CallNotificationService.handleCallOpenApp();
     userBottomNavigationBloc = context.read<UserBottomNavigationBloc>();
+    context.read<NotificationBloc>().getUnreadNotification();
   }
 
   @override
