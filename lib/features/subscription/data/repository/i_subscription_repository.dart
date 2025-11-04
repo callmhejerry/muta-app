@@ -6,7 +6,13 @@ import 'package:muta_app/features/subscription/entities/subscription_plan_entity
 
 abstract interface class ISubscriptionRepository {
   Future<SubscriptionPlanEntity> getSubscriptionPlans();
-  Future<dynamic> giftUser({required String email});
+  Future<dynamic> giftUser({
+    required SubscriptionCategoryEntity subscriptionCategory,
+    required String email,
+    required String coachId,
+    required String planId,
+    required SubscriptionCategoryDurationType duration,
+  });
   Future<ActiveSubscriptoinPlanEntity?> getActiveSubscription();
   Future<bool> cancelSubscription({String? reason});
 

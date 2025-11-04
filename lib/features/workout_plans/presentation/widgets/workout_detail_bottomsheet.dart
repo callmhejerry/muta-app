@@ -3,14 +3,19 @@ import 'dart:ui';
 import 'package:bodychart_heatmap/bodychart_heatmap.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
+import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
+import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottom_sheet_bottom_button.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../../entities/workout_exercise_entity.dart';
@@ -109,45 +114,58 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                               ),
                             ],
                           )
-                          : Stack(
-                            children: [
-                              Positioned.fill(
-                                child: YoutubePlayer(
-                                  controller: youtubePlayerController!,
-                                  onReady: () {
-                                    // youtubePlayerController?.play();
-                                  },
-                                  showVideoProgressIndicator: true,
-                                  progressIndicatorColor:
-                                      AppColors.primaryColor,
-                                  bottomActions: [
-                                    CurrentPosition(),
-                                    ProgressBar(isExpanded: true),
-                                  ],
-                                ),
-                              ),
-                              Positioned.fill(
-                                child: BackdropFilter(
-                                  filter: ImageFilter.blur(
-                                    sigmaX: 5,
-                                    sigmaY: 5,
+                          : BlocBuilder<
+                            ManageSubcriptionBloc,
+                            ManageSubscriptionBlocState
+                          >(
+                            builder: (context, state) {
+                              return Stack(
+                                children: [
+                                  Positioned.fill(
+                                    child: YoutubePlayer(
+                                      controller: youtubePlayerController!,
+                                      onReady: () {
+                                        // youtubePlayerController?.play();
+                                      },
+                                      showVideoProgressIndicator: true,
+                                      progressIndicatorColor:
+                                          AppColors.primaryColor,
+                                      bottomActions: [
+                                        CurrentPosition(),
+                                        ProgressBar(isExpanded: true),
+                                      ],
+                                    ),
                                   ),
-                                  child: ColoredBox(
-                                    color: Colors.black.withValues(alpha: .5),
-                                  ),
-                                ),
-                              ),
-                              Center(
-                                child: Text(
-                                  'Upgrade to Premium to use feature',
-                                  style: TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ],
+                                  if (state.activeSubscriptionPlanEntity ==
+                                      null)
+                                    Positioned.fill(
+                                      child: BackdropFilter(
+                                        filter: ImageFilter.blur(
+                                          sigmaX: 5,
+                                          sigmaY: 5,
+                                        ),
+                                        child: ColoredBox(
+                                          color: Colors.black.withValues(
+                                            alpha: .5,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  if (state.activeSubscriptionPlanEntity ==
+                                      null)
+                                    Center(
+                                      child: Text(
+                                        'Upgrade to Premium to use feature',
+                                        style: TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              );
+                            },
                           ),
                 ),
                 Gap(35),
@@ -421,102 +439,50 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: Color(0xffF2F2F2))),
           ),
-          child:
-              selectedValue == WorkoutExerciseInstructionType.animation
-                  ? Row(
-                    children: [
-                      Row(
-                        spacing: 15,
-                        children: [
-                          InkWell(
-                            onTap:
-                                currentIndex > 0
-                                    ? () {
-                                      if (currentIndex > 0) {
-                                        setState(() {
-                                          currentIndex--;
-                                          workoutExerciseEntity =
-                                              widget
-                                                  .workoutExerciseEntity[currentIndex];
-                                        });
-                                      }
-                                    }
-                                    : null,
-                            child: Icon(
-                              Icons.arrow_back_ios,
-                              color:
-                                  currentIndex > 0 ? Colors.black : Colors.grey,
-                            ),
-                          ),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '${currentIndex + 1}',
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text:
-                                      '/${widget.workoutExerciseEntity.length}',
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          InkWell(
-                            onTap:
-                                currentIndex <
-                                        widget.workoutExerciseEntity.length - 1
-                                    ? () {
-                                      if (currentIndex <
-                                          widget.workoutExerciseEntity.length -
-                                              1) {
-                                        setState(() {
-                                          currentIndex++;
-                                          workoutExerciseEntity =
-                                              widget
-                                                  .workoutExerciseEntity[currentIndex];
-                                        });
-                                      }
-                                    }
-                                    : null,
-                            child: Icon(
-                              Icons.arrow_forward_ios,
-                              color:
-                                  currentIndex <
-                                          widget.workoutExerciseEntity.length -
-                                              1
-                                      ? Colors.black
-                                      : Colors.grey,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Gap(35),
-                      Expanded(
-                        child: AppPrimaryButton(
-                          child: Text('Close', style: AppText.buttonText),
-                          onTap: () {
-                            context.pop();
-                          },
-                        ),
-                      ),
-                    ],
-                  )
-                  : AppPremiumButton(
-                    child: Text(
-                      'Upgrade to Premium',
-                      style: AppText.buttonText,
-                    ),
-                    onTap: () {},
-                  ),
+          child: BlocBuilder<
+            ManageSubcriptionBloc,
+            ManageSubscriptionBlocState
+          >(
+            builder: (context, state) {
+              if (state.activeSubscriptionPlanEntity != null) {
+                return WorkoutDetailBottomSheetBottomButton(
+                  onNext:
+                      currentIndex < widget.workoutExerciseEntity.length - 1
+                          ? () {
+                            if (currentIndex <
+                                widget.workoutExerciseEntity.length - 1) {
+                              setState(() {
+                                currentIndex++;
+                                workoutExerciseEntity =
+                                    widget.workoutExerciseEntity[currentIndex];
+                              });
+                            }
+                          }
+                          : null,
+                  onPrev:
+                      currentIndex > 0
+                          ? () {
+                            if (currentIndex > 0) {
+                              setState(() {
+                                currentIndex--;
+                                workoutExerciseEntity =
+                                    widget.workoutExerciseEntity[currentIndex];
+                              });
+                            }
+                          }
+                          : null,
+                  currentIndex: currentIndex,
+                  totalIndex: widget.workoutExerciseEntity.length,
+                );
+              }
+              return AppPremiumButton(
+                child: Text('Upgrade to Premium', style: AppText.buttonText),
+                onTap: () {
+                  context.pushNamed(MutaFeaturesScreens.name);
+                },
+              );
+            },
+          ),
         ),
       ],
     );

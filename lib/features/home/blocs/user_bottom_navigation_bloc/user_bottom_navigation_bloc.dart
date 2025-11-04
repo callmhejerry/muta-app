@@ -5,7 +5,7 @@ import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_plans_screen.dart';
 
 class UserBottomNavigationBloc extends Cubit<int> {
@@ -29,7 +29,7 @@ class UserBottomNavigationBloc extends Cubit<int> {
         context.goNamed(AnalysisScreen.name);
         break;
       case 5:
-        context.goNamed(UserProfileScreen.name);
+        context.goNamed(GiftSubscriptionScreen.name);
         break;
       default:
     }

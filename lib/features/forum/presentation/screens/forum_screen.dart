@@ -15,6 +15,8 @@ import 'package:muta_app/features/forum/presentation/screens/forum_search_screen
 import 'package:muta_app/features/forum/presentation/widgets/forum_tab.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_group_widget.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_input_widget.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -134,13 +136,19 @@ class _ForumScreenState extends State<ForumScreen> {
       appBar: AppBar(
         title: Text('Forum'),
         actions: [
-          // TODO: ONLY SHOW THIS FOR PREMUIM USERS
           if (AppConfig.userType == UserType.user)
-            InkWell(
-              onTap: () {
-                context.pushNamed(ChatListScreen.name);
+            BlocBuilder<ManageSubcriptionBloc, ManageSubscriptionBlocState>(
+              builder: (context, state) {
+                if (state.activeSubscriptionPlanEntity != null) {
+                  return InkWell(
+                    onTap: () {
+                      context.pushNamed(ChatListScreen.name);
+                    },
+                    child: SvgPicture.asset('assets/svgs/people-group.svg'),
+                  );
+                }
+                return SizedBox.shrink();
               },
-              child: SvgPicture.asset('assets/svgs/people-group.svg'),
             ),
           Gap(20),
           BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(

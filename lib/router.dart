@@ -353,79 +353,83 @@ abstract class AppRouter {
             redirect: (context, state) {
               return null;
             },
-            path: UserProfileScreen.path,
-            name: UserProfileScreen.name,
-            builder: (context, state) => const UserProfileScreen(),
+            path: GiftSubscriptionScreen.path,
+            name: GiftSubscriptionScreen.name,
+            builder: (context, state) => const GiftSubscriptionScreen(),
+          ),
+        ],
+      ),
+
+      GoRoute(
+        path: UserProfileScreen.path,
+        name: UserProfileScreen.name,
+        builder: (context, state) => const UserProfileScreen(),
+        routes: [
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            path: PersonalOverviewScreen.path,
+            name: PersonalOverviewScreen.name,
+            builder:
+                (context, state) => BlocProvider(
+                  create:
+                      (context) => PersonalOverviewBloc(
+                        userRepository: sl(),
+                        imageService: sl<ImageService>(),
+                      ),
+                  child: const PersonalOverviewScreen(),
+                ),
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            path: AccountSettingScreen.path,
+            name: AccountSettingScreen.name,
+            builder: (context, state) => const AccountSettingScreen(),
             routes: [
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
-                path: PersonalOverviewScreen.path,
-                name: PersonalOverviewScreen.name,
+                path: PhoneNumberVerificationScreen.path,
+                name: PhoneNumberVerificationScreen.name,
+                builder: (context, state) {
+                  return BlocProvider(
+                    create:
+                        (context) => VerifyPhoneNumberBloc(
+                          userRepository: sl<UserRepository>(),
+                        ),
+                    child: PhoneNumberVerificationScreen(),
+                  );
+                },
+              ),
+            ],
+          ),
+          GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            path: SupportScreen.path,
+            name: SupportScreen.name,
+            builder: (context, state) => const SupportScreen(),
+          ),
+          GoRoute(
+            path: SecurityScreen.path,
+            parentNavigatorKey: rootNavigatorKey,
+            name: SecurityScreen.name,
+            builder: (context, state) {
+              return SecurityScreen();
+            },
+            routes: [
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: ChangePasswordScreen.path,
+                name: ChangePasswordScreen.name,
                 builder:
                     (context, state) => BlocProvider(
                       create:
-                          (context) => PersonalOverviewBloc(
-                            userRepository: sl(),
-                            imageService: sl<ImageService>(),
-                          ),
-                      child: const PersonalOverviewScreen(),
+                          (context) => ChangePasswordBloc(userRepository: sl()),
+                      child: const ChangePasswordScreen(),
                     ),
-              ),
-              GoRoute(
-                parentNavigatorKey: rootNavigatorKey,
-                path: AccountSettingScreen.path,
-                name: AccountSettingScreen.name,
-                builder: (context, state) => const AccountSettingScreen(),
-                routes: [
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: PhoneNumberVerificationScreen.path,
-                    name: PhoneNumberVerificationScreen.name,
-                    builder: (context, state) {
-                      return BlocProvider(
-                        create:
-                            (context) => VerifyPhoneNumberBloc(
-                              userRepository: sl<UserRepository>(),
-                            ),
-                        child: PhoneNumberVerificationScreen(),
-                      );
-                    },
-                  ),
-                ],
-              ),
-              GoRoute(
-                parentNavigatorKey: rootNavigatorKey,
-                path: SupportScreen.path,
-                name: SupportScreen.name,
-                builder: (context, state) => const SupportScreen(),
-              ),
-              GoRoute(
-                path: SecurityScreen.path,
-                parentNavigatorKey: rootNavigatorKey,
-                name: SecurityScreen.name,
-                builder: (context, state) {
-                  return SecurityScreen();
-                },
-                routes: [
-                  GoRoute(
-                    parentNavigatorKey: rootNavigatorKey,
-                    path: ChangePasswordScreen.path,
-                    name: ChangePasswordScreen.name,
-                    builder:
-                        (context, state) => BlocProvider(
-                          create:
-                              (context) =>
-                                  ChangePasswordBloc(userRepository: sl()),
-                          child: const ChangePasswordScreen(),
-                        ),
-                  ),
-                ],
               ),
             ],
           ),
         ],
       ),
-
       GoRoute(
         path: WorkoutDetailsScreen.path,
         name: WorkoutDetailsScreen.name,
@@ -809,13 +813,6 @@ abstract class AppRouter {
             name: SelectCoachScreen.name,
             builder: (context, state) {
               return SelectCoachScreen();
-            },
-          ),
-          GoRoute(
-            path: GiftSubscriptionScreen.path,
-            name: GiftSubscriptionScreen.name,
-            builder: (context, state) {
-              return GiftSubscriptionScreen();
             },
           ),
         ],

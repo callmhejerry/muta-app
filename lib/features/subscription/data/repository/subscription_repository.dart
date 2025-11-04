@@ -30,9 +30,25 @@ class SubscriptionRepository implements ISubscriptionRepository {
   }
 
   @override
-  Future giftUser({required String email}) {
-    // TODO: implement giftUser
-    throw UnimplementedError();
+  Future giftUser({
+    required SubscriptionCategoryEntity subscriptionCategory,
+    required String email,
+    required String coachId,
+    required String planId,
+    required SubscriptionCategoryDurationType duration,
+  }) async {
+    final response = await subscriptionDatasource.subcribe(
+      coachId: coachId,
+      email: email,
+      amount: subscriptionCategory.amount,
+      categoryId: subscriptionCategory.id,
+      planId: planId,
+      duration: duration.name,
+      paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
+      isGift: true,
+    );
+
+    return response;
   }
 
   @override

@@ -12,6 +12,7 @@ class SubscriptionDatasource {
   Future<PaymentInitializationResponse> subcribe({
     required String coachId,
     required String email,
+    bool isGift = false,
     required num amount,
     required String categoryId,
     required String planId,
@@ -23,6 +24,7 @@ class SubscriptionDatasource {
       'amount': amount * 100,
       'planId': planId,
       'duration': duration,
+      'isGift': isGift,
       'categoryId': categoryId,
       'coachId': coachId,
       'paystackSubscriptionCode': paystackSubscribtionCode,

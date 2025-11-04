@@ -18,6 +18,7 @@ import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.d
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc_state.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
@@ -65,17 +66,22 @@ class _HomeScreenState extends State<HomeScreen> {
                   final user = asyncSnapshot.data;
                   return Row(
                     children: [
-                      ClipOval(
-                        child: Container(
-                          height: 36,
-                          width: 36,
-                          color: AppColors.primaryColor,
-                          child:
-                              user?.image?.imageUrl != null
-                                  ? CachedNetworkImage(
-                                    imageUrl: user!.image!.imageUrl!,
-                                  )
-                                  : null,
+                      InkWell(
+                        onTap: () {
+                          context.pushNamed(UserProfileScreen.name);
+                        },
+                        child: ClipOval(
+                          child: Container(
+                            height: 36,
+                            width: 36,
+                            color: AppColors.primaryColor,
+                            child:
+                                user?.image?.imageUrl != null
+                                    ? CachedNetworkImage(
+                                      imageUrl: user!.image!.imageUrl!,
+                                    )
+                                    : null,
+                          ),
                         ),
                       ),
                       Gap(10),

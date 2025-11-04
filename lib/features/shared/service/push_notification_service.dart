@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
@@ -46,16 +47,20 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
           call: call,
           callStatus: CallStatus.rejected,
         );
-      } catch (_) {
-        // TODO: log in remote logger
+      } catch (e, s) {
+        AppLogger.e("Update call status to declined failed", e, s, {
+          "call": call.toJson(),
+        });
       }
     });
 
     CallNotificationService.onCallAccepted.listen((_) async {
       try {
         await CallStorage.saveCall(call.toJson());
-      } catch (_) {
-        // TODO: log in remote logger
+      } catch (e, s) {
+        AppLogger.e("Failed to save call to local storage", e, s, {
+          "call": call.toJson(),
+        });
       }
     });
 
@@ -66,8 +71,10 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
           call: call,
           callStatus: CallStatus.missed,
         );
-      } catch (_) {
-        //TODO log in remote logger
+      } catch (e, s) {
+        AppLogger.e("Update call status to declined missed", e, s, {
+          "call": call.toJson(),
+        });
       }
     });
 
