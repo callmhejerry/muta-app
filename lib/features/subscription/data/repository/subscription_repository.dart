@@ -17,9 +17,10 @@ class SubscriptionRepository implements ISubscriptionRepository {
   }
 
   @override
-  Future<ActiveSubscriptoinPlanEntity> getActiveSubscription() {
-    // TODO: implement getActiveSubscription
-    throw UnimplementedError();
+  Future<ActiveSubscriptoinPlanEntity?> getActiveSubscription() async {
+    final response = await subscriptionDatasource.getActiveSubscription();
+    if (response == null) return null;
+    return response.toSubscriptionEntity();
   }
 
   @override
@@ -40,10 +41,12 @@ class SubscriptionRepository implements ISubscriptionRepository {
     required String email,
     required String coachId,
     required String planId,
+    required SubscriptionCategoryDurationType duration,
   }) async {
     return subscriptionDatasource.subcribe(
       coachId: coachId,
       email: email,
+      duration: duration.name,
       amount: subscriptionCategory.amount,
       categoryId: subscriptionCategory.id,
       planId: planId,

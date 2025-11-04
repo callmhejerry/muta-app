@@ -30,6 +30,7 @@ import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
@@ -214,6 +215,11 @@ Future<void> main() async {
                       healthNuggetRepository: sl(),
                       callRepository: sl(),
                     );
+                  },
+                ),
+                BlocProvider(
+                  create: (context) {
+                    return ManageSubcriptionBloc(subscriptionRepository: sl());
                   },
                 ),
               ],

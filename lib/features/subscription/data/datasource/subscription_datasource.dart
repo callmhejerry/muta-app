@@ -1,5 +1,6 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_endpoint.dart';
+import 'package:muta_app/features/subscription/data/models/active_subcription_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/coach_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/data/models/subscription_response_model.dart';
@@ -14,12 +15,14 @@ class SubscriptionDatasource {
     required num amount,
     required String categoryId,
     required String planId,
+    required String duration,
     required String paystackSubscribtionCode,
   }) async {
     final data = {
       'email': email,
-      'amount': 45000,
+      'amount': amount * 100,
       'planId': planId,
+      'duration': duration,
       'categoryId': categoryId,
       'coachId': coachId,
       'paystackSubscriptionCode': paystackSubscribtionCode,
@@ -46,5 +49,15 @@ class SubscriptionDatasource {
     );
 
     return CoachResponseModel.fromList(response['data']['message']);
+  }
+
+  Future<ActiveSubcriptionResponseModel?> getActiveSubscription() async {
+    final response = await appClient.get(
+      path: SubscriptionEndpoint.getActiveSubscription,
+    );
+    if (response['data']['subscription'] == null) return null;
+    return ActiveSubcriptionResponseModel.fromJson(
+      response['data']['subscription'],
+    );
   }
 }

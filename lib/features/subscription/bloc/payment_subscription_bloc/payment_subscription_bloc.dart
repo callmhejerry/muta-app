@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
 import 'package:muta_app/features/paystack/paystack_webview.dart';
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_state.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
+import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router.dart';
@@ -53,6 +53,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
       email ??= sl.get<UserRepository>().user!.email;
 
       final response = await subscriptionRepository.subscribe(
+        duration: state.selectedSubcriptionEntity!.durationType,
         subscriptionCategory: state.selectedSubcriptionEntity!,
         coachId: state.selectedCoachId!,
         email: email,
@@ -71,11 +72,16 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
                   onComplete: (value) {
                     if (value) {
                       context.pushReplacementNamed(
-                        PaymentConfirmedScreen.name,
+                        SubscriptionPaymentConfirmedScreen.name,
                         queryParameters: {
                           'amount':
                               (state.selectedSubcriptionEntity!.amount)
                                   .toString(),
+                          'duration':
+                              state
+                                  .selectedSubcriptionEntity!
+                                  .durationType
+                                  .name,
                         },
                       );
                     }

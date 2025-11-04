@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'app_logger.dart';
@@ -26,8 +27,13 @@ Future<void> initSentry(SentryFlutterOptions options) async {
   };
 
   // Set global meta
+  PackageInfo packageInfo = await PackageInfo.fromPlatform();
+
+  String version = packageInfo.version;
+  String buildNumber = packageInfo.buildNumber;
   AppLogger.globalMeta['flavor'] = flavor;
-  // Add other global meta here, like appVersion, buildNumber, etc.
+  AppLogger.globalMeta['version'] = version;
+  AppLogger.globalMeta['build_number'] = buildNumber;
 }
 
 Future<String?> _getSentryDsn() async {

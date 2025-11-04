@@ -5,4 +5,5 @@ abstract class SubscriptionEndpoint {
   static String getPlanById(String id) => '/users/get-plan/$id';
   static const getAllCoaches = '/users/get-verified-coaches';
   static const initializePayment = '/utils/initialize-payment';
+  static const getActiveSubscription = "/users/get-subscription-status";
 }

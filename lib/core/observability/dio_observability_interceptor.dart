@@ -29,6 +29,15 @@ class DioObservabilityInterceptor extends Interceptor {
       ),
     );
 
+    AppLogger.i('Request: \n${options.method} \n${options.path}', {
+      'request_id': requestId,
+      'method': options.method,
+      'endpoint': options.path,
+      'body': options.data,
+      'query-param': options.uri.queryParameters,
+      'headers': options.headers,
+    });
+
     super.onRequest(options, handler);
   }
 
@@ -67,6 +76,7 @@ class DioObservabilityInterceptor extends Interceptor {
       'status': err.response?.statusCode,
       'durationMs': duration,
       'requestId': requestId,
+      'errorMessage': err.response?.data,
     };
 
     AppLogger.e(

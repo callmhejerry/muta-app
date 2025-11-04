@@ -1,13 +1,18 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
+import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
@@ -18,6 +23,8 @@ import 'package:muta_app/features/user_profile/presentation/screens/support_scre
 import 'package:muta_app/features/user_profile/presentation/widget/logout_dialog.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:muta_app/locator.dart';
+
+import '../../../subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 
 class UserProfileScreen extends StatelessWidget {
   static const name = 'user-profile';
@@ -178,15 +185,40 @@ class UserProfileScreen extends StatelessWidget {
             ),
             Gap(80),
             switch (AppConfig.userType) {
-              UserType.user => AppPremiumButton(
-                child: Text(
-                  'Upgrade to Muta Premium',
-                  style: AppText.buttonText,
+              UserType.user =>
+                BlocBuilder<ManageSubcriptionBloc, ManageSubscriptionBlocState>(
+                  builder: (context, state) {
+                    if (state.activeSubscriptionPlanEntity != null &&
+                        state.activeSubscriptionPlanEntity!.status ==
+                            SubcriptionStatus.active) {
+                      return AppPremiumButton(
+                        child: Text(
+                          'Manage subscription',
+                          style: AppText.buttonText,
+                        ),
+                        onTap: () {
+                          context.pushNamed(ManageSubscriptionScreen.name);
+                        },
+                      );
+                    }
+                    if (state.stateStatus == StateStatus.loading) {
+                      return AppSecondaryButton(
+                        showLoading: true,
+                        child: Text("Loading...", style: AppText.secButtonText),
+                        onTap: () {},
+                      );
+                    }
+                    return AppPremiumButton(
+                      child: Text(
+                        'Upgrade to Muta Premium',
+                        style: AppText.buttonText,
+                      ),
+                      onTap: () {
+                        context.pushNamed(PremuimNoticeScreen.name);
+                      },
+                    );
+                  },
                 ),
-                onTap: () {
-                  context.pushNamed(PremuimNoticeScreen.name);
-                },
-              ),
               UserType.coach => AppPrimaryButton(
                 child: Text(
                   'Add a verification badge',

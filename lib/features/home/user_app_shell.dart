@@ -10,6 +10,9 @@ import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
+import '../subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart'
+    show ManageSubcriptionBloc;
+
 class UserAppShell extends StatefulWidget {
   final Widget child;
 
@@ -28,6 +31,7 @@ class _UserAppShellState extends State<UserAppShell> {
     CallNotificationService.handleCallOpenApp();
     userBottomNavigationBloc = context.read<UserBottomNavigationBloc>();
     context.read<NotificationBloc>().getUnreadNotification();
+    context.read<ManageSubcriptionBloc>().getSubscriptionStatus();
   }
 
   @override
