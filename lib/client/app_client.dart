@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/client/auth_interceptor.dart';
-import 'package:muta_app/client/logging_interceptor.dart';
+import 'package:muta_app/core/observability/dio_observability_interceptor.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/locator.dart';
 
@@ -19,7 +19,7 @@ class AppClient {
     );
     _dio.interceptors.addAll([
       AuthInterceptor(_dio, sl<AuthKeyManager>()),
-      LoggingInterceptor(),
+      DioObservabilityInterceptor(),
     ]);
   }
 

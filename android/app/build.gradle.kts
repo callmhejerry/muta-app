@@ -21,6 +21,7 @@ android {
 
     kotlinOptions {
         jvmTarget = JavaVersion.VERSION_11.toString()
+        // languageVersion = "1.8"
     }
 
     defaultConfig {

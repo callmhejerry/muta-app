@@ -9,7 +9,7 @@ This document tells an AI-assisted coding agent exactly how to implement monitor
 - Capture high-value signals: crashes, handled exceptions, network failures, performance traces (startup, important flows), and contextual breadcrumbs.  
 - Keep logs structured and queryable (key/value extras).  
 - Avoid sending raw PII or secrets. Sanitize and/or hash identifiers.  
-- Make instrumentation environment-aware (dev / staging / prod) and CI-friendly.  
+- Make instrumentation environment-aware (dev / stag / prod) and CI-friendly.  
 - Provide traceability between mobile and backend via correlation IDs.
 
 ---

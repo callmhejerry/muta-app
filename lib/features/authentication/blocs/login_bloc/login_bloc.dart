@@ -7,6 +7,7 @@ import 'package:muta_app/features/authentication/model/repository/auth_repositor
 import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/router.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 class LoginBloc extends Cubit<LoginBlocState> {
   final AuthRepository authRepository;
@@ -17,6 +18,8 @@ class LoginBloc extends Cubit<LoginBlocState> {
     required String password,
   }) async {
     if (state.status == StateStatus.loading) return;
+
+    final transaction = Sentry.startTransaction('login', 'login-with-email-and-password');
 
     try {
       emit(
@@ -29,8 +32,10 @@ class LoginBloc extends Cubit<LoginBlocState> {
         email: email,
         password: password,
       );
+      await transaction.finish(status: const SpanStatus.ok());
       // AppRouter.router.goNamed(HomeScreen.name);
     } catch (e) {
+      await transaction.finish(status: const SpanStatus.internalError());
       if (e is AppException) {
         if (e.statusCode == 405) {
           authRepository.sendVerificationEmail(email: email);

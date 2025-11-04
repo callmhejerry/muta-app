@@ -12,10 +12,12 @@ import 'package:muta_app/locator.dart';
 
 import 'package:muta_app/router.dart';
 import 'package:provider/provider.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:toastification/toastification.dart';
 
 class MutaApp extends StatefulWidget {
-  const MutaApp({super.key});
+  final ISentrySpan? startupTransaction;
+  const MutaApp({super.key, this.startupTransaction});
 
   @override
   State<MutaApp> createState() => _MutaAppState();
@@ -27,6 +29,7 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     CallNotificationService.init();
+    widget.startupTransaction?.finish(status: const SpanStatus.ok());
   }
 
   @override
