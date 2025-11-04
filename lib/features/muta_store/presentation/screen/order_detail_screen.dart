@@ -159,6 +159,7 @@ class OrderDetailScreen extends StatelessWidget {
                         Text(
                           '₦1,000',
                           style: TextStyle(
+                            fontFamilyFallback: ['Inter'],
                             fontSize: 14,
                             color: Color(0xff262626),
                             fontWeight: FontWeight.w500,

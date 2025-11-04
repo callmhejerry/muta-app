@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -12,6 +13,7 @@ import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/pa
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_state.dart';
 
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
+import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
 import 'package:muta_app/locator.dart';
 
 class SelectCoachScreen extends StatefulWidget {
@@ -169,9 +171,10 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                         return AppPremiumButton(
                           showLoading: state.stateStatus == StateStatus.loading,
                           onTap: () {
-                            context.read<PaymentSubscriptionBloc>().subcribe(
-                              context: context,
-                            );
+                            context.pushNamed(ManageSubscriptionScreen.name);
+                            // context.read<PaymentSubscriptionBloc>().subcribe(
+                            //   context: context,
+                            // );
                           },
                           child: Text("Continue", style: AppText.buttonText),
                         );

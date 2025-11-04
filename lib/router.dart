@@ -53,9 +53,11 @@ import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/verify_phone_number_bloc/verify_phone_number_bloc.dart';
@@ -770,6 +772,26 @@ abstract class AppRouter {
           );
         },
         routes: [
+          GoRoute(
+            path: SubscriptionPaymentConfirmedScreen.path,
+            name: SubscriptionPaymentConfirmedScreen.name,
+            builder: (context, state) {
+              final query = state.uri.queryParameters;
+              final String amount = query['amount']!;
+              final String duration = query['duration']!;
+              return SubscriptionPaymentConfirmedScreen(
+                amount: amount,
+                duration: duration,
+              );
+            },
+          ),
+          GoRoute(
+            path: ManageSubscriptionScreen.path,
+            name: ManageSubscriptionScreen.name,
+            builder: (context, state) {
+              return ManageSubscriptionScreen();
+            },
+          ),
           GoRoute(
             path: MutaFeaturesScreens.path,
             name: MutaFeaturesScreens.name,

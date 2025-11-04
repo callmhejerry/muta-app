@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
 import 'package:muta_app/features/paystack/paystack_webview.dart';
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_state.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
@@ -66,7 +68,18 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
               builder: (context) {
                 return PaystackWebview(
                   authorizationUrl: response.authorizationUrl!,
-                  onComplete: (value) {},
+                  onComplete: (value) {
+                    if (value) {
+                      context.pushReplacementNamed(
+                        PaymentConfirmedScreen.name,
+                        queryParameters: {
+                          'amount':
+                              (state.selectedSubcriptionEntity!.amount)
+                                  .toString(),
+                        },
+                      );
+                    }
+                  },
                 );
               },
             ),

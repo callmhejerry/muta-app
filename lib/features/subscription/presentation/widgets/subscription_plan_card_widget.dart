@@ -87,6 +87,7 @@ class SubscriptionPlanCategoryWidget extends StatelessWidget {
                     },
                     style: TextStyle(
                       fontSize: 22,
+                      fontFamilyFallback: ['Inter'],
                       color:
                           isSelected
                               ? AppColors.accent
