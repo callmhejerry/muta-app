@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
@@ -319,6 +321,73 @@ class _ForumScreenState extends State<ForumScreen> {
                                 ? 1
                                 : 0),
                       ),
+                    ),
+                  );
+                }
+
+                if (state.groupedMessages.isEmpty) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Chat is Empty", style: AppText.bodyBase),
+                        Text(
+                          "Be the one to break the ice",
+                          style: AppText.smallText.copyWith(
+                            color: AppColors.neutrals,
+                          ),
+                        ),
+                        Gap(10),
+                        InkWell(
+                          onTap: () {
+                            context.read<ForumSyncBloc>().add(
+                              ForumSyncBlocEventSendMessage(
+                                message: "Hey everyone! 👋🏽",
+                              ),
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryColor30.withValues(
+                                alpha: .4,
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              "Hey everyone! 👋🏽",
+                              style: AppText.smallText.copyWith(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Gap(10),
+                        InkWell(
+                          onTap: () {
+                            context.read<ForumSyncBloc>().add(
+                              ForumSyncBlocEventSendMessage(
+                                message: "Who is at the gym 🏋",
+                              ),
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.primaryColor30.withValues(
+                                alpha: .4,
+                              ),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              "Who is at the gym 🏋",
+                              style: AppText.smallText.copyWith(
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 }

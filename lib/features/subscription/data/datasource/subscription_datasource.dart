@@ -12,6 +12,7 @@ class SubscriptionDatasource {
   Future<PaymentInitializationResponse> subcribe({
     required String coachId,
     required String email,
+    required String? recipientEmail,
     bool isGift = false,
     required num amount,
     required String categoryId,
@@ -27,6 +28,7 @@ class SubscriptionDatasource {
       'isGift': isGift,
       'categoryId': categoryId,
       'coachId': coachId,
+      'recipientEmail': recipientEmail,
       'paystackSubscriptionCode': paystackSubscribtionCode,
     };
     final response = await appClient.post(

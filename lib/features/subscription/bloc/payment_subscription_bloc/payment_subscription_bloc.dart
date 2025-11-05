@@ -42,7 +42,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
     );
   }
 
-  Future<void> subcribe({String? email, required BuildContext context}) async {
+  Future<void> subcribe({required BuildContext context}) async {
     if (state.selectedCoachId == null) return;
     if (state.selectedSubcriptionEntity == null) return;
     if (state.selectedSubscriptionPlan == null) return;
@@ -50,7 +50,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
 
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      email ??= sl.get<UserRepository>().user!.email;
+      final email = sl.get<UserRepository>().user!.email;
 
       final response = await subscriptionRepository.subscribe(
         duration: state.selectedSubcriptionEntity!.durationType,
@@ -64,31 +64,11 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
 
       if (response.authorizationUrl != null) {
         if (rootContext.mounted) {
-          Navigator.of(rootContext).push(
-            MaterialPageRoute(
-              builder: (context) {
-                return PaystackWebview(
-                  authorizationUrl: response.authorizationUrl!,
-                  onComplete: (value) {
-                    if (value) {
-                      context.pushReplacementNamed(
-                        SubscriptionPaymentConfirmedScreen.name,
-                        queryParameters: {
-                          'amount':
-                              (state.selectedSubcriptionEntity!.amount)
-                                  .toString(),
-                          'duration':
-                              state
-                                  .selectedSubcriptionEntity!
-                                  .durationType
-                                  .name,
-                        },
-                      );
-                    }
-                  },
-                );
-              },
-            ),
+          _navigate(
+            context: context,
+            isGift: false,
+            recipientEmail: null,
+            authorizationUrl: response.authorizationUrl!,
           );
         }
       }
@@ -103,5 +83,85 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
       showErrorMessage(e.toString(), title: "Opps something happened");
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
+  }
+
+  Future<void> gift({
+    required String email,
+    required BuildContext context,
+  }) async {
+    if (state.selectedCoachId == null) return;
+    if (state.selectedSubcriptionEntity == null) return;
+    if (state.selectedSubscriptionPlan == null) return;
+    if (state.stateStatus == StateStatus.loading) return;
+
+    try {
+      emit(state.copyWith(stateStatus: StateStatus.loading));
+
+      final giver = sl.get<UserRepository>().user!.email;
+
+      final response = await subscriptionRepository.giftUser(
+        duration: state.selectedSubcriptionEntity!.durationType,
+        subscriptionCategory: state.selectedSubcriptionEntity!,
+        coachId: state.selectedCoachId!,
+        giverEmail: giver,
+        recipientEmail: email,
+        planId: state.selectedSubscriptionPlan!.id,
+      );
+
+      final rootContext = AppRouter.rootNavigatorKey.currentContext!;
+
+      if (response.authorizationUrl != null) {
+        if (rootContext.mounted) {
+          _navigate(
+            isGift: true,
+            recipientEmail: email,
+            context: context,
+            authorizationUrl: response.authorizationUrl!,
+          );
+        }
+      }
+
+      emit(
+        state.copyWith(
+          paymentInitializationResponse: response,
+          stateStatus: StateStatus.success,
+        ),
+      );
+    } catch (e) {
+      showErrorMessage(e.toString(), title: "Opps something happened");
+      emit(state.copyWith(stateStatus: StateStatus.error));
+    }
+  }
+
+  void _navigate({
+    required BuildContext context,
+    required String authorizationUrl,
+    required bool isGift,
+    required String? recipientEmail,
+  }) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) {
+          return PaystackWebview(
+            authorizationUrl: authorizationUrl,
+            onComplete: (value) {
+              if (value) {
+                context.pushReplacementNamed(
+                  SubscriptionPaymentConfirmedScreen.name,
+                  queryParameters: {
+                    'isGift': isGift,
+
+                    'amount':
+                        (state.selectedSubcriptionEntity!.amount).toString(),
+                    'duration':
+                        state.selectedSubcriptionEntity!.durationType.name,
+                  },
+                );
+              }
+            },
+          );
+        },
+      ),
+    );
   }
 }

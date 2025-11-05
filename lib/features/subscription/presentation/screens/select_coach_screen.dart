@@ -17,7 +17,9 @@ import 'package:muta_app/locator.dart';
 class SelectCoachScreen extends StatefulWidget {
   static const name = 'select-coach-screen';
   static const path = '/select-coach-screen';
-  const SelectCoachScreen({super.key});
+  const SelectCoachScreen({super.key, required this.email});
+
+  final String? email;
 
   @override
   State<SelectCoachScreen> createState() => _SelectCoachScreenState();
@@ -169,6 +171,13 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                         return AppPremiumButton(
                           showLoading: state.stateStatus == StateStatus.loading,
                           onTap: () {
+                            if (widget.email != null) {
+                              context.read<PaymentSubscriptionBloc>().gift(
+                                context: context,
+                                email: widget.email!,
+                              );
+                              return;
+                            }
                             context.read<PaymentSubscriptionBloc>().subcribe(
                               context: context,
                             );

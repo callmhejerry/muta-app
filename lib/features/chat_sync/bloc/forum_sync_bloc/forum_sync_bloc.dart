@@ -345,7 +345,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
 
       emit(
         state.copyWith(
-          stateStatus: StateStatus.success,
+          chatMessageStatus: StateStatus.success,
           groupedMessages: groupedMessages,
           canFetchOlderMessage: canFetchOlderMessage,
         ),

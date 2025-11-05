@@ -57,6 +57,7 @@ import 'package:muta_app/features/subscription/presentation/screens/manage_subsc
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
@@ -356,6 +357,22 @@ abstract class AppRouter {
             path: GiftSubscriptionScreen.path,
             name: GiftSubscriptionScreen.name,
             builder: (context, state) => const GiftSubscriptionScreen(),
+            routes: [
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
+                path: SelectPlanScreen.path,
+                name: SelectPlanScreen.name,
+                builder: (context, state) {
+                  final email = state.uri.queryParameters['email'];
+                  return BlocProvider(
+                    create:
+                        (context) =>
+                            GetSubscriptionBloc(subscriptionRepository: sl()),
+                    child: SelectPlanScreen(email: email!),
+                  );
+                },
+              ),
+            ],
           ),
         ],
       ),
@@ -783,9 +800,14 @@ abstract class AppRouter {
               final query = state.uri.queryParameters;
               final String amount = query['amount']!;
               final String duration = query['duration']!;
+              final String? isGift = query['isGift'];
+              final recipientEmail = query['recipientEmail'];
+
               return SubscriptionPaymentConfirmedScreen(
                 amount: amount,
                 duration: duration,
+                isGift: isGift == null || isGift == "false" ? false : true,
+                recipientEmail: recipientEmail,
               );
             },
           ),
@@ -812,7 +834,8 @@ abstract class AppRouter {
             path: SelectCoachScreen.path,
             name: SelectCoachScreen.name,
             builder: (context, state) {
-              return SelectCoachScreen();
+              final email = state.uri.queryParameters['email'];
+              return SelectCoachScreen(email: email);
             },
           ),
         ],

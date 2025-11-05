@@ -114,25 +114,25 @@ class _MutaFeaturesScreensState extends State<MutaFeaturesScreens> {
                 },
               ),
               Gap(27),
-              InkWell(
-                onTap: () {
-                  context.pushNamed(GiftSubscriptionScreen.name);
-                },
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 38, vertical: 10),
-                  child: FittedBox(
-                    child: Text(
-                      'Gift Subscription to MutaFit User',
-                      style: TextStyle(
-                        color: AppColors.accent,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Gap(20),
+              // InkWell(
+              //   onTap: () {
+              //     context.pushNamed(GiftSubscriptionScreen.name);
+              //   },
+              //   child: Padding(
+              //     padding: EdgeInsets.symmetric(horizontal: 38, vertical: 10),
+              //     child: FittedBox(
+              //       child: Text(
+              //         'Gift Subscription to MutaFit User',
+              //         style: TextStyle(
+              //           color: AppColors.accent,
+              //           fontWeight: FontWeight.bold,
+              //           fontSize: 18,
+              //         ),
+              //       ),
+              //     ),
+              //   ),
+              // ),
+              // Gap(20),
             ],
           ),
         ),

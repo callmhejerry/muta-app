@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
+import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
 
 class GiftSubscriptionScreen extends StatefulWidget {
   static const name = 'gift-subscription';
@@ -14,7 +17,8 @@ class GiftSubscriptionScreen extends StatefulWidget {
   State<GiftSubscriptionScreen> createState() => _GiftSubscriptionScreenState();
 }
 
-class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen> {
+class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
+    with FormValidationMixin {
   TextEditingController emailController = TextEditingController();
 
   @override
@@ -58,9 +62,24 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen> {
               ),
             ),
             Gap(30),
-            AppPrimaryButton(
-              child: Text('Continue', style: AppText.buttonText),
-              onTap: () {},
+            ListenableBuilder(
+              listenable: emailController,
+              builder: (context, _) {
+                return AppPrimaryButton(
+                  isDisabled:
+                      emailController.text.trim().isEmpty ||
+                      validateEmail(emailController.text) != null,
+                  child: Text('Continue', style: AppText.buttonText),
+                  onTap: () {
+                    if (emailController.text.trim().isEmpty) return;
+                    if (validateEmail(emailController.text) != null) return;
+                    context.pushNamed(
+                      SelectPlanScreen.name,
+                      queryParameters: {'email': emailController.text},
+                    );
+                  },
+                );
+              },
             ),
           ],
         ),

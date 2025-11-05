@@ -30,16 +30,18 @@ class SubscriptionRepository implements ISubscriptionRepository {
   }
 
   @override
-  Future giftUser({
+  Future<PaymentInitializationResponse> giftUser({
     required SubscriptionCategoryEntity subscriptionCategory,
-    required String email,
+    required String giverEmail,
     required String coachId,
+    required String recipientEmail,
     required String planId,
     required SubscriptionCategoryDurationType duration,
   }) async {
     final response = await subscriptionDatasource.subcribe(
       coachId: coachId,
-      email: email,
+      email: giverEmail,
+      recipientEmail: recipientEmail,
       amount: subscriptionCategory.amount,
       categoryId: subscriptionCategory.id,
       planId: planId,
@@ -66,6 +68,7 @@ class SubscriptionRepository implements ISubscriptionRepository {
       amount: subscriptionCategory.amount,
       categoryId: subscriptionCategory.id,
       planId: planId,
+      recipientEmail: null,
       paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
     );
   }

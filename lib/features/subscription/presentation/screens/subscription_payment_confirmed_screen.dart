@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
 import 'package:provider/provider.dart';
@@ -14,10 +15,14 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
   static const path = "subscription-payment-confirmed";
   final String amount;
   final String duration;
+  final bool isGift;
+  final String? recipientEmail;
   const SubscriptionPaymentConfirmedScreen({
     super.key,
     required this.amount,
     required this.duration,
+    required this.isGift,
+    required this.recipientEmail,
   });
 
   @override
@@ -103,7 +108,9 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
                     SvgPicture.asset('assets/svgs/big_check.svg'),
                     Gap(28),
                     Text(
-                      'Your account will be activated as premium shortly.',
+                      isGift
+                          ? "You have successfully gifted $recipientEmail a premium subscription"
+                          : 'Your account will be activated as premium shortly.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -124,10 +131,17 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
               Gap(23),
               AppPremiumButton(
                 onTap: () {
+                  if (isGift) {
+                    context.goNamed(HomeScreen.name);
+                    return;
+                  }
                   context.read<ManageSubcriptionBloc>().getSubscriptionStatus();
                   context.pushNamed(ManageSubscriptionScreen.name);
                 },
-                child: Text("Continue", style: AppText.buttonText),
+                child: Text(
+                  isGift ? "Go back home" : "Continue",
+                  style: AppText.buttonText,
+                ),
               ),
               Gap(10),
             ],

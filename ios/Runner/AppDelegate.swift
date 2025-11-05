@@ -76,7 +76,7 @@ import flutter_local_notifications
     SwiftFlutterCallkitIncomingPlugin.sharedInstance?.showCallkitIncoming(data, fromPushKit: true) {
       if let token = jwtToken, !channelId.isEmpty {
         Task {
-          await self.updateCallStatus(sessionId: channelId, status: .rejected, token: token)
+          await self.updateCallStatus(sessionId: channelId, status: .rejected, token: token!)
         }
       }
       // completion will be called by defer at method end
@@ -100,7 +100,7 @@ import flutter_local_notifications
       let token = data["jwtToken"] as? String?
     {
       Task {
-        await self.updateCallStatus(sessionId: channelId, status: .rejected, token: token)
+        await self.updateCallStatus(sessionId: channelId, status: .rejected, token: token!)
       }
     } else {
       print("onDecline: missing channelId or token")
