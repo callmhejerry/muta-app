@@ -149,8 +149,8 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
                 context.pushReplacementNamed(
                   SubscriptionPaymentConfirmedScreen.name,
                   queryParameters: {
-                    'isGift': isGift,
-
+                    'isGift': isGift.toString(),
+                    "recipientEmail": recipientEmail,
                     'amount':
                         (state.selectedSubcriptionEntity!.amount).toString(),
                     'duration':

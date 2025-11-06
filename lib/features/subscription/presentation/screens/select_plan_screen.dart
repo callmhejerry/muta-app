@@ -61,6 +61,13 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                 if (state.subscriptionPlanEntity != null) {
                   selectedSubcriptionCategory.value =
                       state.subscriptionPlanEntity!.categories.firstOrNull;
+                  if (selectedSubcriptionCategory.value == null) return;
+                  context
+                      .read<PaymentSubscriptionBloc>()
+                      .selectSubscriptionCategory(
+                        category: selectedSubcriptionCategory.value!,
+                        plan: state.subscriptionPlanEntity!,
+                      );
                 }
               },
               builder: (context, state) {

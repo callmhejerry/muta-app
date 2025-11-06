@@ -16,11 +16,16 @@ Future<void> initSentry(SentryFlutterOptions options) async {
   options.dsn = sentryDsn;
   options.tracesSampleRate = _getTracesSampleRate(flavor);
   options.environment = flavor;
+  options.enableLogs = true;
 
   options.beforeSend = (SentryEvent event, Hint? hint) async {
     if (event.request?.data != null) {
-      event = event.copyWith(
-        request: event.request!.copyWith(data: _maskData(event.request!.data)),
+      event.request = SentryRequest(
+        data: _maskData(event.request!.data),
+        apiTarget: event.request!.apiTarget,
+        cookies: event.request!.cookies,
+        headers: event.request!.headers,
+        url: event.request!.url,
       );
     }
     return event;

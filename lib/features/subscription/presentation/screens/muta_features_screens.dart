@@ -7,7 +7,6 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
-import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
 import 'package:muta_app/features/subscription/presentation/widgets/subscription_plan_card_widget.dart';
 import 'package:provider/provider.dart';

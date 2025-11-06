@@ -69,6 +69,7 @@ class SubscriptionRepository implements ISubscriptionRepository {
       categoryId: subscriptionCategory.id,
       planId: planId,
       recipientEmail: null,
+      isGift: false,
       paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
     );
   }

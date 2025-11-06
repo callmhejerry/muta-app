@@ -28,7 +28,7 @@ class SubscriptionDatasource {
       'isGift': isGift,
       'categoryId': categoryId,
       'coachId': coachId,
-      'recipientEmail': recipientEmail,
+      if (recipientEmail != null) 'recipientEmail': recipientEmail,
       'paystackSubscriptionCode': paystackSubscribtionCode,
     };
     final response = await appClient.post(
