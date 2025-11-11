@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -9,6 +11,7 @@ class AppPrimaryButton extends StatelessWidget {
   final VoidCallback onTap;
   final bool showLoading;
   final double height;
+  final List<Color>? gradientColors;
 
   const AppPrimaryButton({
     super.key,
@@ -17,6 +20,7 @@ class AppPrimaryButton extends StatelessWidget {
     required this.onTap,
     this.showLoading = false,
     this.height = 46,
+    this.gradientColors,
   });
 
   @override
@@ -37,7 +41,7 @@ class AppPrimaryButton extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xff147DF5), Color(0xff0968D4)],
+              colors: gradientColors ?? [Color(0xff147DF5), Color(0xff0968D4)],
             ),
             borderRadius: BorderRadius.circular(63),
             boxShadow: [
@@ -75,6 +79,98 @@ class AppPrimaryButton extends StatelessWidget {
               showLoading
                   ? SpinKitFadingCircle(color: Colors.white, size: 20)
                   : child,
+        ),
+      ),
+    );
+  }
+}
+
+class AppGrayButton extends StatelessWidget {
+  final bool isDisabled;
+  final Widget child;
+  final VoidCallback onTap;
+  final bool showLoading;
+  final double height;
+
+  const AppGrayButton({
+    super.key,
+    this.isDisabled = false,
+    required this.child,
+    required this.onTap,
+    this.showLoading = false,
+    this.height = 46,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(63),
+      child: Opacity(
+        opacity: isDisabled ? .5 : 1,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(63),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+            child: Container(
+              height: min(
+                height,
+                height / 847 * MediaQuery.sizeOf(context).height,
+              ),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Color(0xffA5A5A5).withValues(alpha: .6),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: .2),
+                  width: 1,
+                ),
+                // gradient: LinearGradient(
+                //   begin: Alignment.topCenter,
+                //   end: Alignment.bottomCenter,
+                //   colors: gradientColors ?? [Color(0xff147DF5), Color(0xff0968D4)],
+                // ),
+                borderRadius: BorderRadius.circular(63),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.white.withValues(alpha: .3),
+                    blurRadius: 1.11,
+                    offset: Offset(0, -1.11),
+                    spreadRadius: 0,
+                    blurStyle: BlurStyle.outer,
+                  ),
+                  BoxShadow(
+                    color: Colors.white.withValues(alpha: .8),
+                    blurRadius: 4.45,
+                    offset: Offset(0, 2.23),
+                    spreadRadius: 0,
+                    blurStyle: BlurStyle.outer,
+                  ),
+                ],
+
+                // boxShadow: [
+                //   BoxShadow(
+                //     blurStyle: BlurStyle.inner,
+                //     blurRadius: 1,
+                //     spreadRadius: 0,
+                //     offset: Offset(0, -1),
+                //     color: Color(0xff89BEFA).withValues(alpha: .4),
+                //   ),
+                //   BoxShadow(
+                //     blurStyle: BlurStyle.inner,
+                //     blurRadius: 4,
+                //     spreadRadius: 0,
+                //     offset: Offset(0, 2),
+                //     color: Color(0xff5FAAFF),
+                //   ),
+                // ],
+              ),
+              alignment: Alignment.center,
+              child:
+                  showLoading
+                      ? SpinKitFadingCircle(color: Colors.white, size: 20)
+                      : child,
+            ),
+          ),
         ),
       ),
     );
