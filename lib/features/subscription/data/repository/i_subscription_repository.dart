@@ -14,8 +14,10 @@ abstract interface class ISubscriptionRepository {
     required String recipientEmail,
     required SubscriptionCategoryDurationType duration,
   });
+
+  Future<void> redeemSubscription({required String redeemCode});
   Future<ActiveSubscriptoinPlanEntity?> getActiveSubscription();
-  Future<bool> cancelSubscription({String? reason});
+  Future<bool> cancelSubscription({required String reason});
 
   Future<List<CoachEntity>> getCoaches();
   Future<PaymentInitializationResponse> subscribe({

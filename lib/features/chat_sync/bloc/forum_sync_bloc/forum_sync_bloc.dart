@@ -50,13 +50,17 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     on<ForumSyncBlocEventMarkMessageAsRead>(_markMessageAsRead);
     on<ForumSyncBlocEventIsInChatView>(_isInChatView);
 
-    reconnectSubscription = webSocketClient.onConnect.listen((_) {
-      if (state.forumChatEntity == null) {
-        add(ForumSyncBlocEventSyncForumChat());
-      } else {
-        add(ForumSyncBlocEventOnSocketReconnect());
-      }
-    });
+    reconnectSubscription = webSocketClient.websocketConnectionStateStream
+        .listen((connectionState) {
+          if (state.forumChatEntity == null &&
+              connectionState == WebsocketConnectionState.connected) {
+            add(ForumSyncBlocEventSyncForumChat());
+          } else {
+            if (connectionState == WebsocketConnectionState.connected) {
+              add(ForumSyncBlocEventOnSocketReconnect());
+            }
+          }
+        });
   }
 
   void _isInChatView(

@@ -193,7 +193,6 @@ Future<void> main() async {
                           CallBloc(agoraService: sl(), callRepository: sl()),
                 ),
                 BlocProvider(
-                  lazy: false,
                   create:
                       (context) => ForumSyncBloc(
                         forumRepository: sl(),
@@ -201,7 +200,6 @@ Future<void> main() async {
                       ),
                 ),
                 BlocProvider(
-                  lazy: false,
                   create:
                       (context) => PrivateChatSyncBloc(
                         chatRepository: sl(),

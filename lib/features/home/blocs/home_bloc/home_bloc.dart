@@ -34,6 +34,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
            dailyChallengeEntity: null,
            weeklyChallengeEntity: null,
            bmiData: null,
+
            sleepLogs: null,
          ),
        );
@@ -69,6 +70,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
           state.weeklyChallengeEntity == null) {
         emit(state.copyWith(stateStatus: StateStatus.error));
       }
+      emit(state.copyWith(stateStatus: StateStatus.initial));
     }
   }
 
@@ -77,7 +79,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
       page: 1,
       limit: 4,
     );
-    emit(state.copyWith(ongoingWorkoutPlan: activeWorkouts));
+    emit(state.copyWith(ongoingWorkoutplan: activeWorkouts));
   }
 
   Future<void> _getHealthNugget() async {
@@ -88,13 +90,13 @@ class HomeBloc extends Cubit<HomeBlocState> {
   Future<void> _getWeeklyChallenge() async {
     final weeklyChallenge =
         await challengeRepository.getWeeklyChallengeEntity();
-    emit(state.copyWith(weeklyChallenge: weeklyChallenge));
+    emit(state.copyWith(weeklyChallengeEntity: weeklyChallenge));
   }
 
   Future<void> _getDailyChallenge() async {
     final dailyChallengeFromBackend =
         await challengeRepository.getDailyChallengeEntity();
-    emit(state.copyWith(dailyChallenge: dailyChallengeFromBackend));
+    emit(state.copyWith(dailyChallengeEntity: dailyChallengeFromBackend));
   }
 
   Future<void> _getRecommendedDietPlans() async {

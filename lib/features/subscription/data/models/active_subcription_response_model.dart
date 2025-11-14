@@ -8,15 +8,15 @@ class ActiveSubcriptionResponseModel {
   final String coachId;
   final Plan plan;
   final String categoryId;
-  final String reference;
+  final String? reference;
   final String status;
   final DateTime startDate;
   final DateTime expiryDate;
-  final String paystackSubscriptionId;
-  final String subscriptionCode;
-  final String paystackAuthorizationToken;
-  final DateTime createdAt;
-  final DateTime updatedAt;
+  final String? paystackSubscriptionId;
+  final String? subscriptionCode;
+  final String? paystackAuthorizationToken;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
   final int v;
 
   ActiveSubcriptionResponseModel({
@@ -71,8 +71,8 @@ class ActiveSubcriptionResponseModel {
       'paystackSubscriptionId': paystackSubscriptionId,
       'subscriptionCode': subscriptionCode,
       'paystackAuthorizationToken': paystackAuthorizationToken,
-      'createdAt': createdAt.toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
+      'createdAt': createdAt?.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
       '__v': v,
     };
   }

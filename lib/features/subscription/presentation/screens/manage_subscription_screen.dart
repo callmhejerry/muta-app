@@ -113,10 +113,7 @@ class ManageSubscriptionScreen extends StatelessWidget {
                 AppPremiumButton(
                   child: Text("Cancel Subscription", style: AppText.buttonText),
                   onTap: () async {
-                    final hasCancelled = await showCancelSubscriptionModal(
-                      context: context,
-                      onCancel: () {},
-                    );
+                    await showCancelSubscriptionModal(context: context);
                   },
                 ),
               ],

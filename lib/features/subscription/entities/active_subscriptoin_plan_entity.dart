@@ -17,4 +17,26 @@ class ActiveSubscriptoinPlanEntity {
     required this.status,
     required this.category,
   });
+
+  factory ActiveSubscriptoinPlanEntity.fromJson(Map<String, dynamic> json) {
+    return ActiveSubscriptoinPlanEntity(
+      endDate: DateTime.tryParse(json['endDate'] ?? ''),
+      startDate: DateTime.tryParse(json['startDate'] ?? '') ?? DateTime.now(),
+      subscriptionPlanEntity: SubscriptionPlanEntity.fromJson(
+        json['subscriptionPlanEntity'],
+      ),
+      status: SubcriptionStatus.values.byName(json['status']),
+      category: SubscriptionCategoryEntity.fromJson(json['category']),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'subscriptionPlanEntity': subscriptionPlanEntity.toJson(),
+      'startDate': startDate.toIso8601String(),
+      'endDate': endDate?.toIso8601String(),
+      'status': status.name,
+      'category': category.toJson(),
+    };
+  }
 }

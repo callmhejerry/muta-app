@@ -13,6 +13,7 @@ class ChatListTileEntity extends ChangeNotifier {
   StateStatus stateStatus;
   String? errorMessage;
   dynamic error;
+  DateTime? createdAt;
 
   Map<String, dynamic> toJson() {
     return {
@@ -22,6 +23,8 @@ class ChatListTileEntity extends ChangeNotifier {
       'error': error,
       'errorMessage': errorMessage,
       'stateStatus': stateStatus.name,
+      'unReadMessageCount': unreadMessageCount,
+      'createdAt': createdAt?.toIso8601String(),
     };
   }
 
@@ -39,7 +42,9 @@ class ChatListTileEntity extends ChangeNotifier {
 
   factory ChatListTileEntity.fromJson(Map<String, dynamic> json) {
     return ChatListTileEntity(
+      createdAt: DateTime.tryParse(json['createdAt'] ?? ''),
       receiver: UserEntity.fromJson(json['receiver']),
+      unreadMessageCount: json['unReadMessageCount'],
       chatMessages:
           json['chatMessages'] == null
               ? null
@@ -53,6 +58,7 @@ class ChatListTileEntity extends ChangeNotifier {
     required this.receiver,
     required this.chatMessages,
     required this.chatId,
+    required this.createdAt,
     this.unreadMessageCount,
     this.stateStatus = StateStatus.initial,
   });

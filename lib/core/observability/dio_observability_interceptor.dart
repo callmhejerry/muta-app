@@ -1,4 +1,7 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -55,6 +58,9 @@ class DioObservabilityInterceptor extends Interceptor {
       'requestId': requestId,
     };
 
+    if (kDebugMode) {
+      log("BODY: ${response.data}");
+    }
     AppLogger.i(
       'Response: \n${response.requestOptions.method} \n${response.requestOptions.path}',
       meta,

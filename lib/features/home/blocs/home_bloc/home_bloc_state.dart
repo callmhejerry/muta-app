@@ -1,4 +1,3 @@
-
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
 import 'package:muta_app/features/analysis/entities/sleep_log_entity.dart';
@@ -38,14 +37,14 @@ class HomeBlocState {
 
   HomeBlocState copyWith({
     StateStatus? stateStatus,
-    List<ActiveWorkoutPlanEntity>? ongoingWorkoutPlan,
+    List<ActiveWorkoutPlanEntity>? ongoingWorkoutplan,
     List<DietPlanEntity>? ongoingDietPlan,
     HealthNuggetEntity? healthNugget,
     List<WorkoutPlanEntity>? recommendedWorkoutPlan,
     List<WorkoutPlanEntity>? popularWorkoutPlan,
     List<DietPlanEntity>? recommendedDietPlan,
-    WeeklyChallengeEntity? weeklyChallenge,
-    DailyChallengeEntity? dailyChallenge,
+    WeeklyChallengeEntity? weeklyChallengeEntity,
+    DailyChallengeEntity? dailyChallengeEntity,
     BMIData? bmiData,
     List<SleepLogEntity>? sleepLogs,
     String? errorMessage,
@@ -55,9 +54,10 @@ class HomeBlocState {
       bmiData: bmiData ?? this.bmiData,
       sleepLogs: sleepLogs ?? this.sleepLogs,
       healthNugget: healthNugget ?? this.healthNugget,
-      dailyChallengeEntity: dailyChallenge ?? dailyChallengeEntity,
-      weeklyChallengeEntity: weeklyChallenge ?? weeklyChallengeEntity,
-      ongoingWorkoutplan: ongoingWorkoutplan ?? ongoingWorkoutplan,
+      dailyChallengeEntity: dailyChallengeEntity ?? this.dailyChallengeEntity,
+      weeklyChallengeEntity:
+          weeklyChallengeEntity ?? this.weeklyChallengeEntity,
+      ongoingWorkoutplan: ongoingWorkoutplan ?? this.ongoingWorkoutplan,
       popularWorkoutPlan: popularWorkoutPlan ?? this.popularWorkoutPlan,
       recommendedDietPlan: recommendedDietPlan ?? this.recommendedDietPlan,
       recommendedWorkoutPlan:

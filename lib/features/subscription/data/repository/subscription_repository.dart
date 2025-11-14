@@ -12,8 +12,8 @@ class SubscriptionRepository implements ISubscriptionRepository {
   SubscriptionRepository({required this.subscriptionDatasource});
 
   @override
-  Future<bool> cancelSubscription({String? reason}) async {
-    return Future.delayed(Duration(seconds: 2), () => true);
+  Future<bool> cancelSubscription({required String reason}) async {
+    return await subscriptionDatasource.cancelSubscription(reason: reason);
   }
 
   @override
@@ -92,5 +92,10 @@ class SubscriptionRepository implements ISubscriptionRepository {
           ),
         )
         .toList();
+  }
+
+  @override
+  Future<void> redeemSubscription({required String redeemCode}) {
+    return subscriptionDatasource.redeemSubscription(redeemCode: redeemCode);
   }
 }

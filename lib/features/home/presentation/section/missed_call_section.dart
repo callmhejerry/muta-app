@@ -15,6 +15,9 @@ import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
+import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
+import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -207,7 +210,25 @@ class MissedCallsSection extends StatelessWidget {
                   Expanded(
                     child: AppSecondaryButton(
                       height: 32,
-                      onTap: () {},
+                      onTap: () {
+                        final chatBloc = context.read<PrivateChatSyncBloc>();
+
+                        final chatState = chatBloc.state;
+                        try {
+                          final chat = chatState.privateChats.values.firstWhere(
+                            (chat) => chat.receiver.id == caller.userId,
+                          );
+                          context.pushNamed(
+                            ChatScreen.name,
+                            queryParameters: {'chatId': chat.chatId},
+                          );
+                        } catch (e) {
+                          context.read<CoachNavigationBloc>().onTap(
+                            context: context,
+                            index: 1,
+                          );
+                        }
+                      },
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         spacing: 5,

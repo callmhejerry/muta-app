@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_state.dart';
+import 'package:muta_app/features/chats/bloc/chat_list_search_bloc/chat_list_search_bloc.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_search_screen.dart';
 import 'package:muta_app/features/chats/presentation/widgets/chat_list_tile.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../../../../locator.dart';
 
 class ChatListScreen extends StatefulWidget {
   static const coachName = 'coach-chat-list';
@@ -34,7 +42,10 @@ class _ChatListScreenState extends State<ChatListScreen> {
     super.initState();
     privateChatSyncBloc = context.read<PrivateChatSyncBloc>();
     if (privateChatSyncBloc.state.privateChatSyncStatus ==
-        StateStatus.initial) {
+            StateStatus.initial ||
+        (privateChatSyncBloc.state.privateChatSyncStatus ==
+                StateStatus.success ||
+            privateChatSyncBloc.state.privateChats.isEmpty)) {
       privateChatSyncBloc.add(PrivateChatSyncBlocEventSyncPrivateChat());
     }
   }
@@ -43,9 +54,55 @@ class _ChatListScreenState extends State<ChatListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Chats'),
+        title: StreamBuilder(
+          stream: sl<WebSocketClient>().websocketConnectionStateStream,
+          builder: (context, asyncSnapshot) {
+            switch (asyncSnapshot.data) {
+              case WebsocketConnectionState.connecting:
+              case WebsocketConnectionState.reconnecting:
+                return Row(
+                  spacing: 8,
+                  children: [
+                    SpinKitFadingCircle(
+                      color: AppColors.primaryColor,
+                      size: 18,
+                    ),
+                    Text("Connecting...", style: AppText.smallText),
+                  ],
+                );
+              default:
+                return Text("Chats");
+            }
+          },
+        ),
         actionsPadding: EdgeInsets.symmetric(horizontal: 16),
         actions: [
+          BlocBuilder<PrivateChatSyncBloc, PrivateChatSyncBlocState>(
+            builder: (context, state) {
+              return Visibility(
+                visible: state.privateChats.isNotEmpty,
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return BlocProvider(
+                            create:
+                                (context) => ChatListSearchBloc(
+                                  allChats: state.privateChats.values.toList(),
+                                ),
+                            child: ChatSearchScreen(),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                  icon: SvgPicture.asset('assets/svgs/search.svg'),
+                ),
+              );
+            },
+          ),
           IconButton(
             onPressed: () {
               if (AppConfig.userType == UserType.coach) {

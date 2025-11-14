@@ -52,11 +52,13 @@ import 'package:muta_app/features/muta_store/presentation/screen/search_product_
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
+import 'package:muta_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
@@ -377,7 +379,19 @@ abstract class AppRouter {
           ),
         ],
       ),
-
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: RedeemSubscriptionScreen.path,
+        name: RedeemSubscriptionScreen.name,
+        builder: (context, state) {
+          return BlocProvider(
+            create:
+                (context) =>
+                    RedeemSubscriptionBloc(subscriptionRepository: sl()),
+            child: RedeemSubscriptionScreen(),
+          );
+        },
+      ),
       GoRoute(
         path: UserProfileScreen.path,
         name: UserProfileScreen.name,

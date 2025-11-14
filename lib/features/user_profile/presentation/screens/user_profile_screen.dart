@@ -26,10 +26,25 @@ import 'package:muta_app/locator.dart';
 
 import '../../../subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 
-class UserProfileScreen extends StatelessWidget {
+class UserProfileScreen extends StatefulWidget {
   static const name = 'user-profile';
   static const path = '/user-profile';
   const UserProfileScreen({super.key});
+
+  @override
+  State<UserProfileScreen> createState() => _UserProfileScreenState();
+}
+
+class _UserProfileScreenState extends State<UserProfileScreen> {
+  late final ManageSubcriptionBloc manageSubcriptionBloc;
+  @override
+  void initState() {
+    super.initState();
+    manageSubcriptionBloc = context.read<ManageSubcriptionBloc>();
+    if (manageSubcriptionBloc.state.stateStatus != StateStatus.success) {
+      manageSubcriptionBloc.getSubscriptionStatus();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -214,6 +229,7 @@ class UserProfileScreen extends StatelessWidget {
                         style: AppText.buttonText,
                       ),
                       onTap: () {
+                        // context.pushNamed(ManageSubscriptionScreen.name);
                         context.pushNamed(PremuimNoticeScreen.name);
                       },
                     );

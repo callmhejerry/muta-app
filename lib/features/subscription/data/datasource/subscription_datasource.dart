@@ -9,6 +9,13 @@ class SubscriptionDatasource {
   final AppClient appClient;
   SubscriptionDatasource({required this.appClient});
 
+  Future<dynamic> cancelSubscription({required String reason}) async {
+    final response = await appClient.put(
+      path: SubscriptionEndpoint.cancelSubscriptionPlan,
+    );
+    return response;
+  }
+
   Future<PaymentInitializationResponse> subcribe({
     required String coachId,
     required String email,
@@ -63,5 +70,15 @@ class SubscriptionDatasource {
     return ActiveSubcriptionResponseModel.fromJson(
       response['data']['subscription'],
     );
+  }
+
+  Future<dynamic> redeemSubscription({required String redeemCode}) async {
+    final data = {'couponCode': redeemCode};
+    final response = await appClient.post(
+      path: SubscriptionEndpoint.redeemPlan,
+      data: data,
+    );
+
+    return response;
   }
 }

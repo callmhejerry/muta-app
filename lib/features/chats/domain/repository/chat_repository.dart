@@ -95,6 +95,7 @@ class ChatRepository implements IChatRepository {
 
       chats.add(
         ChatListTileEntity(
+          createdAt: chat.createdAt,
           chatMessages: null,
           chatId: chat.id,
           receiver: participant.toUserEntity(),

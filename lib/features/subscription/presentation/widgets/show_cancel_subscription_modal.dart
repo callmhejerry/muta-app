@@ -6,11 +6,13 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/subscription/presentation/widgets/show_confirm_subscription_cancelation.dart';
 
+import 'subcription_cancelled_bottom_sheet.dart';
+
 Future<bool?> showCancelSubscriptionModal({
   required BuildContext context,
-  required VoidCallback onCancel,
-}) {
-  return showModalBottomSheet<bool>(
+}) async {
+  final TextEditingController cancelTextController = TextEditingController();
+  final result = await showModalBottomSheet<bool>(
     context: context,
     constraints: BoxConstraints(maxHeight: MediaQuery.heightOf(context) * .7),
     isScrollControlled: true,
@@ -46,6 +48,7 @@ Future<bool?> showCancelSubscriptionModal({
               Gap(40),
               TextFormField(
                 minLines: 3,
+                controller: cancelTextController,
                 maxLines: 3,
                 onTapOutside: (event) {
                   FocusManager.instance.primaryFocus?.unfocus();
@@ -65,14 +68,25 @@ Future<bool?> showCancelSubscriptionModal({
                 ),
               ),
               Gap(29),
-              AppPrimaryButton(
-                onTap: () async {
-                  final hasCancelled = showConfirmSubscriptionCancellationModal(
-                    context: context,
+              ValueListenableBuilder(
+                valueListenable: cancelTextController,
+                builder: (context, value, child) {
+                  return AppPrimaryButton(
+                    isDisabled: value.text.trim().isEmpty,
+                    onTap: () async {
+                      final hasCancelled =
+                          await showConfirmSubscriptionCancellationModal(
+                            context: context,
+                            reason: cancelTextController.text.trim(),
+                          );
+                      if (context.mounted) {
+                        context.pop(hasCancelled);
+                      }
+                    },
+                    height: 46,
+                    child: Text("Proceed", style: AppText.buttonText),
                   );
                 },
-                height: 46,
-                child: Text("Proceed", style: AppText.buttonText),
               ),
               Gap(20),
             ],
@@ -81,4 +95,16 @@ Future<bool?> showCancelSubscriptionModal({
       );
     },
   );
+
+  if (result == true && context.mounted) {
+    showModalBottomSheet(
+      context: context,
+      constraints: BoxConstraints(maxHeight: MediaQuery.heightOf(context) * .7),
+      isScrollControlled: true,
+      builder: (context) {
+        return SubcriptionCancelledBottomSheet();
+      },
+    );
+  }
+  return null;
 }

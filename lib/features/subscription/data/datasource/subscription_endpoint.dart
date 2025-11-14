@@ -6,4 +6,5 @@ abstract class SubscriptionEndpoint {
   static const getAllCoaches = '/users/get-verified-coaches';
   static const initializePayment = '/utils/initialize-payment';
   static const getActiveSubscription = "/users/get-subscription-status";
+  static const cancelSubscriptionPlan = "/users/cancel-plan";
 }

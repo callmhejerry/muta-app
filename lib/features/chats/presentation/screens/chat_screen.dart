@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:gap/gap.dart';
+import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
@@ -63,7 +66,31 @@ class _ChatScreenState extends State<ChatScreen> {
               : SafeArea(
                 child: Column(
                   children: [
-                    ChatScreenHeader(user: chat!.receiver),
+                    StreamBuilder(
+                      stream:
+                          sl
+                              .get<WebSocketClient>()
+                              .websocketConnectionStateStream,
+                      builder: (context, asyncSnapshot) {
+                        switch (asyncSnapshot.data) {
+                          case WebsocketConnectionState.connecting:
+                          case WebsocketConnectionState.reconnecting:
+                            return Row(
+                              spacing: 8,
+                              children: [
+                                SpinKitFadingCircle(
+                                  color: AppColors.primaryColor,
+                                  size: 18,
+                                ),
+                                Text("Connecting...", style: AppText.smallText),
+                              ],
+                            );
+
+                          default:
+                            return ChatScreenHeader(user: chat!.receiver);
+                        }
+                      },
+                    ),
                     Expanded(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
