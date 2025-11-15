@@ -82,12 +82,25 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                 clipBehavior: Clip.none,
                                 alignment: Alignment.center,
                                 children: [
-                                  ClipOval(
-                                    child: Container(
-                                      height: 52,
-                                      width: 52,
-                                      color: Colors.deepOrange,
-                                    ),
+                                  BlocBuilder<
+                                    ManageSubcriptionBloc,
+                                    ManageSubscriptionBlocState
+                                  >(
+                                    builder: (context, state) {
+                                      return Visibility(
+                                        visible:
+                                            state
+                                                .activeSubscriptionPlanEntity !=
+                                            null,
+                                        child: ClipOval(
+                                          child: Container(
+                                            height: 52,
+                                            width: 52,
+                                            color: Colors.deepOrange,
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                   CircleAvatar(
                                     radius: 50 / 2,
@@ -107,12 +120,25 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                                       ),
                                     ),
                                   ),
-                                  Positioned(
-                                    top: 34,
-                                    right: 0,
-                                    child: SvgPicture.asset(
-                                      'assets/svgs/premium-star.svg',
-                                    ),
+                                  BlocBuilder<
+                                    ManageSubcriptionBloc,
+                                    ManageSubscriptionBlocState
+                                  >(
+                                    builder: (context, state) {
+                                      return Visibility(
+                                        visible:
+                                            state
+                                                .activeSubscriptionPlanEntity !=
+                                            null,
+                                        child: Positioned(
+                                          top: 34,
+                                          right: 0,
+                                          child: SvgPicture.asset(
+                                            'assets/svgs/premium-star.svg',
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ],
                               ),

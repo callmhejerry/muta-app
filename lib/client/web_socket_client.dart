@@ -21,9 +21,11 @@ class WebSocketClient {
   Completer<void>? _connectCompleter;
 
   bool get isConnected => _socket?.connected ?? false;
+  WebsocketConnectionState? connectionState;
 
   void reconnect() {
     if (isConnected) return;
+    connectionState = WebsocketConnectionState.reconnecting;
     _webSocketConnectedStateStreamController.add(
       WebsocketConnectionState.reconnecting,
     );
@@ -74,6 +76,7 @@ class WebSocketClient {
       if (kDebugMode) {
         print("Websocket: Connected");
       }
+      connectionState = WebsocketConnectionState.connected;
       _webSocketConnectedStateStreamController.add(
         WebsocketConnectionState.connected,
       );
@@ -100,6 +103,7 @@ class WebSocketClient {
 
     s.onReconnect((data) {
       debugPrint('Websocket reconnected');
+      connectionState = WebsocketConnectionState.reconnecting;
       _webSocketConnectedStateStreamController.add(
         WebsocketConnectionState.reconnecting,
       );

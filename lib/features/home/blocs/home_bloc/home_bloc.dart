@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
@@ -57,7 +58,8 @@ class HomeBloc extends Cubit<HomeBlocState> {
       ]);
 
       emit(state.copyWith(stateStatus: StateStatus.success));
-    } catch (e) {
+    } catch (e, s) {
+      AppLogger.e(e.toString(), e, s);
       showErrorMessage(e.toString(), title: "Opss something went wrong");
       if (state.bmiData == null &&
           state.dailyChallengeEntity == null &&

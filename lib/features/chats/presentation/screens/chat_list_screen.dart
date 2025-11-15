@@ -55,6 +55,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: StreamBuilder(
+          initialData: sl<WebSocketClient>().connectionState,
           stream: sl<WebSocketClient>().websocketConnectionStateStream,
           builder: (context, asyncSnapshot) {
             switch (asyncSnapshot.data) {

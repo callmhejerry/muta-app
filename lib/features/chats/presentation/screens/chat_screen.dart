@@ -66,31 +66,7 @@ class _ChatScreenState extends State<ChatScreen> {
               : SafeArea(
                 child: Column(
                   children: [
-                    StreamBuilder(
-                      stream:
-                          sl
-                              .get<WebSocketClient>()
-                              .websocketConnectionStateStream,
-                      builder: (context, asyncSnapshot) {
-                        switch (asyncSnapshot.data) {
-                          case WebsocketConnectionState.connecting:
-                          case WebsocketConnectionState.reconnecting:
-                            return Row(
-                              spacing: 8,
-                              children: [
-                                SpinKitFadingCircle(
-                                  color: AppColors.primaryColor,
-                                  size: 18,
-                                ),
-                                Text("Connecting...", style: AppText.smallText),
-                              ],
-                            );
-
-                          default:
-                            return ChatScreenHeader(user: chat!.receiver);
-                        }
-                      },
-                    ),
+                    ChatScreenHeader(user: chat!.receiver),
                     Expanded(
                       child: DecoratedBox(
                         decoration: BoxDecoration(

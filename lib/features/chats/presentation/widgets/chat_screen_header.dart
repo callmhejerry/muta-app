@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,9 @@ import 'package:muta_app/features/coach/presentation/screens/coach_profile_scree
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/view_user_profile_screen.dart';
+
+import '../../../../client/web_socket_client.dart';
+import '../../../../locator.dart';
 
 class ChatScreenHeader extends StatelessWidget {
   final UserEntity user;
@@ -47,87 +51,111 @@ class ChatScreenHeader extends StatelessWidget {
             child: Icon(Icons.arrow_back),
           ),
           Gap(16),
-          InkWell(
-            onTap: () {
-              switch (AppConfig.userType) {
-                case UserType.coach:
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (context) {
-                        return ViewUserProfileScreen(user: user);
-                      },
-                    ),
+          StreamBuilder(
+            initialData: sl<WebSocketClient>().connectionState,
+            stream: sl<WebSocketClient>().websocketConnectionStateStream,
+            builder: (context, asyncSnapshot) {
+              switch (asyncSnapshot.data) {
+                case WebsocketConnectionState.connecting:
+                case WebsocketConnectionState.reconnecting:
+                  return Row(
+                    spacing: 8,
+                    children: [
+                      SpinKitFadingCircle(
+                        color: AppColors.primaryColor,
+                        size: 18,
+                      ),
+                      Text("Connecting...", style: AppText.smallText),
+                    ],
                   );
-                  break;
-                case UserType.user:
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) {
-                        return CoachProfileScreen(
-                          fullname: '${user.firstName} ${user.lastName}',
-                          gender: user.profileEntity.gender,
-                          image: user.image?.imageUrl,
-                          isVerified: user.isVerified,
-                          location:
-                              (user.profileEntity as CoachProfileEntity)
-                                  .location,
-                          specialties:
-                              (user.profileEntity as CoachProfileEntity)
-                                  .specialty,
-                          yearsOfExperience:
-                              (user.profileEntity as CoachProfileEntity)
-                                  .yearsOfExperience
-                                  .toString(),
-                        );
-                      },
+                default:
+                  return InkWell(
+                    onTap: () {
+                      switch (AppConfig.userType) {
+                        case UserType.coach:
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return ViewUserProfileScreen(user: user);
+                              },
+                            ),
+                          );
+                          break;
+                        case UserType.user:
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return CoachProfileScreen(
+                                  fullname:
+                                      '${user.firstName} ${user.lastName}',
+                                  gender: user.profileEntity.gender,
+                                  image: user.image?.imageUrl,
+                                  isVerified: user.isVerified,
+                                  location:
+                                      (user.profileEntity as CoachProfileEntity)
+                                          .location,
+                                  specialties:
+                                      (user.profileEntity as CoachProfileEntity)
+                                          .specialty,
+                                  yearsOfExperience:
+                                      (user.profileEntity as CoachProfileEntity)
+                                          .yearsOfExperience
+                                          .toString(),
+                                );
+                              },
+                            ),
+                          );
+                      }
+                    },
+                    child: SizedBox(
+                      width: MediaQuery.sizeOf(context).width * (156 / 390),
+                      child: Row(
+                        spacing: 14,
+                        children: [
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundImage:
+                                user.image?.imageUrl != null
+                                    ? Image(
+                                      image: CachedNetworkImageProvider(
+                                        user.image!.imageUrl!,
+                                      ),
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              Image.asset(
+                                                'assets/images/avatar.png',
+                                              ),
+                                    ).image
+                                    : AssetImage('assets/images/avatar.png'),
+                          ),
+                          Expanded(
+                            child: Row(
+                              spacing: 4,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    "${user.firstName ?? ""} ${user.lastName ?? ""}",
+                                    maxLines: 1,
+                                    overflow: TextOverflow.clip,
+                                    style: AppText.bodyLarge,
+                                  ),
+                                ),
+                                if (user.isVerified)
+                                  Icon(
+                                    Icons.verified,
+                                    color: AppColors.secondaryColor,
+                                    size: 16,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   );
               }
             },
-            child: SizedBox(
-              width: MediaQuery.sizeOf(context).width * (156 / 390),
-              child: Row(
-                spacing: 14,
-                children: [
-                  CircleAvatar(
-                    radius: 20,
-                    backgroundImage:
-                        user.image?.imageUrl != null
-                            ? Image(
-                              image: CachedNetworkImageProvider(
-                                user.image!.imageUrl!,
-                              ),
-                              errorBuilder:
-                                  (context, error, stackTrace) =>
-                                      Image.asset('assets/images/avatar.png'),
-                            ).image
-                            : AssetImage('assets/images/avatar.png'),
-                  ),
-                  Expanded(
-                    child: Row(
-                      spacing: 4,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            "${user.firstName ?? ""} ${user.lastName ?? ""}",
-                            maxLines: 1,
-                            overflow: TextOverflow.clip,
-                            style: AppText.bodyLarge,
-                          ),
-                        ),
-                        if (user.isVerified)
-                          Icon(
-                            Icons.verified,
-                            color: AppColors.secondaryColor,
-                            size: 16,
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ), // Placeholder for the right side
           Spacer(),
           Row(

@@ -65,6 +65,7 @@ Future<void> main() async {
       ]);
       sl.get<RemoteConfigService>().initialize();
       NotificationService.initialize();
+      // throw StateError('This is test exception');
       await initSentry(options);
     },
     appRunner:
