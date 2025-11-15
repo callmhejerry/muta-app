@@ -112,14 +112,14 @@ class HealthNuggetBloc extends Cubit<HealthNuggetBlocState> {
     );
     try {
       await healthNuggetRepository.likeAndUnlikeHealthNugget(id: id);
-    } catch (e) {
+    } catch (e, stackTrace) {
       state.healthNuggetEntity!.hasLiked.value = hasLiked;
       emit(
         state.copyWith(
           healthNuggetEntity: state.healthNuggetEntity?.copyWith(likes: likes),
         ),
       );
-      showErrorMessage(e.toString());
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
     }
   }
 

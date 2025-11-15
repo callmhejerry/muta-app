@@ -130,8 +130,12 @@ class _UpdateBmiBottomSheetState extends State<UpdateBmiBottomSheet> {
                                 }
                               },
                             );
-                          } catch (e) {
-                            showErrorMessage('Invalid value');
+                          } catch (e, stackTrace) {
+                            showErrorMessage(
+                              'Invalid value',
+                              error: e,
+                              stackTrace: stackTrace,
+                            );
                           }
                         },
                       );

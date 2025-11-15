@@ -27,8 +27,8 @@ class ChatListBloc extends Cubit<ChatListBlocState> {
           stateStatus: chats.isEmpty ? StateStatus.empty : StateStatus.success,
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString(), title: 'Opps something went wrong');
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: 'Opps something went wrong', error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           stateStatus: StateStatus.error,

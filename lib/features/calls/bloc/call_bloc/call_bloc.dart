@@ -143,10 +143,10 @@ class CallBloc extends Cubit<CallBlocState> {
       if (currentUser == null) throw "Could not find current user";
 
       await setUpAgora(call: call);
-    } catch (e) {
+    } catch (e, stackTrace) {
       await agoraService.leaveChannel();
       emit(state.copyWith(callState: CallState.callFailed));
-      showErrorMessage(e.toString(), title: "Call Failed");
+      showErrorMessage(e.toString(), title: "Call Failed", error: e, stackTrace: stackTrace);
     }
   }
 
@@ -173,13 +173,13 @@ class CallBloc extends Cubit<CallBlocState> {
       emit(state.copyWith(call: call));
 
       await setUpAgora(call: call);
-    } catch (e) {
+    } catch (e, stackTrace) {
       await agoraService.leaveChannel();
       emit(state.copyWith(callState: CallState.callFailed));
       if (e is AgoraRtcException) {
-        showErrorMessage(e.message ?? "", title: "Call Failed");
+        showErrorMessage(e.message ?? "", title: "Call Failed", error: e, stackTrace: stackTrace);
       }
-      showErrorMessage(e.toString(), title: "Call Failed");
+      showErrorMessage(e.toString(), title: "Call Failed", error: e, stackTrace: stackTrace);
     }
   }
 
@@ -206,10 +206,10 @@ class CallBloc extends Cubit<CallBlocState> {
       emit(state.copyWith(call: call));
 
       await setUpAgora(call: call);
-    } catch (e) {
+    } catch (e, stackTrace) {
       await agoraService.leaveChannel();
       emit(state.copyWith(callState: CallState.callFailed));
-      showErrorMessage(e.toString(), title: "Call Failed");
+      showErrorMessage(e.toString(), title: "Call Failed", error: e, stackTrace: stackTrace);
     }
   }
 
@@ -234,13 +234,15 @@ class CallBloc extends Cubit<CallBlocState> {
             showErrorMessage(
               "Failed to establish connection",
               title: "Call Failed",
+              error: '',
+              stackTrace: null,
             );
             break;
           default:
         }
       },
       onError: (ErrorCodeType errorCodeType, error) {
-        showErrorMessage(error, title: "Error code${errorCodeType.value()}");
+        showErrorMessage(error, title: "Error code${errorCodeType.value()}", error: error, stackTrace: null);
       },
       onJoinChannelSuccess: (connection, timeElasped) {
         emit(
@@ -318,8 +320,8 @@ class CallBloc extends Cubit<CallBlocState> {
           agoraService.turnOnSpeaker();
         }
       }
-    } catch (e) {
-      showErrorMessage("Failed to turn ${speakerState ? "off" : "on"} speaker");
+    } catch (e, stackTrace) {
+      showErrorMessage("Failed to turn ${speakerState ? "off" : "on"} speaker", error: e, stackTrace: stackTrace);
       emit(state.copyWith(isSpeakerOn: speakerState));
     }
   }
@@ -335,8 +337,8 @@ class CallBloc extends Cubit<CallBlocState> {
           agoraService.muteAudio();
         }
       }
-    } catch (e) {
-      showErrorMessage("Failed to turn ${mic ? "unmute" : "mute"} mic");
+    } catch (e, stackTrace) {
+      showErrorMessage("Failed to turn ${mic ? "unmute" : "mute"} mic", error: e, stackTrace: stackTrace);
       emit(state.copyWith(isMuted: mic));
     }
   }

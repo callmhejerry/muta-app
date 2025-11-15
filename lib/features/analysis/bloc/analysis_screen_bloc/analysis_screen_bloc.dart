@@ -60,8 +60,8 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
           ),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           completedPlans: state.completedPlans.copy(
@@ -86,8 +86,8 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
           ),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           sleepData: state.sleepData.copy(
@@ -112,8 +112,8 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
           ),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           waterIntake: state.waterIntake.copy(
@@ -148,8 +148,8 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
           ),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           bmiData: state.bmiData.copy(

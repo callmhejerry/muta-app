@@ -16,7 +16,7 @@ Future<void> initSentry(SentryFlutterOptions options) async {
   options.dsn = sentryDsn;
   options.tracesSampleRate = _getTracesSampleRate(flavor);
   options.environment = flavor;
-  options.enableLogs = true;
+  options.enableLogs = flavor == "prod";
 
   options.beforeSend = (SentryEvent event, Hint? hint) async {
     if (event.request?.data != null) {

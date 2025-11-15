@@ -61,9 +61,9 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
               notiications.isEmpty ? StateStatus.empty : StateStatus.success,
         ),
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (state.notifications != null) {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       } else {
         emit(
           state.copyWith(
@@ -114,8 +114,8 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
       emit(state.copyWith(notifications: readNotifications));
       try {
         await notificationRepository.markAllNotificationsAsRead();
-      } catch (e) {
-        showErrorMessage(e.toString());
+      } catch (e, stackTrace) {
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
         emit(state.copyWith(notifications: prevNotifications));
       }
     }
@@ -127,8 +127,8 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
       try {
         loader.show(message: "Loading...");
         await notificationRepository.deleteAllNotification();
-      } catch (e) {
-        showErrorMessage(e.toString());
+      } catch (e, stackTrace) {
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       } finally {
         loader.hide();
       }
@@ -157,8 +157,8 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
             selectedItems: [],
           ),
         );
-      } catch (e) {
-        showErrorMessage(e.toString());
+      } catch (e, stackTrace) {
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     }
   }
@@ -184,8 +184,8 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
             selectedItems: [],
           ),
         );
-      } catch (e) {
-        showErrorMessage(e.toString());
+      } catch (e, stackTrace) {
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     }
   }

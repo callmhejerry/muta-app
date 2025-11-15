@@ -40,8 +40,8 @@ class CoachVerificationBloc extends Cubit<CoachVerificationBlocState> {
         allowCompression: true,
       );
       emit(state.copyWith(isPickingId: false, id: id));
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Failed to pick file");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Failed to pick file", error: e, stackTrace: stackTrace);
       emit(state.copyWith(isPickingId: false));
     }
   }
@@ -55,8 +55,8 @@ class CoachVerificationBloc extends Cubit<CoachVerificationBlocState> {
         allowCompression: true,
       );
       emit(state.copyWith(isPickingCert: false, cert: cert));
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Failed to pick file");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Failed to pick file", error: e, stackTrace: stackTrace);
       emit(state.copyWith(isPickingCert: false));
     }
   }
@@ -131,8 +131,8 @@ class CoachVerificationBloc extends Cubit<CoachVerificationBlocState> {
           certUploadProgress: null,
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString(), title: 'Failed to submit application');
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: 'Failed to submit application', error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           stateStatus: StateStatus.error,

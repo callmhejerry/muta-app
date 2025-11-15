@@ -181,11 +181,11 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                                 } else {
                                   if (!termsAccepted.value) {
                                     showErrorMessage(
-                                      'Please accept the terms and conditions',
+                                      'Please accept the terms and conditions', error: '', stackTrace: null,
                                     );
                                   } else {
                                     showErrorMessage(
-                                      'Please fill in all fields correctly',
+                                      'Please fill in all fields correctly', error: '', stackTrace: null,
                                     );
                                   }
                                 }

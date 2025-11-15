@@ -38,11 +38,11 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         VerifyEmailScreen.name,
         pathParameters: {'email': email},
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException) {
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));
@@ -60,11 +60,11 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
       );
       await authRepository.signInWithApple();
       AppRouter.router.goNamed(HomeScreen.name);
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException) {
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));
@@ -82,11 +82,11 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
       );
       await authRepository.signInWithGoogle();
       AppRouter.router.goNamed(HomeScreen.name);
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException) {
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));

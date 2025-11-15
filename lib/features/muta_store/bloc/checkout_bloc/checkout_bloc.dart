@@ -59,8 +59,8 @@ class CheckoutBloc extends Cubit<CheckoutBlocState> {
       // } else {
       //   showErrorMessage("Failed to initialize paystack");
       // }
-    } catch (e) {
-      showErrorMessage(e.toString(), title: 'Failed to place order');
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: 'Failed to place order', error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           error: e,

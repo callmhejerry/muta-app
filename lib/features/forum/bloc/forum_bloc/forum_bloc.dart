@@ -55,12 +55,12 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
         messageStatus: ForumMessageEntityStatus.sent,
         messageId: sentMessage,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       message.updateMessageStatus(
         messageStatus: ForumMessageEntityStatus.failed,
       );
 
-      showErrorMessage('Failed to send message: ${e.toString()}');
+      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
     }
   }
 
@@ -107,7 +107,7 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
           ],
         ),
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (state.groupedMessages.isEmpty) {
         emit(
           ForumError(
@@ -118,7 +118,7 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
         );
       }
 
-      showErrorMessage(e.toString(), title: "Failed to get new messages");
+      showErrorMessage(e.toString(), title: "Failed to get new messages", error: e, stackTrace: stackTrace);
     }
   }
 
@@ -273,11 +273,11 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
         ),
         _ => state,
       });
-    } catch (e) {
+    } catch (e, stackTrace) {
       message.updateMessageStatus(
         messageStatus: ForumMessageEntityStatus.failed,
       );
-      showErrorMessage('Failed to send message: ${e.toString()}');
+      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
     }
   }
 
@@ -298,9 +298,9 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
         messageId: event.message.id,
         isLiking: !isCurrentlyLiked,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       message.updateLikeStatus(isCurrentlyLiked);
-      showErrorMessage(e.toString(), title: "Failed to like message");
+      showErrorMessage(e.toString(), title: "Failed to like message", error: e, stackTrace: stackTrace);
     }
   }
 

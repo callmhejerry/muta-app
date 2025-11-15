@@ -56,9 +56,9 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState>
           activeSubscriptionPlanEntity: response,
         ),
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       emit(state.copyWith(cancelSubscriptionStatus: StateStatus.error));
-      showErrorMessage(e.toString(), title: "Failed to cancel subscription");
+      showErrorMessage(e.toString(), title: "Failed to cancel subscription", error: e, stackTrace: stackTrace);
     }
   }
 

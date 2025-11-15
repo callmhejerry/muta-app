@@ -25,9 +25,9 @@ class VerifyPhoneNumberBloc extends Cubit<VerifiyPhoneNumberBlocState> {
       );
       showSuccessMessage("Code sent");
       emit(state.copyWith(sendVerificationCode: StateStatus.success));
-    } catch (e) {
+    } catch (e, stackTrace) {
       emit(state.copyWith(sendVerificationCode: StateStatus.error));
-      showErrorMessage(e.toString(), title: "Failed to send verification code");
+      showErrorMessage(e.toString(), title: "Failed to send verification code", error: e, stackTrace: stackTrace);
     }
   }
 
@@ -44,9 +44,9 @@ class VerifyPhoneNumberBloc extends Cubit<VerifiyPhoneNumberBlocState> {
       );
       emit(state.copyWith(verifyPhoneNumber: StateStatus.success));
       showSuccessMessage("Phone Number Added");
-    } catch (e) {
+    } catch (e, stackTrace) {
       emit(state.copyWith(verifyPhoneNumber: StateStatus.error));
-      showErrorMessage(e.toString(), title: "Failed to verify phone number");
+      showErrorMessage(e.toString(), title: "Failed to verify phone number", error: e, stackTrace: stackTrace);
     }
   }
 }

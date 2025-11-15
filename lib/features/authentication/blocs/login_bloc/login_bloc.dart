@@ -34,7 +34,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
       );
       await transaction.finish(status: const SpanStatus.ok());
       // AppRouter.router.goNamed(HomeScreen.name);
-    } catch (e) {
+    } catch (e, stackTrace) {
       await transaction.finish(status: const SpanStatus.internalError());
       if (e is AppException) {
         if (e.statusCode == 405) {
@@ -44,9 +44,9 @@ class LoginBloc extends Cubit<LoginBlocState> {
             pathParameters: {'email': email},
           );
         }
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));
@@ -64,11 +64,11 @@ class LoginBloc extends Cubit<LoginBlocState> {
       );
       await authRepository.signInWithApple();
       AppRouter.router.goNamed(HomeScreen.name);
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException) {
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));
@@ -85,11 +85,11 @@ class LoginBloc extends Cubit<LoginBlocState> {
         ),
       );
       await authRepository.signInWithGoogle();
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException) {
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));

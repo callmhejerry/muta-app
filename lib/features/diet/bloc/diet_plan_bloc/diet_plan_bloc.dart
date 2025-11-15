@@ -73,11 +73,11 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           ),
         ),
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException && e.statusCode == 400) {
         emit(prevState);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
         emit(
           DietPlanBlocFailedState(
             numberOfDaysCompleted: state.numberOfDaysCompleted,
@@ -148,8 +148,8 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           dietPlanId: state.dietPlanEntity.id,
         );
         mealPlan.updateStatus(MealPlanStatus.eaten);
-      } catch (e) {
-        showErrorMessage(e.toString());
+      } catch (e, stackTrace) {
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
         mealPlan.updateStatus(MealPlanStatus.initial);
       }
     }
@@ -222,8 +222,8 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           ),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(previousState);
     }
   }
@@ -271,8 +271,8 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           ),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(previousState);
     }
   }
@@ -325,9 +325,9 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           ]);
         }
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       debugPrint("DEBUG: $e");
-      showErrorMessage(e.toString());
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
     }
   }
 }

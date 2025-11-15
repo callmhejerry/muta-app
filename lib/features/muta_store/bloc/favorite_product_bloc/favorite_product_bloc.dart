@@ -79,11 +79,13 @@ class FavoriteProductBloc
       final status =
           favorites.isEmpty ? StateStatus.empty : StateStatus.success;
       emit(state.copyWith(favoriteProducts: favorites, stateStatus: status));
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (state.favoriteProducts.isNotEmpty) {
         showErrorMessage(
           e.toString(),
           title: "Failed to get favorite products",
+          error: e,
+          stackTrace: stackTrace,
         );
       }
       completer?.completeError(e);
@@ -113,12 +115,14 @@ class FavoriteProductBloc
     try {
       favoriteProducts.add(productEntity);
       await productRepository.addProductToFavorite(productId: productEntity.id);
-    } catch (e) {
+    } catch (e, stackTrace) {
       favoriteProducts.removeWhere((p) => p.id == productEntity.id);
       productEntity.toggleFavorite(false);
       showErrorMessage(
         e.toString(),
         title: "Failed to add ${productEntity.name} to favorites",
+        error: e,
+        stackTrace: stackTrace,
       );
     }
   }
@@ -129,12 +133,14 @@ class FavoriteProductBloc
       await productRepository.removeProductFromFavorite(
         productId: productEntity.id,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       favoriteProducts.add(productEntity);
       productEntity.toggleFavorite(true);
       showErrorMessage(
         e.toString(),
         title: "Failed to remove ${productEntity.name} from favorites",
+        error: e,
+        stackTrace: stackTrace,
       );
     }
   }

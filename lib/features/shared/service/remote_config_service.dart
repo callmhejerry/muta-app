@@ -218,10 +218,12 @@ class RemoteConfigService {
                       ), // Replace with real link
                       mode: LaunchMode.externalApplication,
                     );
-                  } catch (e) {
+                  } catch (e, stackTrace) {
                     debugPrint("Error launching URL: $e");
                     showErrorMessage(
                       "Failed to open the link. Please try again later.",
+                      error: e,
+                      stackTrace: stackTrace,
                     );
                   }
                 },

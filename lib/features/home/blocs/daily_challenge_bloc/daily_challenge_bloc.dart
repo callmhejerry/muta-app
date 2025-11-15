@@ -88,8 +88,8 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
           tasks: state.tasks,
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }
@@ -120,8 +120,8 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
           startChallengeStatus: StateStatus.success,
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(state.copyWith(startChallengeStatus: StateStatus.error));
     }
   }
@@ -166,8 +166,8 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
       task.changeStatus(ChallengeTaskEntityStatus.done);
       emit(state);
       checkIfAllTaskIsCompleted(onCompleted);
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       task.changeStatus(ChallengeTaskEntityStatus.none);
       emit(state);
     }

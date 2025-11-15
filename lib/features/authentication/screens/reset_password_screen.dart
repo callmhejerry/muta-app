@@ -218,7 +218,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                               );
                             } else {
                               showErrorMessage(
-                                'Please validate all the fields',
+                                'Please validate all the fields', error: '', stackTrace: null,
                               );
                             }
                           },

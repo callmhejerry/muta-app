@@ -79,8 +79,8 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
           stateStatus: StateStatus.success,
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Opps something happened");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Opps something happened", error: e, stackTrace: stackTrace);
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }
@@ -127,8 +127,8 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
           stateStatus: StateStatus.success,
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Opps something happened");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Opps something happened", error: e, stackTrace: stackTrace);
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }

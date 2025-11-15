@@ -184,11 +184,11 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
       final groupedMessages = _groupMessagesByDate(_allMessages);
 
       emit(state.copyWith(groupedMessages: groupedMessages));
-    } catch (e) {
+    } catch (e, stackTrace) {
       message.updateMessageStatus(
         messageStatus: ForumMessageEntityStatus.failed,
       );
-      showErrorMessage('Failed to send message: ${e.toString()}');
+      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
     }
   }
 
@@ -210,9 +210,9 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
         messageId: event.message.id,
         isLiking: !isCurrentlyLiked,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       message.updateLikeStatus(isCurrentlyLiked);
-      showErrorMessage(e.toString(), title: "Failed to like message");
+      showErrorMessage(e.toString(), title: "Failed to like message", error: e, stackTrace: stackTrace);
     }
   }
 
@@ -236,12 +236,12 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
         messageStatus: ForumMessageEntityStatus.sent,
         messageId: sentMessage,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       message.updateMessageStatus(
         messageStatus: ForumMessageEntityStatus.failed,
       );
 
-      showErrorMessage('Failed to send message: ${e.toString()}');
+      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
     }
   }
 

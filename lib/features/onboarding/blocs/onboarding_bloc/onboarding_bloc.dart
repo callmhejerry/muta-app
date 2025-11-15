@@ -103,7 +103,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
 
   void addFitnessGoal({required List<String> fitnessGoals}) {
     if (fitnessGoals.isEmpty) {
-      showErrorMessage('Please select fitness goals');
+      showErrorMessage('Please select fitness goals', error: '', stackTrace: null);
       return;
     }
     emit(
@@ -116,7 +116,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
 
   void addSpecialty({required List<String> specialty}) {
     if (specialty.isEmpty) {
-      showErrorMessage('Please select specialties');
+      showErrorMessage('Please select specialties', error: '', stackTrace: null);
       return;
     }
     emit(state.copyWith(specialty: specialty));
@@ -157,8 +157,8 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
         ),
       );
       goForward();
-    } catch (e) {
-      showErrorMessage(e.toString(), title: 'Validaton Error');
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: 'Validaton Error', error: e, stackTrace: stackTrace);
     }
   }
 
@@ -182,8 +182,8 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
         ),
       );
       goForward();
-    } catch (e) {
-      showErrorMessage(e.toString(), title: 'Validaton Error');
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: 'Validaton Error', error: e, stackTrace: stackTrace);
     }
   }
 
@@ -244,14 +244,14 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
           queryParameters: {"firstName": firstName},
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (context.mounted) {
         context.pop();
       }
       if (e is ValidationException) {
-        showErrorMessage(e.toString(), title: 'Validaton Error');
+        showErrorMessage(e.toString(), title: 'Validaton Error', error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     }
   }

@@ -160,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           final email = emailController.text.trim();
                           final password = passwordController.text.trim();
                           if (email.isEmpty || password.isEmpty) {
-                            showErrorMessage('Please fill in all fields');
+                            showErrorMessage('Please fill in all fields', error: '', stackTrace: null);
                             return;
                           }
                           loginBloc.loginWithEmailAndPassword(

@@ -63,8 +63,8 @@ class WorkoutCategoryBloc extends Cubit<WorkoutCategoryBlocState> {
           searchStatus: StateStatus.success,
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(
           searchStatus: StateStatus.error,

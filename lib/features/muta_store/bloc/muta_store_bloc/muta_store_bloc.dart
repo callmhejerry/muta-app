@@ -82,7 +82,7 @@ class MutaStoreBloc extends Cubit<MutaStoreBlocState> {
             hasMore: hasMore,
           ),
         );
-      } catch (e) {
+      } catch (e, stackTrace) {
         final products = (state as MutaStoreLoadedState).products;
         final categories = (state as MutaStoreLoadedState).categories;
 
@@ -94,7 +94,7 @@ class MutaStoreBloc extends Cubit<MutaStoreBlocState> {
             state: StateStatus.initial,
           ),
         );
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     }
   }

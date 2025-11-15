@@ -42,8 +42,8 @@ class LogWeightAndHeightBloc extends Cubit<LogWeightAndHeightState> {
         showSuccessMessage("Height and Weight updated successfully");
         onSuccess();
       }
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(
         state.copyWith(status: StateStatus.error, errorMessage: e.toString()),
       );

@@ -128,9 +128,14 @@ abstract class AppRouter {
                 }
 
                 return null;
-              } catch (e) {
+              } catch (e, s) {
                 if (context.mounted) {
-                  showErrorMessage(e.toString(), context: context);
+                  showErrorMessage(
+                    e.toString(),
+                    context: context,
+                    error: e,
+                    stackTrace: s,
+                  );
                 }
 
                 return WelcomeScreen.path;

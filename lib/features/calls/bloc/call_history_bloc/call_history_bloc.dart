@@ -36,7 +36,7 @@ class CallHistoryBloc extends Cubit<CallHistoryBlocState> with HydratedMixin {
         ),
       );
       markCallsAsRead();
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (state.callHistories == null) {
         if (isClosed) return;
         emit(
@@ -47,7 +47,7 @@ class CallHistoryBloc extends Cubit<CallHistoryBlocState> with HydratedMixin {
           ),
         );
       } else {
-        showErrorMessage(e.toString(), title: "Error");
+        showErrorMessage(e.toString(), title: "Error", error: e, stackTrace: stackTrace);
       }
     }
   }

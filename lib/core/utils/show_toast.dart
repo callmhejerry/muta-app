@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:toastification/toastification.dart';
 
 void showErrorMessage(
   String errorMessage, {
+  required StackTrace? stackTrace,
+  required dynamic error,
   String? title,
   Duration? duration,
   BuildContext? context,
 }) {
+  AppLogger.e(errorMessage, error, stackTrace);
   toastification.show(
     callbacks: ToastificationCallbacks(),
     context: context,

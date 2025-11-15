@@ -55,7 +55,7 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
           workoutPlanStatus: convertStringToWorkoutPlanStatus(response.status),
         ),
       );
-    } on AppException catch (e) {
+    } on AppException catch (e, stackTrace) {
       if (e.statusCode == 400) {
         emit(
           state.copyWith(
@@ -66,10 +66,10 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
         return;
       }
       emit(state.copyWith(stateStatus: StateStatus.error));
-      showErrorMessage(e.message);
-    } catch (e) {
+      showErrorMessage(e.message, error: e, stackTrace: stackTrace);
+    } catch (e, stackTrace) {
       emit(state.copyWith(stateStatus: StateStatus.error));
-      showErrorMessage(e.toString());
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
     }
   }
 
@@ -98,8 +98,8 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
           workoutPlanStatus: convertStringToWorkoutPlanStatus(result.status),
         ),
       );
-    } catch (e) {
-      showErrorMessage(e.toString());
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }

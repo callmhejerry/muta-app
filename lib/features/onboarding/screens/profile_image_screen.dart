@@ -45,8 +45,8 @@ class _ProfileImageScreenState extends State<ProfileImageScreen>
       await fileuploadService.updateProfileImage(
         imageUrl: imageNotifier.value!.path,
       );
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Failed to upload image");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Failed to upload image", error: e, stackTrace: stackTrace);
     }
   }
 
@@ -267,8 +267,8 @@ class _ProfileImageAvatarState extends State<ProfileImageAvatar> {
         this.image = image;
         widget.onImageSelected(image);
       });
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Failed to add image");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Failed to add image", error: e, stackTrace: stackTrace);
     }
   }
 

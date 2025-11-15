@@ -45,10 +45,10 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
         emit(state.copyWith(isUploadingImage: false));
         selectedImageNotifier.value = null;
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
       emit(state.copyWith(isUploadingImage: false));
       selectedImageNotifier.value = null;
-      showErrorMessage(e.toString());
+      showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
     }
   }
 
@@ -83,8 +83,8 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
       emit(state.copyWith(stateStatus: StateStatus.success));
       showInfoMessage('Saved');
       toggleEditMode();
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Failed to update infomation");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Failed to update infomation", error: e, stackTrace: stackTrace);
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }
@@ -117,8 +117,8 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
       emit(state.copyWith(stateStatus: StateStatus.success));
       showInfoMessage('Saved');
       toggleEditMode();
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Failed to update infomation");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Failed to update infomation", error: e, stackTrace: stackTrace);
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }

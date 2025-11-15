@@ -102,8 +102,8 @@ class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
             workoutPlanEntity: state.workoutPlanEntity,
           ),
         );
-      } catch (e) {
-        showErrorMessage(e.toString());
+      } catch (e, stackTrace) {
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
         emit(state.copyWith(error: e, errorMessage: e.toString()));
       }
     }

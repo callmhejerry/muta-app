@@ -60,7 +60,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
       emit(state.copyWith(stateStatus: StateStatus.success));
     } catch (e, s) {
       AppLogger.e(e.toString(), e, s);
-      showErrorMessage(e.toString(), title: "Opss something went wrong");
+      showErrorMessage(e.toString(), title: "Opss something went wrong", error: e, stackTrace: s);
       if (state.bmiData == null &&
           state.dailyChallengeEntity == null &&
           state.healthNugget == null &&

@@ -113,7 +113,7 @@ class AuthInterceptor extends Interceptor {
   }
 
   void _clearSession() {
-    showErrorMessage('Please log in again', title: 'Session Expired');
+    showErrorMessage('Please log in again', title: 'Session Expired', error: '', stackTrace: null);
     authKeyManager.clearAuthKey(); // or only delete tokens
     AppRouter.router.goNamed(WelcomeScreen.name);
 

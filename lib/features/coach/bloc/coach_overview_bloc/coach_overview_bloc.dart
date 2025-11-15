@@ -40,7 +40,7 @@ class CoachOverviewBloc extends Cubit<CoachOverviewBlocState> {
         fetchTodayActivity(),
       ]);
       emit(state.copyWith(stateStatus: StateStatus.success));
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (state.healthNuggetEntity == null &&
           state.missedAudoCall == null &&
           state.missedVideoCall == null &&
@@ -53,7 +53,7 @@ class CoachOverviewBloc extends Cubit<CoachOverviewBlocState> {
           ),
         );
       } else {
-        showErrorMessage(e.toString(), title: "Opps something went wrong");
+        showErrorMessage(e.toString(), title: "Opps something went wrong", error: e, stackTrace: stackTrace);
         emit(state.copyWith(stateStatus: StateStatus.initial));
       }
     }

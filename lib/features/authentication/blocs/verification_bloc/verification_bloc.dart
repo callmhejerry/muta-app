@@ -27,11 +27,11 @@ class VerificationBloc extends Cubit<VerificationState> {
         onSuccess();
       }
       emit(state.copyWith(status: StateStatus.success));
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException) {
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));
@@ -68,11 +68,11 @@ class VerificationBloc extends Cubit<VerificationState> {
         pathParameters: {'email': email},
       );
       emit(state.copyWith(status: StateStatus.success));
-    } catch (e) {
+    } catch (e, stackTrace) {
       if (e is AppException) {
-        showErrorMessage(e.message);
+        showErrorMessage(e.message, error: e, stackTrace: stackTrace);
       } else {
-        showErrorMessage(e.toString());
+        showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     } finally {
       emit(state.copyWith(status: StateStatus.initial));

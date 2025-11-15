@@ -129,8 +129,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         quantity: quantity,
         variantId: cartItem.variantEntity.id,
       );
-    } catch (e) {
-      showErrorMessage(e.toString(), title: "Opps something happened");
+    } catch (e, stackTrace) {
+      showErrorMessage(e.toString(), title: "Opps something happened", error: e, stackTrace: stackTrace);
       add(
         UpdateCartItemQuantity(
           productVariantEntity: cartItem.variantEntity,
@@ -151,10 +151,12 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         quantity: quantity,
         variantId: cartItem.variantEntity.id,
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
       showErrorMessage(
         "Failed to add items to cart. please try again",
         title: "Opps something happened",
+        error: e,
+        stackTrace: stackTrace,
       );
       add(RemoveFromCart(cartItem.variantEntity, false));
     }
