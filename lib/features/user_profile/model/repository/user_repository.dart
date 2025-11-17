@@ -187,4 +187,8 @@ class UserRepository {
       oldPassword: oldPassword,
     );
   }
+
+  Future<void> deleteAccount() async {
+    await userDatasource.deleteUser();
+  }
 }

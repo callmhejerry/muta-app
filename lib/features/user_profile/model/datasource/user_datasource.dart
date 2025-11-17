@@ -189,4 +189,8 @@ class UserDatasource {
 
     return await appClient.put(path: UserEndpoint.changePassword, data: data);
   }
+
+  Future<dynamic> deleteUser() async {
+    return await appClient.delete(path: UserEndpoint.deleteUser);
+  }
 }

@@ -187,7 +187,9 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen>
                         validator: validateAge,
                         toggleEdit: personalOverviewBloc.toggleEditMode,
                         isInEditMode: state.inEditMode,
-                        value: (user.profileEntity as UserProfileEntity).age,
+                        value:
+                            (user.profileEntity as UserProfileEntity).age ??
+                            "nil",
                       ),
                       Gap(24),
                       PersonalTile(

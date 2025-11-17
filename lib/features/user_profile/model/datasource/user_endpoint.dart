@@ -9,4 +9,5 @@ abstract class UserEndpoint {
   static const updateUser = "/users/update-user";
   static const sendPhoneNumberVerificationCode = '/users/verify-phone-number';
   static const updatePhoneNumber = '/users/update-phone-number';
+  static const deleteUser = "/users/delete-user";
 }

@@ -24,25 +24,25 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final onboardingContents = <OnboardingContentEntity>[
     OnboardingContentEntity(
-      assetImage: "assets/images/onboarding_1.jpg",
+      assetImage: "assets/images/onboarding_1.png",
       content:
           "Track your weight, log progress, and unlock personalized health tips that fit your lifestyle.",
       title: "Take Charge of Your Fitness Journey",
     ),
     OnboardingContentEntity(
-      assetImage: "assets/images/onboarding_2.jpg",
+      assetImage: "assets/images/onboarding_2.png",
       content:
           "From BMI to hydration reminders — get intelligent guidance based on your body and habits.",
       title: "Smarter Health Insights",
     ),
     OnboardingContentEntity(
-      assetImage: "assets/images/onboarding_3.jpg",
+      assetImage: "assets/images/onboarding_3.png",
       content:
           "Access personalized workout plans and nutrition tips directly from top-tier fitness coaches.",
       title: "Connect with Real Coaches",
     ),
     OnboardingContentEntity(
-      assetImage: "assets/images/onboarding_4.jpg",
+      assetImage: "assets/images/onboarding_4.png",
       content:
           "Ask questions, share progress, and stay motivated in the MUTA world chat forum.",
       title: "Global Fitness Community",
@@ -94,6 +94,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Positioned.fill(
                 child: Image.asset(
                   onboardingContents[index].assetImage,
+                  alignment: switch (index) {
+                    0 => Alignment(0.3, 0),
+                    2 => Alignment(-0.63, 0),
+                    _ => Alignment.center,
+                  },
                   fit: BoxFit.cover,
                 ),
               ),
@@ -116,7 +121,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 bottom: 0,
                 child: ClipRRect(
                   child: SizedBox(
-                    height: MediaQuery.heightOf(context) * 0.5,
+                    height: MediaQuery.heightOf(context) * 0.3,
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
                       child: DecoratedBox(

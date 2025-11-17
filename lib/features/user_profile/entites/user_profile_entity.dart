@@ -15,7 +15,7 @@ abstract class ProfileEntity {
 }
 
 class UserProfileEntity extends ProfileEntity {
-  final String age;
+  final String? age;
   final Map<String, dynamic>? weight;
   final Map<String, dynamic>? height;
 

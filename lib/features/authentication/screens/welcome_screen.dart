@@ -24,7 +24,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    precacheImage(AssetImage('assets/images/welcome.jpg'), context);
+    precacheImage(AssetImage('assets/images/welcome.png'), context);
   }
 
   @override
@@ -33,7 +33,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       body: Stack(
         children: [
           Positioned.fill(
-            child: Image.asset('assets/images/welcome.jpg', fit: BoxFit.cover),
+            child: Image.asset('assets/images/welcome.png', fit: BoxFit.cover),
           ),
           Positioned.fill(
             child: Container(

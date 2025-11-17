@@ -111,7 +111,7 @@ class ViewUserProfileScreen extends StatelessWidget {
                     'Age',
                     style: AppText.smallText.copyWith(color: Color(0xff737373)),
                   ),
-                  Text(userProfile.age, style: AppText.bodyBase),
+                  Text(userProfile.age ?? 'nil', style: AppText.bodyBase),
                 ],
               ),
               Gap(24),

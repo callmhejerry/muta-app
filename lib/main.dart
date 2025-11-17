@@ -218,7 +218,10 @@ Future<void> main() async {
                 ),
                 BlocProvider(
                   create: (context) {
-                    return ManageSubcriptionBloc(subscriptionRepository: sl());
+                    return ManageSubcriptionBloc(
+                      subscriptionRepository: sl(),
+                      userRepository: sl(),
+                    );
                   },
                 ),
               ],

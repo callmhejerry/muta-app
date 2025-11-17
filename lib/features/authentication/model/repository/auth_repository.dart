@@ -198,4 +198,16 @@ class AuthRepository {
       _log.e("Logout failed: $e");
     }
   }
+
+  Future<void> deleteAccount() async {
+    try {
+      await userRepository.deleteAccount();
+      await authKeyManager.clearAuthKey();
+      await googleSignIn.signOut();
+      _authStateController.add((AuthState.unauthenticated, null));
+      sl<WebSocketClient>().disconnect();
+    } catch (e) {
+      _log.e("Logout failed: $e");
+    }
+  }
 }

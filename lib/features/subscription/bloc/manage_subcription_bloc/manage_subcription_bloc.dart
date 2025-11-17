@@ -3,22 +3,26 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 
 import 'manage_subscription_bloc_state.dart';
 
 class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState>
     with HydratedMixin {
   ISubscriptionRepository subscriptionRepository;
-  ManageSubcriptionBloc({required this.subscriptionRepository})
-    : super(
-        ManageSubscriptionBlocState(
-          activeSubscriptionPlanEntity: null,
-          stateStatus: StateStatus.initial,
-          cancelSubscriptionStatus: StateStatus.initial,
-          error: null,
-          errorMessage: null,
-        ),
-      ) {
+  UserRepository userRepository;
+  ManageSubcriptionBloc({
+    required this.subscriptionRepository,
+    required this.userRepository,
+  }) : super(
+         ManageSubscriptionBlocState(
+           activeSubscriptionPlanEntity: null,
+           stateStatus: StateStatus.initial,
+           cancelSubscriptionStatus: StateStatus.initial,
+           error: null,
+           errorMessage: null,
+         ),
+       ) {
     hydrate();
   }
 
@@ -58,12 +62,18 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState>
       );
     } catch (e, stackTrace) {
       emit(state.copyWith(cancelSubscriptionStatus: StateStatus.error));
-      showErrorMessage(e.toString(), title: "Failed to cancel subscription", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to cancel subscription",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
   @override
-  String get storagePrefix => 'manage-subscription-bloc-state';
+  String get storagePrefix =>
+      'manage-subscription-bloc-state-${userRepository.user?.id}';
 
   @override
   ManageSubscriptionBlocState? fromJson(Map<String, dynamic> json) {

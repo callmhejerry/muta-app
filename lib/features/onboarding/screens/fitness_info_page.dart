@@ -76,8 +76,8 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           FitnessInfoTextField(
             controller: ageController,
             hintText: "23",
-            title: 'Your Age*',
-            isOptional: false,
+            title: 'Your Age',
+            isOptional: true,
           ),
           Gap(16),
           FitnessInfoTextField(
