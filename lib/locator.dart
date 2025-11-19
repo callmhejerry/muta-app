@@ -17,6 +17,8 @@ import 'package:muta_app/features/coach/data/datasources/coach_dashboard_datasou
 import 'package:muta_app/features/coach/data/datasources/coach_verification_datasource.dart';
 import 'package:muta_app/features/coach/domain/repo/coach_dashboard_repo.dart';
 import 'package:muta_app/features/coach/domain/repo/coach_verification.dart';
+import 'package:muta_app/features/customer_support/data/customer_support_data_source.dart';
+import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
 import 'package:muta_app/features/diet/data/repository/diet_repository.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
@@ -128,6 +130,9 @@ void registerDataSources() {
   sl.registerLazySingleton<CoachDashboardDatasource>(
     () => CoachDashboardDatasource(appClient: sl()),
   );
+  sl.registerLazySingleton<CustomerSupportDataSource>(
+    () => CustomerSupportDataSource(appClient: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -208,6 +213,10 @@ void registerRepositories() {
   );
   sl.registerLazySingleton<ICoachDashboardRepository>(
     () => CoachDashboardRepositoryImpl(dashboardDatasource: sl()),
+  );
+
+  sl.registerLazySingleton<CustomerSupportRepository>(
+    () => CustomerSupportRepository(dataSource: sl()),
   );
 }
 
