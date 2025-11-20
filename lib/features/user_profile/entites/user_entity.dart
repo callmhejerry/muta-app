@@ -1,6 +1,8 @@
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 
+enum SignInMethod { google, apple, emailAndPassword }
+
 class ImageEntity {
   final String? imageUrl;
   final String? publicId;
@@ -31,6 +33,7 @@ class UserEntity {
   final bool isRegistrationComplete;
   final UserType userType;
   final ProfileEntity profileEntity;
+  SignInMethod signInMethod;
 
   UserEntity({
     required this.phoneNumber,
@@ -43,6 +46,7 @@ class UserEntity {
     required this.userType,
     required this.firstName,
     required this.lastName,
+    this.signInMethod = SignInMethod.emailAndPassword,
   });
 
   factory UserEntity.fromJson(Map<String, dynamic> json) {
@@ -63,6 +67,10 @@ class UserEntity {
     }
 
     return UserEntity(
+      signInMethod:
+          json['signInMethod'] != null
+              ? SignInMethod.values.byName(json['signInMethod'] as String)
+              : SignInMethod.emailAndPassword,
       id: json['id'] as String,
       phoneNumber: json['phoneNumber'],
       firstName: json['firstName'] as String,
@@ -90,6 +98,7 @@ class UserEntity {
     'profileEntity': profileEntity.toJson(),
     'isVerified': isVerified,
     'isRegistrationComplete': isRegistrationComplete,
+    'signInMethod': signInMethod.name,
   };
 
   UserEntity copyWith({

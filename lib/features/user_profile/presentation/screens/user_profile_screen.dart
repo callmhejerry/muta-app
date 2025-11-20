@@ -25,6 +25,7 @@ import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_
 import 'package:muta_app/locator.dart';
 
 import '../../../subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
+import '../../entites/user_entity.dart';
 
 class UserProfileScreen extends StatefulWidget {
   static const name = 'user-profile';
@@ -206,14 +207,33 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     },
                   ),
                   Divider(color: Color(0xffEDEDED), height: 0),
-                  ProfileTile(
-                    icon: SvgPicture.asset('assets/svgs/padlock.svg'),
-                    title: 'Security',
-                    onTap: () {
-                      context.pushNamed(SecurityScreen.name);
+                  StreamBuilder(
+                    initialData: sl<UserRepository>().user,
+                    stream: sl<UserRepository>().userStream,
+                    builder: (context, asyncSnapshot) {
+                      if (asyncSnapshot.data == null) {
+                        return SizedBox();
+                      }
+                      final user = asyncSnapshot.data!;
+                      if (user.signInMethod == SignInMethod.emailAndPassword) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ProfileTile(
+                              icon: SvgPicture.asset('assets/svgs/padlock.svg'),
+                              title: 'Security',
+                              onTap: () {
+                                context.pushNamed(SecurityScreen.name);
+                              },
+                            ),
+                            Divider(color: Color(0xffEDEDED), height: 0),
+                          ],
+                        );
+                      }
+                      return SizedBox();
                     },
                   ),
-                  Divider(color: Color(0xffEDEDED), height: 0),
+
                   ProfileTile(
                     icon: SvgPicture.asset('assets/svgs/support.svg'),
                     title: 'Support & Legal',
