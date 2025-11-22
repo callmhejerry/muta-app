@@ -3,19 +3,25 @@ class NotificationResponseDto {
   final String title;
   final String description;
   final String time;
+  final String? type;
+  final bool isRead;
 
   NotificationResponseDto({
     required this.description,
     required this.id,
     required this.time,
+    required this.type,
     required this.title,
+    required this.isRead,
   });
 
   factory NotificationResponseDto.fromJson(Map<String, dynamic> json) {
     return NotificationResponseDto(
+      type: json['type'],
       description: json['body'] ?? "",
-      id: json['id'],
+      id: json['_id'],
       time: json['time'],
+      isRead: json['isRead'] ?? false,
       title: json['title'],
     );
   }

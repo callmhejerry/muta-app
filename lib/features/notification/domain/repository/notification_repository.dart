@@ -27,7 +27,8 @@ class NotificationRepository implements INotificationRepository {
     return response.map((r) {
       return NotificationEntity(
         description: r.description,
-        isRead: true,
+        type: NotificationType.values.byName(r.type ?? "system"),
+        isRead: r.isRead,
         time: r.time,
         id: r.id,
         title: r.title,

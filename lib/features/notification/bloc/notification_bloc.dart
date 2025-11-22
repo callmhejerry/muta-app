@@ -165,26 +165,25 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
 
   Future<void> markSelectedNotificationsAsRead() async {
     if (state.inSelectMode && state.selectedItems.isNotEmpty) {
-      final notificationsToMarkAsRead =
-          state.selectedItems.map((n) => n.id).toList();
+      final selectedNotifications = state.selectedItems;
 
       try {
+        for (var notification in state.selectedItems) {
+          notification.markAsRead();
+        }
+        emit(state.copyWith(inSelectMode: false, selectedItems: []));
+
+        final notificationsToMarkAsRead =
+            selectedNotifications.map((n) => n.id).toList();
+
         await notificationRepository.markNotificationsAsRead(
           notificationIds: notificationsToMarkAsRead,
         );
-        final notifications = <NotificationEntity>[];
-
-        for (var notification in state.selectedItems) {
-          notifications.add(notification.copyWith(isRead: true));
-        }
-        emit(
-          state.copyWith(
-            notifications: notifications,
-            inSelectMode: false,
-            selectedItems: [],
-          ),
-        );
+        emit(state.copyWith(inSelectMode: false, selectedItems: []));
       } catch (e, stackTrace) {
+        for (var notification in selectedNotifications) {
+          notification.markAsUnRead();
+        }
         showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
       }
     }

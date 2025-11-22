@@ -64,9 +64,15 @@ class NotificationCard extends StatelessWidget {
                       color: Color(0xffDADADA),
                     ),
                     child: Center(
-                      child: SvgPicture.asset(
-                        'assets/svgs/notification-flash.svg',
-                      ),
+                      child: SvgPicture.asset(switch (notificationEntity.type) {
+                        NotificationType.weight =>
+                          'assets/svgs/notification-weight.svg',
+                        NotificationType.challenge =>
+                          'assets/svgs/notification-new-challenge.svg',
+                        NotificationType.streak =>
+                          'assets/svgs/notification-flash.svg',
+                        _ => 'assets/svgs/notification-flash.svg',
+                      }),
                     ),
                   ),
                 Expanded(
