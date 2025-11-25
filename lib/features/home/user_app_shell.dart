@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -42,117 +43,131 @@ class _UserAppShellState extends State<UserAppShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: widget.child,
-      bottomNavigationBar: BlocBuilder<UserBottomNavigationBloc, int>(
-        builder: (context, state) {
-          return BottomNavigationBar(
-            currentIndex: state,
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.white,
-            unselectedItemColor: Color(0xff777777),
-            unselectedLabelStyle: TextStyle(
-              fontSize: 9,
-              color: Color(0xff777777),
-              fontWeight: FontWeight.w600,
-            ),
-            selectedLabelStyle: const TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w600,
-            ),
-            selectedItemColor: AppColors.primaryColor,
-            onTap: (index) {
-              userBottomNavigationBloc.onTap(context: context, index: index);
-            },
-            items: [
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/home-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/home-active.svg'),
-                label: 'Home',
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        if (didPop) {
+          return;
+        }
+        if (userBottomNavigationBloc.state != 0) {
+          userBottomNavigationBloc.onTap(context: context, index: 0);
+        } else {
+          await SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: widget.child,
+        bottomNavigationBar: BlocBuilder<UserBottomNavigationBloc, int>(
+          builder: (context, state) {
+            return BottomNavigationBar(
+              currentIndex: state,
+              type: BottomNavigationBarType.fixed,
+              backgroundColor: Colors.white,
+              unselectedItemColor: Color(0xff777777),
+              unselectedLabelStyle: TextStyle(
+                fontSize: 9,
+                color: Color(0xff777777),
+                fontWeight: FontWeight.w600,
               ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/diet-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/diet-active.svg'),
-                label: 'Diet',
+              selectedLabelStyle: const TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.w600,
               ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/plans-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/plans-active.svg'),
-                label: 'Plans',
-              ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/Forum-active.svg'),
-                label: 'Forum',
-              ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/analysis-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/analysis-active.svg'),
-                label: 'Analysis',
-              ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/gift-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/gift-active.svg'),
-                label: 'Gift User',
-              ),
-              // BottomNavigationBarItem(
-              //   activeIcon: StreamBuilder(
-              //     initialData: sl<UserRepository>().user,
-              //     stream: sl<UserRepository>().userStream,
-              //     builder: (context, snapshot) {
-              //       final image = snapshot.data?.image?.imageUrl;
+              selectedItemColor: AppColors.primaryColor,
+              onTap: (index) {
+                userBottomNavigationBloc.onTap(context: context, index: index);
+              },
+              items: [
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/home-inactive.svg'),
+                  activeIcon: SvgPicture.asset('assets/svgs/home-active.svg'),
+                  label: 'Home',
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/diet-inactive.svg'),
+                  activeIcon: SvgPicture.asset('assets/svgs/diet-active.svg'),
+                  label: 'Diet',
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/plans-inactive.svg'),
+                  activeIcon: SvgPicture.asset('assets/svgs/plans-active.svg'),
+                  label: 'Plans',
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
+                  activeIcon: SvgPicture.asset('assets/svgs/Forum-active.svg'),
+                  label: 'Forum',
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/analysis-inactive.svg'),
+                  activeIcon:
+                      SvgPicture.asset('assets/svgs/analysis-active.svg'),
+                  label: 'Analysis',
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/gift-inactive.svg'),
+                  activeIcon: SvgPicture.asset('assets/svgs/gift-active.svg'),
+                  label: 'Gift User',
+                ),
+                // BottomNavigationBarItem(
+                //   activeIcon: StreamBuilder(
+                //     initialData: sl<UserRepository>().user,
+                //     stream: sl<UserRepository>().userStream,
+                //     builder: (context, snapshot) {
+                //       final image = snapshot.data?.image?.imageUrl;
 
-              //       if (image == null) {
-              //         return SvgPicture.asset(
-              //           'assets/svgs/profile-inactive.svg',
-              //         );
-              //       }
-              //       return Container(
-              //         height: 22,
-              //         width: 22,
-              //         clipBehavior: Clip.antiAlias,
-              //         decoration: BoxDecoration(
-              //           border: Border.all(color: AppColors.primaryColor),
-              //           shape: BoxShape.circle,
-              //           image: DecorationImage(
-              //             image: CachedNetworkImageProvider(image),
-              //           ),
-              //         ),
-              //       );
-              //     },
-              //   ),
-              //   icon: StreamBuilder(
-              //     initialData: sl<UserRepository>().user,
-              //     stream: sl<UserRepository>().userStream,
-              //     builder: (context, snapshot) {
-              //       final image = snapshot.data?.image?.imageUrl;
+                //       if (image == null) {
+                //         return SvgPicture.asset(
+                //           'assets/svgs/profile-inactive.svg',
+                //         );
+                //       }
+                //       return Container(
+                //         height: 22,
+                //         width: 22,
+                //         clipBehavior: Clip.antiAlias,
+                //         decoration: BoxDecoration(
+                //           border: Border.all(color: AppColors.primaryColor),
+                //           shape: BoxShape.circle,
+                //           image: DecorationImage(
+                //             image: CachedNetworkImageProvider(image),
+                //           ),
+                //         ),
+                //       );
+                //     },
+                //   ),
+                //   icon: StreamBuilder(
+                //     initialData: sl<UserRepository>().user,
+                //     stream: sl<UserRepository>().userStream,
+                //     builder: (context, snapshot) {
+                //       final image = snapshot.data?.image?.imageUrl;
 
-              //       return Container(
-              //         height: 22,
-              //         width: 22,
-              //         clipBehavior: Clip.antiAlias,
-              //         decoration: BoxDecoration(
-              //           border: Border.all(color: Color(0xff777777)),
-              //           shape: BoxShape.circle,
-              //         ),
-              //         child:
-              //             image == null
-              //                 ? SvgPicture.asset(
-              //                   'assets/svgs/profile-inactive.svg',
-              //                   fit: BoxFit.cover,
-              //                 )
-              //                 : CachedNetworkImage(
-              //                   imageUrl: image,
-              //                   fit: BoxFit.cover,
-              //                 ),
-              //       );
-              //     },
-              //   ),
-              //   label: 'Profile',
-              // ),
-            ],
-          );
-        },
+                //       return Container(
+                //         height: 22,
+                //         width: 22,
+                //         clipBehavior: Clip.antiAlias,
+                //         decoration: BoxDecoration(
+                //           border: Border.all(color: Color(0xff777777)),
+                //           shape: BoxShape.circle,
+                //         ),
+                //         child:
+                //             image == null
+                //                 ? SvgPicture.asset(
+                //                   'assets/svgs/profile-inactive.svg',
+                //                   fit: BoxFit.cover,
+                //                 )
+                //                 : CachedNetworkImage(
+                //                   imageUrl: image,
+                //                   fit: BoxFit.cover,
+                //                 ),
+                //       );
+                //     },
+                //   ),
+                //   label: 'Profile',
+                // ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

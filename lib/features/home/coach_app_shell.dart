@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -33,127 +34,141 @@ class _CoachAppShellState extends State<CoachAppShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: widget.child,
-      bottomNavigationBar: BlocBuilder<CoachNavigationBloc, int>(
-        builder: (context, state) {
-          return BottomNavigationBar(
-            currentIndex: state,
-            type: BottomNavigationBarType.fixed,
-            backgroundColor: Colors.white,
-            unselectedItemColor: Color(0xff777777),
-            unselectedLabelStyle: TextStyle(
-              fontSize: 9,
-              color: Color(0xff777777),
-              fontWeight: FontWeight.w600,
-            ),
-            selectedLabelStyle: const TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w600,
-            ),
-            selectedItemColor: AppColors.primaryColor,
-            onTap: (index) {
-              coachNavigationBloc.onTap(context: context, index: index);
-            },
-            items: [
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/overview-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/overview-active.svg'),
-                label: 'Overview',
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        if (didPop) {
+          return;
+        }
+        if (coachNavigationBloc.state != 0) {
+          coachNavigationBloc.onTap(context: context, index: 0);
+        } else {
+          await SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: widget.child,
+        bottomNavigationBar: BlocBuilder<CoachNavigationBloc, int>(
+          builder: (context, state) {
+            return BottomNavigationBar(
+              currentIndex: state,
+              type: BottomNavigationBarType.fixed,
+              backgroundColor: Colors.white,
+              unselectedItemColor: Color(0xff777777),
+              unselectedLabelStyle: TextStyle(
+                fontSize: 9,
+                color: Color(0xff777777),
+                fontWeight: FontWeight.w600,
               ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset('assets/svgs/chat-inactive.svg'),
-                activeIcon: SvgPicture.asset('assets/svgs/chat-active.svg'),
-                label: 'Chats',
+              selectedLabelStyle: const TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.w600,
               ),
-              BottomNavigationBarItem(
-                icon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
-                  builder: (context, state) {
-                    return Badge.count(
-                      offset: Offset(20, 9),
-                      alignment: Alignment.topLeft,
-                      smallSize: 15,
-                      largeSize: 15,
-                      textStyle: TextStyle(fontSize: 9),
-                      count: state.unreadMessageCount,
-                      isLabelVisible: state.unreadMessageCount > 0,
-                      child: SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
-                    );
-                  },
+              selectedItemColor: AppColors.primaryColor,
+              onTap: (index) {
+                coachNavigationBloc.onTap(context: context, index: index);
+              },
+              items: [
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/overview-inactive.svg'),
+                  activeIcon:
+                      SvgPicture.asset('assets/svgs/overview-active.svg'),
+                  label: 'Overview',
                 ),
-                activeIcon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
-                  builder: (context, state) {
-                    return Badge.count(
-                      offset: Offset(20, 9),
-                      alignment: Alignment.topLeft,
-                      smallSize: 15,
-                      largeSize: 15,
-                      count: state.unreadMessageCount,
-                      isLabelVisible: state.unreadMessageCount > 0,
-                      child: SvgPicture.asset('assets/svgs/Forum-active.svg'),
-                    );
-                  },
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset('assets/svgs/chat-inactive.svg'),
+                  activeIcon: SvgPicture.asset('assets/svgs/chat-active.svg'),
+                  label: 'Chats',
                 ),
-                label: 'Forum',
-              ),
-              BottomNavigationBarItem(
-                activeIcon: StreamBuilder(
-                  initialData: sl<UserRepository>().user,
-                  stream: sl<UserRepository>().userStream,
-                  builder: (context, snapshot) {
-                    final image = snapshot.data?.image?.imageUrl;
-
-                    if (image == null) {
-                      return SvgPicture.asset(
-                        'assets/svgs/profile-inactive.svg',
+                BottomNavigationBarItem(
+                  icon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
+                    builder: (context, state) {
+                      return Badge.count(
+                        offset: Offset(20, 9),
+                        alignment: Alignment.topLeft,
+                        smallSize: 15,
+                        largeSize: 15,
+                        textStyle: TextStyle(fontSize: 9),
+                        count: state.unreadMessageCount,
+                        isLabelVisible: state.unreadMessageCount > 0,
+                        child:
+                            SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
                       );
-                    }
-                    return Container(
-                      height: 22,
-                      width: 22,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.primaryColor),
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: CachedNetworkImageProvider(image),
-                        ),
-                      ),
-                    );
-                  },
+                    },
+                  ),
+                  activeIcon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
+                    builder: (context, state) {
+                      return Badge.count(
+                        offset: Offset(20, 9),
+                        alignment: Alignment.topLeft,
+                        smallSize: 15,
+                        largeSize: 15,
+                        count: state.unreadMessageCount,
+                        isLabelVisible: state.unreadMessageCount > 0,
+                        child: SvgPicture.asset('assets/svgs/Forum-active.svg'),
+                      );
+                    },
+                  ),
+                  label: 'Forum',
                 ),
-                icon: StreamBuilder(
-                  initialData: sl<UserRepository>().user,
-                  stream: sl<UserRepository>().userStream,
-                  builder: (context, snapshot) {
-                    final image = snapshot.data?.image?.imageUrl;
+                BottomNavigationBarItem(
+                  activeIcon: StreamBuilder(
+                    initialData: sl<UserRepository>().user,
+                    stream: sl<UserRepository>().userStream,
+                    builder: (context, snapshot) {
+                      final image = snapshot.data?.image?.imageUrl;
 
-                    return Container(
-                      height: 22,
-                      width: 22,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Color(0xff777777)),
-                        shape: BoxShape.circle,
-                      ),
-                      child:
-                          image == null
-                              ? SvgPicture.asset(
+                      if (image == null) {
+                        return SvgPicture.asset(
+                          'assets/svgs/profile-inactive.svg',
+                        );
+                      }
+                      return Container(
+                        height: 22,
+                        width: 22,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.primaryColor),
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            image: CachedNetworkImageProvider(image),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  icon: StreamBuilder(
+                    initialData: sl<UserRepository>().user,
+                    stream: sl<UserRepository>().userStream,
+                    builder: (context, snapshot) {
+                      final image = snapshot.data?.image?.imageUrl;
+
+                      return Container(
+                        height: 22,
+                        width: 22,
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Color(0xff777777)),
+                          shape: BoxShape.circle,
+                        ),
+                        child: image == null
+                            ? SvgPicture.asset(
                                 'assets/svgs/profile-inactive.svg',
                                 fit: BoxFit.cover,
                               )
-                              : CachedNetworkImage(
+                            : CachedNetworkImage(
                                 imageUrl: image,
                                 fit: BoxFit.cover,
                               ),
-                    );
-                  },
+                      );
+                    },
+                  ),
+                  label: 'Profile',
                 ),
-                label: 'Profile',
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }

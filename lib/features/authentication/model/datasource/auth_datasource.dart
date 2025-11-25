@@ -1,4 +1,5 @@
 import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/model/datasource/auth_endpoint.dart';
 import 'package:muta_app/features/authentication/model/dto/login_response_dto.dart';
 
@@ -21,8 +22,13 @@ class AuthDatasource {
   Future<LoginResponseDto> loginWithEmailAndPassword({
     required String email,
     required String password,
+    required UserType userType,
   }) async {
-    final data = {'email': email, 'password': password};
+    final data = {
+      'email': email,
+      'password': password,
+      'userType': userType.name,
+    };
 
     final response = await appClient.post(
       path: AuthEndpoint.loginWithEmailAndPassword,

@@ -42,6 +42,7 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
       await notificationRepository.markNotificationsAsRead(
         notificationIds: [notification.id],
       );
+      await getUnreadNotification();
     } catch (_) {}
   }
 
@@ -114,6 +115,7 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
       emit(state.copyWith(notifications: readNotifications));
       try {
         await notificationRepository.markAllNotificationsAsRead();
+        await getUnreadNotification();
       } catch (e, stackTrace) {
         showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
         emit(state.copyWith(notifications: prevNotifications));
@@ -179,6 +181,7 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
         await notificationRepository.markNotificationsAsRead(
           notificationIds: notificationsToMarkAsRead,
         );
+        await getUnreadNotification();
         emit(state.copyWith(inSelectMode: false, selectedItems: []));
       } catch (e, stackTrace) {
         for (var notification in selectedNotifications) {

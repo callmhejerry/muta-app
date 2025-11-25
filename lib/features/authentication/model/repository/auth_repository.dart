@@ -138,6 +138,7 @@ class AuthRepository {
     final response = await authDatasource.loginWithEmailAndPassword(
       email: email,
       password: password,
+      userType: AppConfig.userType,
     );
     final token = response.token;
 

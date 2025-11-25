@@ -7,6 +7,7 @@ import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/greeting.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
@@ -90,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Good morning, ${user?.firstName ?? ''}",
+                              "${getGreeting()}, ${user?.firstName ?? ''}",
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
@@ -127,7 +128,17 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () {
                           context.pushNamed(MutaStoreScreen.name);
                         },
-                        child: SvgPicture.asset('assets/svgs/store.svg'),
+                        child: Column(
+                          children: [
+                            SvgPicture.asset('assets/svgs/store.svg'),
+                            Text(
+                              "Store",
+                              style: AppText.tinyText.copyWith(
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       Gap(20),
                       InkWell(

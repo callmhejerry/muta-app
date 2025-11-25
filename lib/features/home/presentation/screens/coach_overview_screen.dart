@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/utils/greeting.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/coach/bloc/coach_overview_bloc/coach_overview_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_overview_bloc/coach_overview_bloc_state.dart';
@@ -19,6 +20,8 @@ import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../../../../core/theme/app_text.dart';
 
 class CoachOverviewScreen extends StatefulWidget {
   static const name = 'coach-overview';
@@ -83,7 +86,7 @@ class _CoachOverviewScreenState extends State<CoachOverviewScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Good morning, ${user?.firstName ?? ''}",
+                              "${getGreeting()}, ${user?.firstName ?? ''}",
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
@@ -120,7 +123,17 @@ class _CoachOverviewScreenState extends State<CoachOverviewScreen> {
                         onTap: () {
                           context.pushNamed(MutaStoreScreen.name);
                         },
-                        child: SvgPicture.asset('assets/svgs/store.svg'),
+                        child: Column(
+                          children: [
+                            SvgPicture.asset('assets/svgs/store.svg'),
+                            Text(
+                              "Store",
+                              style: AppText.tinyText.copyWith(
+                                color: AppColors.primaryColor,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       Gap(20),
                       InkWell(
