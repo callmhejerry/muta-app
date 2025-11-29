@@ -16,9 +16,9 @@ class CoachInfoPage extends StatefulWidget {
 
 class _CoachInfoPageState extends State<CoachInfoPage> {
   late final TextEditingController nameController;
-  late final TextEditingController genderController;
   late final TextEditingController yearsOfExperienceController;
   String? location;
+  String? gender;
 
   OnboardingBloc get onboardingBloc => context.read<OnboardingBloc>();
 
@@ -27,7 +27,6 @@ class _CoachInfoPageState extends State<CoachInfoPage> {
     super.initState();
     final state = onboardingBloc.state;
     nameController = TextEditingController(text: onboardingBloc.state.name);
-    genderController = TextEditingController(text: state.gender);
     yearsOfExperienceController = TextEditingController(
       text: state.yearsOfExperience?.toString(),
     );
@@ -37,7 +36,6 @@ class _CoachInfoPageState extends State<CoachInfoPage> {
   @override
   void dispose() {
     nameController.dispose();
-    genderController.dispose();
     yearsOfExperienceController.dispose();
     super.dispose();
   }
@@ -63,8 +61,12 @@ class _CoachInfoPageState extends State<CoachInfoPage> {
             title: "Your Full Name*",
           ),
           Gap(16),
-          FitnessInfoTextField(
-            controller: genderController,
+          FitnessInfoDropDownField(
+            items: ["Male", 'Female'],
+            onSelected: (value) {
+              gender = value;
+            },
+            value: gender,
             hintText: 'Male',
             isOptional: false,
             title: 'Your Gender*',
@@ -94,7 +96,7 @@ class _CoachInfoPageState extends State<CoachInfoPage> {
             onTap: () {
               onboardingBloc.addCoachInfo(
                 name: nameController.text,
-                gender: genderController.text,
+                gender: gender,
                 yearsOfExperience: int.tryParse(
                   yearsOfExperienceController.text,
                 ),

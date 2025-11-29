@@ -17,10 +17,11 @@ class FitnessInfoPage extends StatefulWidget {
 
 class _FitnessInfoPageState extends State<FitnessInfoPage> {
   late final TextEditingController nameController;
-  late final TextEditingController genderController;
   late final TextEditingController ageController;
   late final TextEditingController weightController;
   late final TextEditingController heightController;
+
+  String? gender;
 
   OnboardingBloc get onboardingBloc => context.read<OnboardingBloc>();
 
@@ -29,7 +30,6 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
     super.initState();
     final state = onboardingBloc.state;
     nameController = TextEditingController(text: onboardingBloc.state.name);
-    genderController = TextEditingController(text: state.gender);
     ageController = TextEditingController(text: state.age?.toString());
     weightController = TextEditingController(text: state.weight?.toString());
     heightController = TextEditingController(text: state.height?.toString());
@@ -38,7 +38,6 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
   @override
   void dispose() {
     nameController.dispose();
-    genderController.dispose();
     ageController.dispose();
     weightController.dispose();
     heightController.dispose();
@@ -66,8 +65,12 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
             title: "Your Full Name*",
           ),
           Gap(16),
-          FitnessInfoTextField(
-            controller: genderController,
+          FitnessInfoDropDownField(
+            items: ["Male", 'Female'],
+            onSelected: (value) {
+              gender = value;
+            },
+            value: gender,
             hintText: 'Male',
             isOptional: false,
             title: 'Your Gender*',
@@ -119,7 +122,7 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
             onTap: () {
               onboardingBloc.addFitnessInfo(
                 name: nameController.text,
-                gender: genderController.text,
+                gender: gender,
                 age: int.tryParse(ageController.text),
                 height: heightController.text,
                 weight: double.tryParse(weightController.text),

@@ -123,83 +123,110 @@ class _MutaStoreItemCardWidgetState extends State<MutaStoreItemCardWidget> {
                                     .getProductVariantQuantity(
                                       widget.cartItemEntity!.variantEntity.id,
                                     );
-                                return Row(
+
+                                final price =
+                                    widget.cartItemEntity!.variantEntity.price *
+                                    widget.cartItemEntity!.quantity;
+                                return Column(
+                                  spacing: 10,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    InkWell(
-                                      onTap: () {
-                                        if (itemCount > 0) {
-                                          cartBloc.add(
-                                            UpdateCartItemQuantity(
-                                              quantity: itemCount - 1,
-                                              productVariantEntity:
-                                                  widget
-                                                      .cartItemEntity!
-                                                      .variantEntity,
-                                              updateBackend: true,
-                                            ),
-                                          );
-                                        }
-                                      },
-                                      child: Icon(
-                                        Icons.remove_circle_outline,
-                                        color: AppColors.primaryColor,
-                                        size: 28,
-                                      ),
-                                    ),
-                                    Spacer(),
-                                    Text("$itemCount"),
-                                    Spacer(),
-                                    InkWell(
-                                      onTap: () {
-                                        cartBloc.add(
-                                          UpdateCartItemQuantity(
-                                            productVariantEntity:
-                                                widget
-                                                    .cartItemEntity!
-                                                    .variantEntity,
-                                            quantity: itemCount + 1,
-                                            updateBackend: true,
+                                    Row(
+                                      children: [
+                                        InkWell(
+                                          onTap: () {
+                                            if (itemCount > 0) {
+                                              cartBloc.add(
+                                                UpdateCartItemQuantity(
+                                                  quantity: itemCount - 1,
+                                                  productVariantEntity:
+                                                      widget
+                                                          .cartItemEntity!
+                                                          .variantEntity,
+                                                  updateBackend: true,
+                                                ),
+                                              );
+                                            }
+                                          },
+                                          child: Icon(
+                                            Icons.remove_circle_outline,
+                                            color: AppColors.primaryColor,
+                                            size: 28,
                                           ),
-                                        );
-                                      },
-                                      child: Icon(
-                                        Icons.add_circle_outline,
-                                        color: AppColors.primaryColor,
-                                        size: 28,
+                                        ),
+                                        Spacer(),
+                                        Text("$itemCount"),
+                                        Spacer(),
+                                        InkWell(
+                                          onTap: () {
+                                            cartBloc.add(
+                                              UpdateCartItemQuantity(
+                                                productVariantEntity:
+                                                    widget
+                                                        .cartItemEntity!
+                                                        .variantEntity,
+                                                quantity: itemCount + 1,
+                                                updateBackend: true,
+                                              ),
+                                            );
+                                          },
+                                          child: Icon(
+                                            Icons.add_circle_outline,
+                                            color: AppColors.primaryColor,
+                                            size: 28,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    FittedBox(
+                                      alignment: Alignment.centerLeft,
+                                      fit: BoxFit.scaleDown,
+                                      child: Text(
+                                        price.formatToNaira(),
+                                        style: TextStyle(
+                                          fontFamilyFallback: [
+                                            'Inter',
+                                            'Roboto',
+                                            'AlbertSans',
+                                          ],
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xff0A3E7A),
+                                        ),
                                       ),
                                     ),
                                   ],
                                 );
                               },
                             ),
-                          Gap(10),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: FittedBox(
-                                  alignment: Alignment.centerLeft,
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    widget.price ??
-                                        widget.productEntity.price
-                                            .formatToNaira(),
-                                    style: TextStyle(
-                                      fontFamilyFallback: [
-                                        'Inter',
-                                        'Roboto',
-                                        'AlbertSans',
-                                      ],
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.bold,
-                                      color: Color(0xff0A3E7A),
+                          if (widget.cartItemEntity == null) ...[
+                            Gap(10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: FittedBox(
+                                    alignment: Alignment.centerLeft,
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      " ${widget.price ?? widget.productEntity.price.formatToNaira()}",
+                                      style: TextStyle(
+                                        fontFamilyFallback: [
+                                          'Inter',
+                                          'Roboto',
+                                          'AlbertSans',
+                                        ],
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xff0A3E7A),
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              Gap(20),
-                              Icon(Icons.add_shopping_cart_outlined),
-                            ],
-                          ),
+                                Gap(20),
+                                Icon(Icons.add_shopping_cart_outlined),
+                              ],
+                            ),
+                          ],
                         ],
                       ),
                     ),

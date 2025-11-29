@@ -57,16 +57,19 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
             Gap(16),
             Align(
               child: Text(
-                'Pay for MutaFit Premium for a friend or relative',
+                'Gift subscriptions to your friend,family or loved ones',
                 style: AppText.smallText,
               ),
             ),
             Gap(50),
-            Text("Enter the user's email address", style: AppText.smallText),
+            Text(
+              "Enter the email address or phone number",
+              style: AppText.smallText,
+            ),
             Gap(6),
             AppTextField(
               controller: emailController,
-              hintText: 'email@email.com',
+              hintText: 'email or phone',
               prefixIcon: SvgPicture.asset(
                 'assets/svgs/mail.svg',
                 fit: BoxFit.scaleDown,

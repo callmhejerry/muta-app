@@ -93,12 +93,12 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           ),
                         ),
                         Spacer(flex: 35),
-                        AppGrayButton(
+                        AppPrimaryButton(
                           onTap: () {
                             AppConfig.setUserType(UserType.user);
                             context.pushNamed(LoginScreen.name);
                           },
-                          child: Text('User', style: AppText.buttonText),
+                          child: Text('Mutan', style: AppText.buttonText),
                         ),
                         Spacer(flex: 9),
                         Text(
@@ -109,7 +109,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           ),
                         ),
                         Gap(23),
-                        AppPrimaryButton(
+                        AppGrayButton(
                           onTap: () {
                             AppConfig.setUserType(UserType.coach);
                             context.pushNamed(LoginScreen.name);

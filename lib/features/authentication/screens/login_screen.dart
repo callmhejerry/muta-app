@@ -80,8 +80,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       AppTextField(
                         controller: emailController,
-                        title: Text('Email'),
-                        hintText: "Enter your email address",
+                        title: Text('Email otr Phone number'),
+                        hintText: "Enter your email address or phone number",
                         prefixIcon: SvgPicture.asset(
                           'assets/svgs/mail.svg',
                           fit: BoxFit.scaleDown,
@@ -160,7 +160,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           final email = emailController.text.trim();
                           final password = passwordController.text.trim();
                           if (email.isEmpty || password.isEmpty) {
-                            showErrorMessage('Please fill in all fields', error: '', stackTrace: null);
+                            showErrorMessage(
+                              'Please fill in all fields',
+                              error: '',
+                              stackTrace: null,
+                            );
                             return;
                           }
                           loginBloc.loginWithEmailAndPassword(
