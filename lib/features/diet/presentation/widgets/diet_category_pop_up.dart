@@ -10,12 +10,13 @@ import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.da
 class DietCategoryPopUp extends StatelessWidget {
   final DietFeedKind selectedCategory;
   final List<DietFeedKind> categories;
-  final VoidCallback hidePopup;
+
+  final Function(DietFeedKind) onTap;
   const DietCategoryPopUp({
     super.key,
     required this.categories,
     required this.selectedCategory,
-    required this.hidePopup,
+    required this.onTap,
   });
 
   @override
@@ -29,8 +30,7 @@ class DietCategoryPopUp extends StatelessWidget {
           final category = categories[index];
           return InkWell(
             onTap: () {
-              context.read<DietScreenBloc>().selectDietCategory(category);
-              hidePopup();
+              onTap(category);
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -40,10 +40,9 @@ class DietCategoryPopUp extends StatelessWidget {
               child: Text(
                 category.name,
                 style: AppText.tinyText.copyWith(
-                  color:
-                      category == selectedCategory
-                          ? AppColors.primaryColor
-                          : AppColors.brandBlack,
+                  color: category == selectedCategory
+                      ? AppColors.primaryColor
+                      : AppColors.brandBlack,
                 ),
               ),
             ),

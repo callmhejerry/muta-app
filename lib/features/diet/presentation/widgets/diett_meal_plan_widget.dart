@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -73,9 +74,13 @@ class _DayMealPlanWidgetState extends State<DayMealPlanWidget> {
                       meal: meal,
                       day: widget.date,
                       markAsEaten: () {
-                        final DietPlanBloc dietPlanBloc =
-                            context.read<DietPlanBloc>();
-                        dietPlanBloc.markMealPlanAsEaten(mealPlan: meal);
+                        final DietPlanBloc dietPlanBloc = context
+                            .read<DietPlanBloc>();
+                        if (widget.date != null) {
+                          if (!widget.date!.isAfter(DateTime.now())) {
+                            dietPlanBloc.markMealPlanAsEaten(mealPlan: meal);
+                          }
+                        }
                       },
                     ),
                   );

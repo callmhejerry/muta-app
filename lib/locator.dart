@@ -46,6 +46,7 @@ import 'package:muta_app/features/shared/service/push_notification_service.dart'
 import 'package:muta_app/features/subscription/data/datasource/subscription_datasource.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/subscription_repository.dart';
+import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
 import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
@@ -132,6 +133,9 @@ void registerDataSources() {
   );
   sl.registerLazySingleton<CustomerSupportDataSource>(
     () => CustomerSupportDataSource(appClient: sl()),
+  );
+  sl.registerLazySingleton<NotificationReminderLocalDatasource>(
+    () => NotificationReminderLocalDatasource(),
   );
 }
 

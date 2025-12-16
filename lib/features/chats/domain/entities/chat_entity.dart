@@ -52,6 +52,7 @@ class ChatMessageEntity extends ChangeNotifier {
       'senderId': senderId,
       'messageStatus': messageStatus.name,
       'readBy': readBy,
+      'chatId': chatId,
     };
   }
 

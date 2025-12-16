@@ -110,7 +110,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
     }
   }
 
-  Future<void> loadDietPlans() async {
+  Future<void> loadDietPlans({DietFeedKind? dietFeedKind}) async {
     final browse = _asBrowse(state.mode);
     if (browse != null) {
       final key = browse.currentKey;
@@ -135,7 +135,10 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
           );
         }
 
-        final page1 = await _getDietPlanBasedOnFeedKind(key.kind, 1);
+        final page1 = await _getDietPlanBasedOnFeedKind(
+          dietFeedKind ?? key.kind,
+          1,
+        );
 
         final updated = browse.feeds.map((k, v) => MapEntry(k, v));
 
@@ -163,11 +166,14 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
     }
   }
 
-  Future<void> loadDietScreen() async {
+  Future<void> loadDietScreen({
+    DietFeedKind? dietFeedKind,
+    bool shouldLoadOngoingPlans = true,
+  }) async {
     unawaited(loadCategories());
     unawaited(loadOngoingPlans());
 
-    await loadDietPlans();
+    await loadDietPlans(dietFeedKind: dietFeedKind);
   }
 
   Future<void> selectDietCategory(IFeedKind feedKind) async {
@@ -509,11 +515,10 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
         );
         break;
       case DietFeedKind.active:
-        dietPlans =
-            (await dietRepository.getActiveDietPlans(
-              page: page,
-              limit: 6,
-            )).map((activeDietPlan) => activeDietPlan.dietPlan).toList();
+        dietPlans = (await dietRepository.getActiveDietPlans(
+          page: page,
+          limit: 6,
+        )).map((activeDietPlan) => activeDietPlan.dietPlan).toList();
         break;
       case DietFeedKind.completed:
         dietPlans = await dietRepository.getCompletedDietPlans(

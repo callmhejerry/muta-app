@@ -33,6 +33,8 @@ import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.da
 import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
+import 'package:muta_app/features/user_profile/bloc/notification_reminder_bloc/notification_reminder_bloc.dart';
+import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/firebase_options.dart';
@@ -49,7 +51,8 @@ Future<void> main() async {
 
   await SentryFlutter.init(
     (options) async {
-      WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+      WidgetsBinding widgetsBinding =
+          SentryWidgetsFlutterBinding.ensureInitialized();
       FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
       HydratedBloc.storage = await HydratedStorage.build(
         storageDirectory: HydratedStorageDirectory(
@@ -69,171 +72,170 @@ Future<void> main() async {
 
       await initSentry(options);
     },
-    appRunner:
-        () => runApp(
-          SentryWidget(
-            child: MultiBlocProvider(
-              providers: [
-                BlocProvider(
-                  lazy: false,
-                  create: (context) {
-                    return AuthBloc(authRepository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return HomeBloc(
-                      healthNuggetRepository: sl(),
-                      challengeRepository: sl(),
-                      dietRepository: sl(),
-                      workoutPlanRepository: sl(),
-                      analysisrepository: sl(),
-                    );
-                  },
-                ),
-                BlocProvider(
-                  lazy: false,
-                  create: (context) {
-                    return HealthNuggetBloc(healthNuggetRepository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return WeeklyChallengeBloc(challengeRepository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return DailyChallengeBloc(challengeRepository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return RecommendDietBloc(
-                      dietRepository: sl<IDietRepository>(),
-                    );
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return RecommendedWorkoutPlansBloc(
-                      workoutRepository: sl<IWorkoutPlanRepository>(),
-                    );
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return UserBottomNavigationBloc();
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return CoachNavigationBloc();
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return MutaStoreBloc(productRepository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return OrderBloc(repository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return CartBloc(cartRepository: sl());
-                  },
-                ),
-
-                BlocProvider(
-                  create: (context) {
-                    return DietScreenBloc(dietRepository: sl());
-                  },
-                ),
-
-                BlocProvider(
-                  create: (context) {
-                    return WorkoutScreenBloc(workoutPlanRepository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return ForumBloc(repository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return AnalysisScreenBloc(analysisrepository: sl());
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return NotificationBloc(
-                      notificationRepository: sl(),
-                      loaderService: sl(),
-                    );
-                  },
-                ),
-                BlocProvider(
-                  create:
-                      (context) =>
-                          PaymentSubscriptionBloc(subscriptionRepository: sl()),
-                ),
-                BlocProvider(
-                  create:
-                      (context) => FavoriteProductBloc(productRepository: sl()),
-                ),
-                BlocProvider(
-                  create: (context) => ChatListBloc(chatRepository: sl()),
-                ),
-                BlocProvider(
-                  lazy: false,
-                  create:
-                      (context) =>
-                          CallBloc(agoraService: sl(), callRepository: sl()),
-                ),
-                BlocProvider(
-                  create:
-                      (context) => ForumSyncBloc(
-                        forumRepository: sl(),
-                        webSocketClient: sl(),
-                      ),
-                ),
-                BlocProvider(
-                  create:
-                      (context) => PrivateChatSyncBloc(
-                        chatRepository: sl(),
-                        webSocketClient: sl(),
-                      ),
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return CoachOverviewBloc(
-                      coachDashboardRepository: sl(),
-                      healthNuggetRepository: sl(),
-                      callRepository: sl(),
-                    );
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return ManageSubcriptionBloc(
-                      subscriptionRepository: sl(),
-                      userRepository: sl(),
-                    );
-                  },
-                ),
-                BlocProvider(
-                  create: (context) {
-                    return CustomerSupportBloc(repository: sl());
-                  },
-                ),
-              ],
-              child: MutaApp(startupTransaction: transaction as ISentrySpan?),
+    appRunner: () => runApp(
+      SentryWidget(
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              lazy: false,
+              create: (context) {
+                return AuthBloc(authRepository: sl());
+              },
             ),
-          ),
+            BlocProvider(
+              create: (context) {
+                return HomeBloc(
+                  healthNuggetRepository: sl(),
+                  challengeRepository: sl(),
+                  dietRepository: sl(),
+                  workoutPlanRepository: sl(),
+                  analysisrepository: sl(),
+                );
+              },
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) {
+                return HealthNuggetBloc(healthNuggetRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return WeeklyChallengeBloc(challengeRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return DailyChallengeBloc(challengeRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return RecommendedWorkoutPlansBloc(
+                  workoutRepository: sl<IWorkoutPlanRepository>(),
+                );
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return UserBottomNavigationBloc();
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return CoachNavigationBloc();
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return MutaStoreBloc(productRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return OrderBloc(repository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return CartBloc(cartRepository: sl());
+              },
+            ),
+
+            BlocProvider(
+              create: (context) {
+                return DietScreenBloc(dietRepository: sl());
+              },
+            ),
+
+            BlocProvider(
+              create: (context) {
+                return WorkoutScreenBloc(workoutPlanRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return ForumBloc(repository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return AnalysisScreenBloc(analysisrepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return NotificationBloc(
+                  notificationRepository: sl(),
+                  loaderService: sl(),
+                );
+              },
+            ),
+            BlocProvider(
+              create: (context) =>
+                  PaymentSubscriptionBloc(subscriptionRepository: sl()),
+            ),
+            BlocProvider(
+              create: (context) => FavoriteProductBloc(productRepository: sl()),
+            ),
+            BlocProvider(
+              create: (context) => ChatListBloc(chatRepository: sl()),
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) =>
+                  CallBloc(agoraService: sl(), callRepository: sl()),
+            ),
+            BlocProvider(
+              create: (context) =>
+                  ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+            ),
+            BlocProvider(
+              create: (context) => PrivateChatSyncBloc(
+                chatRepository: sl(),
+                webSocketClient: sl(),
+              ),
+            ),
+            BlocProvider(
+              create: (context) {
+                return CoachOverviewBloc(
+                  coachDashboardRepository: sl(),
+                  healthNuggetRepository: sl(),
+                  callRepository: sl(),
+                );
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return ManageSubcriptionBloc(
+                  subscriptionRepository: sl(),
+                  userRepository: sl(),
+                );
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return CustomerSupportBloc(repository: sl());
+              },
+            ),
+            BlocProvider(
+              lazy: false,
+              create: (context) {
+                return NotificationReminderBloc(
+                  notificationReminderLocalDatasource:
+                      sl<NotificationReminderLocalDatasource>(),
+                );
+              },
+            ),
+          ],
+          child: MutaApp(startupTransaction: transaction as ISentrySpan?),
         ),
+      ),
+    ),
   );
 }

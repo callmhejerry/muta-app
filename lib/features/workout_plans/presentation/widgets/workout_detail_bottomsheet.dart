@@ -51,19 +51,18 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
     selectedValue = widget.workoutExerciseInstructionType;
     currentIndex = widget.currentIndex;
     workoutExerciseEntity = widget.workoutExerciseEntity[currentIndex];
-    youtubePlayerController =
-        workoutExerciseEntity.ytLink != null
-            ? YoutubePlayerController(
-              initialVideoId:
-                  YoutubePlayer.convertUrlToId(workoutExerciseEntity.ytLink!) ??
-                  '',
-              flags: const YoutubePlayerFlags(
-                autoPlay: false,
-                mute: false,
-                isLive: false,
-              ),
-            )
-            : null;
+    youtubePlayerController = workoutExerciseEntity.ytLink != null
+        ? YoutubePlayerController(
+            initialVideoId:
+                YoutubePlayer.convertUrlToId(workoutExerciseEntity.ytLink!) ??
+                '',
+            flags: const YoutubePlayerFlags(
+              autoPlay: false,
+              mute: false,
+              isLive: false,
+            ),
+          )
+        : null;
   }
 
   @override
@@ -97,84 +96,110 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                   height: 225,
                   child:
                       selectedValue ==
-                                  WorkoutExerciseInstructionType.animation &&
-                              youtubePlayerController != null
-                          ? Stack(
-                            children: [
-                              Image.asset(
-                                'assets/images/chat-bg.png',
-                                width: double.infinity,
-                                height: 225,
-                                fit: BoxFit.cover,
-                              ),
-                              Center(
-                                child: SvgPicture.asset(
-                                  'assets/svgs/workout.svg',
+                              WorkoutExerciseInstructionType.animation &&
+                          youtubePlayerController != null
+                      ? Stack(
+                          children: [
+                            Image.asset(
+                              'assets/images/chat-bg.png',
+                              width: double.infinity,
+                              height: 225,
+                              fit: BoxFit.cover,
+                            ),
+                            Center(
+                              child:
+                                  widget
+                                          .workoutExerciseEntity[widget
+                                              .currentIndex]
+                                          .animation !=
+                                      null
+                                  ? Image.network(
+                                      widget
+                                          .workoutExerciseEntity[widget
+                                              .currentIndex]
+                                          .animation!,
+                                      loadingBuilder:
+                                          (context, child, loadingProgress) {
+                                            if (loadingProgress == null) {
+                                              return child;
+                                            }
+
+                                            return SizedBox.square(
+                                              dimension: 30,
+                                              child:
+                                                  CircularProgressIndicator(),
+                                            );
+                                          },
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                            return SvgPicture.asset(
+                                              'assets/svgs/workout.svg',
+                                            );
+                                          },
+                                    )
+                                  : SvgPicture.asset('assets/svgs/workout.svg'),
+                            ),
+                          ],
+                        )
+                      : BlocBuilder<
+                          ManageSubcriptionBloc,
+                          ManageSubscriptionBlocState
+                        >(
+                          builder: (context, state) {
+                            return Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: YoutubePlayer(
+                                    controller: youtubePlayerController!,
+                                    onReady: () {
+                                      // youtubePlayerController?.play();
+                                    },
+                                    showVideoProgressIndicator: true,
+                                    progressIndicatorColor:
+                                        AppColors.primaryColor,
+                                    bottomActions: [
+                                      CurrentPosition(),
+                                      ProgressBar(isExpanded: true),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          )
-                          : BlocBuilder<
-                            ManageSubcriptionBloc,
-                            ManageSubscriptionBlocState
-                          >(
-                            builder: (context, state) {
-                              return Stack(
-                                children: [
+                                if (state.activeSubscriptionPlanEntity == null)
                                   Positioned.fill(
-                                    child: YoutubePlayer(
-                                      controller: youtubePlayerController!,
-                                      onReady: () {
-                                        // youtubePlayerController?.play();
-                                      },
-                                      showVideoProgressIndicator: true,
-                                      progressIndicatorColor:
-                                          AppColors.primaryColor,
-                                      bottomActions: [
-                                        CurrentPosition(),
-                                        ProgressBar(isExpanded: true),
-                                      ],
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                        sigmaX: 5,
+                                        sigmaY: 5,
+                                      ),
+                                      child: ColoredBox(
+                                        color: Colors.black.withValues(
+                                          alpha: .5,
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                  if (state.activeSubscriptionPlanEntity ==
-                                      null)
-                                    Positioned.fill(
-                                      child: BackdropFilter(
-                                        filter: ImageFilter.blur(
-                                          sigmaX: 5,
-                                          sigmaY: 5,
-                                        ),
-                                        child: ColoredBox(
-                                          color: Colors.black.withValues(
-                                            alpha: .5,
-                                          ),
-                                        ),
+                                if (state.activeSubscriptionPlanEntity == null)
+                                  Center(
+                                    child: Text(
+                                      'Upgrade to Premium to use feature',
+                                      style: TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white,
                                       ),
                                     ),
-                                  if (state.activeSubscriptionPlanEntity ==
-                                      null)
-                                    Center(
-                                      child: Text(
-                                        'Upgrade to Premium to use feature',
-                                        style: TextStyle(
-                                          fontSize: 17,
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              );
-                            },
-                          ),
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
                 ),
                 Gap(35),
                 CupertinoSlidingSegmentedControl(
                   groupValue: selectedValue,
                   thumbColor:
                       selectedValue == WorkoutExerciseInstructionType.coachGuide
-                          ? AppColors.accent
-                          : AppColors.primaryColor,
+                      ? AppColors.accent
+                      : AppColors.primaryColor,
                   backgroundColor: Color(0xffEFEDED),
                   children: {
                     WorkoutExerciseInstructionType.animation: Padding(
@@ -189,9 +214,9 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                           fontWeight: FontWeight.w600,
                           color:
                               selectedValue ==
-                                      WorkoutExerciseInstructionType.animation
-                                  ? Colors.white
-                                  : Color(0xff8D929A),
+                                  WorkoutExerciseInstructionType.animation
+                              ? Colors.white
+                              : Color(0xff8D929A),
                         ),
                       ),
                     ),
@@ -207,9 +232,9 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                           fontWeight: FontWeight.w600,
                           color:
                               selectedValue ==
-                                      WorkoutExerciseInstructionType.coachGuide
-                                  ? Colors.white
-                                  : Color(0xff8D929A),
+                                  WorkoutExerciseInstructionType.coachGuide
+                              ? Colors.white
+                              : Color(0xff8D929A),
                         ),
                       ),
                     ),
@@ -267,42 +292,40 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                       Wrap(
                         spacing: 16,
                         runSpacing: 16,
-                        children:
-                            workoutExerciseEntity.focusArea.map((fa) {
-                              return Container(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 6,
-                                  horizontal: 20,
+                        children: workoutExerciseEntity.focusArea.map((fa) {
+                          return Container(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 6,
+                              horizontal: 20,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: AppColors.primaryColor10,
+                            ),
+                            child: Row(
+                              spacing: 5,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  fa.title,
+                                  style: AppText.tinyText.copyWith(
+                                    color: AppColors.neutrals,
+                                  ),
                                 ),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  color: AppColors.primaryColor10,
+                                Container(
+                                  height: 6,
+                                  width: 6,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: fa.isSelected
+                                        ? AppColors.primaryColor
+                                        : Color(0xff89BEFA),
+                                  ),
                                 ),
-                                child: Row(
-                                  spacing: 5,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      fa.title,
-                                      style: AppText.tinyText.copyWith(
-                                        color: AppColors.neutrals,
-                                      ),
-                                    ),
-                                    Container(
-                                      height: 6,
-                                      width: 6,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color:
-                                            fa.isSelected
-                                                ? AppColors.primaryColor
-                                                : Color(0xff89BEFA),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            }).toList(),
+                              ],
+                            ),
+                          );
+                        }).toList(),
                       ),
                       Gap(30),
                       SizedBox(
@@ -439,50 +462,50 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: Color(0xffF2F2F2))),
           ),
-          child: BlocBuilder<
-            ManageSubcriptionBloc,
-            ManageSubscriptionBlocState
-          >(
-            builder: (context, state) {
-              if (state.activeSubscriptionPlanEntity != null) {
-                return WorkoutDetailBottomSheetBottomButton(
-                  onNext:
-                      currentIndex < widget.workoutExerciseEntity.length - 1
+          child:
+              BlocBuilder<ManageSubcriptionBloc, ManageSubscriptionBlocState>(
+                builder: (context, state) {
+                  if (state.activeSubscriptionPlanEntity != null) {
+                    return WorkoutDetailBottomSheetBottomButton(
+                      onNext:
+                          currentIndex < widget.workoutExerciseEntity.length - 1
                           ? () {
-                            if (currentIndex <
-                                widget.workoutExerciseEntity.length - 1) {
-                              setState(() {
-                                currentIndex++;
-                                workoutExerciseEntity =
-                                    widget.workoutExerciseEntity[currentIndex];
-                              });
+                              if (currentIndex <
+                                  widget.workoutExerciseEntity.length - 1) {
+                                setState(() {
+                                  currentIndex++;
+                                  workoutExerciseEntity = widget
+                                      .workoutExerciseEntity[currentIndex];
+                                });
+                              }
                             }
-                          }
                           : null,
-                  onPrev:
-                      currentIndex > 0
+                      onPrev: currentIndex > 0
                           ? () {
-                            if (currentIndex > 0) {
-                              setState(() {
-                                currentIndex--;
-                                workoutExerciseEntity =
-                                    widget.workoutExerciseEntity[currentIndex];
-                              });
+                              if (currentIndex > 0) {
+                                setState(() {
+                                  currentIndex--;
+                                  workoutExerciseEntity = widget
+                                      .workoutExerciseEntity[currentIndex];
+                                });
+                              }
                             }
-                          }
                           : null,
-                  currentIndex: currentIndex,
-                  totalIndex: widget.workoutExerciseEntity.length,
-                );
-              }
-              return AppPremiumButton(
-                child: Text('Upgrade to Premium', style: AppText.buttonText),
-                onTap: () {
-                  context.pushNamed(PremuimNoticeScreen.name);
+                      currentIndex: currentIndex,
+                      totalIndex: widget.workoutExerciseEntity.length,
+                    );
+                  }
+                  return AppPremiumButton(
+                    child: Text(
+                      'Upgrade to Premium',
+                      style: AppText.buttonText,
+                    ),
+                    onTap: () {
+                      context.pushNamed(PremuimNoticeScreen.name);
+                    },
+                  );
                 },
-              );
-            },
-          ),
+              ),
         ),
       ],
     );

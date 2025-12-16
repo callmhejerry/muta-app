@@ -17,6 +17,7 @@ import 'package:muta_app/features/subscription/presentation/screens/premuim_noti
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/notification_setting_screeen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
@@ -204,6 +205,14 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     title: 'Account Settings',
                     onTap: () {
                       context.pushNamed(AccountSettingScreen.name);
+                    },
+                  ),
+                  Divider(color: Color(0xffEDEDED), height: 0),
+                  ProfileTile(
+                    icon: Icon(Icons.notifications_none_outlined),
+                    title: 'Notification & Reminder',
+                    onTap: () {
+                      context.pushNamed(NotificationSettingScreeen.name);
                     },
                   ),
                   Divider(color: Color(0xffEDEDED), height: 0),

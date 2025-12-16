@@ -255,7 +255,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           plan.progress.length,
 
                                       subTitle:
-                                          '${plan.currentDay} days completed (${plan.currentDay}/${plan.progress.length})',
+                                          '${plan.daysCompleted} days completed (${plan.daysCompleted}/${plan.progress.length})',
 
                                       onTap: () {
                                         context.pushNamed(

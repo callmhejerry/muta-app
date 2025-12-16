@@ -124,7 +124,7 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
         state.copyWith(
           dietPlans: dietPlans,
           status: dietPlans.isEmpty ? StateStatus.empty : StateStatus.success,
-          hasMore: dietPlans.isNotEmpty,
+          hasMore: dietPlans.length >= 6,
         ),
       );
     } catch (e) {
@@ -163,7 +163,7 @@ class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
         state.copyWith(
           dietPlans: allDietPlans,
           status: StateStatus.success,
-          hasMore: dietPlans.isNotEmpty,
+          hasMore: dietPlans.length >= 6,
         ),
       );
     } catch (e) {

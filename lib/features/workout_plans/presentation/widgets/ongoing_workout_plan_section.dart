@@ -85,11 +85,11 @@ class OngoingWorkoutPlanSecion extends StatelessWidget {
 
                             return CurrentPlanCard(
                               progress:
-                                  workoutPlanEntity.currentDay /
+                                  workoutPlanEntity.daysCompleted /
                                   workoutPlanEntity.progress.length,
                               image: workoutPlanEntity.workoutPlanEntity.image,
                               subTitle:
-                                  '${workoutPlanEntity.currentDay} days completed (${workoutPlanEntity.currentDay}/${workoutPlanEntity.progress.length})',
+                                  '${workoutPlanEntity.daysCompleted} days completed (${workoutPlanEntity.daysCompleted}/${workoutPlanEntity.progress.length})',
                               title: workoutPlanEntity.workoutPlanEntity.title,
                               onTap: () {
                                 context.pushNamed(

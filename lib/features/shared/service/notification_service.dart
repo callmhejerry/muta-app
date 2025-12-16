@@ -1,10 +1,24 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:muta_app/core/observability/app_logger.dart';
+import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/router.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_timezone/flutter_timezone.dart';
 
+import '../../home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
+
+enum NotificationType { call, general, reminder, chat, forum }
+
 class NotificationService {
+  static const int waterReminder1Id = 101;
+  static const int waterReminder2Id = 102;
+  static const int waterReminder3Id = 103;
+
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
@@ -27,11 +41,10 @@ class NotificationService {
       iOS: iosSettings,
     );
 
-    final androidNotificationPlugin =
-        _notificationsPlugin
-            .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin
-            >();
+    final androidNotificationPlugin = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
 
     await androidNotificationPlugin?.requestNotificationsPermission();
     await androidNotificationPlugin?.requestExactAlarmsPermission();
@@ -39,12 +52,61 @@ class NotificationService {
       androidNotificationChannel,
     );
 
-    await _notificationsPlugin.initialize(settings);
+    await _notificationsPlugin.initialize(
+      settings,
+      onDidReceiveNotificationResponse: (details) {
+        if (details.payload == null) return;
+        handleOnReceiveNotification(details.payload!);
+      },
+    );
+  }
+
+  static void onAppOpen() async {
+    final NotificationAppLaunchDetails? notificationAppLaunchDetails =
+        await _notificationsPlugin.getNotificationAppLaunchDetails();
+    if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
+      final payload =
+          notificationAppLaunchDetails!.notificationResponse?.payload;
+      if (payload == null) return;
+      handleOnReceiveNotification(payload);
+    }
+  }
+
+  static void handleOnReceiveNotification(String payload) {
+    try {
+      final json = jsonDecode(payload) as Map<String, dynamic>;
+      final notificationType = NotificationType.values.byName(
+        json['notificationType'],
+      );
+
+      switch (notificationType) {
+        case NotificationType.reminder:
+          navigateBasedOnNotification(json['reminderType']);
+          break;
+        case NotificationType.chat:
+        default:
+          break;
+      }
+    } catch (e, s) {
+      AppLogger.e(e.toString(), e, s);
+    }
+  }
+
+  static navigateBasedOnNotification(String reminderType) {
+    if (AppConfig.userType == UserType.user) {
+      final context = AppRouter.rootNavigatorKey.currentContext;
+      if (context == null) return;
+      context.read<UserBottomNavigationBloc>().onTap(
+        context: context,
+        index: 4,
+      );
+    }
   }
 
   static Future<void> showNotification({
     required String title,
     required String body,
+    String? payload,
     Importance importance = Importance.defaultImportance,
     Priority priority = Priority.defaultPriority,
   }) async {
@@ -55,9 +117,117 @@ class NotificationService {
         importance: importance,
         priority: priority,
       ),
+      iOS: DarwinNotificationDetails(presentBadge: false),
     );
 
-    await _notificationsPlugin.show(0, title, body, notificationDetails);
+    await _notificationsPlugin.show(
+      DateTime.now().microsecondsSinceEpoch,
+      title,
+      body,
+      notificationDetails,
+      payload: payload,
+    );
+  }
+
+  static NotificationDetails _reminderNotificationDetails() {
+    const androidDetails = AndroidNotificationDetails(
+      'muta_fit_channel', // Channel ID
+      'MutaFit Reminders', // Channel Name
+      channelDescription: 'Reminders for water, sleep, and workouts.',
+      importance: Importance.high,
+    );
+    // You can customize iOS details here
+    const iosDetails = DarwinNotificationDetails();
+
+    return const NotificationDetails(android: androidDetails, iOS: iosDetails);
+  }
+
+  static scheduleWaterReminders({
+    required bool isReminderEnabled,
+    required List<TimeOfDay> reminderTimes,
+  }) async {
+    _notificationsPlugin.cancel(waterReminder1Id);
+    _notificationsPlugin.cancel(waterReminder2Id);
+    _notificationsPlugin.cancel(waterReminder3Id);
+
+    if (!isReminderEnabled) {
+      return;
+    }
+
+    for (int i = 0; i < reminderTimes.length; i++) {
+      final reminderTime = reminderTimes[i];
+      final int reminderId = waterReminder1Id + i;
+
+      final now = tz.TZDateTime.now(tz.local);
+      var scheduledDate = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day,
+        reminderTime.hour,
+        reminderTime.minute,
+        0,
+      );
+
+      if (scheduledDate.isBefore(now)) {
+        scheduledDate.add(Duration(days: 1));
+      }
+
+      await _notificationsPlugin.zonedSchedule(
+        reminderId,
+        "💦 Water Reminder",
+        "You’re one step closer to your 8L goal. Every sip counts towards a fitter you. Log it in!",
+        scheduledDate,
+        _reminderNotificationDetails(),
+        androidScheduleMode: .exact,
+        matchDateTimeComponents: .time,
+        payload: jsonEncode({
+          'notificationType': "reminder",
+          'reminderType': "water_reminder",
+        }),
+      );
+    }
+  }
+
+  static Future<void> scheduleSleepReminder({
+    required int hour,
+    required int minute,
+    required bool isReminderEnabled,
+  }) async {
+    const int sleepReminderId = 201;
+    await _notificationsPlugin.cancel(sleepReminderId);
+
+    if (!isReminderEnabled) return;
+
+    final now = tz.TZDateTime.now(tz.local);
+    var scheduledDate = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      hour,
+      minute,
+      0,
+      0,
+    );
+
+    if (scheduledDate.isBefore(now)) {
+      scheduledDate = scheduledDate.add(Duration(days: 1));
+    }
+
+    await _notificationsPlugin.zonedSchedule(
+      sleepReminderId,
+      "😴 How was your sleep",
+      "Log your sleep hours for better analysis",
+      scheduledDate,
+      _reminderNotificationDetails(),
+      androidScheduleMode: .exact,
+      matchDateTimeComponents: .time,
+      payload: jsonEncode({
+        'notificationType': "reminder",
+        'reminderType': "sleep_reminder",
+      }),
+    );
   }
 
   // Schedule daily notification at a specific time (e.g., 8:00 PM)
@@ -96,10 +266,9 @@ class NotificationService {
         platformDetails,
         payload: payload,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        matchDateTimeComponents:
-            isDaily
-                ? DateTimeComponents.time
-                : DateTimeComponents.dateAndTime, // Repeat daily
+        matchDateTimeComponents: isDaily
+            ? DateTimeComponents.time
+            : DateTimeComponents.dateAndTime, // Repeat daily
       );
     } catch (e) {
       debugPrint(e.toString());

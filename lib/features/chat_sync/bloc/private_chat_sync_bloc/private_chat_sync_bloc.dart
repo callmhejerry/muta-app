@@ -152,8 +152,8 @@ class PrivateChatSyncBloc
             });
 
         messageSubscription.add(messageSub);
-        emit(state.copyWith(privateChatSyncStatus: StateStatus.success));
       }
+      emit(state.copyWith(privateChatSyncStatus: StateStatus.success));
     } catch (e) {
       emit(
         state.copyWith(

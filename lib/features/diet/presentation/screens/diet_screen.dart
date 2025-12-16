@@ -137,16 +137,15 @@ class _DietScreenState extends State<DietScreen> {
                               },
                               decoration: searchInputDecoration(
                                 hintText: 'Search diet plans',
-                                suffixIcon:
-                                    state.mode is SearchMode
-                                        ? IconButton(
-                                          icon: Icon(Icons.clear),
-                                          onPressed: () {
-                                            searchController.clear();
-                                            dietScreenBloc.clearSearchResult();
-                                          },
-                                        )
-                                        : null,
+                                suffixIcon: state.mode is SearchMode
+                                    ? IconButton(
+                                        icon: Icon(Icons.clear),
+                                        onPressed: () {
+                                          searchController.clear();
+                                          dietScreenBloc.clearSearchResult();
+                                        },
+                                      )
+                                    : null,
                               ),
                             ),
                           ),
@@ -198,7 +197,10 @@ class _DietScreenState extends State<DietScreen> {
                                       selectedCategory:
                                           state.lastBrowse.currentKey.kind
                                               as DietFeedKind,
-                                      hidePopup: () {
+                                      onTap: (category) {
+                                        context
+                                            .read<DietScreenBloc>()
+                                            .selectDietCategory(category);
                                         categoryPopupMenuController
                                             .removeOverlay();
                                       },

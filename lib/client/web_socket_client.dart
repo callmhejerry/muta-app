@@ -46,22 +46,21 @@ class WebSocketClient {
 
     _connectCompleter = Completer<void>();
 
-    final opts =
-        io.OptionBuilder()
-            .setTransports(['websocket'])
-            .setAuth({'userId': userId})
-            .enableReconnection()
-            .setTimeout(10 * 1000)
-            .setReconnectionAttempts(0)
-            .setReconnectionDelay(500)
-            .setReconnectionDelayMax(10 * 1000)
-            .setRandomizationFactor(0.5)
-            // .setExtraHeaders({'Origin': url})
-            .disableAddTrailingSlash()
-            .setQuery({'token': token})
-            .enableForceNew()
-            .disableAutoConnect()
-            .build();
+    final opts = io.OptionBuilder()
+        .setTransports(['websocket'])
+        .setAuth({'userId': userId})
+        .enableReconnection()
+        .setTimeout(10 * 1000)
+        .setReconnectionAttempts(0)
+        .setReconnectionDelay(500)
+        .setReconnectionDelayMax(10 * 1000)
+        .setRandomizationFactor(0.5)
+        // .setExtraHeaders({'Origin': url})
+        // .disableAddTrailingSlash()
+        .setQuery({'token': token})
+        .enableForceNew()
+        .disableAutoConnect()
+        .build();
 
     final s = io.io(url, opts);
     _socket = s;

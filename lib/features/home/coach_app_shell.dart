@@ -9,8 +9,11 @@ import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc
 import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_state.dart';
 import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import 'package:muta_app/features/user_profile/bloc/notification_reminder_bloc/notification_reminder_bloc.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
+
+import '../shared/service/notification_service.dart';
 
 class CoachAppShell extends StatefulWidget {
   final Widget child;
@@ -28,8 +31,10 @@ class _CoachAppShellState extends State<CoachAppShell> {
     super.initState();
     // Initialize the current index based on the initial route
     CallNotificationService.handleCallOpenApp();
+    NotificationService.onAppOpen();
     coachNavigationBloc = context.read<CoachNavigationBloc>();
     context.read<ManageSubcriptionBloc>().getSubscriptionStatus();
+    context.read<NotificationReminderBloc>().setInitialNotification();
   }
 
   @override
@@ -71,8 +76,9 @@ class _CoachAppShellState extends State<CoachAppShell> {
               items: [
                 BottomNavigationBarItem(
                   icon: SvgPicture.asset('assets/svgs/overview-inactive.svg'),
-                  activeIcon:
-                      SvgPicture.asset('assets/svgs/overview-active.svg'),
+                  activeIcon: SvgPicture.asset(
+                    'assets/svgs/overview-active.svg',
+                  ),
                   label: 'Overview',
                 ),
                 BottomNavigationBarItem(
@@ -91,8 +97,9 @@ class _CoachAppShellState extends State<CoachAppShell> {
                         textStyle: TextStyle(fontSize: 9),
                         count: state.unreadMessageCount,
                         isLabelVisible: state.unreadMessageCount > 0,
-                        child:
-                            SvgPicture.asset('assets/svgs/Forum-inactive.svg'),
+                        child: SvgPicture.asset(
+                          'assets/svgs/Forum-inactive.svg',
+                        ),
                       );
                     },
                   ),

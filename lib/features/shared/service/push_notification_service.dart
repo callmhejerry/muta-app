@@ -1,14 +1,19 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/chats/data/models/chat_message_response_dto.dart';
+import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
+import 'package:muta_app/features/forum/data/models/forum_message_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
@@ -79,6 +84,12 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
     });
 
     await Future.delayed(Duration(seconds: 30), () {});
+  } else {
+    if (message.notification != null) {
+      final title = message.notification!.title ?? '';
+      final body = message.notification!.body ?? '';
+      NotificationService.showNotification(title: title, body: body);
+    }
   }
 }
 
@@ -146,10 +157,50 @@ class PushNotificationService {
     }
 
     try {
-      if (message.data['notificationType'] == "call") {
-        final call = CallResponseDto.fromJson(message.data);
-        CallNotificationService.showIncomingCall(call: call.toCallEntity());
+      final notificationType = NotificationType.values.byName(
+        message.data['notificationType'],
+      );
+
+      switch (notificationType) {
+        case NotificationType.call:
+          final call = CallResponseDto.fromJson(message.data);
+          CallNotificationService.showIncomingCall(call: call.toCallEntity());
+          break;
+        case NotificationType.general:
+          final title = message.data['title'] ?? "";
+          final body = message.data['body'] ?? "";
+          NotificationService.showNotification(
+            title: title,
+            body: body,
+            payload: jsonEncode(message.data),
+          );
+          break;
+        case NotificationType.chat:
+          final chatMessage = ChatMessageResponseDto.fromJson(
+            message.data['message'],
+          );
+          final senderName = message.data['senderName'];
+          // final senderImage = message.data['senderImage'];
+          NotificationService.showNotification(
+            title: senderName,
+            body: chatMessage.message,
+            payload: jsonEncode(message.data),
+          );
+          break;
+        case NotificationType.forum:
+          final forumMessage = ForumMessageModel.fromJson(
+            message.data['message'],
+          );
+          final senderName = message.data['senderName'];
+          NotificationService.showNotification(
+            title: "Forum",
+            body: "$senderName: ${forumMessage.message}",
+            payload: jsonEncode(message.data),
+          );
+          break;
+        default:
       }
+
       if (message.notification != null) {
         final title = message.notification!.title ?? '';
         final body = message.notification!.body ?? '';

@@ -30,6 +30,7 @@ import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
+import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/coach_app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
@@ -70,6 +71,7 @@ import 'package:muta_app/features/user_profile/presentation/screens/change_passw
 import 'package:muta_app/features/coach/presentation/screens/coach_personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_verification_screen.dart';
+import 'package:muta_app/features/user_profile/presentation/screens/notification_setting_screeen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/phone_number_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
@@ -182,15 +184,13 @@ abstract class AppRouter {
                 parentNavigatorKey: rootNavigatorKey,
                 path: CoachPersonalOverviewScreen.path,
                 name: CoachPersonalOverviewScreen.name,
-                builder:
-                    (context, state) => BlocProvider(
-                      create:
-                          (context) => PersonalOverviewBloc(
-                            userRepository: sl(),
-                            imageService: sl<ImageService>(),
-                          ),
-                      child: const CoachPersonalOverviewScreen(),
-                    ),
+                builder: (context, state) => BlocProvider(
+                  create: (context) => PersonalOverviewBloc(
+                    userRepository: sl(),
+                    imageService: sl<ImageService>(),
+                  ),
+                  child: const CoachPersonalOverviewScreen(),
+                ),
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
@@ -204,10 +204,9 @@ abstract class AppRouter {
                     name: PhoneNumberVerificationScreen.coachName,
                     builder: (context, state) {
                       return BlocProvider(
-                        create:
-                            (context) => VerifyPhoneNumberBloc(
-                              userRepository: sl<UserRepository>(),
-                            ),
+                        create: (context) => VerifyPhoneNumberBloc(
+                          userRepository: sl<UserRepository>(),
+                        ),
                         child: PhoneNumberVerificationScreen(),
                       );
                     },
@@ -222,6 +221,12 @@ abstract class AppRouter {
               ),
               GoRoute(
                 parentNavigatorKey: rootNavigatorKey,
+                path: NotificationSettingScreeen.coachPath,
+                name: NotificationSettingScreeen.coachName,
+                builder: (context, state) => const NotificationSettingScreeen(),
+              ),
+              GoRoute(
+                parentNavigatorKey: rootNavigatorKey,
                 path: SecurityScreen.coachPath,
                 name: SecurityScreen.coachName,
                 routes: [
@@ -229,13 +234,11 @@ abstract class AppRouter {
                     parentNavigatorKey: rootNavigatorKey,
                     path: ChangePasswordScreen.coachPath,
                     name: ChangePasswordScreen.coachName,
-                    builder:
-                        (context, state) => BlocProvider(
-                          create:
-                              (context) =>
-                                  ChangePasswordBloc(userRepository: sl()),
-                          child: const ChangePasswordScreen(),
-                        ),
+                    builder: (context, state) => BlocProvider(
+                      create: (context) =>
+                          ChangePasswordBloc(userRepository: sl()),
+                      child: const ChangePasswordScreen(),
+                    ),
                   ),
                 ],
                 builder: (context, state) {
@@ -247,16 +250,14 @@ abstract class AppRouter {
                 parentNavigatorKey: rootNavigatorKey,
                 path: CoachVerificationScreen.path,
                 name: CoachVerificationScreen.name,
-                builder:
-                    (context, state) => BlocProvider(
-                      create:
-                          (context) => CoachVerificationBloc(
-                            coachVerificationRepo: sl(),
-                            filePickerService: sl(),
-                            fileUploadDatasource: sl(),
-                          ),
-                      child: const CoachVerificationScreen(),
-                    ),
+                builder: (context, state) => BlocProvider(
+                  create: (context) => CoachVerificationBloc(
+                    coachVerificationRepo: sl(),
+                    filePickerService: sl(),
+                    fileUploadDatasource: sl(),
+                  ),
+                  child: const CoachVerificationScreen(),
+                ),
               ),
             ],
           ),
@@ -285,7 +286,6 @@ abstract class AppRouter {
             name: HomeScreen.name,
             builder: (context, state) => const HomeScreen(),
           ),
-
           GoRoute(
             redirect: (context, state) {
               return null;
@@ -293,25 +293,6 @@ abstract class AppRouter {
             path: DietScreen.path,
             name: DietScreen.name,
             builder: (context, state) => const DietScreen(),
-            routes: [
-              GoRoute(
-                parentNavigatorKey: rootNavigatorKey,
-                path: DietCategoryScreen.path,
-                name: DietCategoryScreen.path,
-                builder: (context, state) {
-                  final params = state.uri.queryParameters;
-                  final categoryName = params['categoryName']!;
-                  final categoryId = params['categoryId']!;
-                  return BlocProvider(
-                    create: (context) => DietCategoryBloc(dietRepository: sl()),
-                    child: DietCategoryScreen(
-                      categoryName: categoryName,
-                      categoryId: categoryId,
-                    ),
-                  );
-                },
-              ),
-            ],
           ),
           GoRoute(
             redirect: (context, state) {
@@ -330,9 +311,8 @@ abstract class AppRouter {
                   final categoryName = params['categoryName']!;
                   final categoryId = params['categoryId'];
                   return BlocProvider(
-                    create:
-                        (context) =>
-                            WorkoutCategoryBloc(workoutRepository: sl()),
+                    create: (context) =>
+                        WorkoutCategoryBloc(workoutRepository: sl()),
                     child: WorkoutCategoryScreen(
                       categoryName: categoryName,
                       categoryId: categoryId!,
@@ -373,9 +353,8 @@ abstract class AppRouter {
                 builder: (context, state) {
                   final email = state.uri.queryParameters['email'];
                   return BlocProvider(
-                    create:
-                        (context) =>
-                            GetSubscriptionBloc(subscriptionRepository: sl()),
+                    create: (context) =>
+                        GetSubscriptionBloc(subscriptionRepository: sl()),
                     child: SelectPlanScreen(email: email!),
                   );
                 },
@@ -390,9 +369,8 @@ abstract class AppRouter {
         name: RedeemSubscriptionScreen.name,
         builder: (context, state) {
           return BlocProvider(
-            create:
-                (context) =>
-                    RedeemSubscriptionBloc(subscriptionRepository: sl()),
+            create: (context) =>
+                RedeemSubscriptionBloc(subscriptionRepository: sl()),
             child: RedeemSubscriptionScreen(),
           );
         },
@@ -406,15 +384,13 @@ abstract class AppRouter {
             parentNavigatorKey: rootNavigatorKey,
             path: PersonalOverviewScreen.path,
             name: PersonalOverviewScreen.name,
-            builder:
-                (context, state) => BlocProvider(
-                  create:
-                      (context) => PersonalOverviewBloc(
-                        userRepository: sl(),
-                        imageService: sl<ImageService>(),
-                      ),
-                  child: const PersonalOverviewScreen(),
-                ),
+            builder: (context, state) => BlocProvider(
+              create: (context) => PersonalOverviewBloc(
+                userRepository: sl(),
+                imageService: sl<ImageService>(),
+              ),
+              child: const PersonalOverviewScreen(),
+            ),
           ),
           GoRoute(
             parentNavigatorKey: rootNavigatorKey,
@@ -428,10 +404,9 @@ abstract class AppRouter {
                 name: PhoneNumberVerificationScreen.name,
                 builder: (context, state) {
                   return BlocProvider(
-                    create:
-                        (context) => VerifyPhoneNumberBloc(
-                          userRepository: sl<UserRepository>(),
-                        ),
+                    create: (context) => VerifyPhoneNumberBloc(
+                      userRepository: sl<UserRepository>(),
+                    ),
                     child: PhoneNumberVerificationScreen(),
                   );
                 },
@@ -445,6 +420,12 @@ abstract class AppRouter {
             builder: (context, state) => const SupportScreen(),
           ),
           GoRoute(
+            parentNavigatorKey: rootNavigatorKey,
+            path: NotificationSettingScreeen.path,
+            name: NotificationSettingScreeen.name,
+            builder: (context, state) => const NotificationSettingScreeen(),
+          ),
+          GoRoute(
             path: SecurityScreen.path,
             parentNavigatorKey: rootNavigatorKey,
             name: SecurityScreen.name,
@@ -456,28 +437,51 @@ abstract class AppRouter {
                 parentNavigatorKey: rootNavigatorKey,
                 path: ChangePasswordScreen.path,
                 name: ChangePasswordScreen.name,
-                builder:
-                    (context, state) => BlocProvider(
-                      create:
-                          (context) => ChangePasswordBloc(userRepository: sl()),
-                      child: const ChangePasswordScreen(),
-                    ),
+                builder: (context, state) => BlocProvider(
+                  create: (context) => ChangePasswordBloc(userRepository: sl()),
+                  child: const ChangePasswordScreen(),
+                ),
               ),
             ],
           ),
         ],
       ),
       GoRoute(
+        redirect: (context, state) {
+          return null;
+        },
+        path: ViewAllDietScreen.path,
+        name: ViewAllDietScreen.name,
+        builder: (context, state) => const ViewAllDietScreen(),
+      ),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: DietCategoryScreen.path,
+        name: DietCategoryScreen.path,
+        builder: (context, state) {
+          final params = state.uri.queryParameters;
+          final categoryName = params['categoryName']!;
+          final categoryId = params['categoryId']!;
+          return BlocProvider(
+            create: (context) => DietCategoryBloc(dietRepository: sl()),
+            child: DietCategoryScreen(
+              categoryName: categoryName,
+              categoryId: categoryId,
+            ),
+          );
+        },
+      ),
+
+      GoRoute(
         path: WorkoutDetailsScreen.path,
         name: WorkoutDetailsScreen.name,
         builder: (context, state) {
           final workoutPlan = state.extra as WorkoutPlanEntity;
           return BlocProvider(
-            create:
-                (context) => WorkoutDetailsBloc(
-                  workoutPlan: workoutPlan,
-                  workoutPlanRepository: sl(),
-                ),
+            create: (context) => WorkoutDetailsBloc(
+              workoutPlan: workoutPlan,
+              workoutPlanRepository: sl(),
+            ),
             child: WorkoutDetailsScreen(),
           );
         },
@@ -488,10 +492,9 @@ abstract class AppRouter {
         builder: (context, state) {
           final dietPlan = state.extra as DietPlanEntity?;
           return BlocProvider(
-            create:
-                (context) =>
-                    DietPlanBloc(dietPlan: dietPlan!, dietRepository: sl())
-                      ..getDietMealPlans(dietPlanId: dietPlan.id),
+            create: (context) =>
+                DietPlanBloc(dietPlan: dietPlan!, dietRepository: sl())
+                  ..getDietMealPlans(dietPlanId: dietPlan.id),
             child: DietDetailsScreen(),
           );
         },
@@ -648,8 +651,8 @@ abstract class AppRouter {
               final String categoryId =
                   state.uri.queryParameters['categoryId']!;
               return BlocProvider(
-                create:
-                    (context) => ProductCategoryBloc(productRepository: sl()),
+                create: (context) =>
+                    ProductCategoryBloc(productRepository: sl()),
                 child: ProductCategoriesScreen(
                   categoryId: categoryId,
                   categoryName: categoryName,
@@ -804,9 +807,8 @@ abstract class AppRouter {
           return MultiBlocProvider(
             providers: [
               BlocProvider(
-                create:
-                    (context) =>
-                        GetSubscriptionBloc(subscriptionRepository: sl()),
+                create: (context) =>
+                    GetSubscriptionBloc(subscriptionRepository: sl()),
               ),
             ],
             child: PremuimNoticeScreen(),

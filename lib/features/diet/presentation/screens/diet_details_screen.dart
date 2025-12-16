@@ -66,27 +66,25 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                             Positioned.fill(
                               left: 0,
                               right: 0,
-                              child:
-                                  diet.image != null
-                                      ? CachedNetworkImage(
-                                        imageUrl: diet.image!,
-                                        fit: BoxFit.cover,
-                                        placeholder:
-                                            (context, url) => Image.asset(
-                                              'assets/images/food.jpg',
-                                              fit: BoxFit.cover,
-                                            ),
-                                        errorWidget:
-                                            (context, url, error) =>
-                                                Image.asset(
-                                                  'assets/images/food.jpg',
-                                                  fit: BoxFit.cover,
-                                                ),
-                                      )
-                                      : Image.asset(
-                                        'assets/images/food.jpg',
-                                        fit: BoxFit.cover,
-                                      ),
+                              child: diet.image != null
+                                  ? CachedNetworkImage(
+                                      imageUrl: diet.image!,
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) =>
+                                          Image.asset(
+                                            'assets/images/food.jpg',
+                                            fit: BoxFit.cover,
+                                          ),
+                                      errorWidget: (context, url, error) =>
+                                          Image.asset(
+                                            'assets/images/food.jpg',
+                                            fit: BoxFit.cover,
+                                          ),
+                                    )
+                                  : Image.asset(
+                                      'assets/images/food.jpg',
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
                             Positioned.fill(
                               child: Container(
@@ -199,9 +197,9 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                                       decoration: BoxDecoration(
                                         color:
                                             state.status ==
-                                                    DietPlanStatus.notStarted
-                                                ? AppColors.primaryColor
-                                                : Colors.red,
+                                                DietPlanStatus.notStarted
+                                            ? AppColors.primaryColor
+                                            : Colors.red,
                                       ),
                                       child: Center(
                                         child: Icon(switch (state.status) {
@@ -242,17 +240,17 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                                 color: AppColors.neutrals,
                               ),
                             ),
-                            Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(text: '2', style: AppText.bodyBase),
-                                  TextSpan(
-                                    text: '/${diet.days}',
-                                    style: AppText.tinyText,
-                                  ),
-                                ],
-                              ),
-                            ),
+                            // Text.rich(
+                            //   TextSpan(
+                            //     children: [
+                            //       TextSpan(text: '2', style: AppText.bodyBase),
+                            //       TextSpan(
+                            //         text: '/${diet.days}',
+                            //         style: AppText.tinyText,
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),
@@ -261,29 +259,26 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                     ...[
                       SliverList.separated(
                         itemBuilder: (context, index) {
-                          final dayMeals =
-                              state
-                                  .mealPlans[state.currentWeekIndex]
-                                  .mealPlans[index];
+                          final dayMeals = state
+                              .mealPlans[state.currentWeekIndex]
+                              .mealPlans[index];
                           return DayMealPlanWidget(
                             dailyMealBreakdownEntity: dayMeals,
                             date: dayMeals.date,
                           );
                         },
                         separatorBuilder: (context, index) => Gap(16),
-                        itemCount:
-                            state
-                                .mealPlans[state.currentWeekIndex]
-                                .mealPlans
-                                .length,
+                        itemCount: state
+                            .mealPlans[state.currentWeekIndex]
+                            .mealPlans
+                            .length,
                       ),
                       SliverGap(30),
                       SliverToBoxAdapter(
                         child: Opacity(
-                          opacity:
-                              state.status == DietPlanStatus.notStarted
-                                  ? .5
-                                  : 1,
+                          opacity: state.status == DietPlanStatus.notStarted
+                              ? .5
+                              : 1,
                           child: Container(
                             height: 38,
                             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -343,10 +338,9 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                       if (state.mealPlans.length > 1)
                         SliverToBoxAdapter(
                           child: Opacity(
-                            opacity:
-                                state.status == DietPlanStatus.notStarted
-                                    ? .5
-                                    : 1,
+                            opacity: state.status == DietPlanStatus.notStarted
+                                ? .5
+                                : 1,
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 16),
                               child: Row(
@@ -358,10 +352,9 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
                                       child: Container(
                                         height: 5,
                                         decoration: BoxDecoration(
-                                          color:
-                                              index == state.currentWeekIndex
-                                                  ? Color(0xff5BA4F8)
-                                                  : Color(0xffE5E7EB),
+                                          color: index == state.currentWeekIndex
+                                              ? Color(0xff5BA4F8)
+                                              : Color(0xffE5E7EB),
                                           borderRadius: BorderRadius.circular(
                                             50,
                                           ),

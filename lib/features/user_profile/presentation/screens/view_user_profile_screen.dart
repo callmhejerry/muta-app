@@ -7,6 +7,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
+import 'package:muta_app/features/coach/presentation/screens/personalized_guide_screen.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 
@@ -71,11 +72,61 @@ class ViewUserProfileScreen extends StatelessWidget {
                           color: Color(0xff737373),
                         ),
                       ),
+                    Gap(16),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 6,
+                        horizontal: 16,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Color(0xffD0E5FD),
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: Text(
+                        "View progress data",
+                        style: AppText.smallText.copyWith(
+                          color: Color(0xff062549),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Gap(10),
+                    InkWell(
+                      borderRadius: BorderRadius.circular(50),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return PersonalizedGuideScreen();
+                            },
+                          ),
+                        );
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 6,
+                          horizontal: 16,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color(0xffD0E5FD),
+                          borderRadius: BorderRadius.circular(50),
+                        ),
+                        child: Text(
+                          "Create a personalized guide",
+                          style: AppText.smallText.copyWith(
+                            color: Color(0xff062549),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
 
-              Gap(25),
+              Divider(color: Color(0xffD1D5DB), height: 40),
+
               Column(
                 spacing: 8,
                 crossAxisAlignment: CrossAxisAlignment.start,
