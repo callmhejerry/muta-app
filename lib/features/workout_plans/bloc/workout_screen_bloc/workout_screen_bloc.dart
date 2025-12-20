@@ -113,10 +113,18 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
     }
   }
 
-  Future<void> loadWorkoutPlans() async {
-    final browse = _asBrowse(state.mode);
+  Future<void> loadWorkoutPlans({WorkoutFeedKind? workoutFeedKind}) async {
+    var browse = _asBrowse(state.mode);
     if (browse != null) {
-      final key = browse.currentKey;
+      final key = workoutFeedKind != null
+          ? FeedKey(workoutFeedKind, SortOrder.asc)
+          : browse.currentKey;
+      browse = workoutFeedKind != null
+          ? BrowseMode(
+              currentKey: key,
+              feeds: {key: PagingCache(status: StateStatus.initial)},
+            )
+          : browse;
       try {
         final page1 = await _getWorkoutPlanBasedOnFeedKind(key.kind, 1);
 
@@ -146,11 +154,14 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
     }
   }
 
-  Future<void> loadWorkoutScreen() async {
+  Future<void> loadWorkoutScreen({
+    bool shouldLoadOngoingPlans = true,
+    WorkoutFeedKind? workoutFeedKind,
+  }) async {
     unawaited(loadCategories());
-    unawaited(loadOngoingPlans());
+    if (shouldLoadOngoingPlans) unawaited(loadOngoingPlans());
 
-    await loadWorkoutPlans();
+    await loadWorkoutPlans(workoutFeedKind: workoutFeedKind);
   }
 
   Future<void> selectWorkoutCategory(IFeedKind feedKind) async {
@@ -495,8 +506,9 @@ class WorkoutScreenBloc extends Cubit<WorkoutScreenBlocState> {
       case WorkoutFeedKind.active:
         final activeWorkoutPlan = await workoutPlanRepository
             .getActiveWorkoutPlans(page: page, limit: 6);
-        workoutPlans =
-            activeWorkoutPlan.map((aw) => aw.workoutPlanEntity).toList();
+        workoutPlans = activeWorkoutPlan
+            .map((aw) => aw.workoutPlanEntity)
+            .toList();
         break;
       case WorkoutFeedKind.completed:
         workoutPlans = await workoutPlanRepository.getCompletedWorkoutPlans(

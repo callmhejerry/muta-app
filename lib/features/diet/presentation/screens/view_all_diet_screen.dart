@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
@@ -67,6 +68,11 @@ class _ViewAllDietScreenState extends State<ViewAllDietScreen> {
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
               child: Row(
                 children: [
+                  IconButton(
+                    onPressed: () => context.pop(),
+                    icon: Icon(Icons.arrow_back),
+                  ),
+                  Gap(20),
                   Text('Diet Plans', style: AppText.bodyLarge),
                   Spacer(),
                   BlocBuilder<DietScreenBloc, DietScreenBlocState>(
@@ -170,6 +176,7 @@ class _ViewAllDietScreenState extends State<ViewAllDietScreen> {
                                 spacing: 2,
                                 children: [
                                   CustomPopupMenu(
+                                    shouldShowPopup: false,
                                     popupMenuController:
                                         categoryPopupMenuController,
                                     relativePosition: Offset(

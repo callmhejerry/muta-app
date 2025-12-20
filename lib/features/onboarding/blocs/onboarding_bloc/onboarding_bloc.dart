@@ -37,9 +37,6 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
     if (name.length < 3) {
       throw ValidationException(message: 'Name must be more than 3 characters');
     }
-    if (name.split(" ").length < 2) {
-      throw ValidationException(message: 'Please include your last name');
-    }
   }
 
   void validateGender(String? gender) {

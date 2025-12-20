@@ -27,6 +27,7 @@ class CustomPopupMenu extends StatefulWidget {
   final Duration animationDuration;
   final BoxBorder? border;
   final CustomPopupMenuController popupMenuController;
+  final bool shouldShowPopup;
 
   const CustomPopupMenu({
     super.key,
@@ -42,6 +43,7 @@ class CustomPopupMenu extends StatefulWidget {
     this.padding,
     this.border,
     required this.popupMenuController,
+    this.shouldShowPopup = true,
     this.animationDuration = const Duration(milliseconds: 200),
   });
 
@@ -113,10 +115,9 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
     if (widget.relativePosition != null) {
       final displacedHeight = childPosition.dy + popupHeight;
       final screenHeight = MediaQuery.sizeOf(context).height;
-      final positionY =
-          displacedHeight + 50 > screenHeight
-              ? childPosition.dy - popupHeight
-              : childPosition.dy + widget.relativePosition!.dy;
+      final positionY = displacedHeight + 50 > screenHeight
+          ? childPosition.dy - popupHeight
+          : childPosition.dy + widget.relativePosition!.dy;
 
       return Offset(childPosition.dx + widget.relativePosition!.dx, positionY);
     }
@@ -184,27 +185,26 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
 
   OverlayEntry _createOverlayEntry() {
     return OverlayEntry(
-      builder:
-          (context) => GestureDetector(
-            onTap: _hidePopup,
-            behavior: HitTestBehavior.translucent,
-            child: SizedBox(
-              width: double.infinity,
-              height: double.infinity,
-              child: Stack(
-                children: [
-                  // Transparent background to capture taps outside
-                  Container(
-                    width: double.infinity,
-                    height: double.infinity,
-                    color: Colors.transparent,
-                  ),
-                  // Popup content
-                  _buildPopupContent(),
-                ],
+      builder: (context) => GestureDetector(
+        onTap: _hidePopup,
+        behavior: HitTestBehavior.translucent,
+        child: SizedBox(
+          width: double.infinity,
+          height: double.infinity,
+          child: Stack(
+            children: [
+              // Transparent background to capture taps outside
+              Container(
+                width: double.infinity,
+                height: double.infinity,
+                color: Colors.transparent,
               ),
-            ),
+              // Popup content
+              _buildPopupContent(),
+            ],
           ),
+        ),
+      ),
     );
   }
 
@@ -257,7 +257,7 @@ class _CustomPopupMenuState extends State<CustomPopupMenu>
   Widget build(BuildContext context) {
     return GestureDetector(
       key: _childKey,
-      onTap: _showPopup,
+      onTap: widget.shouldShowPopup ? _showPopup : null,
       child: widget.child,
     );
   }

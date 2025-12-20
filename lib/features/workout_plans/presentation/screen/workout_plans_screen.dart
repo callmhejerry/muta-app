@@ -148,17 +148,15 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                               },
                               decoration: searchInputDecoration(
                                 hintText: 'Search workout plans',
-                                suffixIcon:
-                                    state.mode is SearchMode
-                                        ? IconButton(
-                                          icon: Icon(Icons.clear),
-                                          onPressed: () {
-                                            searchController.clear();
-                                            workoutScreenBloc
-                                                .clearSearchResult();
-                                          },
-                                        )
-                                        : null,
+                                suffixIcon: state.mode is SearchMode
+                                    ? IconButton(
+                                        icon: Icon(Icons.clear),
+                                        onPressed: () {
+                                          searchController.clear();
+                                          workoutScreenBloc.clearSearchResult();
+                                        },
+                                      )
+                                    : null,
                               ),
                             ),
                           ),
@@ -210,7 +208,10 @@ class _WorkoutPlansScreenState extends State<WorkoutPlansScreen> {
                                       selectedCategory:
                                           state.lastBrowse.currentKey.kind
                                               as WorkoutFeedKind,
-                                      hidePopup: () {
+                                      onTap: (category) {
+                                        context
+                                            .read<WorkoutScreenBloc>()
+                                            .selectWorkoutCategory(category);
                                         workoutCategoryPopupMenuController
                                             .removeOverlay();
                                       },

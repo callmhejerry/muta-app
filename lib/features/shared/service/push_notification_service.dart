@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
@@ -12,7 +11,6 @@ import 'package:muta_app/features/calls/data/service/call_notification_service.d
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/chats/data/models/chat_message_response_dto.dart';
-import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
 import 'package:muta_app/features/forum/data/models/forum_message_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';

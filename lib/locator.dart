@@ -14,8 +14,10 @@ import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/chats/data/chat_datasource.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
 import 'package:muta_app/features/coach/data/datasources/coach_dashboard_datasource.dart';
+import 'package:muta_app/features/coach/data/datasources/coach_guidance_datasource.dart';
 import 'package:muta_app/features/coach/data/datasources/coach_verification_datasource.dart';
 import 'package:muta_app/features/coach/domain/repo/coach_dashboard_repo.dart';
+import 'package:muta_app/features/coach/domain/repo/coach_guidance_repository.dart';
 import 'package:muta_app/features/coach/domain/repo/coach_verification.dart';
 import 'package:muta_app/features/customer_support/data/customer_support_data_source.dart';
 import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
@@ -137,6 +139,10 @@ void registerDataSources() {
   sl.registerLazySingleton<NotificationReminderLocalDatasource>(
     () => NotificationReminderLocalDatasource(),
   );
+
+  sl.registerLazySingleton<CoachGuidanceDatasource>(
+    () => CoachGuidanceDatasource(appClient: sl()),
+  );
 }
 
 void registerRepositories() {
@@ -221,6 +227,10 @@ void registerRepositories() {
 
   sl.registerLazySingleton<CustomerSupportRepository>(
     () => CustomerSupportRepository(dataSource: sl()),
+  );
+
+  sl.registerLazySingleton<CoachGuidanceRepository>(
+    () => CoachGuidanceRepositoryImpl(coachGuidanceDatasource: sl()),
   );
 }
 

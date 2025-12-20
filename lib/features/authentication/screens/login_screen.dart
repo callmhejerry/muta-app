@@ -80,8 +80,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       AppTextField(
                         controller: emailController,
-                        title: Text('Email otr Phone number'),
-                        hintText: "Enter your email address or phone number",
+                        title: Text('Email'),
+                        hintText: "Enter your email address",
                         prefixIcon: SvgPicture.asset(
                           'assets/svgs/mail.svg',
                           fit: BoxFit.scaleDown,
@@ -92,20 +92,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         obsureText: obscureText,
                         controller: passwordController,
                         title: Text('Password'),
-                        hintText: "Create a new password",
+                        hintText: "Enter password",
                         suffixIcon: GestureDetector(
                           onTap: () {
                             setState(() {
                               obscureText = !obscureText;
                             });
                           },
-                          child:
-                              obscureText
-                                  ? Icon(Icons.visibility_outlined, size: 20)
-                                  : Icon(
-                                    Icons.visibility_off_outlined,
-                                    size: 20,
-                                  ),
+                          child: obscureText
+                              ? Icon(Icons.visibility_outlined, size: 20)
+                              : Icon(Icons.visibility_off_outlined, size: 20),
                         ),
                         prefixIcon: SvgPicture.asset(
                           'assets/svgs/lock.svg',

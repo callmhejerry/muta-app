@@ -111,9 +111,18 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
   }
 
   Future<void> loadDietPlans({DietFeedKind? dietFeedKind}) async {
-    final browse = _asBrowse(state.mode);
+    var browse = _asBrowse(state.mode);
     if (browse != null) {
-      final key = browse.currentKey;
+      final key = dietFeedKind != null
+          ? FeedKey(dietFeedKind, SortOrder.asc)
+          : browse.currentKey;
+      browse = dietFeedKind != null
+          ? BrowseMode(
+              currentKey: key,
+              feeds: {key: PagingCache(status: StateStatus.initial)},
+            )
+          : browse;
+
       try {
         if (browse.feeds[key]?.status == StateStatus.loading) return;
         if (browse.feeds[key]?.items == null ||
@@ -135,10 +144,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
           );
         }
 
-        final page1 = await _getDietPlanBasedOnFeedKind(
-          dietFeedKind ?? key.kind,
-          1,
-        );
+        final page1 = await _getDietPlanBasedOnFeedKind(key.kind, 1);
 
         final updated = browse.feeds.map((k, v) => MapEntry(k, v));
 
@@ -171,7 +177,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
     bool shouldLoadOngoingPlans = true,
   }) async {
     unawaited(loadCategories());
-    unawaited(loadOngoingPlans());
+    if (shouldLoadOngoingPlans) unawaited(loadOngoingPlans());
 
     await loadDietPlans(dietFeedKind: dietFeedKind);
   }
@@ -194,6 +200,7 @@ class DietScreenBloc extends Cubit<DietScreenBlocState> {
           hasMore: page1.length >= 6,
           nextPage: page1.length >= 6 ? 2 : 1,
           status: StateStatus.success,
+
           error: null,
         );
         final after = BrowseMode(currentKey: key, feeds: feeds);

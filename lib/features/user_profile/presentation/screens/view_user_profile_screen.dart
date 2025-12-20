@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -7,9 +8,12 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
+import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 import 'package:muta_app/features/coach/presentation/screens/personalized_guide_screen.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
+
+import '../../../../locator.dart';
 
 class ViewUserProfileScreen extends StatelessWidget {
   final UserEntity user;
@@ -46,12 +50,11 @@ class ViewUserProfileScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         image: DecorationImage(
-                          image:
-                              user.image?.imageUrl != null
-                                  ? CachedNetworkImageProvider(
-                                    user.image!.imageUrl!,
-                                  )
-                                  : AssetImage('assets/images/coach.png'),
+                          image: user.image?.imageUrl != null
+                              ? CachedNetworkImageProvider(
+                                  user.image!.imageUrl!,
+                                )
+                              : AssetImage('assets/images/coach.png'),
                           fit: BoxFit.cover,
                         ),
                         border: Border.all(color: AppColors.neutrals),
@@ -98,7 +101,12 @@ class ViewUserProfileScreen extends StatelessWidget {
                           context,
                           MaterialPageRoute(
                             builder: (context) {
-                              return PersonalizedGuideScreen();
+                              return BlocProvider(
+                                create: (context) => CoachGuidanceBloc(
+                                  coachGuidanceRepository: sl(),
+                                ),
+                                child: PersonalizedGuideScreen(userId: user.id),
+                              );
                             },
                           ),
                         );
@@ -208,25 +216,24 @@ class ViewUserProfileScreen extends StatelessWidget {
                   Wrap(
                     spacing: 21,
                     runSpacing: 16,
-                    children:
-                        userProfile.fitnessGoal.map((fitnessGoal) {
-                          return Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Color(0xffEBEDF0),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              fitnessGoal,
-                              style: AppText.tinyText.copyWith(
-                                color: AppColors.neutrals,
-                              ),
-                            ),
-                          );
-                        }).toList(),
+                    children: userProfile.fitnessGoal.map((fitnessGoal) {
+                      return Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color(0xffEBEDF0),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          fitnessGoal,
+                          style: AppText.tinyText.copyWith(
+                            color: AppColors.neutrals,
+                          ),
+                        ),
+                      );
+                    }).toList(),
                   ),
                 ],
               ),

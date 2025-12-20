@@ -60,9 +60,9 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           Gap(45),
           FitnessInfoTextField(
             controller: nameController,
-            hintText: "Jerry Doe",
+            hintText: "Jerry",
             isOptional: false,
-            title: "Your Full Name*",
+            title: "Your name*",
           ),
           Gap(16),
           FitnessInfoDropDownField(

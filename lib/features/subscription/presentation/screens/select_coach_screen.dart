@@ -70,6 +70,21 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                         );
                       case ConnectionState.done:
                         if (asyncSnapshot.hasData) {
+                          if (asyncSnapshot.data!.isEmpty) {
+                            return Expanded(
+                              child: Center(
+                                child: Column(
+                                  mainAxisAlignment: .center,
+                                  children: [
+                                    Text(
+                                      "No coaches found",
+                                      textAlign: .center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          }
                           return Expanded(
                             child: GridView.builder(
                               itemCount: asyncSnapshot.data!.length,
@@ -99,8 +114,8 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                                             isVerified: coach.isVerified,
                                             location: coach.location,
                                             specialties: coach.specialties,
-                                            yearsOfExperience:
-                                                coach.yoe.toString(),
+                                            yearsOfExperience: coach.yoe
+                                                .toString(),
                                             onSelect: () {
                                               selectedCoach.value = coach;
                                               context
@@ -163,29 +178,34 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                 if (value != null) {
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
-                    child: BlocBuilder<
-                      PaymentSubscriptionBloc,
-                      PaymentSubscriptionState
-                    >(
-                      builder: (context, state) {
-                        return AppPremiumButton(
-                          showLoading: state.stateStatus == StateStatus.loading,
-                          onTap: () {
-                            if (widget.email != null) {
-                              context.read<PaymentSubscriptionBloc>().gift(
-                                context: context,
-                                email: widget.email!,
-                              );
-                              return;
-                            }
-                            context.read<PaymentSubscriptionBloc>().subcribe(
-                              context: context,
+                    child:
+                        BlocBuilder<
+                          PaymentSubscriptionBloc,
+                          PaymentSubscriptionState
+                        >(
+                          builder: (context, state) {
+                            return AppPremiumButton(
+                              showLoading:
+                                  state.stateStatus == StateStatus.loading,
+                              onTap: () {
+                                if (widget.email != null) {
+                                  context.read<PaymentSubscriptionBloc>().gift(
+                                    context: context,
+                                    email: widget.email!,
+                                  );
+                                  return;
+                                }
+                                context
+                                    .read<PaymentSubscriptionBloc>()
+                                    .subcribe(context: context);
+                              },
+                              child: Text(
+                                "Continue",
+                                style: AppText.buttonText,
+                              ),
                             );
                           },
-                          child: Text("Continue", style: AppText.buttonText),
-                        );
-                      },
-                    ),
+                        ),
                   );
                 }
                 return SizedBox.shrink();

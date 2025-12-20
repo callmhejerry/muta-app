@@ -98,7 +98,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             AppConfig.setUserType(UserType.user);
                             context.pushNamed(LoginScreen.name);
                           },
-                          child: Text('Mutan', style: AppText.buttonText),
+                          child: Text('User', style: AppText.buttonText),
                         ),
                         Spacer(flex: 9),
                         Text(

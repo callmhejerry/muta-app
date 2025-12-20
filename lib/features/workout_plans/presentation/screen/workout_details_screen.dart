@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_program_widge.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
@@ -41,6 +42,13 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: AppConfig.userType == UserType.coach
+          ? FloatingActionButton(
+              onPressed: () {},
+              backgroundColor: AppColors.primaryColor,
+              child: Icon(Icons.send_rounded, color: AppColors.brandWhite),
+            )
+          : null,
       body: BlocBuilder<WorkoutDetailsBloc, WorkoutDetailsBlocState>(
         builder: (context, state) {
           final workoutPlan = state.workoutPlanEntity;
@@ -67,22 +75,21 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                               Positioned.fill(
                                 left: 0,
                                 right: 0,
-                                child:
-                                    workoutPlan.image != null
-                                        ? CachedNetworkImage(
-                                          imageUrl: workoutPlan.image!,
-                                          fit: BoxFit.cover,
-                                          errorWidget: (context, url, error) {
-                                            return Image.asset(
-                                              'assets/images/dead-lift.jpg',
-                                              fit: BoxFit.cover,
-                                            );
-                                          },
-                                        )
-                                        : Image.asset(
-                                          'assets/images/dead-lift.jpg',
-                                          fit: BoxFit.cover,
-                                        ),
+                                child: workoutPlan.image != null
+                                    ? CachedNetworkImage(
+                                        imageUrl: workoutPlan.image!,
+                                        fit: BoxFit.cover,
+                                        errorWidget: (context, url, error) {
+                                          return Image.asset(
+                                            'assets/images/dead-lift.jpg',
+                                            fit: BoxFit.cover,
+                                          );
+                                        },
+                                      )
+                                    : Image.asset(
+                                        'assets/images/dead-lift.jpg',
+                                        fit: BoxFit.cover,
+                                      ),
                               ),
                               Positioned.fill(
                                 child: Container(
@@ -147,9 +154,9 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                     child: Column(
                                       spacing:
                                           state.workoutPlanStatus ==
-                                                  WorkoutPlanStatus.inProgress
-                                              ? 10
-                                              : 0,
+                                              WorkoutPlanStatus.inProgress
+                                          ? 10
+                                          : 0,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
@@ -180,53 +187,58 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                       ],
                                     ),
                                   ),
-                                  InkWell(
-                                    onTap: () {
-                                      switch (state.workoutPlanStatus) {
-                                        case WorkoutPlanStatus.inProgress:
-                                        case WorkoutPlanStatus.completed:
-                                          workoutDetailsBloc
-                                              .restartWorkoutPlan();
-                                          break;
-                                        case WorkoutPlanStatus.notStarted:
-                                          workoutDetailsBloc.joinWorkoutPlan();
-                                          break;
-                                        default:
-                                      }
-                                    },
-                                    child: ClipOval(
-                                      child: Container(
-                                        height: 40,
-                                        width: 40,
-                                        decoration: BoxDecoration(
-                                          color: switch (state
-                                              .workoutPlanStatus) {
-                                            WorkoutPlanStatus.initial =>
-                                              AppColors.primaryColor,
-                                            WorkoutPlanStatus.notStarted =>
-                                              AppColors.primaryColor,
-                                            WorkoutPlanStatus.inProgress =>
-                                              Colors.red,
-                                            WorkoutPlanStatus.completed =>
-                                              AppColors.primaryColor,
-                                          },
-                                        ),
-                                        child: Center(
-                                          child: Icon(switch (state
-                                              .workoutPlanStatus) {
-                                            WorkoutPlanStatus.initial =>
-                                              Icons.play_arrow,
-                                            WorkoutPlanStatus.notStarted =>
-                                              Icons.play_arrow,
-                                            WorkoutPlanStatus.inProgress =>
-                                              Icons.stop,
-                                            WorkoutPlanStatus.completed =>
-                                              Icons.repeat,
-                                          }, color: Colors.white),
+
+                                  if (AppConfig.userType == UserType.user)
+                                    InkWell(
+                                      onTap: () {
+                                        switch (state.workoutPlanStatus) {
+                                          case WorkoutPlanStatus.inProgress:
+                                          case WorkoutPlanStatus.completed:
+                                            workoutDetailsBloc
+                                                .restartWorkoutPlan();
+                                            break;
+                                          case WorkoutPlanStatus.notStarted:
+                                            workoutDetailsBloc
+                                                .joinWorkoutPlan();
+                                            break;
+                                          default:
+                                        }
+                                      },
+                                      child: ClipOval(
+                                        child: Container(
+                                          height: 40,
+                                          width: 40,
+                                          decoration: BoxDecoration(
+                                            color: switch (state
+                                                .workoutPlanStatus) {
+                                              WorkoutPlanStatus.initial =>
+                                                AppColors.primaryColor,
+                                              WorkoutPlanStatus.notStarted =>
+                                                AppColors.primaryColor,
+                                              WorkoutPlanStatus.inProgress =>
+                                                Colors.red,
+                                              WorkoutPlanStatus.completed =>
+                                                AppColors.primaryColor,
+                                            },
+                                          ),
+                                          child: Center(
+                                            child: Icon(
+                                              switch (state.workoutPlanStatus) {
+                                                WorkoutPlanStatus.initial =>
+                                                  Icons.play_arrow,
+                                                WorkoutPlanStatus.notStarted =>
+                                                  Icons.play_arrow,
+                                                WorkoutPlanStatus.inProgress =>
+                                                  Icons.stop,
+                                                WorkoutPlanStatus.completed =>
+                                                  Icons.repeat,
+                                              },
+                                              color: Colors.white,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
                                 ],
                               ),
                               Text(
@@ -260,15 +272,14 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                           borderRadius: BorderRadius.circular(
                                             10,
                                           ),
-                                          color:
-                                              index == state.selectedDayIndex
-                                                  ? Color(0xffE2F0FF)
-                                                  : Color(0xffF9F9F9),
+                                          color: index == state.selectedDayIndex
+                                              ? Color(0xffE2F0FF)
+                                              : Color(0xffF9F9F9),
                                           border: Border.all(
                                             color:
                                                 index == state.selectedDayIndex
-                                                    ? Color(0xff5EA9FF)
-                                                    : Color(0xffEFEFEF),
+                                                ? Color(0xff5EA9FF)
+                                                : Color(0xffEFEFEF),
                                             width: 1,
                                           ),
                                         ),
@@ -402,67 +413,72 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                         separatorBuilder: (context, index) => Gap(16),
                       ),
                       SliverGap(16),
-
-                      SliverToBoxAdapter(
-                        child: SafeArea(
-                          top: false,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: AppPrimaryButton(
-                              child: Text(switch (state.workoutPlanStatus) {
-                                WorkoutPlanStatus.inProgress =>
-                                  'Continue Workout',
-                                WorkoutPlanStatus.notStarted =>
-                                  'Join Workout Plan',
-                                WorkoutPlanStatus.completed =>
-                                  'Restart Workout',
-                                _ => 'Start Workout',
-                              }, style: AppText.buttonText),
-                              onTap: () {
-                                if (state.workoutPlanStatus ==
-                                    WorkoutPlanStatus.inProgress) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) {
-                                        return BlocProvider(
-                                          create:
-                                              (context) => WorkoutSessionBloc(
-                                                workoutPlanId:
-                                                    state.workoutPlanEntity.id,
-                                                workoutPlanRepository:
-                                                    sl<
-                                                      IWorkoutPlanRepository
-                                                    >(),
-                                                dailyWorkoutPlan:
-                                                    state.workoutPlanDays[state
-                                                        .selectedDayIndex],
-                                              ),
-                                          child: WorkoutDisplayScreen(
-                                            onWorkoutCompleted: (dailyWorkout) {
-                                              workoutDetailsBloc
-                                                  .markWorkoutAsComplete(
-                                                    dailyWorkout,
-                                                    context: context,
-                                                  );
-                                            },
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  );
-                                } else if (state.workoutPlanStatus ==
-                                    WorkoutPlanStatus.notStarted) {
-                                  workoutDetailsBloc.joinWorkoutPlan();
-                                } else if (state.workoutPlanStatus ==
-                                    WorkoutPlanStatus.completed) {
-                                  workoutDetailsBloc.restartWorkoutPlan();
-                                }
-                              },
+                      if (AppConfig.userType == UserType.user)
+                        SliverToBoxAdapter(
+                          child: SafeArea(
+                            top: false,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
+                              child: AppPrimaryButton(
+                                child: Text(switch (state.workoutPlanStatus) {
+                                  WorkoutPlanStatus.inProgress =>
+                                    'Continue Workout',
+                                  WorkoutPlanStatus.notStarted =>
+                                    'Join Workout Plan',
+                                  WorkoutPlanStatus.completed =>
+                                    'Restart Workout',
+                                  _ => 'Start Workout',
+                                }, style: AppText.buttonText),
+                                onTap: () {
+                                  if (state.workoutPlanStatus ==
+                                      WorkoutPlanStatus.inProgress) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) {
+                                          return BlocProvider(
+                                            create: (context) =>
+                                                WorkoutSessionBloc(
+                                                  workoutPlanId: state
+                                                      .workoutPlanEntity
+                                                      .id,
+                                                  workoutPlanRepository:
+                                                      sl<
+                                                        IWorkoutPlanRepository
+                                                      >(),
+                                                  dailyWorkoutPlan:
+                                                      state
+                                                          .workoutPlanDays[state
+                                                          .selectedDayIndex],
+                                                ),
+                                            child: WorkoutDisplayScreen(
+                                              onWorkoutCompleted:
+                                                  (dailyWorkout) {
+                                                    workoutDetailsBloc
+                                                        .markWorkoutAsComplete(
+                                                          dailyWorkout,
+                                                          context: context,
+                                                        );
+                                                  },
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  } else if (state.workoutPlanStatus ==
+                                      WorkoutPlanStatus.notStarted) {
+                                    workoutDetailsBloc.joinWorkoutPlan();
+                                  } else if (state.workoutPlanStatus ==
+                                      WorkoutPlanStatus.completed) {
+                                    workoutDetailsBloc.restartWorkoutPlan();
+                                  }
+                                },
+                              ),
                             ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                 ),

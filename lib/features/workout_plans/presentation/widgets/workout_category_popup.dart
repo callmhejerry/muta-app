@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -10,12 +9,12 @@ import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout
 class WorkoutCategoryPopup extends StatelessWidget {
   final WorkoutFeedKind selectedCategory;
   final List<WorkoutFeedKind> categories;
-  final VoidCallback hidePopup;
+  final Function(WorkoutFeedKind) onTap;
   const WorkoutCategoryPopup({
     super.key,
     required this.categories,
     required this.selectedCategory,
-    required this.hidePopup,
+    required this.onTap,
   });
 
   @override
@@ -29,8 +28,7 @@ class WorkoutCategoryPopup extends StatelessWidget {
           final category = categories[index];
           return InkWell(
             onTap: () {
-              context.read<WorkoutScreenBloc>().selectWorkoutCategory(category);
-              hidePopup();
+              onTap(category);
             },
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -40,10 +38,9 @@ class WorkoutCategoryPopup extends StatelessWidget {
               child: Text(
                 category.name,
                 style: AppText.tinyText.copyWith(
-                  color:
-                      category == selectedCategory
-                          ? AppColors.primaryColor
-                          : AppColors.brandBlack,
+                  color: category == selectedCategory
+                      ? AppColors.primaryColor
+                      : AppColors.brandBlack,
                 ),
               ),
             ),
