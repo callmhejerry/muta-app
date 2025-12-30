@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_event.dart';
 import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen.dart';
@@ -189,58 +190,60 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
               ),
             ),
           ),
-          Positioned(
-            right: 20,
-            left: 20,
-            bottom: 16,
-            child: SafeArea(
-              child: ValueListenableBuilder(
-                valueListenable: inTypingMode,
-                builder: (context, value, child) {
-                  return AnimatedSwitcher(
-                    duration: Durations.medium4,
-                    switchInCurve: Curves.easeInOut,
-                    switchOutCurve: Curves.easeInOutBack,
-                    child: value
-                        ? GuidanceTextBox(
-                            onSend: () {
-                              if (guidanceController.text.trim().isEmpty) {
-                                return;
-                              }
-                              if (inEditMode && guidance != null) {
-                                inEditMode = false;
-                                inTypingMode.value = false;
+
+          if (AppConfig.userType == UserType.coach)
+            Positioned(
+              right: 20,
+              left: 20,
+              bottom: 16,
+              child: SafeArea(
+                child: ValueListenableBuilder(
+                  valueListenable: inTypingMode,
+                  builder: (context, value, child) {
+                    return AnimatedSwitcher(
+                      duration: Durations.medium4,
+                      switchInCurve: Curves.easeInOut,
+                      switchOutCurve: Curves.easeInOutBack,
+                      child: value
+                          ? GuidanceTextBox(
+                              onSend: () {
+                                if (guidanceController.text.trim().isEmpty) {
+                                  return;
+                                }
+                                if (inEditMode && guidance != null) {
+                                  inEditMode = false;
+                                  inTypingMode.value = false;
+                                  _coachGuidanceBloc.add(
+                                    UpdateCoachGuidanceEvent(
+                                      message: guidanceController.text.trim(),
+                                      guidance: guidance!,
+                                    ),
+                                  );
+                                  guidanceController.clear();
+                                  return;
+                                }
                                 _coachGuidanceBloc.add(
-                                  UpdateCoachGuidanceEvent(
+                                  SendCoachGuidanceEvent(
                                     message: guidanceController.text.trim(),
-                                    guidance: guidance!,
+                                    userId: widget.userId,
                                   ),
                                 );
-                                guidanceController.clear();
-                                return;
-                              }
-                              _coachGuidanceBloc.add(
-                                SendCoachGuidanceEvent(
-                                  message: guidanceController.text.trim(),
-                                  userId: widget.userId,
-                                ),
-                              );
 
-                              guidanceController.clear();
-                            },
-                            controller: guidanceController,
-                            onCancel: () => inTypingMode.value = false,
-                          )
-                        : GuidanceTextEdit(
-                            onTap: () {
-                              inTypingMode.value = true;
-                            },
-                          ),
-                  );
-                },
+                                guidanceController.clear();
+                              },
+                              controller: guidanceController,
+                              onCancel: () => inTypingMode.value = false,
+                            )
+                          : GuidanceTextEdit(
+                              onTap: () {
+                                inTypingMode.value = true;
+                              },
+                            ),
+                    );
+                  },
+                ),
               ),
             ),
-          ),
         ],
       ),
     );

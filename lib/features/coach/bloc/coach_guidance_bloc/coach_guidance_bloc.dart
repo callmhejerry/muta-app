@@ -26,6 +26,7 @@ class CoachGuidanceBloc
     on<GetCoachGuidanceEvent>(getCoachGuidance);
     on<UpdateCoachGuidanceEvent>(updateCoachGuidance);
     on<MarkCoachGuidanceAsSeenEvent>(markAsSeen);
+    on<MarkCoachGuidanceAsDoneEvent>(markAsDone);
     on<SendCoachGuidanceEvent>(createGuidance);
     on<ResendCoachGuidanceEvent>(resendGuidance);
   }
@@ -57,10 +58,12 @@ class CoachGuidanceBloc
     try {
       emit(state.copyWith(getCoachGuidanceStatus: StateStatus.loading));
       final guidances = await coachGuidanceRepository.getCoachGuidance();
+      final sortedGuidances = guidances.toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
       emit(
         state.copyWith(
           getCoachGuidanceStatus: StateStatus.success,
-          guidances: guidances,
+          guidances: sortedGuidances,
         ),
       );
     } catch (e, s) {

@@ -85,7 +85,7 @@ class SubscriptionRepository implements ISubscriptionRepository {
             gender: c.gender,
             id: c.id,
             image: c.image,
-            isVerified: c.verificationStatus != 'pending',
+            isVerified: c.isVerified,
             lastName: c.lastName ?? '',
             location: c.location ?? '',
             specialties: c.specialty,

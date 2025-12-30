@@ -1,5 +1,5 @@
 class CoachResponseModel {
-  final String verificationStatus;
+  final bool isVerified;
   final String id;
   final String email;
   final String? image;
@@ -20,7 +20,7 @@ class CoachResponseModel {
     required this.lastName,
     required this.location,
     required this.specialty,
-    required this.verificationStatus,
+    required this.isVerified,
   });
 
   factory CoachResponseModel.fromJson(Map<String, dynamic> json) {
@@ -34,7 +34,7 @@ class CoachResponseModel {
       lastName: json['lastName'],
       location: json['location'],
       specialty: List<String>.from(json['specialty']),
-      verificationStatus: json['coachVerification']['status'],
+      isVerified: json['isVerified'],
     );
   }
 

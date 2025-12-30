@@ -38,7 +38,7 @@ class WaterIntakeInfoWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Your water intake ($waterIntake ltrs)',
+                'Your water intake (${waterIntake ?? 0} ltrs)',
                 style: AppText.tinyText.copyWith(
                   fontWeight: FontWeight.w500,
                   color: AppColors.neutrals,

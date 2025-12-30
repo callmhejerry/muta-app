@@ -13,12 +13,14 @@ import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/personalized_guide_screen.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/view_user_profile_screen.dart';
 
 import '../../../../client/web_socket_client.dart';
 import '../../../../locator.dart';
+import '../../../coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 
 class ChatScreenHeader extends StatelessWidget {
   final UserEntity user;
@@ -115,19 +117,18 @@ class ChatScreenHeader extends StatelessWidget {
                         children: [
                           CircleAvatar(
                             radius: 20,
-                            backgroundImage:
-                                user.image?.imageUrl != null
-                                    ? Image(
-                                      image: CachedNetworkImageProvider(
-                                        user.image!.imageUrl!,
-                                      ),
-                                      errorBuilder:
-                                          (context, error, stackTrace) =>
-                                              Image.asset(
-                                                'assets/images/avatar.png',
-                                              ),
-                                    ).image
-                                    : AssetImage('assets/images/avatar.png'),
+                            backgroundImage: user.image?.imageUrl != null
+                                ? Image(
+                                    image: CachedNetworkImageProvider(
+                                      user.image!.imageUrl!,
+                                    ),
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Image.asset(
+                                              'assets/images/avatar.png',
+                                            ),
+                                  ).image
+                                : AssetImage('assets/images/avatar.png'),
                           ),
                           Expanded(
                             child: Row(
@@ -207,28 +208,21 @@ class ChatScreenHeader extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (context) {
-                            return CoachProfileScreen(
-                              fullname: '${user.firstName} ${user.lastName}',
-                              gender: user.profileEntity.gender,
-                              image: user.image?.imageUrl,
-                              isVerified: user.isVerified,
-                              location:
-                                  (user.profileEntity as CoachProfileEntity)
-                                      .location,
-                              specialties:
-                                  (user.profileEntity as CoachProfileEntity)
-                                      .specialty,
-                              yearsOfExperience:
-                                  (user.profileEntity as CoachProfileEntity)
-                                      .yearsOfExperience
-                                      .toString(),
+                            return BlocProvider(
+                              create: (context) => CoachGuidanceBloc(
+                                coachGuidanceRepository: sl(),
+                              ),
+                              child: PersonalizedGuideScreen(userId: user.id),
                             );
                           },
                         ),
                       );
                   }
                 },
-                child: Icon(Icons.more_horiz, color: AppColors.brandBlack),
+                child: switch (AppConfig.userType) {
+                  .user => SvgPicture.asset("assets/svgs/carbon.svg"),
+                  .coach => Icon(Icons.more_horiz, color: AppColors.brandBlack),
+                },
               ),
             ],
           ),

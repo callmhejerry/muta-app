@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:intl/intl.dart';
@@ -93,6 +92,25 @@ class GuidanceWidget extends StatelessWidget {
             ],
           ),
         );
+      case .pending:
+        if (AppConfig.userType == .user) {
+          return InkWell(
+            onTap: markAsDone,
+            child: Row(
+              spacing: 5,
+              children: [
+                Text(
+                  "Mark as done",
+                  style: AppText.bodyBase.copyWith(
+                    color: AppColors.primaryColor,
+                  ),
+                ),
+                Icon(Icons.check, size: 16, color: AppColors.primaryColor),
+              ],
+            ),
+          );
+        }
+        return SizedBox();
       default:
         return SizedBox();
     }

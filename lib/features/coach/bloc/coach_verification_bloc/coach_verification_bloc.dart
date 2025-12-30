@@ -41,7 +41,12 @@ class CoachVerificationBloc extends Cubit<CoachVerificationBlocState> {
       );
       emit(state.copyWith(isPickingId: false, id: id));
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to pick file", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to pick file",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(isPickingId: false));
     }
   }
@@ -56,7 +61,12 @@ class CoachVerificationBloc extends Cubit<CoachVerificationBlocState> {
       );
       emit(state.copyWith(isPickingCert: false, cert: cert));
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to pick file", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to pick file",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(isPickingCert: false));
     }
   }
@@ -88,13 +98,13 @@ class CoachVerificationBloc extends Cubit<CoachVerificationBlocState> {
         ),
       );
       final uploadResult = await Future.wait([
-        fileUploadDatasource.uploadDocument(
+        fileUploadDatasource.uploadSingleImage(
           imageUrl: state.cert!.path!,
           onSendProgress: (sent, total) {
             certUploadProgress?.value = total > 0 ? sent / total : 0;
           },
         ),
-        fileUploadDatasource.uploadDocument(
+        fileUploadDatasource.uploadSingleImage(
           imageUrl: state.id!.path!,
           onSendProgress: (sent, total) {
             idUploadProgress?.value = total > 0 ? sent / total : 0;
@@ -132,7 +142,12 @@ class CoachVerificationBloc extends Cubit<CoachVerificationBlocState> {
         ),
       );
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: 'Failed to submit application', error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: 'Failed to submit application',
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(
         state.copyWith(
           stateStatus: StateStatus.error,

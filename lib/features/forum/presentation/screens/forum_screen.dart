@@ -141,7 +141,8 @@ class _ForumScreenState extends State<ForumScreen> {
           if (AppConfig.userType == UserType.user)
             BlocBuilder<ManageSubcriptionBloc, ManageSubscriptionBlocState>(
               builder: (context, state) {
-                if (state.activeSubscriptionPlanEntity != null) {
+                // Todo: change this back to the accurate null check
+                if (state.activeSubscriptionPlanEntity == null) {
                   return InkWell(
                     onTap: () {
                       context.pushNamed(ChatListScreen.name);
@@ -164,9 +165,8 @@ class _ForumScreenState extends State<ForumScreen> {
                       MaterialPageRoute(
                         builder: (context) {
                           return BlocProvider(
-                            create:
-                                (context) =>
-                                    ForumSearchBloc(forumRepository: sl()),
+                            create: (context) =>
+                                ForumSearchBloc(forumRepository: sl()),
                             child: ForumSearchScreen(
                               roomId: state.forumChatEntity!.id,
                             ),
@@ -280,13 +280,12 @@ class _ForumScreenState extends State<ForumScreen> {
                             final group = state.groupedMessages.toList()[index];
                             return MessageGroup(
                               groupedMessages: group,
-                              onLike:
-                                  (message) =>
-                                      context.read<ForumSyncBloc>().add(
-                                        ForumSyncBlocEventToggleLikeMessage(
-                                          message: message,
-                                        ),
-                                      ),
+                              onLike: (message) =>
+                                  context.read<ForumSyncBloc>().add(
+                                    ForumSyncBlocEventToggleLikeMessage(
+                                      message: message,
+                                    ),
+                                  ),
                             );
                           }
 
