@@ -1,6 +1,8 @@
 import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/features/analysis/bloc/weight_trend_bloc/weight_trend_bloc_state.dart';
 import 'package:muta_app/features/analysis/data/datasource/analysis_datasource.dart';
+import 'package:muta_app/features/analysis/data/model/weight_trend_response_model.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/analysis/entities/sleep_log_entity.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
@@ -46,8 +48,8 @@ class AnalysisRepository implements IAnalysisrepository {
 
   @override
   Future<int> getCompletedWorkoutPlans() async {
-    final completedWorkoutPlans =
-        await workoutPlanDatasource.getCompletedWorkoutPlans();
+    final completedWorkoutPlans = await workoutPlanDatasource
+        .getCompletedWorkoutPlans();
     return completedWorkoutPlans.length;
   }
 
@@ -127,5 +129,14 @@ class AnalysisRepository implements IAnalysisrepository {
         date: DateTime.parse(e.date).toLocal(),
       );
     }).toList();
+  }
+
+  @override
+  Future<WeightTrendResponse> getWeightTrend({
+    WeightRange range = .oneMonth,
+  }) async {
+    return await analysisDatasource.getWeightTrend(
+      range: range.toStringValue(),
+    );
   }
 }

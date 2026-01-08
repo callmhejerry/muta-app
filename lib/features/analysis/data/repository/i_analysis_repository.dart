@@ -1,4 +1,7 @@
+import 'package:muta_app/features/analysis/bloc/weight_trend_bloc/weight_trend_bloc_state.dart';
 import 'package:muta_app/features/analysis/entities/sleep_log_entity.dart';
+
+import '../model/weight_trend_response_model.dart';
 
 abstract interface class IAnalysisrepository {
   Future<bool> logSleepHours({required int sleepHours});
@@ -17,4 +20,5 @@ abstract interface class IAnalysisrepository {
   Future<List<SleepLogEntity>> getSleepData();
 
   Future<List<String>> getWeightImprovementTips();
+  Future<WeightTrendResponse> getWeightTrend({WeightRange range = .oneMonth});
 }

@@ -1,0 +1,46 @@
+class WeightTrendResponse {
+  final double? currentWeight;
+  final double? previousWeight;
+  final double? growthPercentage;
+  final String? trendDirection;
+  final List<WeightPoint> dataPoints;
+
+  WeightTrendResponse({
+    required this.currentWeight,
+    required this.previousWeight,
+    required this.growthPercentage,
+    required this.dataPoints,
+    required this.trendDirection,
+  });
+
+  factory WeightTrendResponse.fromJson(Map<String, dynamic> json) {
+    var list = json['graph_data'] as List;
+    List<WeightPoint> points = list
+        .map((i) => WeightPoint.fromJson(i))
+        .toList();
+
+    return WeightTrendResponse(
+      trendDirection: json['summary']['trend_direction'],
+      currentWeight: json['summary']['current_weight']?.toDouble(),
+      previousWeight: json['summary']['previous_weight']?.toDouble(),
+      growthPercentage: json['summary']['growth_percentage']?.toDouble(),
+      dataPoints: points,
+    );
+  }
+}
+
+class WeightPoint {
+  final DateTime date;
+  final double? weight;
+  final String label; // Use this for the bottom axis titles (e.g. "Dec", "Jan")
+
+  WeightPoint({required this.date, required this.weight, required this.label});
+
+  factory WeightPoint.fromJson(Map<String, dynamic> json) {
+    return WeightPoint(
+      date: DateTime.parse(json['date']),
+      weight: json['weight']?.toDouble(),
+      label: json['label'],
+    );
+  }
+}

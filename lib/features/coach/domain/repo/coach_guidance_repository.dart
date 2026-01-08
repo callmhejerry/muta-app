@@ -61,7 +61,6 @@ class CoachGuidanceRepositoryImpl implements CoachGuidanceRepository {
 
   @override
   Future<dynamic> markCoachGuidanceAsSeen({required String coachGuidanceId}) {
-    // TODO: implement markCoachGuidanceAsSeen
     throw UnimplementedError();
   }
 

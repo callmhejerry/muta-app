@@ -6,6 +6,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/observability/sentry_init.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
+import 'package:muta_app/features/analysis/bloc/weight_trend_bloc/weight_trend_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
@@ -166,6 +167,11 @@ Future<void> main() async {
             BlocProvider(
               create: (context) {
                 return AnalysisScreenBloc(analysisrepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return WeightTrendBloc(analysisRepository: sl());
               },
             ),
             BlocProvider(

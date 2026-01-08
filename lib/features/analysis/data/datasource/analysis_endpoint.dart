@@ -5,4 +5,5 @@ abstract class AnalysisEndpoint {
   static const logWaterInTake = '/users/log-water';
   static const getWeightImmprovementTips = '/users/get-weight-improvement-tips';
   static const getWeightLoss = '/users/get-user-weight-loss';
+  static const getWeightTrend = "/users/weight-analysis";
 }

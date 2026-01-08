@@ -2,6 +2,7 @@ import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/analysis/data/datasource/analysis_endpoint.dart';
 import 'package:muta_app/features/analysis/data/model/sleep_log_response_model.dart';
 import 'package:muta_app/features/analysis/data/model/water_intake_log_response_model.dart';
+import 'package:muta_app/features/analysis/data/model/weight_trend_response_model.dart';
 
 class AnalysisDatasource {
   final AppClient appClient;
@@ -50,5 +51,16 @@ class AnalysisDatasource {
   Future<double> getWeightLoss() async {
     final response = await appClient.get(path: AnalysisEndpoint.getWeightLoss);
     return response['data']['message'].toDouble();
+  }
+
+  /// Method to get weight trend analysis
+  /// Returns a [WeightTrendResponse] containing the analysis data
+  /// [range] can be in ["e.g. 1W, 1M, 6M, 1Y, ALL"]
+  Future<WeightTrendResponse> getWeightTrend({String range = "1M"}) async {
+    final response = await appClient.get(
+      path: AnalysisEndpoint.getWeightTrend,
+      queryParameters: {'range': range},
+    );
+    return WeightTrendResponse.fromJson(response['data']);
   }
 }

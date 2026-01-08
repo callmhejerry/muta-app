@@ -9,6 +9,8 @@ import 'package:muta_app/core/theme/app_text.dart';
 
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
+import 'package:muta_app/features/analysis/bloc/weight_trend_bloc/weight_trend_bloc.dart';
+import 'package:muta_app/features/analysis/bloc/weight_trend_bloc/weight_trend_bloc_event.dart';
 
 import 'package:muta_app/features/analysis/presentation/widgets/bmi_info_widget.dart';
 import 'package:muta_app/features/analysis/presentation/widgets/completed_plan_info_widget.dart';
@@ -16,6 +18,7 @@ import 'package:muta_app/features/analysis/presentation/widgets/completed_plan_i
 import 'package:muta_app/features/analysis/presentation/widgets/sleep_log_info_widget.dart';
 
 import 'package:muta_app/features/analysis/presentation/widgets/water_intake_info_widget.dart';
+import 'package:muta_app/features/analysis/presentation/widgets/weight_chart.dart';
 
 class AnalysisScreen extends StatefulWidget {
   static const name = 'analysis';
@@ -28,12 +31,15 @@ class AnalysisScreen extends StatefulWidget {
 
 class _AnalysisScreenState extends State<AnalysisScreen> {
   late final AnalysisScreenBloc analysisScreenBloc;
-
+  late final WeightTrendBloc weightTrendBloc;
   @override
   void initState() {
     super.initState();
+    weightTrendBloc = context.read<WeightTrendBloc>();
     analysisScreenBloc = context.read<AnalysisScreenBloc>();
+
     analysisScreenBloc.loadAnalysisData();
+    weightTrendBloc.add(FetchWeightTrendEvent(range: .oneWeek));
   }
 
   @override
@@ -57,6 +63,8 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  WeightTrendChart(),
+                  Gap(26),
                   Row(
                     children: [
                       Text(
