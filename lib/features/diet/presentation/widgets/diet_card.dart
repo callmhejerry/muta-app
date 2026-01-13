@@ -1,11 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
+import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
+
+import '../../../../core/utils/app_config.dart';
 
 class DietCard extends StatelessWidget {
   final DietPlanEntity dietPlanEntity;
@@ -16,6 +20,9 @@ class DietCard extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(7),
       onTap: () {
+        if (AppConfig.userType == .coach) {
+          context.read<RecommendDietPlanBloc>().setDietId(dietPlanEntity.id);
+        }
         DietDetailsScreen.goTo(context, dietPlan: dietPlanEntity);
       },
       child: Container(
@@ -30,27 +37,25 @@ class DietCard extends StatelessWidget {
               width: 504,
               left: -122,
               top: -88,
-              child:
-                  dietPlanEntity.image == null
-                      ? Image.asset(
+              child: dietPlanEntity.image == null
+                  ? Image.asset(
+                      'assets/images/food.jpg',
+                      fit: BoxFit.cover,
+                      color: Colors.black,
+                      colorBlendMode: BlendMode.plus,
+                    )
+                  : CachedNetworkImage(
+                      imageUrl: dietPlanEntity.image!,
+                      fit: BoxFit.cover,
+                      color: Colors.black,
+                      errorWidget: (context, url, error) => Image.asset(
                         'assets/images/food.jpg',
                         fit: BoxFit.cover,
                         color: Colors.black,
                         colorBlendMode: BlendMode.plus,
-                      )
-                      : CachedNetworkImage(
-                        imageUrl: dietPlanEntity.image!,
-                        fit: BoxFit.cover,
-                        color: Colors.black,
-                        errorWidget:
-                            (context, url, error) => Image.asset(
-                              'assets/images/food.jpg',
-                              fit: BoxFit.cover,
-                              color: Colors.black,
-                              colorBlendMode: BlendMode.plus,
-                            ),
-                        colorBlendMode: BlendMode.plus,
                       ),
+                      colorBlendMode: BlendMode.plus,
+                    ),
             ),
             Positioned.fill(
               child: Container(

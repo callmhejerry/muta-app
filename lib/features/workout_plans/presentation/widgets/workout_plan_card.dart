@@ -1,11 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
+import 'package:muta_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 
@@ -17,6 +20,11 @@ class WorkoutPlanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
+        if (AppConfig.userType == .coach) {
+          context.read<RecommendWorkoutBloc>().setWorkoutId(
+            workoutPlanEntity.id,
+          );
+        }
         context.pushNamed(WorkoutDetailsScreen.name, extra: workoutPlanEntity);
       },
       child: Container(
@@ -27,27 +35,25 @@ class WorkoutPlanCard extends StatelessWidget {
         child: Stack(
           children: [
             Positioned.fill(
-              child:
-                  workoutPlanEntity.image == null
-                      ? Image.asset(
+              child: workoutPlanEntity.image == null
+                  ? Image.asset(
+                      'assets/images/yoga-woman.jpg',
+                      fit: BoxFit.cover,
+                      color: Colors.black,
+                      colorBlendMode: BlendMode.plus,
+                    )
+                  : CachedNetworkImage(
+                      imageUrl: workoutPlanEntity.image!,
+                      fit: BoxFit.cover,
+                      color: Colors.black,
+                      errorWidget: (context, url, error) => Image.asset(
                         'assets/images/yoga-woman.jpg',
                         fit: BoxFit.cover,
                         color: Colors.black,
                         colorBlendMode: BlendMode.plus,
-                      )
-                      : CachedNetworkImage(
-                        imageUrl: workoutPlanEntity.image!,
-                        fit: BoxFit.cover,
-                        color: Colors.black,
-                        errorWidget:
-                            (context, url, error) => Image.asset(
-                              'assets/images/yoga-woman.jpg',
-                              fit: BoxFit.cover,
-                              color: Colors.black,
-                              colorBlendMode: BlendMode.plus,
-                            ),
-                        colorBlendMode: BlendMode.plus,
                       ),
+                      colorBlendMode: BlendMode.plus,
+                    ),
             ),
             Positioned.fill(
               child: Container(

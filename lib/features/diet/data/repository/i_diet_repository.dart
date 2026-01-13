@@ -52,4 +52,12 @@ abstract interface class IDietRepository {
     required num rating,
     String? review,
   });
+  Future<dynamic> recommendDietPlan({
+    required String userId,
+    required String dietId,
+  });
+
+  Future<List<DietPlanEntity>> getCoachRecommendedDietPlan({
+    required String coachId,
+  });
 }

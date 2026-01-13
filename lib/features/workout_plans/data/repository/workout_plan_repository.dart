@@ -140,4 +140,25 @@ class WorkoutPlanRepository implements IWorkoutPlanRepository {
     );
     return response.toEntity();
   }
+
+  @override
+  Future<List<WorkoutPlanEntity>> getCoachRecommendedWorkoutplan({
+    required String coachId,
+  }) async {
+    final response = await workoutPlanDatasource.getCoachRecommendedPlan(
+      coachId: coachId,
+    );
+    return response.map((res) => res.toWorkoutPlanEntity()).toList();
+  }
+
+  @override
+  Future<dynamic> recommendWorkoutPlanForUser({
+    required String userId,
+    required String workoutPlanId,
+  }) async {
+    return await workoutPlanDatasource.recommendWorkoutPlanForUser(
+      userId: userId,
+      workoutPlanId: workoutPlanId,
+    );
+  }
 }

@@ -10,9 +10,17 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_event.dart';
+import 'package:muta_app/features/coach/presentation/screens/view_recommeded_workout_plan.dart';
+import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
+import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
+import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
 import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen.dart';
+import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
 
+import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
+import '../../../workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
+    show RecommendWorkoutBloc;
 import '../../bloc/coach_guidance_bloc/coach_guidance_bloc_state.dart';
 import '../../domain/entity/coach_guidance_entity.dart';
 import '../widgets/guidance_text_box.dart';
@@ -20,8 +28,9 @@ import '../widgets/guidance_widget.dart';
 import '../widgets/plans_button.dart';
 
 class PersonalizedGuideScreen extends StatefulWidget {
-  final String userId;
-  const PersonalizedGuideScreen({super.key, required this.userId});
+  final UserEntity user;
+
+  const PersonalizedGuideScreen({super.key, required this.user});
 
   @override
   State<PersonalizedGuideScreen> createState() =>
@@ -33,6 +42,12 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
   TextEditingController guidanceController = TextEditingController();
 
   CoachGuidanceBloc get _coachGuidanceBloc => context.read<CoachGuidanceBloc>();
+  CoachRecommendedDietPlanBloc get _coachRecommendedDietPlanBloc =>
+      context.read();
+
+  CoachRecommendedWorkoutPlanBloc get _coachRecommendedWorkoutPlanBloc =>
+      context.read();
+
   bool inEditMode = false;
   CoachGuidanceEntity? guidance;
 
@@ -40,6 +55,14 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
   void initState() {
     super.initState();
     _coachGuidanceBloc.add(GetCoachGuidanceEvent());
+    if (AppConfig.userType == .user) {
+      _coachRecommendedDietPlanBloc.getCoachRecommenededDietplans(
+        coachId: widget.user.id,
+      );
+      _coachRecommendedWorkoutPlanBloc.getCoachRecommenededWorkoutplans(
+        coachId: widget.user.id,
+      );
+    }
   }
 
   @override
@@ -75,10 +98,42 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                   const Gap(17),
                   PlansButton(
                     onTapDietPlans: () {
-                      context.pushNamed(ViewAllDietScreen.name);
+                      if (AppConfig.userType == .coach) {
+                        context.read<RecommendDietPlanBloc>().setUserId(
+                          widget.user.id,
+                        );
+                        context.pushNamed(ViewAllDietScreen.name);
+                      } else if (AppConfig.userType == .user) {
+                        context.pushNamed(
+                          ViewRecommendedDietplanScreen.name,
+                          queryParameters: {
+                            "coachId": widget.user.id,
+                            "coachName":
+                                "${widget.user.firstName} ${widget.user.lastName}",
+                            "coachImage": widget.user.image?.imageUrl,
+                            "isVerified": widget.user.isVerified.toString(),
+                          },
+                        );
+                      }
                     },
                     onTapWorkoutPlans: () {
-                      context.pushNamed(ViewWorkoutPlansScreen.name);
+                      if (AppConfig.userType == .coach) {
+                        context.read<RecommendWorkoutBloc>().setUserId(
+                          widget.user.id,
+                        );
+                        context.pushNamed(ViewWorkoutPlansScreen.name);
+                      } else if (AppConfig.userType == .user) {
+                        context.pushNamed(
+                          ViewRecommededWorkoutPlan.name,
+                          queryParameters: {
+                            "coachId": widget.user.id,
+                            "coachName":
+                                "${widget.user.firstName} ${widget.user.lastName}",
+                            "coachImage": widget.user.image?.imageUrl,
+                            "isVerified": widget.user.isVerified.toString(),
+                          },
+                        );
+                      }
                     },
                   ),
                   const Divider(height: 40, color: Color(0xffD1D5DB)),
@@ -114,30 +169,32 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                                   final guidance = state.guidances![index];
                                   return GuidanceWidget(
                                     onRetry: () {
-                                      switch (guidance.previousAction) {
-                                        case "create":
-                                          _coachGuidanceBloc.add(
-                                            ResendCoachGuidanceEvent(
-                                              guidance: guidance,
-                                              userId: widget.userId,
-                                            ),
-                                          );
-                                          break;
-                                        case "update":
-                                          _coachGuidanceBloc.add(
-                                            UpdateCoachGuidanceEvent(
-                                              message: guidance.text,
-                                              guidance: guidance,
-                                            ),
-                                          );
-                                          break;
-                                        case "markAsDone":
-                                          _coachGuidanceBloc.add(
-                                            MarkCoachGuidanceAsDoneEvent(
-                                              coachGuidanceEntity: guidance,
-                                            ),
-                                          );
-                                        default:
+                                      if (AppConfig.userType == .coach) {
+                                        switch (guidance.previousAction) {
+                                          case "create":
+                                            _coachGuidanceBloc.add(
+                                              ResendCoachGuidanceEvent(
+                                                guidance: guidance,
+                                                userId: widget.user.id,
+                                              ),
+                                            );
+                                            break;
+                                          case "update":
+                                            _coachGuidanceBloc.add(
+                                              UpdateCoachGuidanceEvent(
+                                                message: guidance.text,
+                                                guidance: guidance,
+                                              ),
+                                            );
+                                            break;
+                                          case "markAsDone":
+                                            _coachGuidanceBloc.add(
+                                              MarkCoachGuidanceAsDoneEvent(
+                                                coachGuidanceEntity: guidance,
+                                              ),
+                                            );
+                                          default:
+                                        }
                                       }
                                     },
                                     guidanceEntity: guidance,
@@ -225,7 +282,7 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                                 _coachGuidanceBloc.add(
                                   SendCoachGuidanceEvent(
                                     message: guidanceController.text.trim(),
-                                    userId: widget.userId,
+                                    userId: widget.user.id,
                                   ),
                                 );
 

@@ -11,6 +11,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc_state.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_program_widge.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc_state.dart';
@@ -20,6 +21,9 @@ import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_r
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_display_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottomsheet.dart';
 import 'package:muta_app/locator.dart';
+
+import '../../bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
+    show RecommendWorkoutBloc;
 
 class WorkoutDetailsScreen extends StatefulWidget {
   static const name = 'workout-details';
@@ -43,10 +47,25 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: AppConfig.userType == UserType.coach
-          ? FloatingActionButton(
-              onPressed: () {},
-              backgroundColor: AppColors.primaryColor,
-              child: Icon(Icons.send_rounded, color: AppColors.brandWhite),
+          ? BlocBuilder<RecommendWorkoutBloc, RecommendWorkoutBlocState>(
+              builder: (context, state) {
+                if (state.workoutId == null || state.userId == null) {
+                  return SizedBox.shrink();
+                }
+
+                return FloatingActionButton.extended(
+                  onPressed: () {
+                    context.read<RecommendWorkoutBloc>().recommendWorkoutPlan();
+                  },
+                  backgroundColor: AppColors.primaryColor,
+                  label: state.stateStatus == .loading
+                      ? SpinKitFadingCircle(color: Colors.white, size: 30)
+                      : Text(
+                          "Recommend",
+                          style: AppText.bodyBase.copyWith(color: Colors.white),
+                        ),
+                );
+              },
             )
           : null,
       body: BlocBuilder<WorkoutDetailsBloc, WorkoutDetailsBlocState>(

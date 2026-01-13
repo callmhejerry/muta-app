@@ -24,6 +24,8 @@ import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 import 'package:muta_app/features/coach/bloc/coach_verification_bloc/coach_verification_bloc.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/view_recommeded_workout_plan.dart';
+import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
 import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
@@ -444,6 +446,45 @@ abstract class AppRouter {
         name: ViewAllDietScreen.name,
         builder: (context, state) => const ViewAllDietScreen(),
       ),
+      GoRoute(
+        redirect: (context, state) {
+          return null;
+        },
+        path: ViewRecommendedDietplanScreen.path,
+        name: ViewRecommendedDietplanScreen.name,
+        builder: (context, state) {
+          final coachImage = state.uri.queryParameters['coachImage'];
+          final coachName = state.uri.queryParameters['coachName'];
+          final isVerified = state.uri.queryParameters['isVerified'];
+          final coachId = state.uri.queryParameters['coachId']!;
+          return ViewRecommendedDietplanScreen(
+            coachImage: coachImage,
+            coachName: coachName ?? "",
+            coachId: coachId,
+            isVerified: isVerified == 'true',
+          );
+        },
+      ),
+      GoRoute(
+        redirect: (context, state) {
+          return null;
+        },
+        path: ViewRecommededWorkoutPlan.path,
+        name: ViewRecommededWorkoutPlan.name,
+        builder: (context, state) {
+          final coachImage = state.uri.queryParameters['coachImage'];
+          final coachName = state.uri.queryParameters['coachName'];
+          final isVerified = state.uri.queryParameters['isVerified'];
+          final coachId = state.uri.queryParameters['coachId']!;
+          return ViewRecommededWorkoutPlan(
+            coachImage: coachImage,
+            coachName: coachName ?? "",
+            isVerified: isVerified == 'true',
+            coachId: coachId,
+          );
+        },
+      ),
+
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,
         path: WorkoutCategoryScreen.path,

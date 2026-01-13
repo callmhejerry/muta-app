@@ -59,4 +59,13 @@ abstract interface class IWorkoutPlanRepository {
     required double rating,
     String? review,
   });
+
+  Future<List<WorkoutPlanEntity>> getCoachRecommendedWorkoutplan({
+    required String coachId,
+  });
+
+  Future<dynamic> recommendWorkoutPlanForUser({
+    required String userId,
+    required String workoutPlanId,
+  });
 }

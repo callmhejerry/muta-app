@@ -14,6 +14,7 @@ import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_overview_bloc/coach_overview_bloc.dart';
 import 'package:muta_app/features/customer_support/presentation/bloc/customer_support_bloc/customer_support_bloc.dart';
+import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
@@ -36,6 +37,7 @@ import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/mana
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/notification_reminder_bloc/notification_reminder_bloc.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
+import 'package:muta_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/firebase_options.dart';
@@ -46,6 +48,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import 'features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
+import 'features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart';
+import 'features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
 
 Future<void> main() async {
   final transaction = Sentry.startTransaction('app-startup', 'startup');
@@ -227,6 +231,28 @@ Future<void> main() async {
             BlocProvider(
               create: (context) {
                 return CustomerSupportBloc(repository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return RecommendDietPlanBloc(dietPlanRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return RecommendWorkoutBloc(workoutPlanRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return CoachRecommendedDietPlanBloc(dietPlanRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return CoachRecommendedWorkoutPlanBloc(
+                  workoutPlanRepository: sl(),
+                );
               },
             ),
             BlocProvider(

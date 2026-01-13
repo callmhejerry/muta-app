@@ -154,4 +154,26 @@ class DietRepository implements IDietRepository {
 
     return response;
   }
+
+  @override
+  Future<List<DietPlanEntity>> getCoachRecommendedDietPlan({
+    required String coachId,
+  }) async {
+    final response = await dietRemoteDatasource.getCoachRecommmendedPlan(
+      coachId: coachId,
+    );
+
+    return response.map((res) => res.toDietEntity()).toList();
+  }
+
+  @override
+  Future<dynamic> recommendDietPlan({
+    required String userId,
+    required String dietId,
+  }) async {
+    return await dietRemoteDatasource.recommendDietplan(
+      dietId: dietId,
+      userId: userId,
+    );
+  }
 }

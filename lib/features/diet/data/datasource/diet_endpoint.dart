@@ -18,4 +18,7 @@ abstract class DietEndpoint {
   static const getPopularDietsPlans = '/diets/popular-diets';
 
   static String markMealAsEaten = '/diet/diet-task';
+
+  static const recommendDietPlan = '/diet/create-coach-recommend-diet';
+  static const getCoachRecommendedPlan = '/diet/coach-recommended-diets';
 }

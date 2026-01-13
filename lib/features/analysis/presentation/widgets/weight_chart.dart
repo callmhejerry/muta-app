@@ -190,8 +190,8 @@ class _WeightTrendChartState extends State<WeightTrendChart> {
           ),
           child: Text(
             switch (trend?.toLowerCase()) {
-              "up" => "+$progress %",
-              "down" => "-$progress %",
+              "up" => "$progress %",
+              "down" => "$progress %",
               _ => "$progress %",
             },
             style: TextStyle(
@@ -363,15 +363,7 @@ class WeightChart extends StatelessWidget {
           ),
         ),
         borderData: FlBorderData(show: false),
-        // minX: 0,
-        // maxX: switch (selectedWeightRange) {
-        //   .all => 6,
-        //   .oneMonth => 30,
-        //   .oneWeek => 7,
-        //   .sixMonths => 5,
-        //   .oneYear => 11,
-        // },
-        // minY: 20,
+
         maxY: 110,
         lineBarsData: [
           LineChartBarData(

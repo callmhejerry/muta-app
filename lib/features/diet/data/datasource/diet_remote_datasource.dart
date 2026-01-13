@@ -170,4 +170,27 @@ class DietRemoteDatasource {
     );
     return response;
   }
+
+  Future<dynamic> recommendDietplan({
+    required String dietId,
+    required String userId,
+  }) async {
+    final data = {'dietId': dietId, 'userId': userId};
+    final response = await appClient.post(
+      path: DietEndpoint.recommendDietPlan,
+      data: data,
+    );
+
+    return response;
+  }
+
+  Future<List<DietResponseDto>> getCoachRecommmendedPlan({
+    required String coachId,
+  }) async {
+    final response = await appClient.get(
+      path: DietEndpoint.getCoachRecommendedPlan,
+      queryParameters: {'coachId': coachId},
+    );
+    return DietResponseDto.toList(response['data']['message']);
+  }
 }

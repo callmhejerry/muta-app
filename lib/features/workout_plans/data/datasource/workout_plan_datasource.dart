@@ -146,4 +146,28 @@ class WorkoutPlanDatasource {
       response['data']['data']['workoutplan'],
     );
   }
+
+  Future<List<WorkoutplanResponseDto>> getCoachRecommendedPlan({
+    required String coachId,
+  }) async {
+    final response = await appClient.get(
+      path: WorkoutPlanEndpoint.getCoachRecommendedWorkoutplans,
+      queryParameters: {'coachId': coachId},
+    );
+
+    return WorkoutplanResponseDto.toist(response['data']['message']);
+  }
+
+  Future<dynamic> recommendWorkoutPlanForUser({
+    required String userId,
+    required String workoutPlanId,
+  }) async {
+    final data = {'userId': userId, 'workoutplanId': workoutPlanId};
+
+    final result = await appClient.post(
+      path: WorkoutPlanEndpoint.recommendWorkoutPlan,
+      data: data,
+    );
+    return result;
+  }
 }

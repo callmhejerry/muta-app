@@ -11,6 +11,8 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
+import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
+import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc_state.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diett_meal_plan_widget.dart';
 
@@ -50,10 +52,28 @@ class _DietDetailsScreenState extends State<DietDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: AppConfig.userType == UserType.coach
-          ? FloatingActionButton(
-              onPressed: () {},
-              backgroundColor: AppColors.primaryColor,
-              child: Icon(Icons.send_rounded, color: AppColors.brandWhite),
+          ? BlocBuilder<RecommendDietPlanBloc, RecommendDietBlocState>(
+              builder: (context, state) {
+                if (state.dietId == null || state.userId == null) {
+                  return SizedBox.shrink();
+                }
+
+                return FloatingActionButton.extended(
+                  onPressed: () {
+                    context.read<RecommendDietPlanBloc>().recommendDietPlan();
+                  },
+                  backgroundColor: AppColors.primaryColor,
+                  foregroundColor: Colors.white,
+                  label: state.stateStatus == .loading
+                      ? SpinKitFadingCircle(color: Colors.white, size: 30)
+                      : Text(
+                          "Recommend",
+                          style: AppText.bodyBase.copyWith(
+                            color: AppColors.brandWhite,
+                          ),
+                        ),
+                );
+              },
             )
           : null,
       body: BlocBuilder<DietPlanBloc, DietPlanBlocState>(

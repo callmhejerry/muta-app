@@ -21,4 +21,8 @@ abstract class WorkoutPlanEndpoint {
   static const searchWorkoutPlan = "/workoutplan/search-workoutplan-title";
   static const getWorkoutPlansByCategory =
       '/workoutplan/get-workoutplan-by-category';
+  static const recommendWorkoutPlan =
+      "/workoutplan/create-coach-recommend-workoutplan";
+  static const getCoachRecommendedWorkoutplans =
+      "/workoutplan/coach-recommended-workoutplans";
 }

@@ -135,9 +135,7 @@ class PrivateChatSyncBloc
       final privateChats = await chatRepository.getChatList();
 
       for (var chat in privateChats) {
-        final allChats = Map<String, ChatListTileEntity>.from(
-          state.privateChats,
-        );
+        final allChats = <String, ChatListTileEntity>{};
         if (!allChats.containsKey(chat.chatId)) {
           allChats[chat.chatId] = chat;
           emit(state.copyWith(privateChats: allChats));

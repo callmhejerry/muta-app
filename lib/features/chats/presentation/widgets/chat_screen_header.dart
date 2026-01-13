@@ -212,7 +212,7 @@ class ChatScreenHeader extends StatelessWidget {
                               create: (context) => CoachGuidanceBloc(
                                 coachGuidanceRepository: sl(),
                               ),
-                              child: PersonalizedGuideScreen(userId: user.id),
+                              child: PersonalizedGuideScreen(user: user),
                             );
                           },
                         ),
