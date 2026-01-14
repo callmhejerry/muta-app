@@ -62,10 +62,9 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           numberOfDaysCompleted: mealPlans.daysCompleted,
           dietPlanEntity: state.dietPlanEntity,
           mealPlans: convertWeeklyMealBreakdown(meals),
-          status:
-              hasDietPlanEnded
-                  ? DietPlanStatus.completed
-                  : convertfromSeverStatus(mealPlans.status),
+          status: hasDietPlanEnded
+              ? DietPlanStatus.completed
+              : convertfromSeverStatus(mealPlans.status),
           currentWeekIndex: getWeekNumberWithinPlan(
             mealPlans.startDate,
             mealPlans.endDate,

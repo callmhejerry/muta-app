@@ -77,15 +77,14 @@ class WorkoutExerciseFocusArea {
     title: "Chest",
   );
 
-  static List<WorkoutExerciseFocusArea> sampleList =
-      _focusArea
-          .map(
-            (fa) => WorkoutExerciseFocusArea(
-              isSelected: fa['value'],
-              title: fa['name'],
-            ),
-          )
-          .toList();
+  static List<WorkoutExerciseFocusArea> sampleList = _focusArea
+      .map(
+        (fa) => WorkoutExerciseFocusArea(
+          isSelected: fa['value'],
+          title: fa['name'],
+        ),
+      )
+      .toList();
 
   static final List<Map<String, dynamic>> _focusArea = [
     {'name': 'Thighs', 'value': true},

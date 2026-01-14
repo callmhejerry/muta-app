@@ -128,10 +128,9 @@ class ImageRowPreview extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         double totalSpacing = spacing * (displayCount - 1);
-        double itemWidth =
-            total == 1
-                ? constraints.maxWidth
-                : (constraints.maxWidth - totalSpacing) / displayCount;
+        double itemWidth = total == 1
+            ? constraints.maxWidth
+            : (constraints.maxWidth - totalSpacing) / displayCount;
 
         return Row(
           children: List.generate(displayCount, (index) {

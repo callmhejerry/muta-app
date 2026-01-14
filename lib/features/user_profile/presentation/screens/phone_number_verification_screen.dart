@@ -95,10 +95,9 @@ class _PhoneNumberVerificationScreenState
 
                   Gap(90),
                   Opacity(
-                    opacity:
-                        state.sendVerificationCode == StateStatus.success
-                            ? 1
-                            : 0.5,
+                    opacity: state.sendVerificationCode == StateStatus.success
+                        ? 1
+                        : 0.5,
                     child: AbsorbPointer(
                       absorbing:
                           !(state.sendVerificationCode == StateStatus.success),
@@ -142,8 +141,8 @@ class _PhoneNumberVerificationScreenState
                                   formKey.currentState!.validate()) {
                                 verifyPhoneNumberBloc.verifyPhoneNumber(
                                   otp: _otp!,
-                                  phoneNumber:
-                                      phoneNumberController.text.trim(),
+                                  phoneNumber: phoneNumberController.text
+                                      .trim(),
                                 );
                               }
                             },

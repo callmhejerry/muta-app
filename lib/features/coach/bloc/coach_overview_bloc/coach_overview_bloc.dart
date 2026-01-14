@@ -53,7 +53,12 @@ class CoachOverviewBloc extends Cubit<CoachOverviewBlocState> {
           ),
         );
       } else {
-        showErrorMessage(e.toString(), title: "Opps something went wrong", error: e, stackTrace: stackTrace);
+        showErrorMessage(
+          e.toString(),
+          title: "Opps something went wrong",
+          error: e,
+          stackTrace: stackTrace,
+        );
         emit(state.copyWith(stateStatus: StateStatus.initial));
       }
     }

@@ -119,10 +119,9 @@ class Plan {
       id: json['_id'],
       name: json['name'],
       description: json['description'],
-      categories:
-          (json['categories'] as List)
-              .map((e) => Category.fromJson(e))
-              .toList(),
+      categories: (json['categories'] as List)
+          .map((e) => Category.fromJson(e))
+          .toList(),
       isActive: json['isActive'],
       features: List<String>.from(json['features']),
     );

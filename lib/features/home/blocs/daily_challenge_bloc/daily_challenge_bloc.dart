@@ -30,28 +30,25 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
       final result = await challengeRepository.getChallengeResult(
         challengeId: challengeId,
       );
-      final tasks =
-          result.tasks
-              .map(
-                (t) => ChallengeTaskEntity(
-                  buttonTitle: t.buttonLabel,
-                  title: t.title,
-                  id: t.id,
-                  status:
-                      t.status == "completed"
-                          ? ChallengeTaskEntityStatus.done
-                          : ChallengeTaskEntityStatus.none,
-                ),
-              )
-              .toList();
+      final tasks = result.tasks
+          .map(
+            (t) => ChallengeTaskEntity(
+              buttonTitle: t.buttonLabel,
+              title: t.title,
+              id: t.id,
+              status: t.status == "completed"
+                  ? ChallengeTaskEntityStatus.done
+                  : ChallengeTaskEntityStatus.none,
+            ),
+          )
+          .toList();
       emit(
         state.copyWith(
           stateStatus: StateStatus.success,
           tasks: tasks,
-          challengeStatus:
-              result.status == 'completed'
-                  ? ChallengeStatus.completed
-                  : ChallengeStatus.notStarted,
+          challengeStatus: result.status == 'completed'
+              ? ChallengeStatus.completed
+              : ChallengeStatus.notStarted,
           dailyChallengeEntity: state.dailyChallengeEntity!.copyWith(
             streak: result.dailyStreak,
             tasks: tasks,
@@ -78,8 +75,8 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
     if (state.stateStatus == StateStatus.loading) return;
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      final dailyChallengeFromBackend =
-          await challengeRepository.getDailyChallengeEntity();
+      final dailyChallengeFromBackend = await challengeRepository
+          .getDailyChallengeEntity();
       emit(
         state.copyWith(
           dailyChallengeEntity: dailyChallengeFromBackend,

@@ -180,8 +180,8 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
       state.copyWith(
         currentDayIndex:
             state.currentDayIndex + 1 < state.workoutPlanDays.length
-                ? state.currentDayIndex + 1
-                : state.currentDayIndex,
+            ? state.currentDayIndex + 1
+            : state.currentDayIndex,
       ),
     );
     if (shouldShowRateWorkoutDialog) {

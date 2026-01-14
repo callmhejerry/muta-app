@@ -67,20 +67,18 @@ class UserEntity {
     }
 
     return UserEntity(
-      signInMethod:
-          json['signInMethod'] != null
-              ? SignInMethod.values.byName(json['signInMethod'] as String)
-              : SignInMethod.emailAndPassword,
+      signInMethod: json['signInMethod'] != null
+          ? SignInMethod.values.byName(json['signInMethod'] as String)
+          : SignInMethod.emailAndPassword,
       id: json['id'] as String,
       phoneNumber: json['phoneNumber'],
       firstName: json['firstName'] as String,
       lastName: json['lastName'],
       userType: userType,
       email: json['email'] as String,
-      image:
-          json['image'] != null
-              ? ImageEntity.fromJson(json['image'])
-              : null, // nullable
+      image: json['image'] != null
+          ? ImageEntity.fromJson(json['image'])
+          : null, // nullable
       isVerified: json['isVerified'] as bool,
       isRegistrationComplete: json['isRegistrationComplete'] as bool,
       profileEntity: profileEntity,

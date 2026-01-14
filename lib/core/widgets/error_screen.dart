@@ -266,12 +266,11 @@ class _ErrorScreenState extends State<ErrorScreen>
                                         animation: _rotationAnimation,
                                         builder: (context, child) {
                                           return Transform.rotate(
-                                            angle:
-                                                _isRetrying
-                                                    ? _rotationAnimation.value *
-                                                        2 *
-                                                        3.14159
-                                                    : 0,
+                                            angle: _isRetrying
+                                                ? _rotationAnimation.value *
+                                                      2 *
+                                                      3.14159
+                                                : 0,
                                             child: const Icon(
                                               Icons.refresh,
                                               size: 20,

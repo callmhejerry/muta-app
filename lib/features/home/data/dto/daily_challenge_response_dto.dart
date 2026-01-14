@@ -19,10 +19,9 @@ class DailyChallengeResponseDto {
       dailyChallenge = null;
     }
     return DailyChallengeResponseDto(
-      dailyChallenge:
-          dailyChallenge != null
-              ? DailyChallengeDto.fromJson(json['dailyChallenge'])
-              : null,
+      dailyChallenge: dailyChallenge != null
+          ? DailyChallengeDto.fromJson(json['dailyChallenge'])
+          : null,
       dailyStreak: json['dailyStreak'] as int,
       weeklyStreak: json['weeklyStreak'] as int,
     );
@@ -46,20 +45,18 @@ class DailyChallengeResponseDto {
       goal: dailyChallenge!.goal,
       streak: dailyStreak,
       title: dailyChallenge!.title,
-      tasks:
-          dailyChallenge!.tasks
-              .map(
-                (t) => ChallengeTaskEntity(
-                  buttonTitle: t.buttonLabel,
-                  title: t.title,
-                  id: t.id,
-                  status:
-                      t.status == "completed"
-                          ? ChallengeTaskEntityStatus.done
-                          : ChallengeTaskEntityStatus.none,
-                ),
-              )
-              .toList(),
+      tasks: dailyChallenge!.tasks
+          .map(
+            (t) => ChallengeTaskEntity(
+              buttonTitle: t.buttonLabel,
+              title: t.title,
+              id: t.id,
+              status: t.status == "completed"
+                  ? ChallengeTaskEntityStatus.done
+                  : ChallengeTaskEntityStatus.none,
+            ),
+          )
+          .toList(),
       challengeStatus: ChallengeStatus.notStarted,
     );
   }
@@ -106,10 +103,9 @@ class DailyChallengeDto {
       durationUnit: json['durationUnit'] as String,
       type: json['type'] as String,
       difficulty: json['difficulty'] as String,
-      tasks:
-          (json['tasks'] as List)
-              .map((e) => TaskDto.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      tasks: (json['tasks'] as List)
+          .map((e) => TaskDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
       startDate: json['startDate'] as String,
       createdAt: json['createdAt'] as String,
       updatedAt: json['updatedAt'] as String,

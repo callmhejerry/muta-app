@@ -147,14 +147,13 @@ class _SupportScreenState extends State<SupportScreen> {
                                 ContactSupportCard(
                                   subTitle: 'Chat with us on WhatsApp',
                                   title: 'WhatsApp',
-                                  onTap:
-                                      () => _launchUrl(
-                                        createWhatsAppUri(
-                                          state
-                                              .customerSupportModel!
-                                              .whatsAppNumber,
-                                        ),
-                                      ),
+                                  onTap: () => _launchUrl(
+                                    createWhatsAppUri(
+                                      state
+                                          .customerSupportModel!
+                                          .whatsAppNumber,
+                                    ),
+                                  ),
                                   icon: SvgPicture.asset(
                                     'assets/svgs/whatsapp.svg',
                                   ),
@@ -164,14 +163,11 @@ class _SupportScreenState extends State<SupportScreen> {
                                   subTitle:
                                       'Send an email to us ${state.customerSupportModel!.supportEmail}',
                                   title: 'Email us',
-                                  onTap:
-                                      () => _launchUrl(
-                                        createEmailUri(
-                                          state
-                                              .customerSupportModel!
-                                              .supportEmail,
-                                        ),
-                                      ),
+                                  onTap: () => _launchUrl(
+                                    createEmailUri(
+                                      state.customerSupportModel!.supportEmail,
+                                    ),
+                                  ),
                                   icon: SvgPicture.asset(
                                     'assets/svgs/email.svg',
                                   ),
@@ -181,14 +177,13 @@ class _SupportScreenState extends State<SupportScreen> {
                                   subTitle:
                                       'Call us at ${state.customerSupportModel!.supportPhoneNumber}',
                                   title: 'Call us',
-                                  onTap:
-                                      () => _launchUrl(
-                                        createCallUri(
-                                          state
-                                              .customerSupportModel!
-                                              .supportPhoneNumber,
-                                        ),
-                                      ),
+                                  onTap: () => _launchUrl(
+                                    createCallUri(
+                                      state
+                                          .customerSupportModel!
+                                          .supportPhoneNumber,
+                                    ),
+                                  ),
                                   icon: SvgPicture.asset(
                                     'assets/svgs/phone.svg',
                                   ),

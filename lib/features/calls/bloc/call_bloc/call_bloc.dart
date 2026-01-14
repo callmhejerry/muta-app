@@ -146,7 +146,12 @@ class CallBloc extends Cubit<CallBlocState> {
     } catch (e, stackTrace) {
       await agoraService.leaveChannel();
       emit(state.copyWith(callState: CallState.callFailed));
-      showErrorMessage(e.toString(), title: "Call Failed", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Call Failed",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -177,9 +182,19 @@ class CallBloc extends Cubit<CallBlocState> {
       await agoraService.leaveChannel();
       emit(state.copyWith(callState: CallState.callFailed));
       if (e is AgoraRtcException) {
-        showErrorMessage(e.message ?? "", title: "Call Failed", error: e, stackTrace: stackTrace);
+        showErrorMessage(
+          e.message ?? "",
+          title: "Call Failed",
+          error: e,
+          stackTrace: stackTrace,
+        );
       }
-      showErrorMessage(e.toString(), title: "Call Failed", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Call Failed",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -209,7 +224,12 @@ class CallBloc extends Cubit<CallBlocState> {
     } catch (e, stackTrace) {
       await agoraService.leaveChannel();
       emit(state.copyWith(callState: CallState.callFailed));
-      showErrorMessage(e.toString(), title: "Call Failed", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Call Failed",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -219,38 +239,39 @@ class CallBloc extends Cubit<CallBlocState> {
     await agoraService.initializeEngine();
     await agoraService.initializeLocalView(callType: call.callType);
     agoraService.setupEventHandlers(
-      onConnectionStateChanged: (
-        connection,
-        connectionStateType,
-        connectionReason,
-      ) async {
-        switch (connectionStateType) {
-          case ConnectionStateType.connectionStateReconnecting:
-            emit(state.copyWith(callState: CallState.reconnecting));
-            break;
-          case ConnectionStateType.connectionStateFailed:
-            await agoraService.leaveChannel();
-            emit(state.copyWith(callState: CallState.callFailed));
-            showErrorMessage(
-              "Failed to establish connection",
-              title: "Call Failed",
-              error: '',
-              stackTrace: null,
-            );
-            break;
-          default:
-        }
-      },
+      onConnectionStateChanged:
+          (connection, connectionStateType, connectionReason) async {
+            switch (connectionStateType) {
+              case ConnectionStateType.connectionStateReconnecting:
+                emit(state.copyWith(callState: CallState.reconnecting));
+                break;
+              case ConnectionStateType.connectionStateFailed:
+                await agoraService.leaveChannel();
+                emit(state.copyWith(callState: CallState.callFailed));
+                showErrorMessage(
+                  "Failed to establish connection",
+                  title: "Call Failed",
+                  error: '',
+                  stackTrace: null,
+                );
+                break;
+              default:
+            }
+          },
       onError: (ErrorCodeType errorCodeType, error) {
-        showErrorMessage(error, title: "Error code${errorCodeType.value()}", error: error, stackTrace: null);
+        showErrorMessage(
+          error,
+          title: "Error code${errorCodeType.value()}",
+          error: error,
+          stackTrace: null,
+        );
       },
       onJoinChannelSuccess: (connection, timeElasped) {
         emit(
           state.copyWith(
-            localVideoWidget:
-                state.callType == CallType.video
-                    ? agoraService.getLocalUserVideo(userId: call.agoraUid)
-                    : null,
+            localVideoWidget: state.callType == CallType.video
+                ? agoraService.getLocalUserVideo(userId: call.agoraUid)
+                : null,
           ),
         );
         Timer(Duration(seconds: 45), () async {
@@ -268,37 +289,34 @@ class CallBloc extends Cubit<CallBlocState> {
       onUserJoined: (connection, userId, timeElasped) {
         emit(
           state.copyWith(
-            remoteVideoWidget:
-                state.callType == CallType.video
-                    ? agoraService.getRemoteUserVideo(
-                      userId: userId,
-                      channel: call.channelId,
-                    )
-                    : null,
+            remoteVideoWidget: state.callType == CallType.video
+                ? agoraService.getRemoteUserVideo(
+                    userId: userId,
+                    channel: call.channelId,
+                  )
+                : null,
             callState: CallState.connected,
           ),
         );
       },
-      onUserOffline: (
-        connection,
-        userId,
-        UserOfflineReasonType offlineReason,
-      ) async {
-        late String reason;
-        final String remoteUserName = state.callRecipient?.userName ?? "user";
+      onUserOffline:
+          (connection, userId, UserOfflineReasonType offlineReason) async {
+            late String reason;
+            final String remoteUserName =
+                state.callRecipient?.userName ?? "user";
 
-        switch (offlineReason) {
-          case UserOfflineReasonType.userOfflineQuit:
-            reason = "$remoteUserName ended the call";
-          case UserOfflineReasonType.userOfflineDropped:
-            reason = "$remoteUserName switched went offline";
-          case UserOfflineReasonType.userOfflineBecomeAudience:
-            reason = "$remoteUserName went offline";
-        }
-        await agoraService.leaveChannel();
-        emit(state.copyWith(callState: CallState.callEnded));
-        showInfoMessage(reason, title: "Call Ended");
-      },
+            switch (offlineReason) {
+              case UserOfflineReasonType.userOfflineQuit:
+                reason = "$remoteUserName ended the call";
+              case UserOfflineReasonType.userOfflineDropped:
+                reason = "$remoteUserName switched went offline";
+              case UserOfflineReasonType.userOfflineBecomeAudience:
+                reason = "$remoteUserName went offline";
+            }
+            await agoraService.leaveChannel();
+            emit(state.copyWith(callState: CallState.callEnded));
+            showInfoMessage(reason, title: "Call Ended");
+          },
     );
 
     await agoraService.joinChannel(
@@ -321,7 +339,11 @@ class CallBloc extends Cubit<CallBlocState> {
         }
       }
     } catch (e, stackTrace) {
-      showErrorMessage("Failed to turn ${speakerState ? "off" : "on"} speaker", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        "Failed to turn ${speakerState ? "off" : "on"} speaker",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(isSpeakerOn: speakerState));
     }
   }
@@ -338,7 +360,11 @@ class CallBloc extends Cubit<CallBlocState> {
         }
       }
     } catch (e, stackTrace) {
-      showErrorMessage("Failed to turn ${mic ? "unmute" : "mute"} mic", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        "Failed to turn ${mic ? "unmute" : "mute"} mic",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(isMuted: mic));
     }
   }

@@ -118,17 +118,14 @@ class MissedCallsSection extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 40 / 2,
-                    backgroundImage:
-                        caller.imageUrl != null
-                            ? Image(
-                              errorBuilder: (context, error, stackTrace) {
-                                return Image.asset('assets/images/avatar.png');
-                              },
-                              image: CachedNetworkImageProvider(
-                                caller.imageUrl!,
-                              ),
-                            ).image
-                            : AssetImage('assets/images/avatar.png'),
+                    backgroundImage: caller.imageUrl != null
+                        ? Image(
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.asset('assets/images/avatar.png');
+                            },
+                            image: CachedNetworkImageProvider(caller.imageUrl!),
+                          ).image
+                        : AssetImage('assets/images/avatar.png'),
                   ),
                   Expanded(
                     child: Column(

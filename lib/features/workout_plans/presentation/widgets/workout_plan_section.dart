@@ -65,8 +65,8 @@ class WorkoutPlanSection extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primaryColor,
                     ),
-                    onPressed:
-                        () => context.read<WorkoutScreenBloc>().onRetry('feed'),
+                    onPressed: () =>
+                        context.read<WorkoutScreenBloc>().onRetry('feed'),
                     child: const Text('Retry'),
                   ),
                 ],

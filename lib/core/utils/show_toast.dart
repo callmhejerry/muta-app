@@ -39,13 +39,9 @@ void showInfoMessage(
     type: ToastificationType.info,
     style: ToastificationStyle.fillColored,
     primaryColor: Colors.black,
-    title:
-        title != null
-            ? Text(
-              title,
-              style: AppText.smallText.copyWith(color: Colors.white),
-            )
-            : null,
+    title: title != null
+        ? Text(title, style: AppText.smallText.copyWith(color: Colors.white))
+        : null,
     description: Text(
       info,
       style: AppText.tinyText.copyWith(

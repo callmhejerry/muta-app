@@ -32,19 +32,16 @@ class CallResponseDto {
       token: json['token'],
       jwtToken: json['jwtToken'],
       callId: json['callId'] ?? json['_id'],
-      agoraUid:
-          json['agoraUid'] is String
-              ? int.parse(json['agoraUid'])
-              : json['agoraUid'],
+      agoraUid: json['agoraUid'] is String
+          ? int.parse(json['agoraUid'])
+          : json['agoraUid'],
       channelId: json['channelId'],
-      caller:
-          json['caller'] is String
-              ? CallParticipantDto.fromJson(jsonDecode(json['caller']))
-              : CallParticipantDto.fromJson(json['caller']),
-      receiver:
-          json['receiver'] is String
-              ? CallParticipantDto.fromJson(jsonDecode(json['receiver']))
-              : CallParticipantDto.fromJson(json['receiver']),
+      caller: json['caller'] is String
+          ? CallParticipantDto.fromJson(jsonDecode(json['caller']))
+          : CallParticipantDto.fromJson(json['caller']),
+      receiver: json['receiver'] is String
+          ? CallParticipantDto.fromJson(jsonDecode(json['receiver']))
+          : CallParticipantDto.fromJson(json['receiver']),
       callType: json['callType'],
       callStatus: json['callStatus'],
     );

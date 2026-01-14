@@ -56,20 +56,19 @@ class VideoCallRingingScreen extends StatelessWidget {
       children: [
         if (callState.callRecipient != null)
           Positioned.fill(
-            child:
-                callState.callRecipient!.imageUrl != null
-                    ? Image.network(
-                      callState.callRecipient!.imageUrl!,
-                      height: MediaQuery.sizeOf(context).height,
-                      width: MediaQuery.sizeOf(context).width,
-                      fit: BoxFit.cover,
-                    )
-                    : Image.asset(
-                      'assets/images/avatar.png',
-                      height: MediaQuery.sizeOf(context).height,
-                      width: MediaQuery.sizeOf(context).width,
-                      fit: BoxFit.cover,
-                    ),
+            child: callState.callRecipient!.imageUrl != null
+                ? Image.network(
+                    callState.callRecipient!.imageUrl!,
+                    height: MediaQuery.sizeOf(context).height,
+                    width: MediaQuery.sizeOf(context).width,
+                    fit: BoxFit.cover,
+                  )
+                : Image.asset(
+                    'assets/images/avatar.png',
+                    height: MediaQuery.sizeOf(context).height,
+                    width: MediaQuery.sizeOf(context).width,
+                    fit: BoxFit.cover,
+                  ),
           ),
         Positioned.fill(
           child: BackdropFilter(
@@ -88,17 +87,16 @@ class VideoCallRingingScreen extends StatelessWidget {
                 if (callState.callRecipient != null)
                   CircleAvatar(
                     radius: 150 / 2,
-                    backgroundImage:
-                        callState.callRecipient!.imageUrl != null
-                            ? Image(
-                              image: CachedNetworkImageProvider(
-                                callState.callRecipient!.imageUrl!,
-                              ),
-                              errorBuilder: (context, error, stackTrace) {
-                                return Image.asset('assets/images/avatar.png');
-                              },
-                            ).image
-                            : AssetImage('assets/images/avatar.png'),
+                    backgroundImage: callState.callRecipient!.imageUrl != null
+                        ? Image(
+                            image: CachedNetworkImageProvider(
+                              callState.callRecipient!.imageUrl!,
+                            ),
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.asset('assets/images/avatar.png');
+                            },
+                          ).image
+                        : AssetImage('assets/images/avatar.png'),
                   ),
 
                 Gap(30),

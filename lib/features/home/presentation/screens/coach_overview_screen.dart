@@ -72,12 +72,11 @@ class _CoachOverviewScreenState extends State<CoachOverviewScreen> {
                           height: 36,
                           width: 36,
                           color: AppColors.primaryColor,
-                          child:
-                              user?.image?.imageUrl != null
-                                  ? CachedNetworkImage(
-                                    imageUrl: user!.image!.imageUrl!,
-                                  )
-                                  : null,
+                          child: user?.image?.imageUrl != null
+                              ? CachedNetworkImage(
+                                  imageUrl: user!.image!.imageUrl!,
+                                )
+                              : null,
                         ),
                       ),
                       Gap(10),

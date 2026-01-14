@@ -32,10 +32,9 @@ class ForumMessageModel {
       id: json['_id'] ?? '',
       messageType: json['type'] ?? 'text',
       message: json['message'] ?? '',
-      sender:
-          json['senderId'] != null
-              ? MessageSender.fromJson(json['senderId'])
-              : null,
+      sender: json['senderId'] != null
+          ? MessageSender.fromJson(json['senderId'])
+          : null,
       readBy: MessageSender.fromList(json['readBy']),
       roomId: json['roomId'] ?? '',
       isLikedByMe: json['isLikedByMe'] ?? false,

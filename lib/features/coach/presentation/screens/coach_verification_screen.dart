@@ -71,10 +71,7 @@ class _CoachVerificationScreenState extends State<CoachVerificationScreen>
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          child: BlocConsumer<
-            CoachVerificationBloc,
-            CoachVerificationBlocState
-          >(
+          child: BlocConsumer<CoachVerificationBloc, CoachVerificationBlocState>(
             listener: (context, state) {
               if (state.stateStatus == StateStatus.success) {
                 showModalBottomSheet(

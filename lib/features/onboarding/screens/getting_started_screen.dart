@@ -55,10 +55,9 @@ class _GettingStartedScreenState extends State<GettingStartedScreen> {
                         child: Container(
                           height: 5,
                           decoration: BoxDecoration(
-                            color:
-                                state.currentPageIndex == index
-                                    ? AppColors.primaryColor
-                                    : Color(0xffB9D8FC),
+                            color: state.currentPageIndex == index
+                                ? AppColors.primaryColor
+                                : Color(0xffB9D8FC),
                             borderRadius: BorderRadius.circular(50),
                           ),
                         ),

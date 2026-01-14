@@ -17,7 +17,11 @@ class LogSleepHoursBloc extends Cubit<LogSleepHoursBlocState> {
     VoidCallback? onSuccess,
   }) async {
     if (hours > 24) {
-      showErrorMessage("Sleep hours cannot be more than 24 hours", error: '', stackTrace: null);
+      showErrorMessage(
+        "Sleep hours cannot be more than 24 hours",
+        error: '',
+        stackTrace: null,
+      );
       return;
     }
 

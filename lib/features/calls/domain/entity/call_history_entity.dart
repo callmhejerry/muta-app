@@ -52,21 +52,19 @@ class CallHistoryEntity {
       callStatus: CallStatus.values.byName(json['callStatus']),
       caller: CallUserEntity.fromJson(json['caller']),
       channelId: json['channelId'],
-      createdAt:
-          json['createdAt'] != null
-              ? DateTime.tryParse(json['createdAt'])
-              : null,
+      createdAt: json['createdAt'] != null
+          ? DateTime.tryParse(json['createdAt'])
+          : null,
       receiver: CallUserEntity.fromJson(json['receiver']),
-      updatedAt:
-          json['updatedAt'] != null
-              ? DateTime.tryParse(json['updatedAt'])
-              : null,
-      endTime:
-          json['endTime'] != null ? DateTime.tryParse(json['endTime']) : null,
-      startTime:
-          json['startTime'] != null
-              ? DateTime.tryParse(json['startTime'])
-              : null,
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.tryParse(json['updatedAt'])
+          : null,
+      endTime: json['endTime'] != null
+          ? DateTime.tryParse(json['endTime'])
+          : null,
+      startTime: json['startTime'] != null
+          ? DateTime.tryParse(json['startTime'])
+          : null,
       callType: CallType.values.byName(json['callType']),
     );
   }

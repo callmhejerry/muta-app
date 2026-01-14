@@ -28,10 +28,8 @@ class WorkoutPlansCategoriesSection extends StatelessWidget {
               children: [
                 const Expanded(child: Text('Failed to load categories.')),
                 TextButton(
-                  onPressed:
-                      () => context.read<WorkoutScreenBloc>().onRetry(
-                        'categories',
-                      ),
+                  onPressed: () =>
+                      context.read<WorkoutScreenBloc>().onRetry('categories'),
                   child: const Text('Retry'),
                 ),
               ],

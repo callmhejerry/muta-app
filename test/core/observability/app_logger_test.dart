@@ -1,4 +1,3 @@
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:muta_app/core/observability/app_logger.dart';
 

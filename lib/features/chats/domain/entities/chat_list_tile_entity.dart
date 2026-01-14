@@ -45,10 +45,9 @@ class ChatListTileEntity extends ChangeNotifier {
       createdAt: DateTime.tryParse(json['createdAt'] ?? ''),
       receiver: UserEntity.fromJson(json['receiver']),
       unreadMessageCount: json['unReadMessageCount'],
-      chatMessages:
-          json['chatMessages'] == null
-              ? null
-              : ChatMessageEntity.fromList(json['chatMessages']),
+      chatMessages: json['chatMessages'] == null
+          ? null
+          : ChatMessageEntity.fromList(json['chatMessages']),
       chatId: json['chatId'],
       stateStatus: StateStatus.values.byName(json['stateStatus']),
     );

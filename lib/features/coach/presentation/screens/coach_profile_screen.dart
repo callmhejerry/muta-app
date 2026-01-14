@@ -43,22 +43,18 @@ class CoachProfileScreen extends StatelessWidget {
           icon: Icon(Icons.arrow_back),
         ),
       ),
-      bottomNavigationBar:
-          onSelect != null
-              ? Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 20,
-                ),
-                child: AppPrimaryButton(
-                  onTap: () {
-                    onSelect!();
-                    context.pop();
-                  },
-                  child: Text("Select Coach", style: AppText.buttonText),
-                ),
-              )
-              : null,
+      bottomNavigationBar: onSelect != null
+          ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              child: AppPrimaryButton(
+                onTap: () {
+                  onSelect!();
+                  context.pop();
+                },
+                child: Text("Select Coach", style: AppText.buttonText),
+              ),
+            )
+          : null,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24),
@@ -75,10 +71,9 @@ class CoachProfileScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image:
-                            image != null
-                                ? CachedNetworkImageProvider(image!)
-                                : AssetImage('assets/images/coach.png'),
+                        image: image != null
+                            ? CachedNetworkImageProvider(image!)
+                            : AssetImage('assets/images/coach.png'),
                         fit: BoxFit.cover,
                       ),
                       border: Border.all(color: AppColors.neutrals),
@@ -167,25 +162,24 @@ class CoachProfileScreen extends StatelessWidget {
                   Wrap(
                     spacing: 21,
                     runSpacing: 16,
-                    children:
-                        specialties.map((specialty) {
-                          return Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Color(0xffEBEDF0),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              specialty,
-                              style: AppText.tinyText.copyWith(
-                                color: AppColors.neutrals,
-                              ),
-                            ),
-                          );
-                        }).toList(),
+                    children: specialties.map((specialty) {
+                      return Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color(0xffEBEDF0),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          specialty,
+                          style: AppText.tinyText.copyWith(
+                            color: AppColors.neutrals,
+                          ),
+                        ),
+                      );
+                    }).toList(),
                   ),
                 ],
               ),

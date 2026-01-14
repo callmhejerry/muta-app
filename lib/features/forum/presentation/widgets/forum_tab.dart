@@ -48,13 +48,9 @@ class ForumTabBar extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6.5),
                   decoration: BoxDecoration(
                     color: isSelected ? Color(0xffB9D8FC) : Colors.white,
-                    border:
-                        !isSelected
-                            ? Border.all(
-                              color: AppColors.primaryColor,
-                              width: 1,
-                            )
-                            : null,
+                    border: !isSelected
+                        ? Border.all(color: AppColors.primaryColor, width: 1)
+                        : null,
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: Row(
@@ -71,21 +67,20 @@ class ForumTabBar extends StatelessWidget {
                         tab.title,
                         style: AppText.smallText.copyWith(
                           fontWeight: FontWeight.w600,
-                          color:
-                              isSelected
-                                  ? Colors.black
-                                  : AppColors.primaryColor,
+                          color: isSelected
+                              ? Colors.black
+                              : AppColors.primaryColor,
                         ),
                       ),
                       if (tab.count != null && tab.count! > 0)
                         Badge.count(
                           count: tab.count!,
-                          textColor:
-                              isSelected ? Colors.white : Color(0xff4397F7),
-                          backgroundColor:
-                              isSelected
-                                  ? AppColors.primaryColor
-                                  : Color(0xffD0e5FD),
+                          textColor: isSelected
+                              ? Colors.white
+                              : Color(0xff4397F7),
+                          backgroundColor: isSelected
+                              ? AppColors.primaryColor
+                              : Color(0xffD0e5FD),
                         ),
                     ],
                   ),

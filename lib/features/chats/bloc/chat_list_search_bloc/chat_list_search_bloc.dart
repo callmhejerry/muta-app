@@ -16,20 +16,19 @@ class ChatListSearchBloc
     Emitter<ChatListSearchBlocState> emit,
   ) {
     final chats = state.allChats;
-    final searchResults =
-        chats
-            .where(
-              (chat) =>
-                  (chat.receiver.firstName?.toLowerCase().contains(
-                        event.query.toLowerCase(),
-                      ) ??
-                      false) ||
-                  (chat.receiver.lastName?.toLowerCase().contains(
-                        event.query.toLowerCase(),
-                      ) ??
-                      false),
-            )
-            .toList();
+    final searchResults = chats
+        .where(
+          (chat) =>
+              (chat.receiver.firstName?.toLowerCase().contains(
+                    event.query.toLowerCase(),
+                  ) ??
+                  false) ||
+              (chat.receiver.lastName?.toLowerCase().contains(
+                    event.query.toLowerCase(),
+                  ) ??
+                  false),
+        )
+        .toList();
 
     emit(state.copyWith(searchResult: searchResults));
   }

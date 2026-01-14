@@ -105,14 +105,13 @@ class _ProductScreenState extends State<ProductScreen> {
 
     // Update the selected product variant immediately for the new color.
     // This covers the case where selectedSizeIndex didn't change (so sizeListener won't fire).
-    final variant =
-        productSizes.isNotEmpty
-            ? getProductVariantFromColorAndSize(
-              variants: productEntity.productDetailsEntity.productVariants,
-              color: productColors[selectedColorIndex.value],
-              size: productSizes[selectedSizeIndex.value],
-            )
-            : null;
+    final variant = productSizes.isNotEmpty
+        ? getProductVariantFromColorAndSize(
+            variants: productEntity.productDetailsEntity.productVariants,
+            color: productColors[selectedColorIndex.value],
+            size: productSizes[selectedSizeIndex.value],
+          )
+        : null;
     selectedProductVariant.value = variant;
   }
 
@@ -151,12 +150,11 @@ class _ProductScreenState extends State<ProductScreen> {
               ),
               child: BlocBuilder<CartBloc, CartState>(
                 builder: (context, state) {
-                  final itemCount =
-                      selectedProductVariant.value != null
-                          ? cartBloc.getProductVariantQuantity(
-                            selectedProductVariant.value!.id,
-                          )
-                          : 0;
+                  final itemCount = selectedProductVariant.value != null
+                      ? cartBloc.getProductVariantQuantity(
+                          selectedProductVariant.value!.id,
+                        )
+                      : 0;
                   return Row(
                     children: [
                       Expanded(
@@ -184,21 +182,20 @@ class _ProductScreenState extends State<ProductScreen> {
                           children: [
                             Gap(21),
                             InkWell(
-                              onTap:
-                                  selectedProductVariant.value != null
-                                      ? () {
-                                        if (itemCount > 0) {
-                                          cartBloc.add(
-                                            UpdateCartItemQuantity(
-                                              quantity: itemCount - 1,
-                                              productVariantEntity:
-                                                  selectedProductVariant.value!,
-                                              updateBackend: true,
-                                            ),
-                                          );
-                                        }
+                              onTap: selectedProductVariant.value != null
+                                  ? () {
+                                      if (itemCount > 0) {
+                                        cartBloc.add(
+                                          UpdateCartItemQuantity(
+                                            quantity: itemCount - 1,
+                                            productVariantEntity:
+                                                selectedProductVariant.value!,
+                                            updateBackend: true,
+                                          ),
+                                        );
                                       }
-                                      : null,
+                                    }
+                                  : null,
                               child: Icon(
                                 Icons.remove_circle_outline,
                                 color: AppColors.primaryColor,
@@ -209,19 +206,18 @@ class _ProductScreenState extends State<ProductScreen> {
                             Text("$itemCount"),
                             Gap(18),
                             InkWell(
-                              onTap:
-                                  selectedProductVariant.value != null
-                                      ? () {
-                                        cartBloc.add(
-                                          UpdateCartItemQuantity(
-                                            productVariantEntity:
-                                                selectedProductVariant.value!,
-                                            quantity: itemCount + 1,
-                                            updateBackend: true,
-                                          ),
-                                        );
-                                      }
-                                      : null,
+                              onTap: selectedProductVariant.value != null
+                                  ? () {
+                                      cartBloc.add(
+                                        UpdateCartItemQuantity(
+                                          productVariantEntity:
+                                              selectedProductVariant.value!,
+                                          quantity: itemCount + 1,
+                                          updateBackend: true,
+                                        ),
+                                      );
+                                    }
+                                  : null,
                               child: Icon(
                                 Icons.add_circle_outline,
                                 color: AppColors.primaryColor,
@@ -274,11 +270,10 @@ class _ProductScreenState extends State<ProductScreen> {
                             imageUrl: images[index] ?? '',
                             fit: BoxFit.cover,
 
-                            errorWidget:
-                                (context, url, error) => Image.asset(
-                                  'assets/images/shoe.jpg',
-                                  fit: BoxFit.cover,
-                                ),
+                            errorWidget: (context, url, error) => Image.asset(
+                              'assets/images/shoe.jpg',
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         );
                       },
@@ -409,10 +404,9 @@ class _ProductScreenState extends State<ProductScreen> {
                       return Row(
                         spacing: 10,
                         children: List.generate(productColors.length, (index) {
-                          final colors =
-                              productColors
-                                  .map((color) => color.parseColor())
-                                  .toList();
+                          final colors = productColors
+                              .map((color) => color.parseColor())
+                              .toList();
                           return InkWell(
                             onTap: () {
                               selectedColorIndex.value = index;
@@ -427,10 +421,9 @@ class _ProductScreenState extends State<ProductScreen> {
                                     color: colors[index],
                                     border: Border.all(
                                       width: 4,
-                                      color:
-                                          value == index
-                                              ? AppColors.primaryColor
-                                              : Colors.transparent,
+                                      color: value == index
+                                          ? AppColors.primaryColor
+                                          : Colors.transparent,
                                     ),
                                     shape: BoxShape.circle,
                                   ),
@@ -485,20 +478,18 @@ class _ProductScreenState extends State<ProductScreen> {
                                   width: 56,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(5),
-                                    color:
-                                        value == index
-                                            ? Colors.black
-                                            : Colors.white,
+                                    color: value == index
+                                        ? Colors.black
+                                        : Colors.white,
                                     border: Border.all(color: Colors.black),
                                   ),
                                   child: Center(
                                     child: Text(
                                       size[index],
                                       style: TextStyle(
-                                        color:
-                                            value == index
-                                                ? Colors.white
-                                                : Colors.black,
+                                        color: value == index
+                                            ? Colors.white
+                                            : Colors.black,
                                         fontSize: 17,
                                         fontWeight: FontWeight.w500,
                                       ),

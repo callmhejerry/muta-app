@@ -60,7 +60,11 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
         messageStatus: ForumMessageEntityStatus.failed,
       );
 
-      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        'Failed to send message: ${e.toString()}',
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -118,7 +122,12 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
         );
       }
 
-      showErrorMessage(e.toString(), title: "Failed to get new messages", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to get new messages",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -277,7 +286,11 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
       message.updateMessageStatus(
         messageStatus: ForumMessageEntityStatus.failed,
       );
-      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        'Failed to send message: ${e.toString()}',
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -300,7 +313,12 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
       );
     } catch (e, stackTrace) {
       message.updateLikeStatus(isCurrentlyLiked);
-      showErrorMessage(e.toString(), title: "Failed to like message", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to like message",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 

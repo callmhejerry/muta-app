@@ -76,26 +76,24 @@ class _MutaFeaturesScreensState extends State<MutaFeaturesScreens> {
                     return Column(
                       spacing: 10,
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children:
-                          widget.subscriptionPlanEntity.categories.map((
-                            subscriptionPlanCategory,
-                          ) {
-                            return SubscriptionPlanCategoryWidget(
-                              categoryEntity: subscriptionPlanCategory,
-                              isSelected:
-                                  value?.id == subscriptionPlanCategory.id,
-                              onSelect: () {
-                                selectedSubcriptionCategory.value =
-                                    subscriptionPlanCategory;
-                                context
-                                    .read<PaymentSubscriptionBloc>()
-                                    .selectSubscriptionCategory(
-                                      category: subscriptionPlanCategory,
-                                      plan: widget.subscriptionPlanEntity,
-                                    );
-                              },
-                            );
-                          }).toList(),
+                      children: widget.subscriptionPlanEntity.categories.map((
+                        subscriptionPlanCategory,
+                      ) {
+                        return SubscriptionPlanCategoryWidget(
+                          categoryEntity: subscriptionPlanCategory,
+                          isSelected: value?.id == subscriptionPlanCategory.id,
+                          onSelect: () {
+                            selectedSubcriptionCategory.value =
+                                subscriptionPlanCategory;
+                            context
+                                .read<PaymentSubscriptionBloc>()
+                                .selectSubscriptionCategory(
+                                  category: subscriptionPlanCategory,
+                                  plan: widget.subscriptionPlanEntity,
+                                );
+                          },
+                        );
+                      }).toList(),
                     );
                   },
                 ),

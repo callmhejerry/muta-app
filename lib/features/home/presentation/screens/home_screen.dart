@@ -76,12 +76,11 @@ class _HomeScreenState extends State<HomeScreen> {
                             height: 36,
                             width: 36,
                             color: AppColors.primaryColor,
-                            child:
-                                user?.image?.imageUrl != null
-                                    ? CachedNetworkImage(
-                                      imageUrl: user!.image!.imageUrl!,
-                                    )
-                                    : null,
+                            child: user?.image?.imageUrl != null
+                                ? CachedNetworkImage(
+                                    imageUrl: user!.image!.imageUrl!,
+                                  )
+                                : null,
                           ),
                         ),
                       ),
@@ -145,24 +144,25 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () {
                           context.pushNamed(NotificationScreen.name);
                         },
-                        child: BlocBuilder<
-                          NotificationBloc,
-                          NotificationBlocState
-                        >(
-                          builder: (context, state) {
-                            return Badge.count(
-                              count: state.unreadNotificationCount ?? 0,
-                              isLabelVisible:
-                                  state.unreadNotificationCount != null &&
-                                  state.unreadNotificationCount! != 0,
-                              child: Icon(
-                                Icons.notifications_outlined,
-                                color: Color(0xff777777),
-                                size: 24,
-                              ),
-                            );
-                          },
-                        ),
+                        child:
+                            BlocBuilder<
+                              NotificationBloc,
+                              NotificationBlocState
+                            >(
+                              builder: (context, state) {
+                                return Badge.count(
+                                  count: state.unreadNotificationCount ?? 0,
+                                  isLabelVisible:
+                                      state.unreadNotificationCount != null &&
+                                      state.unreadNotificationCount! != 0,
+                                  child: Icon(
+                                    Icons.notifications_outlined,
+                                    color: Color(0xff777777),
+                                    size: 24,
+                                  ),
+                                );
+                              },
+                            ),
                       ),
                     ],
                   );
@@ -521,8 +521,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                       );
                                     },
-                                    separatorBuilder:
-                                        (context, index) => Gap(20),
+                                    separatorBuilder: (context, index) =>
+                                        Gap(20),
                                   ),
                                 ),
                               ),
@@ -606,8 +606,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                       );
                                     },
-                                    separatorBuilder:
-                                        (context, index) => Gap(20),
+                                    separatorBuilder: (context, index) =>
+                                        Gap(20),
                                   ),
                                 ),
                               ),
@@ -668,8 +668,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                         state.recommendedDietPlan![index];
                                     return DietCard(dietPlanEntity: diet);
                                   },
-                                  itemCount:
-                                      state.recommendedDietPlan!.take(4).length,
+                                  itemCount: state.recommendedDietPlan!
+                                      .take(4)
+                                      .length,
                                   scrollDirection: Axis.horizontal,
                                 ),
                               ),
@@ -703,8 +704,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ),
                                       );
                                     },
-                                    separatorBuilder:
-                                        (context, index) => Gap(20),
+                                    separatorBuilder: (context, index) =>
+                                        Gap(20),
                                   ),
                                 ),
                               ),

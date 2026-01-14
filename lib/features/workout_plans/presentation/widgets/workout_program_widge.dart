@@ -27,28 +27,27 @@ class WorkoutProgramWidget extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(7),
-              child:
-                  workoutExerciseEntity.image != null
-                      ? CachedNetworkImage(
-                        height: 58,
-                        width: 58,
-                        fit: BoxFit.cover,
-                        imageUrl: workoutExerciseEntity.image!,
-                        errorWidget: (context, url, error) {
-                          return Image.asset(
-                            'assets/images/yoga-woman.jpg',
-                            height: 58,
-                            width: 58,
-                            fit: BoxFit.cover,
-                          );
-                        },
-                      )
-                      : Image.asset(
-                        'assets/images/yoga-woman.jpg',
-                        height: 58,
-                        width: 58,
-                        fit: BoxFit.cover,
-                      ),
+              child: workoutExerciseEntity.image != null
+                  ? CachedNetworkImage(
+                      height: 58,
+                      width: 58,
+                      fit: BoxFit.cover,
+                      imageUrl: workoutExerciseEntity.image!,
+                      errorWidget: (context, url, error) {
+                        return Image.asset(
+                          'assets/images/yoga-woman.jpg',
+                          height: 58,
+                          width: 58,
+                          fit: BoxFit.cover,
+                        );
+                      },
+                    )
+                  : Image.asset(
+                      'assets/images/yoga-woman.jpg',
+                      height: 58,
+                      width: 58,
+                      fit: BoxFit.cover,
+                    ),
             ),
             Gap(12),
             Expanded(

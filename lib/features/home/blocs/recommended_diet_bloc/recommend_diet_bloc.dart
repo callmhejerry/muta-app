@@ -19,8 +19,8 @@ class RecommendDietBloc extends Cubit<RecommendedDietBlocState> {
     if (state.stateStatus == StateStatus.loading) return;
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      final recommendedDietPlans =
-          await dietRepository.getRecommendedDietPlans();
+      final recommendedDietPlans = await dietRepository
+          .getRecommendedDietPlans();
       emit(
         state.copyWith(
           recommendedDietPlans: recommendedDietPlans,

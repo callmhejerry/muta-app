@@ -32,17 +32,15 @@ class ChatListTile extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 40 / 2,
-                  backgroundImage:
-                      chat.receiver.image?.imageUrl != null
-                          ? Image(
-                            image: CachedNetworkImageProvider(
-                              chat.receiver.image!.imageUrl!,
-                            ),
-                            errorBuilder:
-                                (context, error, stackTrace) =>
-                                    Image.asset('assets/images/avatar.png'),
-                          ).image
-                          : AssetImage('assets/images/avatar.png'),
+                  backgroundImage: chat.receiver.image?.imageUrl != null
+                      ? Image(
+                          image: CachedNetworkImageProvider(
+                            chat.receiver.image!.imageUrl!,
+                          ),
+                          errorBuilder: (context, error, stackTrace) =>
+                              Image.asset('assets/images/avatar.png'),
+                        ).image
+                      : AssetImage('assets/images/avatar.png'),
                 ),
                 Expanded(
                   child: Column(

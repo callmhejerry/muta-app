@@ -65,8 +65,8 @@ class DietPlanSection extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.primaryColor,
                     ),
-                    onPressed:
-                        () => context.read<DietScreenBloc>().onRetry('feed'),
+                    onPressed: () =>
+                        context.read<DietScreenBloc>().onRetry('feed'),
                     child: const Text('Retry'),
                   ),
                 ],

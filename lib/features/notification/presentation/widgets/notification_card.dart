@@ -38,22 +38,21 @@ class NotificationCard extends StatelessWidget {
                     width: 44,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border:
-                          isSelected
-                              ? null
-                              : Border.all(color: Color(0xff72B1F9)),
-                      color:
-                          isSelected ? AppColors.primaryColor30 : Colors.white,
+                      border: isSelected
+                          ? null
+                          : Border.all(color: Color(0xff72B1F9)),
+                      color: isSelected
+                          ? AppColors.primaryColor30
+                          : Colors.white,
                     ),
-                    child:
-                        isSelected
-                            ? Center(
-                              child: Icon(
-                                Icons.check,
-                                color: AppColors.primaryColor,
-                              ),
-                            )
-                            : null,
+                    child: isSelected
+                        ? Center(
+                            child: Icon(
+                              Icons.check,
+                              color: AppColors.primaryColor,
+                            ),
+                          )
+                        : null,
                   )
                 else
                   Container(

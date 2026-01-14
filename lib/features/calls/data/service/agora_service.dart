@@ -49,8 +49,10 @@ class AgoraService {
   }
 
   Future<bool> requestPermissionForVideoCall() async {
-    final permission =
-        await [Permission.microphone, Permission.camera].request();
+    final permission = await [
+      Permission.microphone,
+      Permission.camera,
+    ].request();
 
     final microphonePermissionStatus = permission[Permission.microphone];
     final cameraPermissionStatus = permission[Permission.camera];

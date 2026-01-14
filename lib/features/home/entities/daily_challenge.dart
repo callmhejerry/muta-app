@@ -53,10 +53,9 @@ class ChallengeTaskEntity extends ChangeNotifier {
       buttonTitle: json['buttonTitle'],
       title: json['title'],
       id: json['id'],
-      status:
-          json['status'] == null
-              ? ChallengeTaskEntityStatus.none
-              : ChallengeTaskEntityStatus.fromJson(json['status']),
+      status: json['status'] == null
+          ? ChallengeTaskEntityStatus.none
+          : ChallengeTaskEntityStatus.fromJson(json['status']),
     );
   }
 

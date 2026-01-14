@@ -80,7 +80,12 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
         ),
       );
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Opps something happened", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Opps something happened",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }
@@ -128,7 +133,12 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
         ),
       );
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Opps something happened", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Opps something happened",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }
@@ -151,8 +161,8 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
                   queryParameters: {
                     'isGift': isGift.toString(),
                     "recipientEmail": recipientEmail,
-                    'amount':
-                        (state.selectedSubcriptionEntity!.amount).toString(),
+                    'amount': (state.selectedSubcriptionEntity!.amount)
+                        .toString(),
                     'duration':
                         state.selectedSubcriptionEntity!.durationType.name,
                   },

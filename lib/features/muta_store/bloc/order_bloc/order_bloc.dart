@@ -35,7 +35,12 @@ class OrderBloc extends Cubit<OrderBlocState> {
       );
     } catch (e, stackTrace) {
       if (showError) {
-        showErrorMessage(e.toString(), title: "Failed to get orders", error: e, stackTrace: stackTrace);
+        showErrorMessage(
+          e.toString(),
+          title: "Failed to get orders",
+          error: e,
+          stackTrace: stackTrace,
+        );
       }
 
       emit(state.copyWith(error: e, errorMessage: e.toString()));
@@ -78,7 +83,12 @@ class OrderBloc extends Cubit<OrderBlocState> {
       await repository.cancelOrder(orderId: orderId);
       showSuccessMessage("Order cancelled");
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to cancel order", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to cancel order",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 }

@@ -63,10 +63,9 @@ class BmiInfoWidget extends StatelessWidget {
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
                           TextSpan(
-                            text:
-                                getBMIPointerPosition(
-                                  bmiData.curentBMI!.toDouble(),
-                                ).status,
+                            text: getBMIPointerPosition(
+                              bmiData.curentBMI!.toDouble(),
+                            ).status,
                             style: TextStyle(
                               color: Color(0xff00B08B),
                               fontWeight: FontWeight.bold,
@@ -234,62 +233,56 @@ class _BmiTipsBottomSheetState extends State<BmiTipsBottomSheet>
     return BottomSheet(
       onClosing: () {},
       animationController: bottomSheetAnimation,
-      builder:
-          (context) => Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Gap(17),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 30.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Visibility.maintain(
-                      visible: false,
-                      child: Icon(Icons.close),
-                    ),
-                    Text('Tips', style: AppText.bodyLarge),
-                    InkWell(
-                      onTap: () {
-                        context.pop();
-                      },
-                      child: Icon(Icons.close),
-                    ),
-                  ],
+      builder: (context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Gap(17),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 30.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Visibility.maintain(visible: false, child: Icon(Icons.close)),
+                Text('Tips', style: AppText.bodyLarge),
+                InkWell(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: Icon(Icons.close),
                 ),
-              ),
-              Divider(height: 19 + 19, color: AppColors.neutrals),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Weight Improvement',
-                      style: AppText.bodyBase.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Gap(9),
-                    Column(
-                      spacing: 16,
-                      children: List.generate(widget.tips.length, (index) {
-                        return Text(
-                          '${index + 1}. ${widget.tips[index]}',
-                          style: AppText.bodyBase.copyWith(
-                            color: AppColors.neutrals,
-                          ),
-                        );
-                      }),
-                    ),
-                    Gap(16),
-                    Gap(MediaQuery.paddingOf(context).bottom),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
+          Divider(height: 19 + 19, color: AppColors.neutrals),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Weight Improvement',
+                  style: AppText.bodyBase.copyWith(fontWeight: FontWeight.w600),
+                ),
+                Gap(9),
+                Column(
+                  spacing: 16,
+                  children: List.generate(widget.tips.length, (index) {
+                    return Text(
+                      '${index + 1}. ${widget.tips[index]}',
+                      style: AppText.bodyBase.copyWith(
+                        color: AppColors.neutrals,
+                      ),
+                    );
+                  }),
+                ),
+                Gap(16),
+                Gap(MediaQuery.paddingOf(context).bottom),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -26,10 +26,9 @@ class SubscriptionPlanCategoryWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? AppColors.accent.withValues(alpha: .10) : null,
           border: Border.all(
-            color:
-                isSelected
-                    ? AppColors.accent
-                    : Colors.grey.withValues(alpha: .7),
+            color: isSelected
+                ? AppColors.accent
+                : Colors.grey.withValues(alpha: .7),
           ),
           borderRadius: BorderRadius.circular(10),
         ),
@@ -45,10 +44,9 @@ class SubscriptionPlanCategoryWidget extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 11, vertical: 6),
                     decoration: BoxDecoration(
-                      color:
-                          isSelected
-                              ? AppColors.accent
-                              : Colors.grey.withValues(alpha: .7),
+                      color: isSelected
+                          ? AppColors.accent
+                          : Colors.grey.withValues(alpha: .7),
                       borderRadius: BorderRadius.circular(50),
                     ),
                     child: Text(
@@ -88,10 +86,9 @@ class SubscriptionPlanCategoryWidget extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 22,
                       fontFamilyFallback: ['Inter'],
-                      color:
-                          isSelected
-                              ? AppColors.accent
-                              : Colors.grey.withValues(alpha: .7),
+                      color: isSelected
+                          ? AppColors.accent
+                          : Colors.grey.withValues(alpha: .7),
                       fontWeight: FontWeight.w600,
                     ),
                   ),

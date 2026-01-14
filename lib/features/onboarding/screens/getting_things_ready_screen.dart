@@ -174,11 +174,8 @@ class _GettingThingsReadyScreenState extends State<GettingThingsReadyScreen> {
                       return Center(
                         child: AnimatedSwitcher(
                           duration: Duration(milliseconds: 1000),
-                          transitionBuilder:
-                              (child, animation) => FadeTransition(
-                                opacity: animation,
-                                child: child,
-                              ),
+                          transitionBuilder: (child, animation) =>
+                              FadeTransition(opacity: animation, child: child),
                           child: Text(
                             quotes[index],
                             style: TextStyle(

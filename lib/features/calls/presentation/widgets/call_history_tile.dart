@@ -30,15 +30,14 @@ class CallHistoryTile extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundImage:
-                caller.imageUrl != null
-                    ? Image(
-                      image: CachedNetworkImageProvider(caller.imageUrl!),
-                      errorBuilder: (context, error, stackTrace) {
-                        return Image.asset('assets/images/avatar.png');
-                      },
-                    ).image
-                    : AssetImage('assets/images/avatar.png'),
+            backgroundImage: caller.imageUrl != null
+                ? Image(
+                    image: CachedNetworkImageProvider(caller.imageUrl!),
+                    errorBuilder: (context, error, stackTrace) {
+                      return Image.asset('assets/images/avatar.png');
+                    },
+                  ).image
+                : AssetImage('assets/images/avatar.png'),
           ),
           Gap(14),
           Expanded(

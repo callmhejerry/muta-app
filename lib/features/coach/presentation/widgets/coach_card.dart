@@ -22,8 +22,9 @@ class CoachCard extends StatelessWidget {
       child: Container(
         clipBehavior: Clip.antiAlias,
         foregroundDecoration: BoxDecoration(
-          border:
-              showBorder ? Border.all(color: AppColors.accent, width: 2) : null,
+          border: showBorder
+              ? Border.all(color: AppColors.accent, width: 2)
+              : null,
           borderRadius: BorderRadius.circular(10),
         ),
         decoration: BoxDecoration(

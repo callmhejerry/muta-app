@@ -73,11 +73,10 @@ class ProductDetailsEntity {
   final int reviews;
   final ProductOptions options;
 
-  List<String?> get images =>
-      productVariants
-          .where((e) => e.image != null)
-          .map((v) => v.image)
-          .toList();
+  List<String?> get images => productVariants
+      .where((e) => e.image != null)
+      .map((v) => v.image)
+      .toList();
 
   ProductDetailsEntity({
     required this.ratings,

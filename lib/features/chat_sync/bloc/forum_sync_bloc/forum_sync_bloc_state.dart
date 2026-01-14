@@ -58,12 +58,11 @@ class ForumSyncBlocState {
   }
 }
 
-
 /// logic for forum sync
 /// 1. check if there is a last message
 /// 2. if there is a last message
 ///       then fetch unread messages
-///    else 
+///    else
 ///       fetch all messages
-/// 
-/// 
+///
+///

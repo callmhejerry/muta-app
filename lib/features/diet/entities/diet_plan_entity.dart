@@ -66,14 +66,11 @@ class DietPlanEntity {
         id: json['category']['id'] as String,
       ),
       days: json['days'] as int,
-      organizedMealPlans:
-          (json['organizedMealPlans'] as List<dynamic>)
-              .map(
-                (e) => DailyMealBreakdownEntity.fromJson(
-                  e as Map<String, dynamic>,
-                ),
-              )
-              .toList(),
+      organizedMealPlans: (json['organizedMealPlans'] as List<dynamic>)
+          .map(
+            (e) => DailyMealBreakdownEntity.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
     );
   }
 

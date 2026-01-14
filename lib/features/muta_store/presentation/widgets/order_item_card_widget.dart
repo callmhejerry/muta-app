@@ -53,13 +53,12 @@ class OrderItemCardWidget extends StatelessWidget {
                       height: 115,
                       width: double.infinity,
                       fit: BoxFit.cover,
-                      errorWidget:
-                          (context, url, error) => Image.asset(
-                            'assets/images/shoe.jpg',
-                            height: 115,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
+                      errorWidget: (context, url, error) => Image.asset(
+                        'assets/images/shoe.jpg',
+                        height: 115,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   Expanded(
                     child: Padding(

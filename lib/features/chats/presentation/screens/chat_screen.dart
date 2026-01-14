@@ -57,119 +57,117 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:
-          chat == null
-              ? Center(child: Text("Couldn't find chat"))
-              : SafeArea(
-                child: Column(
-                  children: [
-                    ChatScreenHeader(user: chat!.receiver),
-                    Expanded(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage('assets/images/chat-bg.png'),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        child: ListenableBuilder(
-                          listenable: chat!,
-                          builder: (context, _) {
-                            if (chat!.stateStatus == StateStatus.loading &&
-                                chat!.chatMessages == null) {
-                              return const _ChatMessagesLoadingSkeleton();
-                            }
-                            if (chat!.chatMessages != null &&
-                                chat!.chatMessages!.isNotEmpty) {
-                              return ListView.separated(
-                                reverse: true,
-                                itemCount: chat!.chatMessages!.length,
-                                separatorBuilder: (context, index) => Gap(12),
-                                itemBuilder: (context, index) {
-                                  final message = chat!.chatMessages![index];
-
-                                  if (message.senderId == userId) {
-                                    return SenderChatMessageBox(
-                                      messageEntity: message,
-                                    );
-                                  }
-                                  return ReceiverChatMessageBox(
-                                    messageEntity: message,
-                                  );
-                                },
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 20,
-                                  vertical: 16,
-                                ),
-                              );
-                            }
-
-                            if (chat!.chatMessages != null &&
-                                chat!.chatMessages!.isEmpty) {
-                              return EmptyChatScreen();
-                            }
-
-                            if (chat!.stateStatus == StateStatus.error) {
-                              return Center(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 20.0,
-                                  ),
-                                  child: Column(
-                                    spacing: 10,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        chat!.errorMessage ??
-                                            'Something went wrong',
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      FilledButton(
-                                        style: FilledButton.styleFrom(
-                                          backgroundColor:
-                                              AppColors.primaryColor,
-                                        ),
-                                        onPressed: () {
-                                          chatBloc.add(
-                                            PrivateChatSyncBlocEventSyncPrivateChatMessages(
-                                              privateChat: chat!,
-                                            ),
-                                          );
-                                        },
-                                        child: Text("Try again"),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            }
-
-                            return SizedBox();
-                          },
+      body: chat == null
+          ? Center(child: Text("Couldn't find chat"))
+          : SafeArea(
+              child: Column(
+                children: [
+                  ChatScreenHeader(user: chat!.receiver),
+                  Expanded(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage('assets/images/chat-bg.png'),
+                          fit: BoxFit.cover,
                         ),
                       ),
-                    ),
-                    MessageInput(
-                      messageController: messageController,
-                      messageFocusNode: null,
-                      onSend: () {
-                        if (messageController.text.trim().isNotEmpty) {
-                          chatBloc.add(
-                            PrivateChatSyncBlocEventSendChatMessage(
-                              message: messageController.text.trim(),
-                              chatId: chat!.chatId,
-                              receiverId: chat!.receiver.id,
-                            ),
-                          );
-                          messageController.clear();
-                        }
-                      },
+                      child: ListenableBuilder(
+                        listenable: chat!,
+                        builder: (context, _) {
+                          if (chat!.stateStatus == StateStatus.loading &&
+                              chat!.chatMessages == null) {
+                            return const _ChatMessagesLoadingSkeleton();
+                          }
+                          if (chat!.chatMessages != null &&
+                              chat!.chatMessages!.isNotEmpty) {
+                            return ListView.separated(
+                              reverse: true,
+                              itemCount: chat!.chatMessages!.length,
+                              separatorBuilder: (context, index) => Gap(12),
+                              itemBuilder: (context, index) {
+                                final message = chat!.chatMessages![index];
 
-                      isLoading: false,
+                                if (message.senderId == userId) {
+                                  return SenderChatMessageBox(
+                                    messageEntity: message,
+                                  );
+                                }
+                                return ReceiverChatMessageBox(
+                                  messageEntity: message,
+                                );
+                              },
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 16,
+                              ),
+                            );
+                          }
+
+                          if (chat!.chatMessages != null &&
+                              chat!.chatMessages!.isEmpty) {
+                            return EmptyChatScreen();
+                          }
+
+                          if (chat!.stateStatus == StateStatus.error) {
+                            return Center(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20.0,
+                                ),
+                                child: Column(
+                                  spacing: 10,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      chat!.errorMessage ??
+                                          'Something went wrong',
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    FilledButton(
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: AppColors.primaryColor,
+                                      ),
+                                      onPressed: () {
+                                        chatBloc.add(
+                                          PrivateChatSyncBlocEventSyncPrivateChatMessages(
+                                            privateChat: chat!,
+                                          ),
+                                        );
+                                      },
+                                      child: Text("Try again"),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          }
+
+                          return SizedBox();
+                        },
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                  MessageInput(
+                    messageController: messageController,
+                    messageFocusNode: null,
+                    onSend: () {
+                      if (messageController.text.trim().isNotEmpty) {
+                        chatBloc.add(
+                          PrivateChatSyncBlocEventSendChatMessage(
+                            message: messageController.text.trim(),
+                            chatId: chat!.chatId,
+                            receiverId: chat!.receiver.id,
+                          ),
+                        );
+                        messageController.clear();
+                      }
+                    },
+
+                    isLoading: false,
+                  ),
+                ],
               ),
+            ),
     );
   }
 }

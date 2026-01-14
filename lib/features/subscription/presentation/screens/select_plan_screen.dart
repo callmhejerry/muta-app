@@ -86,10 +86,10 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                               return Column(
                                 spacing: 10,
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                children:
-                                    state.subscriptionPlanEntity!.categories.map((
-                                      subscriptionPlanCategory,
-                                    ) {
+                                children: state
+                                    .subscriptionPlanEntity!
+                                    .categories
+                                    .map((subscriptionPlanCategory) {
                                       return SubscriptionPlanCategoryWidget(
                                         categoryEntity:
                                             subscriptionPlanCategory,
@@ -104,13 +104,13 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                                               .selectSubscriptionCategory(
                                                 category:
                                                     subscriptionPlanCategory,
-                                                plan:
-                                                    state
-                                                        .subscriptionPlanEntity!,
+                                                plan: state
+                                                    .subscriptionPlanEntity!,
                                               );
                                         },
                                       );
-                                    }).toList(),
+                                    })
+                                    .toList(),
                               );
                             },
                           ),

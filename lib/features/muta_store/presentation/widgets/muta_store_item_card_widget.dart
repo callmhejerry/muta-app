@@ -77,13 +77,12 @@ class _MutaStoreItemCardWidgetState extends State<MutaStoreItemCardWidget> {
                       height: 115,
                       width: double.infinity,
                       fit: BoxFit.cover,
-                      errorWidget:
-                          (context, url, error) => Image.asset(
-                            'assets/images/shoe.jpg',
-                            height: 115,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
+                      errorWidget: (context, url, error) => Image.asset(
+                        'assets/images/shoe.jpg',
+                        height: 115,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   Expanded(
                     child: Padding(
@@ -139,10 +138,9 @@ class _MutaStoreItemCardWidgetState extends State<MutaStoreItemCardWidget> {
                                               cartBloc.add(
                                                 UpdateCartItemQuantity(
                                                   quantity: itemCount - 1,
-                                                  productVariantEntity:
-                                                      widget
-                                                          .cartItemEntity!
-                                                          .variantEntity,
+                                                  productVariantEntity: widget
+                                                      .cartItemEntity!
+                                                      .variantEntity,
                                                   updateBackend: true,
                                                 ),
                                               );
@@ -161,10 +159,9 @@ class _MutaStoreItemCardWidgetState extends State<MutaStoreItemCardWidget> {
                                           onTap: () {
                                             cartBloc.add(
                                               UpdateCartItemQuantity(
-                                                productVariantEntity:
-                                                    widget
-                                                        .cartItemEntity!
-                                                        .variantEntity,
+                                                productVariantEntity: widget
+                                                    .cartItemEntity!
+                                                    .variantEntity,
                                                 quantity: itemCount + 1,
                                                 updateBackend: true,
                                               ),
@@ -265,10 +262,9 @@ class _MutaStoreItemCardWidgetState extends State<MutaStoreItemCardWidget> {
                         widget.productEntity.isFavorite
                             ? Icons.favorite
                             : Icons.favorite_border,
-                        color:
-                            widget.productEntity.isFavorite
-                                ? Colors.red
-                                : Colors.white,
+                        color: widget.productEntity.isFavorite
+                            ? Colors.red
+                            : Colors.white,
                         size: 14,
                       ),
                     ),

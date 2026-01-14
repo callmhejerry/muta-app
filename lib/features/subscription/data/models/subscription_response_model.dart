@@ -65,8 +65,9 @@ class SubscriptionResponseModel {
       categories: SubscriptionCategory.fromList(json['categories']),
       name: json['name'],
       description: json['description'],
-      features:
-          json['features'] == null ? [] : List<String>.from(json['features']),
+      features: json['features'] == null
+          ? []
+          : List<String>.from(json['features']),
       isActive: json['isActive'],
     );
   }

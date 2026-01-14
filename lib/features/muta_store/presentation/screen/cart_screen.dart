@@ -42,35 +42,34 @@ class _CartScreenState extends State<CartScreen> {
     return BlocBuilder<CartBloc, CartState>(
       builder: (context, state) {
         return Scaffold(
-          bottomNavigationBar:
-              state.items.isEmpty
-                  ? null
-                  : Padding(
-                    padding: EdgeInsetsGeometry.symmetric(
-                      horizontal: 20,
-                      vertical: 10,
-                    ),
-                    child: SafeArea(
-                      top: false,
-                      child: AppPrimaryButton(
-                        child: Text(
-                          'Checkout (${NumberFormat.currency(locale: 'en_NG', symbol: '₦').format(state.totalAmount)})',
-                          style: AppText.buttonText.copyWith(
-                            fontFamilyFallback: ['Inter'],
-                          ),
+          bottomNavigationBar: state.items.isEmpty
+              ? null
+              : Padding(
+                  padding: EdgeInsetsGeometry.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: AppPrimaryButton(
+                      child: Text(
+                        'Checkout (${NumberFormat.currency(locale: 'en_NG', symbol: '₦').format(state.totalAmount)})',
+                        style: AppText.buttonText.copyWith(
+                          fontFamilyFallback: ['Inter'],
                         ),
-                        onTap: () {
-                          context.pushNamed(
-                            SelectPaymentScreen.name,
-                            queryParameters: {
-                              'totalItems': state.totalItems.toString(),
-                              'amount': state.totalAmount.toString(),
-                            },
-                          );
-                        },
                       ),
+                      onTap: () {
+                        context.pushNamed(
+                          SelectPaymentScreen.name,
+                          queryParameters: {
+                            'totalItems': state.totalItems.toString(),
+                            'amount': state.totalAmount.toString(),
+                          },
+                        );
+                      },
                     ),
                   ),
+                ),
           appBar: AppBar(
             title: Text('Cart'),
             actions: [

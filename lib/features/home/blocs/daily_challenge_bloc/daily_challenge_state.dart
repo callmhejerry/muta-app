@@ -14,10 +14,8 @@ enum ChallengeStatus {
   static ChallengeStatus fromJson(String jsonString) {
     return ChallengeStatus.values.firstWhere(
       (e) => e.name == jsonString,
-      orElse:
-          () =>
-              ChallengeStatus
-                  .notStarted, // Provide a default or throw an error if not found
+      orElse: () => ChallengeStatus
+          .notStarted, // Provide a default or throw an error if not found
     );
   }
 }

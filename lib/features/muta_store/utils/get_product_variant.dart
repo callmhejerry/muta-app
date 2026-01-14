@@ -8,8 +8,9 @@ ProductVariantEntity? getProductVariantFromColorAndSize({
   color = color.toLowerCase();
   size = size.toLowerCase();
 
-  final selectedProductColors =
-      variants.where((v) => v.color.toLowerCase() == color).toList();
+  final selectedProductColors = variants
+      .where((v) => v.color.toLowerCase() == color)
+      .toList();
 
   try {
     final value = selectedProductColors.firstWhere(

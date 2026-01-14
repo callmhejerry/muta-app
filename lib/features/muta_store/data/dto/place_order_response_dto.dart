@@ -34,10 +34,9 @@ class PlaceOrderResponseDto {
     return PlaceOrderResponseDto(
       id: json['_id'] as String,
       userId: json['userId'] as String,
-      items:
-          (json['items'] as List<dynamic>)
-              .map((item) => PlaceOrderItemDto.fromJson(item))
-              .toList(),
+      items: (json['items'] as List<dynamic>)
+          .map((item) => PlaceOrderItemDto.fromJson(item))
+          .toList(),
       shippingAddress: ShippingAddressDto.fromJson(
         json['shippingAddress'] as Map<String, dynamic>,
       ),
@@ -48,10 +47,9 @@ class PlaceOrderResponseDto {
       paymentInfo: PaymentInfo.fromJson(paymentInfo['data']),
       createdAt: DateTime.parse(json['createdAt'] as String).toLocal(),
       updatedAt: DateTime.parse(json['updatedAt'] as String).toLocal(),
-      version:
-          json['__v'] is int
-              ? json['__v'] as int
-              : int.tryParse('${json['__v']}') ?? 0,
+      version: json['__v'] is int
+          ? json['__v'] as int
+          : int.tryParse('${json['__v']}') ?? 0,
     );
   }
 

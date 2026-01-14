@@ -137,28 +137,27 @@ class _FitnessInfoDropDownFieldState extends State<FitnessInfoDropDownField> {
                   backgroundColor: AppColors.primaryColor10,
                   child: ListView.builder(
                     padding: EdgeInsets.symmetric(vertical: 10),
-                    itemBuilder:
-                        (context, index) => InkWell(
-                          onTap: () {
-                            setState(() {
-                              selectedValue = widget.items[index];
-                            });
-                            widget.onSelected(selectedValue!);
-                            context.pop();
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 12,
-                            ),
-                            child: Text(
-                              widget.items[index],
-                              style: AppText.bodyLarge.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                    itemBuilder: (context, index) => InkWell(
+                      onTap: () {
+                        setState(() {
+                          selectedValue = widget.items[index];
+                        });
+                        widget.onSelected(selectedValue!);
+                        context.pop();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 12,
+                        ),
+                        child: Text(
+                          widget.items[index],
+                          style: AppText.bodyLarge.copyWith(
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
+                      ),
+                    ),
 
                     itemCount: widget.items.length,
                   ),
@@ -186,22 +185,21 @@ class _FitnessInfoDropDownFieldState extends State<FitnessInfoDropDownField> {
                 Icon(Icons.keyboard_arrow_down),
                 Gap(20),
                 Expanded(
-                  child:
-                      selectedValue != null
-                          ? Text(
-                            selectedValue!,
-                            textAlign: TextAlign.right,
-                            style: AppText.bodyLarge.copyWith(
-                              color: Colors.black,
-                            ),
-                          )
-                          : Text(
-                            widget.hintText,
-                            textAlign: TextAlign.right,
-                            style: AppText.bodyLarge.copyWith(
-                              color: Colors.black.withValues(alpha: .16),
-                            ),
+                  child: selectedValue != null
+                      ? Text(
+                          selectedValue!,
+                          textAlign: TextAlign.right,
+                          style: AppText.bodyLarge.copyWith(
+                            color: Colors.black,
                           ),
+                        )
+                      : Text(
+                          widget.hintText,
+                          textAlign: TextAlign.right,
+                          style: AppText.bodyLarge.copyWith(
+                            color: Colors.black.withValues(alpha: .16),
+                          ),
+                        ),
                 ),
               ],
             ),

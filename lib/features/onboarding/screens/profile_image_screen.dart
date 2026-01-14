@@ -46,7 +46,12 @@ class _ProfileImageScreenState extends State<ProfileImageScreen>
         imageUrl: imageNotifier.value!.path,
       );
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to upload image", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to upload image",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -268,7 +273,12 @@ class _ProfileImageAvatarState extends State<ProfileImageAvatar> {
         widget.onImageSelected(image);
       });
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to add image", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to add image",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 

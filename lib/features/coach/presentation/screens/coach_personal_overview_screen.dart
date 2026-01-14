@@ -177,9 +177,8 @@ class _CoachPersonalOverviewScreenState
                       validator: validateAge,
                       toggleEdit: personalOverviewBloc.toggleEditMode,
                       isInEditMode: state.inEditMode,
-                      value:
-                          (user.profileEntity as CoachProfileEntity)
-                              .yearsOfExperience,
+                      value: (user.profileEntity as CoachProfileEntity)
+                          .yearsOfExperience,
                     ),
                     Gap(24),
                     PersonalTile(
@@ -209,29 +208,26 @@ class _CoachPersonalOverviewScreenState
                           child: Wrap(
                             runSpacing: 16,
                             spacing: 21,
-                            children:
-                                specialty
-                                    .map(
-                                      (goals) => Container(
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: 6,
-                                          horizontal: 20,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: Color(0xffEBEDF0),
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          goals,
-                                          style: AppText.tinyText.copyWith(
-                                            color: AppColors.neutrals,
-                                          ),
-                                        ),
+                            children: specialty
+                                .map(
+                                  (goals) => Container(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 6,
+                                      horizontal: 20,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Color(0xffEBEDF0),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      goals,
+                                      style: AppText.tinyText.copyWith(
+                                        color: AppColors.neutrals,
                                       ),
-                                    )
-                                    .toList(),
+                                    ),
+                                  ),
+                                )
+                                .toList(),
                           ),
                         ),
                         InkWell(
@@ -304,19 +300,18 @@ class _CoachPersonalOverviewScreenState
                               decoration: BoxDecoration(
                                 color: Color(0xffC2DBF8).withValues(alpha: .5),
                               ),
-                              child:
-                                  state.stateStatus == StateStatus.loading
-                                      ? SpinKitFadingCircle(
-                                        color: AppColors.primaryColor,
-                                        size: 24,
-                                      )
-                                      : Text(
-                                        'Save',
-                                        style: AppText.smallText.copyWith(
-                                          color: Color(0xff0753AC),
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                              child: state.stateStatus == StateStatus.loading
+                                  ? SpinKitFadingCircle(
+                                      color: AppColors.primaryColor,
+                                      size: 24,
+                                    )
+                                  : Text(
+                                      'Save',
+                                      style: AppText.smallText.copyWith(
+                                        color: Color(0xff0753AC),
+                                        fontWeight: FontWeight.w500,
                                       ),
+                                    ),
                             ),
                           ),
                         ),

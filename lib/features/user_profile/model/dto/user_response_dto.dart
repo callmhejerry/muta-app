@@ -72,25 +72,22 @@ class UserResponseDto {
       email: json['email'],
       firstName: json['firstName'] as String?,
       lastName: json['lastName'],
-      focusArea:
-          json['focusArea'] == null
-              ? null
-              : List<String>.from(json['focusArea']),
+      focusArea: json['focusArea'] == null
+          ? null
+          : List<String>.from(json['focusArea']),
       id: json['_id'],
-      image:
-          json['image'] == null
-              ? null
-              : ImageResponseDto.fromJson(json['image']),
+      image: json['image'] == null
+          ? null
+          : ImageResponseDto.fromJson(json['image']),
       isRegistrationComplete: json['isRegistrationComplete'],
       isVerified: json['isVerified'],
       status: json['status'],
       fitnessLevel: json['fitnessLevel'],
       gender: json['gender'],
       height: json['height'],
-      specialty:
-          json['specialty'] == null
-              ? null
-              : List<String>.from(json['specialty']),
+      specialty: json['specialty'] == null
+          ? null
+          : List<String>.from(json['specialty']),
       userType: json['userType'],
       location: json['location'],
       weight: json['weight'],
@@ -116,10 +113,9 @@ class UserResponseDto {
         profileEntity = UserProfileEntity(
           age: age?.toString() ?? 'nil',
           fitnessGoal: focusArea ?? [],
-          fitnessLevel:
-              fitnessLevel != null
-                  ? FitnessLevel.fromJson(fitnessLevel!)
-                  : FitnessLevel.beginner,
+          fitnessLevel: fitnessLevel != null
+              ? FitnessLevel.fromJson(fitnessLevel!)
+              : FitnessLevel.beginner,
           gender: gender ?? 'nill',
           height: height,
           weight: weight,
@@ -139,13 +135,9 @@ class UserResponseDto {
       phoneNumber: phoneNumber,
       email: email,
       id: id,
-      image:
-          image != null
-              ? ImageEntity(
-                imageUrl: image!.imageUrl,
-                publicId: image!.publicId,
-              )
-              : null,
+      image: image != null
+          ? ImageEntity(imageUrl: image!.imageUrl, publicId: image!.publicId)
+          : null,
       isRegistrationComplete: isRegistrationComplete,
       isVerified: isVerified,
       firstName: firstName ?? '',

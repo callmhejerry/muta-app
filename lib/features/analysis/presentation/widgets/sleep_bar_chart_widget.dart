@@ -62,10 +62,9 @@ class BarChartSample1State extends State<SleepBarChart> {
           toY: isTouched ? y + 1 : y,
           color: isTouched ? AppColors.tertiaryColor : Color(0xff3341A3),
           width: widget.barWidth,
-          borderSide:
-              isTouched
-                  ? BorderSide(color: AppColors.tertiaryColor)
-                  : const BorderSide(color: Colors.white, width: 0),
+          borderSide: isTouched
+              ? BorderSide(color: AppColors.tertiaryColor)
+              : const BorderSide(color: Colors.white, width: 0),
           backDrawRodData: BackgroundBarChartRodData(
             show: true,
             toY: 24,
@@ -94,13 +93,12 @@ class BarChartSample1State extends State<SleepBarChart> {
     });
   }
 
-  List<BarChartGroupData> showingGroups() =>
-      widget.sleepData.map((s) {
-        final date = s.date;
-        final hours = s.hours;
+  List<BarChartGroupData> showingGroups() => widget.sleepData.map((s) {
+    final date = s.date;
+    final hours = s.hours;
 
-        return makeGroupData(date.weekday - 1, hours.toDouble());
-      }).toList();
+    return makeGroupData(date.weekday - 1, hours.toDouble());
+  }).toList();
 
   BarChartData mainBarData() {
     return BarChartData(

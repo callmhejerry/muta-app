@@ -59,13 +59,12 @@ class DietResponseDto {
       id: json['_id'] as String,
       title: json['title'] as String,
       description: json['description'] as String,
-      category:
-          json['category'] is String
-              ? DietCategoryResponseDto(
-                id: json['category'],
-                title: json['category'],
-              )
-              : DietCategoryResponseDto.fromJson(json['category']),
+      category: json['category'] is String
+          ? DietCategoryResponseDto(
+              id: json['category'],
+              title: json['category'],
+            )
+          : DietCategoryResponseDto.fromJson(json['category']),
       calories: json['calories'] as int,
       tags: List<String>.from(json['tags']),
       duration: json['duration'] as int,
@@ -212,10 +211,9 @@ class DailyMealBreakdownDto {
   }) {
     return DailyMealBreakdownDto(
       id: json['_id'] as String,
-      date:
-          json['dayDate'] != null
-              ? DateTime.parse(json['dayDate']).toLocal()
-              : null,
+      date: json['dayDate'] != null
+          ? DateTime.parse(json['dayDate']).toLocal()
+          : null,
       dayLabel: json['dayLabel'],
       index: index,
       meals: MealPlanResponseDto.fromList(json['meals']),

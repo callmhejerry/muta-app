@@ -22,10 +22,9 @@ class SubscriptionPlanEntity {
   factory SubscriptionPlanEntity.fromJson(Map<String, dynamic> json) {
     return SubscriptionPlanEntity(
       id: json['id'],
-      categories:
-          (json['categories'] as List)
-              .map((c) => SubscriptionCategoryEntity.fromJson(c))
-              .toList(),
+      categories: (json['categories'] as List)
+          .map((c) => SubscriptionCategoryEntity.fromJson(c))
+          .toList(),
       description: json['description'],
       features: json['features'],
       title: json['title'],

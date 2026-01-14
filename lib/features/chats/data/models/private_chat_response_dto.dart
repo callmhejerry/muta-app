@@ -15,10 +15,9 @@ class PrivateChatResponseDto {
   factory PrivateChatResponseDto.fromJson(Map<String, dynamic> json) {
     return PrivateChatResponseDto(
       id: json['_id'],
-      createdAt:
-          json['createdAt'] != null
-              ? DateTime.tryParse(json['createdAt'])
-              : null,
+      createdAt: json['createdAt'] != null
+          ? DateTime.tryParse(json['createdAt'])
+          : null,
       pariticipants: UserResponseDto.toList(json['participants']),
     );
   }

@@ -20,10 +20,9 @@ class ForumChatRoomPage extends StatelessWidget {
           final group = loadedState.groupedMessages.reversed.toList()[index];
           return MessageGroup(
             groupedMessages: group,
-            onLike:
-                (message) => context.read<ForumBloc>().add(
-                  ForumToggleLike(message: message),
-                ),
+            onLike: (message) => context.read<ForumBloc>().add(
+              ForumToggleLike(message: message),
+            ),
           );
         }
 

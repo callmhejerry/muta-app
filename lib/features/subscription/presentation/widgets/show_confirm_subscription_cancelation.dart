@@ -122,10 +122,9 @@ Future<bool?> showConfirmSubscriptionCancellationModal({
 
             Gap(40),
             BlocConsumer<ManageSubcriptionBloc, ManageSubscriptionBlocState>(
-              listenWhen:
-                  (previous, current) =>
-                      previous.cancelSubscriptionStatus !=
-                      current.cancelSubscriptionStatus,
+              listenWhen: (previous, current) =>
+                  previous.cancelSubscriptionStatus !=
+                  current.cancelSubscriptionStatus,
               listener: (context, state) {
                 if (state.cancelSubscriptionStatus == StateStatus.success) {
                   if (context.mounted) {
@@ -139,8 +138,8 @@ Future<bool?> showConfirmSubscriptionCancellationModal({
                       state.cancelSubscriptionStatus == StateStatus.loading,
                   child: Text("Cancel Subscription", style: AppText.buttonText),
                   onTap: () {
-                    final ManageSubcriptionBloc manageSubcriptionBloc =
-                        context.read<ManageSubcriptionBloc>();
+                    final ManageSubcriptionBloc manageSubcriptionBloc = context
+                        .read<ManageSubcriptionBloc>();
 
                     manageSubcriptionBloc.cancelSubscription(reason: reason);
                   },

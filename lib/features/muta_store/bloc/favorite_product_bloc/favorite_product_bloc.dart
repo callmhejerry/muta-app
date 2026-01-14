@@ -76,8 +76,9 @@ class FavoriteProductBloc
       if (completer != null) {
         completer.complete(favorites);
       }
-      final status =
-          favorites.isEmpty ? StateStatus.empty : StateStatus.success;
+      final status = favorites.isEmpty
+          ? StateStatus.empty
+          : StateStatus.success;
       emit(state.copyWith(favoriteProducts: favorites, stateStatus: status));
     } catch (e, stackTrace) {
       if (state.favoriteProducts.isNotEmpty) {

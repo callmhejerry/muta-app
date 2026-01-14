@@ -126,10 +126,9 @@ class _WorkoutSessionProgressScreenState
                                     height: 5,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(50),
-                                      color:
-                                          index <= widget.state.currentIndex
-                                              ? AppColors.primaryColor
-                                              : Color(0xffDBDEE3),
+                                      color: index <= widget.state.currentIndex
+                                          ? AppColors.primaryColor
+                                          : Color(0xffDBDEE3),
                                     ),
                                   ),
                                 );
@@ -218,11 +217,10 @@ class _WorkoutSessionProgressScreenState
 
                                             workoutExerciseInstructionType:
                                                 widget.state.instructionType,
-                                            workoutExerciseEntity:
-                                                widget
-                                                    .state
-                                                    .workoutPlanEntity
-                                                    .exercises,
+                                            workoutExerciseEntity: widget
+                                                .state
+                                                .workoutPlanEntity
+                                                .exercises,
                                             workoutSessionBloc:
                                                 workoutSessionBloc,
                                           );
@@ -253,42 +251,34 @@ class _WorkoutSessionProgressScreenState
                           Center(
                             child:
                                 widget
-                                            .state
-                                            .workoutPlanEntity
-                                            .exercises[widget
-                                                .state
-                                                .currentIndex]
-                                            .animation !=
-                                        null
-                                    ? Image.network(
-                                      widget
-                                          .state
-                                          .workoutPlanEntity
-                                          .exercises[widget.state.currentIndex]
-                                          .animation!,
-                                      // loadingBuilder: (
-                                      //   context,
-                                      //   child,
-                                      //   loadingProgress,
-                                      // ) {
-                                      //   return SizedBox.square(
-                                      //     dimension: 30,
-                                      //     child: CircularProgressIndicator(),
-                                      //   );
-                                      // },
-                                      errorBuilder: (
-                                        context,
-                                        error,
-                                        stackTrace,
-                                      ) {
-                                        return SvgPicture.asset(
-                                          'assets/svgs/workout.svg',
-                                        );
-                                      },
-                                    )
-                                    : SvgPicture.asset(
-                                      'assets/svgs/workout.svg',
-                                    ),
+                                        .state
+                                        .workoutPlanEntity
+                                        .exercises[widget.state.currentIndex]
+                                        .animation !=
+                                    null
+                                ? Image.network(
+                                    widget
+                                        .state
+                                        .workoutPlanEntity
+                                        .exercises[widget.state.currentIndex]
+                                        .animation!,
+                                    // loadingBuilder: (
+                                    //   context,
+                                    //   child,
+                                    //   loadingProgress,
+                                    // ) {
+                                    //   return SizedBox.square(
+                                    //     dimension: 30,
+                                    //     child: CircularProgressIndicator(),
+                                    //   );
+                                    // },
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return SvgPicture.asset(
+                                        'assets/svgs/workout.svg',
+                                      );
+                                    },
+                                  )
+                                : SvgPicture.asset('assets/svgs/workout.svg'),
                           ),
                         ],
                       ),

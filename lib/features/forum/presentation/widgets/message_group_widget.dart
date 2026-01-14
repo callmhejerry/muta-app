@@ -102,8 +102,8 @@ class ForumMessageWidget extends StatelessWidget {
                 child: Opacity(
                   opacity:
                       message.messageStatus == ForumMessageEntityStatus.sent
-                          ? 1
-                          : 0.5,
+                      ? 1
+                      : 0.5,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -114,27 +114,25 @@ class ForumMessageWidget extends StatelessWidget {
                           ClipOval(
                             child: SizedBox.square(
                               dimension: 30,
-                              child:
-                                  message.authorImage != null
-                                      ? CachedNetworkImage(
-                                        imageUrl: message.authorImage!,
-                                        fit: BoxFit.cover,
-                                        placeholder:
-                                            (context, url) => Image.asset(
-                                              'assets/images/avatar.png',
-                                              fit: BoxFit.cover,
-                                            ),
-                                        errorWidget:
-                                            (context, url, error) =>
-                                                Image.asset(
-                                                  'assets/images/avatar.png',
-                                                  fit: BoxFit.cover,
-                                                ),
-                                      )
-                                      : Image.asset(
-                                        'assets/images/avatar.png',
-                                        fit: BoxFit.cover,
-                                      ),
+                              child: message.authorImage != null
+                                  ? CachedNetworkImage(
+                                      imageUrl: message.authorImage!,
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) =>
+                                          Image.asset(
+                                            'assets/images/avatar.png',
+                                            fit: BoxFit.cover,
+                                          ),
+                                      errorWidget: (context, url, error) =>
+                                          Image.asset(
+                                            'assets/images/avatar.png',
+                                            fit: BoxFit.cover,
+                                          ),
+                                    )
+                                  : Image.asset(
+                                      'assets/images/avatar.png',
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
                           ),
                           Expanded(
@@ -197,11 +195,11 @@ class ForumMessageWidget extends StatelessWidget {
                                             message.isLiked
                                                 ? Icons.favorite
                                                 : Icons.favorite_border,
-                                            color:
-                                                message.isLiked
-                                                    ? AppColors.error
-                                                    : AppColors.neutrals
-                                                        .withValues(alpha: .7),
+                                            color: message.isLiked
+                                                ? AppColors.error
+                                                : AppColors.neutrals.withValues(
+                                                    alpha: .7,
+                                                  ),
                                             size: 16,
                                           ),
                                           Text(

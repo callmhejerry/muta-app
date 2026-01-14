@@ -23,8 +23,9 @@ class ChallengeResultDto {
       dailyStreak: json['dailyStreak'],
       weeklyStreak: json['weeklyStreak'],
 
-      tasks:
-          (challenge['tasks'] as List).map((e) => TaskDto.fromJson(e)).toList(),
+      tasks: (challenge['tasks'] as List)
+          .map((e) => TaskDto.fromJson(e))
+          .toList(),
     );
   }
 }

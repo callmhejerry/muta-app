@@ -47,7 +47,12 @@ class CallHistoryBloc extends Cubit<CallHistoryBlocState> with HydratedMixin {
           ),
         );
       } else {
-        showErrorMessage(e.toString(), title: "Error", error: e, stackTrace: stackTrace);
+        showErrorMessage(
+          e.toString(),
+          title: "Error",
+          error: e,
+          stackTrace: stackTrace,
+        );
       }
     }
   }

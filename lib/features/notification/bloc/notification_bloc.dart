@@ -28,8 +28,8 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
 
   Future<void> getUnreadNotification() async {
     try {
-      final unreadNotificationCount =
-          await notificationRepository.getUnreadNotificationCount();
+      final unreadNotificationCount = await notificationRepository
+          .getUnreadNotificationCount();
       emit(state.copyWith(unreadNotificationCount: unreadNotificationCount));
     } catch (_) {}
   }
@@ -58,8 +58,9 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
       emit(
         state.copyWith(
           notifications: notiications,
-          stateStatus:
-              notiications.isEmpty ? StateStatus.empty : StateStatus.success,
+          stateStatus: notiications.isEmpty
+              ? StateStatus.empty
+              : StateStatus.success,
         ),
       );
     } catch (e, stackTrace) {
@@ -107,10 +108,9 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
       final prevNotifications = List<NotificationEntity>.from(
         state.notifications!,
       );
-      final readNotifications =
-          state.notifications!.map((notification) {
-            return notification.copyWith(isRead: true);
-          }).toList();
+      final readNotifications = state.notifications!.map((notification) {
+        return notification.copyWith(isRead: true);
+      }).toList();
 
       emit(state.copyWith(notifications: readNotifications));
       try {
@@ -139,8 +139,9 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
 
   Future<void> deleteSelectedNotifications() async {
     if (state.inSelectMode && state.selectedItems.isNotEmpty) {
-      final notificationsToDelete =
-          state.selectedItems.map((n) => n.id).toList();
+      final notificationsToDelete = state.selectedItems
+          .map((n) => n.id)
+          .toList();
 
       try {
         await notificationRepository.deleteSelectedNotifications(
@@ -175,8 +176,9 @@ class NotificationBloc extends Cubit<NotificationBlocState> {
         }
         emit(state.copyWith(inSelectMode: false, selectedItems: []));
 
-        final notificationsToMarkAsRead =
-            selectedNotifications.map((n) => n.id).toList();
+        final notificationsToMarkAsRead = selectedNotifications
+            .map((n) => n.id)
+            .toList();
 
         await notificationRepository.markNotificationsAsRead(
           notificationIds: notificationsToMarkAsRead,

@@ -68,34 +68,32 @@ class _NotificationScreenState extends State<NotificationScreen> {
                           blurRadius: 4,
                         ),
                       ],
-                      content:
-                          state.inSelectMode
-                              ? SelectedNotificationPopupMenu(
-                                deleteSelected: () {
-                                  notificationBloc
-                                      .deleteSelectedNotifications();
-                                  notificationPopupController.removeOverlay();
-                                },
-                                markSelectedAsRead: () {
-                                  notificationBloc
-                                      .markSelectedNotificationsAsRead();
-                                  notificationPopupController.removeOverlay();
-                                },
-                              )
-                              : NotificationPopupMenu(
-                                deleteNotification: () {
-                                  notificationBloc.deleteAllNotification();
-                                  notificationPopupController.removeOverlay();
-                                },
-                                markAsRead: () {
-                                  notificationBloc.markAllNotificationsAsRead();
-                                },
+                      content: state.inSelectMode
+                          ? SelectedNotificationPopupMenu(
+                              deleteSelected: () {
+                                notificationBloc.deleteSelectedNotifications();
+                                notificationPopupController.removeOverlay();
+                              },
+                              markSelectedAsRead: () {
+                                notificationBloc
+                                    .markSelectedNotificationsAsRead();
+                                notificationPopupController.removeOverlay();
+                              },
+                            )
+                          : NotificationPopupMenu(
+                              deleteNotification: () {
+                                notificationBloc.deleteAllNotification();
+                                notificationPopupController.removeOverlay();
+                              },
+                              markAsRead: () {
+                                notificationBloc.markAllNotificationsAsRead();
+                              },
 
-                                selectItem: () {
-                                  notificationBloc.enterSelectMode();
-                                  notificationPopupController.removeOverlay();
-                                },
-                              ),
+                              selectItem: () {
+                                notificationBloc.enterSelectMode();
+                                notificationPopupController.removeOverlay();
+                              },
+                            ),
                       child: Icon(Icons.more_horiz),
                     ),
                     if (state.inSelectMode)

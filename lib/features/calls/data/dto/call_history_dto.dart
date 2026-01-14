@@ -36,25 +36,21 @@ class CallHistoryDto {
       callId: json['_id'],
       callType: json['callType'],
       caller: CallUserDto.fromJson(json['callerId']),
-      createdAt:
-          json['createdAt'] != null
-              ? DateTime.tryParse(json['createdAt'])?.toLocal()
-              : null,
-      endTime:
-          json['endTime'] != null
-              ? DateTime.tryParse(json['endTime'])?.toLocal()
-              : null,
+      createdAt: json['createdAt'] != null
+          ? DateTime.tryParse(json['createdAt'])?.toLocal()
+          : null,
+      endTime: json['endTime'] != null
+          ? DateTime.tryParse(json['endTime'])?.toLocal()
+          : null,
       receiver: CallUserDto.fromJson(json['receiverId']),
       sessionId: json['sessionId'],
-      startTime:
-          json['startTime'] != null
-              ? DateTime.tryParse(json['startTime'])?.toLocal()
-              : null,
+      startTime: json['startTime'] != null
+          ? DateTime.tryParse(json['startTime'])?.toLocal()
+          : null,
       status: json['status'],
-      updatedAt:
-          json['updatedAt'] != null
-              ? DateTime.tryParse(json['updatedAt'])?.toLocal()
-              : null,
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.tryParse(json['updatedAt'])?.toLocal()
+          : null,
     );
   }
 

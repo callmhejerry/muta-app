@@ -288,18 +288,17 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                           child: DropdownButtonFormField<String>(
                             initialValue:
                                 selectedState != null &&
-                                        _states.contains(selectedState)
-                                    ? selectedState
-                                    : null,
-                            items:
-                                _states
-                                    .map(
-                                      (state) => DropdownMenuItem(
-                                        value: state,
-                                        child: Text(state),
-                                      ),
-                                    )
-                                    .toList(),
+                                    _states.contains(selectedState)
+                                ? selectedState
+                                : null,
+                            items: _states
+                                .map(
+                                  (state) => DropdownMenuItem(
+                                    value: state,
+                                    child: Text(state),
+                                  ),
+                                )
+                                .toList(),
                             style: AppText.bodyBase,
                             onChanged: (value) {
                               setState(() {
@@ -346,17 +345,17 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                           child: DropdownButtonFormField<String>(
                             initialValue:
                                 selectedCity != null &&
-                                        selectedState != null &&
-                                        (_nigeriaStatesAndCities[selectedState!]
-                                                ?.contains(selectedCity) ??
-                                            false)
-                                    ? selectedCity
-                                    : null,
+                                    selectedState != null &&
+                                    (_nigeriaStatesAndCities[selectedState!]
+                                            ?.contains(selectedCity) ??
+                                        false)
+                                ? selectedCity
+                                : null,
                             items:
                                 (selectedState == null
                                         ? const <String>[]
                                         : _nigeriaStatesAndCities[selectedState!] ??
-                                            const <String>[])
+                                              const <String>[])
                                     .map(
                                       (city) => DropdownMenuItem(
                                         value: city,
@@ -365,14 +364,13 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                                     )
                                     .toList(),
                             style: AppText.bodyBase,
-                            onChanged:
-                                selectedState == null
-                                    ? null
-                                    : (value) {
-                                      setState(() {
-                                        selectedCity = value;
-                                      });
-                                    },
+                            onChanged: selectedState == null
+                                ? null
+                                : (value) {
+                                    setState(() {
+                                      selectedCity = value;
+                                    });
+                                  },
                             isExpanded: true,
                             decoration: InputDecoration(
                               hintStyle: AppText.bodyBase.copyWith(

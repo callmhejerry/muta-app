@@ -30,7 +30,12 @@ class ChangePasswordBloc extends Cubit<ChangePasswordState> {
       emit(state.copyWith(stateStatus: StateStatus.success));
       showSuccessMessage("Password changed successfully");
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to change password", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to change password",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(
         state.copyWith(
           error: e,

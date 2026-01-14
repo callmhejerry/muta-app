@@ -104,10 +104,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                               _isPasswordVisible.value =
                                   !_isPasswordVisible.value;
                             },
-                            child:
-                                value
-                                    ? Icon(Icons.visibility, size: 20)
-                                    : Icon(Icons.visibility_off, size: 20),
+                            child: value
+                                ? Icon(Icons.visibility, size: 20)
+                                : Icon(Icons.visibility_off, size: 20),
                           ),
                         );
                       },
@@ -134,10 +133,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                               _isConfirmPasswordVisible.value =
                                   !_isConfirmPasswordVisible.value;
                             },
-                            child:
-                                value
-                                    ? Icon(Icons.visibility, size: 20)
-                                    : Icon(Icons.visibility_off, size: 20),
+                            child: value
+                                ? Icon(Icons.visibility, size: 20)
+                                : Icon(Icons.visibility_off, size: 20),
                           ),
                         );
                       },
@@ -218,7 +216,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                               );
                             } else {
                               showErrorMessage(
-                                'Please validate all the fields', error: '', stackTrace: null,
+                                'Please validate all the fields',
+                                error: '',
+                                stackTrace: null,
                               );
                             }
                           },

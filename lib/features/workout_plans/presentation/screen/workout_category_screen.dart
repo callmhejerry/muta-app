@@ -135,23 +135,24 @@ class _WorkoutCategoryScreenState extends State<WorkoutCategoryScreen> {
                 decoration: searchInputDecoration(
                   hintText: 'Search workout',
 
-                  suffixIcon: BlocBuilder<
-                    WorkoutCategoryBloc,
-                    WorkoutCategoryBlocState
-                  >(
-                    builder: (context, state) {
-                      if (state.inSearchState) {
-                        return IconButton(
-                          onPressed: () {
-                            searchController.clear();
-                            workoutCategoryBloc.clearSearch();
-                          },
-                          icon: Icon(Icons.clear),
-                        );
-                      }
-                      return SizedBox();
-                    },
-                  ),
+                  suffixIcon:
+                      BlocBuilder<
+                        WorkoutCategoryBloc,
+                        WorkoutCategoryBlocState
+                      >(
+                        builder: (context, state) {
+                          if (state.inSearchState) {
+                            return IconButton(
+                              onPressed: () {
+                                searchController.clear();
+                                workoutCategoryBloc.clearSearch();
+                              },
+                              icon: Icon(Icons.clear),
+                            );
+                          }
+                          return SizedBox();
+                        },
+                      ),
                 ),
                 textInputAction: TextInputAction.search,
                 controller: searchController,
@@ -161,10 +162,7 @@ class _WorkoutCategoryScreenState extends State<WorkoutCategoryScreen> {
               ),
               Gap(20),
               Expanded(
-                child: BlocBuilder<
-                  WorkoutCategoryBloc,
-                  WorkoutCategoryBlocState
-                >(
+                child: BlocBuilder<WorkoutCategoryBloc, WorkoutCategoryBlocState>(
                   builder: (context, state) {
                     if (state.inSearchState) {
                       return CustomScrollView(

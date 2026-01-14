@@ -75,10 +75,9 @@ class AppPrimaryButton extends StatelessWidget {
             // ],
           ),
           alignment: Alignment.center,
-          child:
-              showLoading
-                  ? SpinKitFadingCircle(color: Colors.white, size: 20)
-                  : child,
+          child: showLoading
+              ? SpinKitFadingCircle(color: Colors.white, size: 20)
+              : child,
         ),
       ),
     );
@@ -165,10 +164,9 @@ class AppGrayButton extends StatelessWidget {
                 // ],
               ),
               alignment: Alignment.center,
-              child:
-                  showLoading
-                      ? SpinKitFadingCircle(color: Colors.white, size: 20)
-                      : child,
+              child: showLoading
+                  ? SpinKitFadingCircle(color: Colors.white, size: 20)
+                  : child,
             ),
           ),
         ),
@@ -212,8 +210,9 @@ class AppSecondaryButton extends StatelessWidget {
             border: Border.all(color: color, width: 2),
           ),
           alignment: Alignment.center,
-          child:
-              showLoading ? SpinKitFadingCircle(color: color, size: 20) : child,
+          child: showLoading
+              ? SpinKitFadingCircle(color: color, size: 20)
+              : child,
         ),
       ),
     );
@@ -290,10 +289,9 @@ class AppPrimaryErrorButton extends StatelessWidget {
             // ],
           ),
           alignment: Alignment.center,
-          child:
-              showLoading
-                  ? SpinKitFadingCircle(color: Colors.white, size: 20)
-                  : child,
+          child: showLoading
+              ? SpinKitFadingCircle(color: Colors.white, size: 20)
+              : child,
         ),
       ),
     );
@@ -368,10 +366,9 @@ class AppPremiumButton extends StatelessWidget {
             // ],
           ),
           alignment: Alignment.center,
-          child:
-              showLoading
-                  ? SpinKitFadingCircle(color: Colors.white, size: 20)
-                  : child,
+          child: showLoading
+              ? SpinKitFadingCircle(color: Colors.white, size: 20)
+              : child,
         ),
       ),
     );

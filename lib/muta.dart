@@ -48,10 +48,10 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
     final authState = context.read<AuthBloc>().state.authState;
     if (authState == AuthState.authenticated) {
       if (AppConfig.userType == UserType.user) {
-        final WeeklyChallengeBloc weeklyChallengeBloc =
-            context.read<WeeklyChallengeBloc>();
-        final DailyChallengeBloc dailyChallengeBloc =
-            context.read<DailyChallengeBloc>();
+        final WeeklyChallengeBloc weeklyChallengeBloc = context
+            .read<WeeklyChallengeBloc>();
+        final DailyChallengeBloc dailyChallengeBloc = context
+            .read<DailyChallengeBloc>();
         weeklyChallengeBloc.getWeeklyChallenge();
         dailyChallengeBloc.getDailyChallenge();
       }

@@ -108,16 +108,14 @@ class _UpdateBmiBottomSheetState extends State<UpdateBmiBottomSheet> {
                         onTap: () {
                           FocusManager.instance.primaryFocus?.unfocus();
                           try {
-                            final weight =
-                                weightControler.text.trim().isEmpty
-                                    ? null
-                                    : double.parse(weightControler.text.trim());
-                            final height =
-                                heightController.text.trim().isEmpty
-                                    ? null
-                                    : feetInchesToFeet(
-                                      heightController.text.trim(),
-                                    );
+                            final weight = weightControler.text.trim().isEmpty
+                                ? null
+                                : double.parse(weightControler.text.trim());
+                            final height = heightController.text.trim().isEmpty
+                                ? null
+                                : feetInchesToFeet(
+                                    heightController.text.trim(),
+                                  );
                             logWeightAndHeightBloc.logWeightAndHeight(
                               weight: weight,
                               height: height,

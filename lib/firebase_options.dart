@@ -63,9 +63,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '559789789701',
     projectId: 'muta-fit',
     storageBucket: 'muta-fit.firebasestorage.app',
-    androidClientId: '559789789701-ioltk33ff56tadmj6lgdooa14aoinshi.apps.googleusercontent.com',
-    iosClientId: '559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com',
+    androidClientId:
+        '559789789701-ioltk33ff56tadmj6lgdooa14aoinshi.apps.googleusercontent.com',
+    iosClientId:
+        '559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com',
     iosBundleId: 'com.mutafit.app',
   );
-
 }

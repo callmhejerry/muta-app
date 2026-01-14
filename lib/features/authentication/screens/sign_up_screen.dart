@@ -115,13 +115,9 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                                 obscureText = !obscureText;
                               });
                             },
-                            child:
-                                obscureText
-                                    ? Icon(Icons.visibility_outlined, size: 20)
-                                    : Icon(
-                                      Icons.visibility_off_outlined,
-                                      size: 20,
-                                    ),
+                            child: obscureText
+                                ? Icon(Icons.visibility_outlined, size: 20)
+                                : Icon(Icons.visibility_off_outlined, size: 20),
                           ),
                           obsureText: obscureText,
                           validator: validatePassword,
@@ -181,11 +177,15 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                                 } else {
                                   if (!termsAccepted.value) {
                                     showErrorMessage(
-                                      'Please accept the terms and conditions', error: '', stackTrace: null,
+                                      'Please accept the terms and conditions',
+                                      error: '',
+                                      stackTrace: null,
                                     );
                                   } else {
                                     showErrorMessage(
-                                      'Please fill in all fields correctly', error: '', stackTrace: null,
+                                      'Please fill in all fields correctly',
+                                      error: '',
+                                      stackTrace: null,
                                     );
                                   }
                                 }

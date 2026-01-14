@@ -18,10 +18,9 @@ class ChatMessageResponseDto {
   });
 
   factory ChatMessageResponseDto.fromJson(Map<String, dynamic> json) {
-    final readyBy =
-        List<Map<String, dynamic>>.from(
-          json['readBy'],
-        ).map<String>((rb) => rb['_id']).toList();
+    final readyBy = List<Map<String, dynamic>>.from(
+      json['readBy'],
+    ).map<String>((rb) => rb['_id']).toList();
 
     return ChatMessageResponseDto(
       chatId: json['roomId'],

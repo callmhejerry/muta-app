@@ -43,15 +43,14 @@ class OrderResponseDto {
       ),
       orderId: json['_id']?.toString() ?? '',
       userId: json['userId']?.toString() ?? '',
-      items:
-          rawItems
-              .map<Map<String, dynamic>>(
-                (item) => Map<String, dynamic>.from(
-                  (item as Map<String, dynamic>? ?? const {}),
-                ),
-              )
-              .map(OrderItemDto.fromJson)
-              .toList(),
+      items: rawItems
+          .map<Map<String, dynamic>>(
+            (item) => Map<String, dynamic>.from(
+              (item as Map<String, dynamic>? ?? const {}),
+            ),
+          )
+          .map(OrderItemDto.fromJson)
+          .toList(),
       totalAmount: (json['totalAmount'] as num?)?.toInt() ?? 0,
       paymentStatus: json['paymentStatus']?.toString() ?? '',
       paymentMethod: json['paymentMethod']?.toString() ?? '',

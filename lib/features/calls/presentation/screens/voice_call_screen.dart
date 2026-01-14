@@ -37,20 +37,19 @@ class VoiceCallScreen extends StatelessWidget {
             children: [
               if (state.callRecipient != null)
                 Positioned.fill(
-                  child:
-                      state.callRecipient!.imageUrl != null
-                          ? Image.network(
-                            state.callRecipient!.imageUrl!,
-                            height: MediaQuery.sizeOf(context).height,
-                            width: MediaQuery.sizeOf(context).width,
-                            fit: BoxFit.cover,
-                          )
-                          : Image.asset(
-                            'assets/images/avatar.png',
-                            height: MediaQuery.sizeOf(context).height,
-                            width: MediaQuery.sizeOf(context).width,
-                            fit: BoxFit.cover,
-                          ),
+                  child: state.callRecipient!.imageUrl != null
+                      ? Image.network(
+                          state.callRecipient!.imageUrl!,
+                          height: MediaQuery.sizeOf(context).height,
+                          width: MediaQuery.sizeOf(context).width,
+                          fit: BoxFit.cover,
+                        )
+                      : Image.asset(
+                          'assets/images/avatar.png',
+                          height: MediaQuery.sizeOf(context).height,
+                          width: MediaQuery.sizeOf(context).width,
+                          fit: BoxFit.cover,
+                        ),
                 ),
               Positioned.fill(
                 child: BackdropFilter(
@@ -69,19 +68,18 @@ class VoiceCallScreen extends StatelessWidget {
                       if (state.callRecipient != null)
                         CircleAvatar(
                           radius: 150 / 2,
-                          backgroundImage:
-                              state.callRecipient!.imageUrl != null
-                                  ? Image(
-                                    image: CachedNetworkImageProvider(
-                                      state.callRecipient!.imageUrl!,
-                                    ),
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Image.asset(
-                                        'assets/images/avatar.png',
-                                      );
-                                    },
-                                  ).image
-                                  : AssetImage('assets/images/avatar.png'),
+                          backgroundImage: state.callRecipient!.imageUrl != null
+                              ? Image(
+                                  image: CachedNetworkImageProvider(
+                                    state.callRecipient!.imageUrl!,
+                                  ),
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Image.asset(
+                                      'assets/images/avatar.png',
+                                    );
+                                  },
+                                ).image
+                              : AssetImage('assets/images/avatar.png'),
                         ),
                       Gap(30),
                       Text(switch (state.callState) {

@@ -24,8 +24,8 @@ class ProductKeyFeatures extends StatelessWidget {
           children: List.generate(
             productEntity.productDetailsEntity.features.length,
             (index) {
-              final feature =
-                  productEntity.productDetailsEntity.features[index].trim();
+              final feature = productEntity.productDetailsEntity.features[index]
+                  .trim();
               return Text("• $feature");
             },
           ),

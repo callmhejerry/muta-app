@@ -42,24 +42,21 @@ class _WorkoutSessionRestingScreenState
   }
 
   String getWorkoutTypeString() {
-    final type =
-        widget
-            .state
-            .workoutPlanEntity
-            .exercises[widget.state.currentIndex]
-            .type;
-    final reps =
-        widget
-            .state
-            .workoutPlanEntity
-            .exercises[widget.state.currentIndex]
-            .reps;
-    final time =
-        widget
-            .state
-            .workoutPlanEntity
-            .exercises[widget.state.currentIndex]
-            .durationInSecs;
+    final type = widget
+        .state
+        .workoutPlanEntity
+        .exercises[widget.state.currentIndex]
+        .type;
+    final reps = widget
+        .state
+        .workoutPlanEntity
+        .exercises[widget.state.currentIndex]
+        .reps;
+    final time = widget
+        .state
+        .workoutPlanEntity
+        .exercises[widget.state.currentIndex]
+        .durationInSecs;
 
     switch (type) {
       case WorkoutExerciseType.repsBased:
@@ -134,10 +131,9 @@ class _WorkoutSessionRestingScreenState
                       height: 5,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(50),
-                        color:
-                            index <= widget.state.currentIndex
-                                ? AppColors.primaryColor
-                                : Color(0xffDBDEE3),
+                        color: index <= widget.state.currentIndex
+                            ? AppColors.primaryColor
+                            : Color(0xffDBDEE3),
                       ),
                     ),
                   );
@@ -189,35 +185,33 @@ class _WorkoutSessionRestingScreenState
                 Center(
                   child:
                       widget
-                                  .state
-                                  .workoutPlanEntity
-                                  .exercises[widget.state.currentIndex]
-                                  .animation !=
-                              null
-                          ? Image.network(
-                            widget
-                                .state
-                                .workoutPlanEntity
-                                .exercises[widget.state.currentIndex]
-                                .animation!,
+                              .state
+                              .workoutPlanEntity
+                              .exercises[widget.state.currentIndex]
+                              .animation !=
+                          null
+                      ? Image.network(
+                          widget
+                              .state
+                              .workoutPlanEntity
+                              .exercises[widget.state.currentIndex]
+                              .animation!,
 
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) {
-                                return child;
-                              }
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) {
+                              return child;
+                            }
 
-                              return SizedBox.square(
-                                dimension: 30,
-                                child: CircularProgressIndicator(),
-                              );
-                            },
-                            errorBuilder: (context, error, stackTrace) {
-                              return SvgPicture.asset(
-                                'assets/svgs/workout.svg',
-                              );
-                            },
-                          )
-                          : SvgPicture.asset('assets/svgs/workout.svg'),
+                            return SizedBox.square(
+                              dimension: 30,
+                              child: CircularProgressIndicator(),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return SvgPicture.asset('assets/svgs/workout.svg');
+                          },
+                        )
+                      : SvgPicture.asset('assets/svgs/workout.svg'),
                 ),
               ],
             ),

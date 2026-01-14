@@ -42,14 +42,13 @@ class CartRepository {
 
   Future<List<CartItemEntity>> getCartItems() async {
     final response = await cartDatasource.getCart();
-    final cartItems =
-        response.cartItems.map((cartItem) {
-          return CartItemEntity(
-            variantEntity: cartItem.selectedProductVariant.toVariantEntity(),
-            product: cartItem.product.toProductEntity(),
-            quantity: cartItem.quantity,
-          );
-        }).toList();
+    final cartItems = response.cartItems.map((cartItem) {
+      return CartItemEntity(
+        variantEntity: cartItem.selectedProductVariant.toVariantEntity(),
+        product: cartItem.product.toProductEntity(),
+        quantity: cartItem.quantity,
+      );
+    }).toList();
 
     return cartItems;
   }

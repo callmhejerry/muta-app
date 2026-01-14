@@ -68,40 +68,38 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
           Wrap(
             spacing: 10,
             runSpacing: 0,
-            children:
-                purposes.map((purpose) {
-                  return FilterChip(
-                    onSelected: (value) {
-                      setState(() {
-                        if (value) {
-                          selectedFitnessGoals.add(purpose);
-                        } else {
-                          selectedFitnessGoals.remove(purpose);
-                        }
-                      });
-                    },
+            children: purposes.map((purpose) {
+              return FilterChip(
+                onSelected: (value) {
+                  setState(() {
+                    if (value) {
+                      selectedFitnessGoals.add(purpose);
+                    } else {
+                      selectedFitnessGoals.remove(purpose);
+                    }
+                  });
+                },
 
-                    checkmarkColor: Colors.white,
-                    label: Text(
-                      purpose,
-                      style: AppText.tinyText.copyWith(
-                        color:
-                            selectedFitnessGoals.contains(purpose)
-                                ? Colors.white
-                                : Color(0xff4B5563),
-                      ),
-                    ),
+                checkmarkColor: Colors.white,
+                label: Text(
+                  purpose,
+                  style: AppText.tinyText.copyWith(
+                    color: selectedFitnessGoals.contains(purpose)
+                        ? Colors.white
+                        : Color(0xff4B5563),
+                  ),
+                ),
 
-                    backgroundColor: Color(0xffE7F2FE),
-                    selectedColor: AppColors.primaryColor,
-                    side: BorderSide.none,
-                    selected: selectedFitnessGoals.contains(purpose),
-                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  );
-                }).toList(),
+                backgroundColor: Color(0xffE7F2FE),
+                selectedColor: AppColors.primaryColor,
+                side: BorderSide.none,
+                selected: selectedFitnessGoals.contains(purpose),
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              );
+            }).toList(),
           ),
           Gap(55),
           AppPrimaryButton(

@@ -207,19 +207,18 @@ class SubscriptionView extends StatelessWidget {
 
                 Column(
                   spacing: 16,
-                  children:
-                      subscriptionPlanEntity.features.map((content) {
-                        return Row(
-                          spacing: 8,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(Icons.check, color: Color(0xffFF6B35)),
-                            Expanded(
-                              child: Text(content, style: AppText.smallText),
-                            ),
-                          ],
-                        );
-                      }).toList(),
+                  children: subscriptionPlanEntity.features.map((content) {
+                    return Row(
+                      spacing: 8,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(Icons.check, color: Color(0xffFF6B35)),
+                        Expanded(
+                          child: Text(content, style: AppText.smallText),
+                        ),
+                      ],
+                    );
+                  }).toList(),
                 ),
               ],
             ),

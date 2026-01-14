@@ -31,28 +31,25 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
       final result = await challengeRepository.getChallengeResult(
         challengeId: challengeId,
       );
-      final tasks =
-          result.tasks
-              .map(
-                (t) => ChallengeTaskEntity(
-                  buttonTitle: t.buttonLabel,
-                  title: t.title,
-                  id: t.id,
-                  status:
-                      t.status == "completed"
-                          ? ChallengeTaskEntityStatus.done
-                          : ChallengeTaskEntityStatus.none,
-                ),
-              )
-              .toList();
+      final tasks = result.tasks
+          .map(
+            (t) => ChallengeTaskEntity(
+              buttonTitle: t.buttonLabel,
+              title: t.title,
+              id: t.id,
+              status: t.status == "completed"
+                  ? ChallengeTaskEntityStatus.done
+                  : ChallengeTaskEntityStatus.none,
+            ),
+          )
+          .toList();
       emit(
         state.copyWith(
           stateStatus: StateStatus.success,
           tasks: tasks,
-          challengeStatus:
-              result.status == "completed"
-                  ? ChallengeStatus.completed
-                  : ChallengeStatus.notStarted,
+          challengeStatus: result.status == "completed"
+              ? ChallengeStatus.completed
+              : ChallengeStatus.notStarted,
           weeklyChallengeEntity: state.weeklyChallengeEntity!.copyWith(
             streak: result.weeklyStreak,
             tasks: tasks,
@@ -75,8 +72,8 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
 
-      final weeklyChallengeFromBackend =
-          await challengeRepository.getWeeklyChallengeEntity();
+      final weeklyChallengeFromBackend = await challengeRepository
+          .getWeeklyChallengeEntity();
       emit(
         state.copyWith(
           weeklyChallengeEntity: weeklyChallengeFromBackend,

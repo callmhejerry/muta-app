@@ -84,7 +84,12 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
       showInfoMessage('Saved');
       toggleEditMode();
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to update infomation", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to update infomation",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }
@@ -118,7 +123,12 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
       showInfoMessage('Saved');
       toggleEditMode();
     } catch (e, stackTrace) {
-      showErrorMessage(e.toString(), title: "Failed to update infomation", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to update infomation",
+        error: e,
+        stackTrace: stackTrace,
+      );
       emit(state.copyWith(stateStatus: StateStatus.error));
     }
   }

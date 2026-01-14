@@ -188,7 +188,11 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
       message.updateMessageStatus(
         messageStatus: ForumMessageEntityStatus.failed,
       );
-      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        'Failed to send message: ${e.toString()}',
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -212,7 +216,12 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
       );
     } catch (e, stackTrace) {
       message.updateLikeStatus(isCurrentlyLiked);
-      showErrorMessage(e.toString(), title: "Failed to like message", error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        e.toString(),
+        title: "Failed to like message",
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -241,7 +250,11 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
         messageStatus: ForumMessageEntityStatus.failed,
       );
 
-      showErrorMessage('Failed to send message: ${e.toString()}', error: e, stackTrace: stackTrace);
+      showErrorMessage(
+        'Failed to send message: ${e.toString()}',
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -398,8 +411,9 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     emit(
       state.copyWith(
         groupedMessages: groupMessages,
-        unreadMessageCount:
-            state.isInChatView ? 0 : (state.unreadMessageCount) + 1,
+        unreadMessageCount: state.isInChatView
+            ? 0
+            : (state.unreadMessageCount) + 1,
       ),
     );
 

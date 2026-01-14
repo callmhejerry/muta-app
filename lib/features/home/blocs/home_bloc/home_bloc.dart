@@ -60,7 +60,12 @@ class HomeBloc extends Cubit<HomeBlocState> {
       emit(state.copyWith(stateStatus: StateStatus.success));
     } catch (e, s) {
       AppLogger.e(e.toString(), e, s);
-      showErrorMessage(e.toString(), title: "Opss something went wrong", error: e, stackTrace: s);
+      showErrorMessage(
+        e.toString(),
+        title: "Opss something went wrong",
+        error: e,
+        stackTrace: s,
+      );
       if (state.bmiData == null &&
           state.dailyChallengeEntity == null &&
           state.healthNugget == null &&
@@ -90,14 +95,14 @@ class HomeBloc extends Cubit<HomeBlocState> {
   }
 
   Future<void> _getWeeklyChallenge() async {
-    final weeklyChallenge =
-        await challengeRepository.getWeeklyChallengeEntity();
+    final weeklyChallenge = await challengeRepository
+        .getWeeklyChallengeEntity();
     emit(state.copyWith(weeklyChallengeEntity: weeklyChallenge));
   }
 
   Future<void> _getDailyChallenge() async {
-    final dailyChallengeFromBackend =
-        await challengeRepository.getDailyChallengeEntity();
+    final dailyChallengeFromBackend = await challengeRepository
+        .getDailyChallengeEntity();
     emit(state.copyWith(dailyChallengeEntity: dailyChallengeFromBackend));
   }
 
@@ -131,8 +136,8 @@ class HomeBloc extends Cubit<HomeBlocState> {
     final result = await analysisrepository.getBmi();
     final weight = await analysisrepository.getCurrentWeight();
     final weightLoss = await analysisrepository.getWeightLoss();
-    final weightImprovementTips =
-        await analysisrepository.getWeightImprovementTips();
+    final weightImprovementTips = await analysisrepository
+        .getWeightImprovementTips();
 
     final BMIData bmiData = BMIData(
       curentBMI: result,

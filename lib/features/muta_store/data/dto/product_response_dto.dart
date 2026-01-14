@@ -37,26 +37,22 @@ class ProductResponseDto {
       isFavorite: json['isFavorite'] ?? false,
       title: json['title'],
       price: (json['price'] as num).toDouble(),
-      category:
-          json['category'] is String
-              ? ProductCategoryResponseDto(title: "", id: json['category'])
-              : ProductCategoryResponseDto.fromJson(json['category']),
+      category: json['category'] is String
+          ? ProductCategoryResponseDto(title: "", id: json['category'])
+          : ProductCategoryResponseDto.fromJson(json['category']),
       description: json['description'],
       keyFeatures: List<String>.from(json['keyFeatures'] ?? []),
-      variations:
-          (json['variations'] as List<dynamic>)
-              .map((v) => Variation.fromJson(v))
-              .toList(),
-      images:
-          (json['images'] as List<dynamic>)
-              .map((i) => ProductImage.fromJson(i))
-              .toList(),
+      variations: (json['variations'] as List<dynamic>)
+          .map((v) => Variation.fromJson(v))
+          .toList(),
+      images: (json['images'] as List<dynamic>)
+          .map((i) => ProductImage.fromJson(i))
+          .toList(),
       rating: (json['rating'] as num).toDouble(),
       numReviews: json['numReviews'],
-      reviews:
-          (json['reviews'] as List<dynamic>)
-              .map((r) => Review.fromJson(r))
-              .toList(),
+      reviews: (json['reviews'] as List<dynamic>)
+          .map((r) => Review.fromJson(r))
+          .toList(),
     );
   }
 
@@ -124,10 +120,9 @@ class Variation {
       stock: json['stock'],
       price: (json['price'] as num).toDouble(),
       sku: json['sku'],
-      images:
-          (json['images'] as List<dynamic>)
-              .map((i) => ProductImage.fromJson(i))
-              .toList(),
+      images: (json['images'] as List<dynamic>)
+          .map((i) => ProductImage.fromJson(i))
+          .toList(),
     );
   }
 

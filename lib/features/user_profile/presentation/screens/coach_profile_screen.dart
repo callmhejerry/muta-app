@@ -57,12 +57,11 @@ class CoachUserProfileScreen extends StatelessWidget {
                                 backgroundColor: Colors.black.withValues(
                                   alpha: .3,
                                 ),
-                                foregroundImage:
-                                    user.image?.imageUrl != null
-                                        ? CachedNetworkImageProvider(
-                                          user.image!.imageUrl!,
-                                        )
-                                        : null,
+                                foregroundImage: user.image?.imageUrl != null
+                                    ? CachedNetworkImageProvider(
+                                        user.image!.imageUrl!,
+                                      )
+                                    : null,
                                 child: Center(
                                   child: Icon(
                                     Icons.camera_alt_outlined,

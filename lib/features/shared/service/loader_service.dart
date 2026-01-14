@@ -19,15 +19,14 @@ class LoaderService {
     if (overlay == null) return;
 
     _entry = OverlayEntry(
-      builder:
-          (_) => Stack(
-            children: [
-              // Block gestures & back button
-              const ModalBarrier(dismissible: false, color: Colors.transparent),
-              // Content
-              AppFullScreenLoader(message: message),
-            ],
-          ),
+      builder: (_) => Stack(
+        children: [
+          // Block gestures & back button
+          const ModalBarrier(dismissible: false, color: Colors.transparent),
+          // Content
+          AppFullScreenLoader(message: message),
+        ],
+      ),
     );
 
     overlay.insert(_entry!);
@@ -37,13 +36,12 @@ class LoaderService {
     if (_entry == null) return;
     // Rebuild the entry with updated message
     _entry = OverlayEntry(
-      builder:
-          (_) => Stack(
-            children: [
-              const ModalBarrier(dismissible: false, color: Colors.transparent),
-              AppFullScreenLoader(message: message),
-            ],
-          ),
+      builder: (_) => Stack(
+        children: [
+          const ModalBarrier(dismissible: false, color: Colors.transparent),
+          AppFullScreenLoader(message: message),
+        ],
+      ),
     )..markNeedsBuild(); // mark rebuild (safe guard)
   }
 

@@ -27,8 +27,9 @@ class SearchProductBloc extends Cubit<SearchProductBlocState> {
       emit(
         state.copyWith(
           products: response,
-          stateStatus:
-              response.isEmpty ? StateStatus.empty : StateStatus.success,
+          stateStatus: response.isEmpty
+              ? StateStatus.empty
+              : StateStatus.success,
         ),
       );
     } catch (e) {

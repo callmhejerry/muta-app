@@ -53,16 +53,16 @@ class ChatSearchScreen extends StatelessWidget {
               Expanded(
                 child: BlocBuilder<ChatListSearchBloc, ChatListSearchBlocState>(
                   builder: (context, state) {
-                    final chats =
-                        state.searchResult.toList()..sort((a, b) {
-                          final aTime =
-                              a.latestMessageCreatedAt ??
-                              DateTime.fromMillisecondsSinceEpoch(0);
-                          final bTime =
-                              b.latestMessageCreatedAt ??
-                              DateTime.fromMillisecondsSinceEpoch(0);
-                          return bTime.compareTo(aTime);
-                        });
+                    final chats = state.searchResult.toList()
+                      ..sort((a, b) {
+                        final aTime =
+                            a.latestMessageCreatedAt ??
+                            DateTime.fromMillisecondsSinceEpoch(0);
+                        final bTime =
+                            b.latestMessageCreatedAt ??
+                            DateTime.fromMillisecondsSinceEpoch(0);
+                        return bTime.compareTo(aTime);
+                      });
                     if (chats.isEmpty) {
                       return Center(child: Text("No results"));
                     }

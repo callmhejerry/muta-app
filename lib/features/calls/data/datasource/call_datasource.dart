@@ -82,16 +82,15 @@ class CallDatasource {
   Future<List<CallHistoryDto>> getMissedCalls({
     required CallType? callType,
   }) async {
-    final query =
-        callType != null
-            ? {
-              'callType': switch (callType) {
-                CallType.audio => "audio",
-                CallType.video => "video",
-                _ => "",
-              },
-            }
-            : null;
+    final query = callType != null
+        ? {
+            'callType': switch (callType) {
+              CallType.audio => "audio",
+              CallType.video => "video",
+              _ => "",
+            },
+          }
+        : null;
     final response = await appClient.get(
       path: CallEndpoint.missedCalls,
       queryParameters: query,

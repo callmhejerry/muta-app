@@ -133,8 +133,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       );
                       return;
                     }
-                    final changePasswordBloc =
-                        context.read<ChangePasswordBloc>();
+                    final changePasswordBloc = context
+                        .read<ChangePasswordBloc>();
                     changePasswordBloc.changePassword(
                       oldPassword: currentPasswordController.text.trim(),
                       newPassword: newPasswordController.text.trim(),

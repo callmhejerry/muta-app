@@ -99,10 +99,8 @@ class _VideoCallAnsweredScreenState extends State<VideoCallAnsweredScreen> {
               radius: 59 / 2,
               backgroundImage:
                   widget.callBlocState.callRecipient!.imageUrl != null
-                      ? NetworkImage(
-                        widget.callBlocState.callRecipient!.imageUrl!,
-                      )
-                      : AssetImage('assets/images/avatar.png'),
+                  ? NetworkImage(widget.callBlocState.callRecipient!.imageUrl!)
+                  : AssetImage('assets/images/avatar.png'),
             ),
           ),
         ),

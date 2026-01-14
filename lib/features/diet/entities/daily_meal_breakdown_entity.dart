@@ -59,12 +59,12 @@ class DailyMealBreakdownEntity {
       dayLabel: json['dayLabel'] as String,
       dayNumber: json['dayNumber'] as int,
       id: json['id'] as String,
-      date:
-          json['date'] != null ? DateTime.parse(json['date']).toLocal() : null,
-      meals:
-          (json['meals'] as List<dynamic>)
-              .map((e) => MealEntity.fromJson(e as Map<String, dynamic>))
-              .toList(),
+      date: json['date'] != null
+          ? DateTime.parse(json['date']).toLocal()
+          : null,
+      meals: (json['meals'] as List<dynamic>)
+          .map((e) => MealEntity.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 

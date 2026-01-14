@@ -11,10 +11,8 @@ enum FitnessLevel {
   static FitnessLevel fromJson(String jsonString) {
     return FitnessLevel.values.firstWhere(
       (e) => e.name == jsonString,
-      orElse:
-          () =>
-              FitnessLevel
-                  .beginner, // Provide a default or throw an error if not found
+      orElse: () => FitnessLevel
+          .beginner, // Provide a default or throw an error if not found
     );
   }
 }

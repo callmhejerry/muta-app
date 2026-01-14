@@ -14,10 +14,9 @@ class CartResponseDto {
   factory CartResponseDto.fromJson(Map<String, dynamic> json) {
     return CartResponseDto(
       totalItems: json['totalItems'],
-      cartItems:
-          (json['items'] as List)
-              .map((item) => CartItemDto.fromJson(item))
-              .toList(),
+      cartItems: (json['items'] as List)
+          .map((item) => CartItemDto.fromJson(item))
+          .toList(),
       totalPrice: json['totalPrice'] as int,
     );
   }

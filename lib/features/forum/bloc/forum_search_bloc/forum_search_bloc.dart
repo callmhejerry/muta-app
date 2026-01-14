@@ -29,8 +29,9 @@ class ForumSearchBloc extends Cubit<ForumSearchBlocState> {
 
       emit(
         state.copyWith(
-          stateStatus:
-              searchResults.isEmpty ? StateStatus.empty : StateStatus.success,
+          stateStatus: searchResults.isEmpty
+              ? StateStatus.empty
+              : StateStatus.success,
           searchResults: searchResults,
         ),
       );

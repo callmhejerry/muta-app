@@ -42,13 +42,12 @@ class WorkoutplanResponseDto {
     return WorkoutplanResponseDto(
       averageRating: json['averageRating'] ?? 0,
       calories: json['calories'] ?? 0,
-      category:
-          json['category'] is Map
-              ? WorkoutCategoryEntity.fromJson(json['category'])
-              : WorkoutCategoryEntity(
-                id: json['category'] ?? "",
-                title: json['category'] ?? "",
-              ),
+      category: json['category'] is Map
+          ? WorkoutCategoryEntity.fromJson(json['category'])
+          : WorkoutCategoryEntity(
+              id: json['category'] ?? "",
+              title: json['category'] ?? "",
+            ),
       description: json['description'],
       duration: json['durationInDays'] ?? json['duration'] ?? 0,
       id: json['_id'] ?? json['workoutPlanId'] ?? '',
@@ -130,8 +129,9 @@ class WorkoutPlanProgramDto {
       dateLabel: null,
       dayLabel: null,
       id: id,
-      exercises:
-          workoutExercise.map((ex) => ex.toWorkoutExerciseEntity()).toList(),
+      exercises: workoutExercise
+          .map((ex) => ex.toWorkoutExerciseEntity())
+          .toList(),
       date: DateTime.now().add(Duration(days: dayNumber - 1)),
     );
   }
@@ -181,10 +181,9 @@ class WorkoutExerciseDto {
       commonMistakesToAvoid: List<String>.from(json['commonMistakesToAvoid']),
       duration: json['duration'],
       youtubeLink: json['youtubeLink'],
-      focusArea:
-          json['focusArea'] != null
-              ? List<Map<String, dynamic>>.from(json['focusArea'])
-              : [],
+      focusArea: json['focusArea'] != null
+          ? List<Map<String, dynamic>>.from(json['focusArea'])
+          : [],
       id: json['_id'],
       instruction: json['instruction'],
       reps: json['reps'],
@@ -211,15 +210,14 @@ class WorkoutExerciseDto {
       ytLink: youtubeLink,
       breathingTips: breathingTips,
       durationInSecs: duration,
-      focusArea:
-          focusArea
-              .map(
-                (fa) => WorkoutExerciseFocusArea(
-                  isSelected: fa['impact'] == "high" ? true : false,
-                  title: fa["value"],
-                ),
-              )
-              .toList(),
+      focusArea: focusArea
+          .map(
+            (fa) => WorkoutExerciseFocusArea(
+              isSelected: fa['impact'] == "high" ? true : false,
+              title: fa["value"],
+            ),
+          )
+          .toList(),
 
       instruction: instruction,
       mistakesToAvoid: commonMistakesToAvoid,

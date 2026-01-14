@@ -26,12 +26,11 @@ class PrivateMessageResponseDto {
   });
 
   factory PrivateMessageResponseDto.fromJson(Map<String, dynamic> json) {
-    final readyBy =
-        json['readBy'] is List
-            ? List<String>.from(json['readBy'])
-            : List<Map<String, dynamic>>.from(
-              json['readBy'],
-            ).map<String>((rb) => rb['_id']).toList();
+    final readyBy = json['readBy'] is List
+        ? List<String>.from(json['readBy'])
+        : List<Map<String, dynamic>>.from(
+            json['readBy'],
+          ).map<String>((rb) => rb['_id']).toList();
 
     return PrivateMessageResponseDto(
       likesCount: json['likeCount'] ?? 0,

@@ -98,27 +98,26 @@ class FitnessLevelCard extends StatelessWidget {
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children:
-                          levelContent.map((level) {
-                            return Row(
-                              spacing: 4,
-                              children: [
-                                Text("•"),
-                                Expanded(
-                                  child: FittedBox(
-                                    alignment: Alignment.centerLeft,
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      level,
-                                      style: AppText.tinyText.copyWith(
-                                        color: Color(0xff4B5563),
-                                      ),
-                                    ),
+                      children: levelContent.map((level) {
+                        return Row(
+                          spacing: 4,
+                          children: [
+                            Text("•"),
+                            Expanded(
+                              child: FittedBox(
+                                alignment: Alignment.centerLeft,
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  level,
+                                  style: AppText.tinyText.copyWith(
+                                    color: Color(0xff4B5563),
                                   ),
                                 ),
-                              ],
-                            );
-                          }).toList(),
+                              ),
+                            ),
+                          ],
+                        );
+                      }).toList(),
                     ),
                   ),
                   Gap(20),

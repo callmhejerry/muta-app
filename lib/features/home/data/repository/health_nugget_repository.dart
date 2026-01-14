@@ -15,10 +15,10 @@ class HealthNuggetRepository {
       _healthNuggetStreamController.stream;
 
   Future<HealthNuggetEntity> getHealthNugget() async {
-    final healthNuggetdto =
-        await healthNuggetRemoteDatasource.getHealthNugget();
-    final HealthNuggetEntity healthNuggetEntity =
-        healthNuggetdto.toHealthNuggetEntity();
+    final healthNuggetdto = await healthNuggetRemoteDatasource
+        .getHealthNugget();
+    final HealthNuggetEntity healthNuggetEntity = healthNuggetdto
+        .toHealthNuggetEntity();
     _healthNuggetStreamController.add(healthNuggetEntity);
     return healthNuggetEntity;
   }

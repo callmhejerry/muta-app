@@ -89,10 +89,9 @@ class _ChatListScreenState extends State<ChatListScreen> {
                       MaterialPageRoute(
                         builder: (context) {
                           return BlocProvider(
-                            create:
-                                (context) => ChatListSearchBloc(
-                                  allChats: state.privateChats.values.toList(),
-                                ),
+                            create: (context) => ChatListSearchBloc(
+                              allChats: state.privateChats.values.toList(),
+                            ),
                             child: ChatSearchScreen(),
                           );
                         },
@@ -115,15 +114,14 @@ class _ChatListScreenState extends State<ChatListScreen> {
             icon: SvgPicture.asset('assets/svgs/call.svg'),
           ),
         ],
-        leading:
-            widget.showBackArrow
-                ? IconButton(
-                  onPressed: () {
-                    context.pop();
-                  },
-                  icon: Icon(Icons.arrow_back),
-                )
-                : null,
+        leading: widget.showBackArrow
+            ? IconButton(
+                onPressed: () {
+                  context.pop();
+                },
+                icon: Icon(Icons.arrow_back),
+              )
+            : null,
       ),
       body: BlocBuilder<PrivateChatSyncBloc, PrivateChatSyncBlocState>(
         builder: (context, state) {
@@ -131,16 +129,16 @@ class _ChatListScreenState extends State<ChatListScreen> {
               state.privateChats.isEmpty) {
             return const _ChatListLoadingSkeleton();
           }
-          final chats =
-              state.privateChats.values.toList()..sort((a, b) {
-                final aTime =
-                    a.latestMessageCreatedAt ??
-                    DateTime.fromMillisecondsSinceEpoch(0);
-                final bTime =
-                    b.latestMessageCreatedAt ??
-                    DateTime.fromMillisecondsSinceEpoch(0);
-                return bTime.compareTo(aTime);
-              });
+          final chats = state.privateChats.values.toList()
+            ..sort((a, b) {
+              final aTime =
+                  a.latestMessageCreatedAt ??
+                  DateTime.fromMillisecondsSinceEpoch(0);
+              final bTime =
+                  b.latestMessageCreatedAt ??
+                  DateTime.fromMillisecondsSinceEpoch(0);
+              return bTime.compareTo(aTime);
+            });
 
           if (chats.isNotEmpty) {
             return ListView.separated(

@@ -43,10 +43,10 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
   Future<void> loadCompletedPlans() async {
     if (state.completedPlans.status == StateStatus.loading) return;
     try {
-      final completedDietPlans =
-          await analysisrepository.getCompletedDietPlans();
-      final completedWorkoutPlans =
-          await analysisrepository.getCompletedWorkoutPlans();
+      final completedDietPlans = await analysisrepository
+          .getCompletedDietPlans();
+      final completedWorkoutPlans = await analysisrepository
+          .getCompletedWorkoutPlans();
 
       final completedPlans = CompletedPlans(
         dietPlans: completedDietPlans,
@@ -131,8 +131,8 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
       final result = await analysisrepository.getBmi();
       final weight = await analysisrepository.getCurrentWeight();
       final weightLoss = await analysisrepository.getWeightLoss();
-      final weightImprovementTips =
-          await analysisrepository.getWeightImprovementTips();
+      final weightImprovementTips = await analysisrepository
+          .getWeightImprovementTips();
 
       final BMIData bmiData = BMIData(
         curentBMI: result,

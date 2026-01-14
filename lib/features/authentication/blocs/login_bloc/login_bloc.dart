@@ -19,7 +19,10 @@ class LoginBloc extends Cubit<LoginBlocState> {
   }) async {
     if (state.status == StateStatus.loading) return;
 
-    final transaction = Sentry.startTransaction('login', 'login-with-email-and-password');
+    final transaction = Sentry.startTransaction(
+      'login',
+      'login-with-email-and-password',
+    );
 
     try {
       emit(

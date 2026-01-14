@@ -76,10 +76,9 @@ class MessageInput extends StatelessWidget {
                 color: AppColors.primaryColor,
               ),
               child: Center(
-                child:
-                    isLoading
-                        ? SpinKitFadingCircle(color: Colors.white, size: 23)
-                        : SvgPicture.asset('assets/svgs/send.svg'),
+                child: isLoading
+                    ? SpinKitFadingCircle(color: Colors.white, size: 23)
+                    : SvgPicture.asset('assets/svgs/send.svg'),
               ),
             ),
           ),
