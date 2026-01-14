@@ -60,7 +60,7 @@ class PlansButton extends StatelessWidget {
                           ),
                           if (AppConfig.userType == .coach)
                             Icon(Icons.add, size: 14)
-                          else if (state.recommendedWorkouts.length > 1)
+                          else if (state.recommendedWorkouts.isNotEmpty)
                             Badge.count(
                               count: state.recommendedWorkouts.length,
                             ),
@@ -105,9 +105,10 @@ class PlansButton extends StatelessWidget {
                               ),
                             ),
                           ),
+
                           if (AppConfig.userType == .coach)
                             Icon(Icons.add, size: 14)
-                          else if (state.recommendedDiets.length > 1)
+                          else if (state.recommendedDiets.isNotEmpty)
                             Badge.count(count: state.recommendedDiets.length),
                         ],
                       ),

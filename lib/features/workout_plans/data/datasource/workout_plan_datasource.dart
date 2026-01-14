@@ -155,7 +155,9 @@ class WorkoutPlanDatasource {
       queryParameters: {'coachId': coachId},
     );
 
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return (response['data']['message'] as List)
+        .map((w) => WorkoutplanResponseDto.fromJson(w['workoutplanId']))
+        .toList();
   }
 
   Future<dynamic> recommendWorkoutPlanForUser({
