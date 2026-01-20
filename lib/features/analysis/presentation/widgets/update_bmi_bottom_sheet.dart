@@ -12,7 +12,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/features/analysis/bloc/log_weight_and_height_bloc.dart/log_weight_and_height_bloc.dart';
 import 'package:muta_app/features/analysis/bloc/log_weight_and_height_bloc.dart/log_weight_and_height_state.dart';
-import 'package:muta_app/features/onboarding/screens/widgets/fitness_info_text_field.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/widgets/fitness_info_text_field.dart';
 import 'package:muta_app/locator.dart';
 
 class UpdateBmiBottomSheet extends StatefulWidget {

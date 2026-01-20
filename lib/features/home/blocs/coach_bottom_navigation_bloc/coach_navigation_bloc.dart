@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
@@ -18,9 +19,12 @@ class CoachNavigationBloc extends Cubit<int> {
         context.goNamed(ChatListScreen.coachName);
         break;
       case 2:
-        context.goNamed(ForumScreen.coachName);
+        context.goNamed(CallHistoryScreen.coachName);
         break;
       case 3:
+        context.goNamed(ForumScreen.coachName);
+        break;
+      case 4:
         context.goNamed(CoachUserProfileScreen.name);
         break;
       default:

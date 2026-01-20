@@ -10,7 +10,7 @@ import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challeng
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/locator.dart';
 
-import 'package:muta_app/router.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:toastification/toastification.dart';

@@ -14,8 +14,8 @@ import 'package:muta_app/core/widgets/apple_button.dart';
 import 'package:muta_app/core/widgets/google_button.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc_state.dart';
-import 'package:muta_app/features/authentication/screens/forgot_password_screen.dart';
-import 'package:muta_app/features/authentication/screens/sign_up_screen.dart';
+import 'package:muta_app/features/authentication/presentation/screens/forgot_password_screen.dart';
+import 'package:muta_app/features/authentication/presentation/screens/sign_up_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   static const name = 'login';

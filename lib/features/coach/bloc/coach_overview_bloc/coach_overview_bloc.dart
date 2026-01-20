@@ -22,10 +22,7 @@ class CoachOverviewBloc extends Cubit<CoachOverviewBlocState> {
            healthNuggetEntity: null,
            error: null,
            errorMessage: null,
-           missedAudoCall: null,
-           missedVideoCall: null,
            stateStatus: StateStatus.initial,
-           todaysActivity: null,
          ),
        );
 
@@ -33,18 +30,10 @@ class CoachOverviewBloc extends Cubit<CoachOverviewBlocState> {
     if (state.stateStatus == StateStatus.loading) return;
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      await Future.wait([
-        fetchHeathNugget(),
-        fetchMissedCalls(CallType.audio),
-        fetchMissedCalls(CallType.video),
-        fetchTodayActivity(),
-      ]);
+      await Future.wait([fetchHeathNugget()]);
       emit(state.copyWith(stateStatus: StateStatus.success));
     } catch (e, stackTrace) {
-      if (state.healthNuggetEntity == null &&
-          state.missedAudoCall == null &&
-          state.missedVideoCall == null &&
-          state.todaysActivity == null) {
+      if (state.healthNuggetEntity == null) {
         emit(
           state.copyWith(
             stateStatus: StateStatus.error,

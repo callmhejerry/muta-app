@@ -29,8 +29,8 @@ android {
         applicationId = "com.mutafit.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = 24
-        targetSdk = 35
+         minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
@@ -79,7 +79,6 @@ android {
 
         create("prod"){
             dimension = "default"
-            applicationIdSuffix = ".prod"
             resValue(
                 type = "string",
                 name = "app_name",

@@ -5,9 +5,6 @@ import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
 
 class CoachOverviewBlocState {
   final HealthNuggetEntity? healthNuggetEntity;
-  final TodaysActivityEntity? todaysActivity;
-  final List<CallHistoryEntity>? missedVideoCall;
-  final List<CallHistoryEntity>? missedAudoCall;
 
   final StateStatus stateStatus;
   final dynamic error;
@@ -15,9 +12,7 @@ class CoachOverviewBlocState {
 
   CoachOverviewBlocState({
     required this.healthNuggetEntity,
-    required this.missedAudoCall,
-    required this.missedVideoCall,
-    required this.todaysActivity,
+
     required this.stateStatus,
     required this.error,
     required this.errorMessage,
@@ -37,9 +32,6 @@ class CoachOverviewBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
       stateStatus: stateStatus ?? this.stateStatus,
       healthNuggetEntity: healthNuggetEntity ?? this.healthNuggetEntity,
-      missedAudoCall: missedAudoCall ?? this.missedAudoCall,
-      missedVideoCall: missedVideoCall ?? this.missedVideoCall,
-      todaysActivity: todaysActivity ?? this.todaysActivity,
     );
   }
 }

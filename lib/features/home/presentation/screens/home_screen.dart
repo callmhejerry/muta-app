@@ -127,17 +127,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () {
                           context.pushNamed(MutaStoreScreen.name);
                         },
-                        child: Column(
-                          children: [
-                            SvgPicture.asset('assets/svgs/store.svg'),
-                            Text(
-                              "Store",
-                              style: AppText.tinyText.copyWith(
-                                color: AppColors.primaryColor,
-                              ),
-                            ),
-                          ],
-                        ),
+                        child: SvgPicture.asset('assets/svgs/store.svg'),
                       ),
                       Gap(20),
                       InkWell(

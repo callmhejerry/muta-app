@@ -14,7 +14,7 @@ import 'package:muta_app/features/calls/presentation/screens/video_call_screen.d
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router.dart';
+import 'package:muta_app/router/router.dart';
 
 class CallBloc extends Cubit<CallBlocState> {
   final AgoraService agoraService;

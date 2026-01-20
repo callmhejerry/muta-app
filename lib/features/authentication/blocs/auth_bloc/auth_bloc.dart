@@ -8,14 +8,14 @@ import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
-import 'package:muta_app/features/authentication/screens/welcome_screen.dart';
+import 'package:muta_app/features/authentication/presentation/screens/welcome_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router.dart';
+import 'package:muta_app/router/router.dart';
 
 class AuthBloc extends Cubit<AuthBlocState> {
   final AuthRepository authRepository;

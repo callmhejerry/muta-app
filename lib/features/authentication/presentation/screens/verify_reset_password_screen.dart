@@ -11,7 +11,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
-import 'package:muta_app/features/authentication/screens/forgot_password_screen.dart';
+import 'package:muta_app/features/authentication/presentation/screens/forgot_password_screen.dart';
 import 'package:pinput/pinput.dart';
 
 class VerifyResetPasswordScreen extends StatefulWidget {

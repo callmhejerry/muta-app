@@ -15,7 +15,7 @@ import 'package:muta_app/locator.dart';
 class CallHistoryScreen extends StatefulWidget {
   static const name = "call-history-screen";
   static const path = "call-history";
-  static const coachPath = 'coach/call-history';
+  static const coachPath = '/coach/call-history';
   static const coachName = 'coach-call-history-screen';
 
   const CallHistoryScreen({super.key});

@@ -5,8 +5,8 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
-import 'package:muta_app/features/authentication/screens/reset_password_screen.dart';
-import 'package:muta_app/router.dart';
+import 'package:muta_app/features/authentication/presentation/screens/reset_password_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class VerificationBloc extends Cubit<VerificationState> {
   final AuthRepository authRepository;

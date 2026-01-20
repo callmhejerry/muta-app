@@ -7,7 +7,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_state.dart';
-import 'package:muta_app/features/onboarding/screens/widgets/fitness_level_card.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/widgets/fitness_level_card.dart';
 
 class FitnessLevelPage extends StatefulWidget {
   const FitnessLevelPage({super.key});

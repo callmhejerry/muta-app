@@ -14,6 +14,9 @@ class AppTextField extends StatefulWidget {
     this.controller,
     this.validator,
     this.keyboardType,
+    this.maxLength,
+    this.maxlines,
+    this.minlines,
     this.obsureText = false,
   });
 
@@ -24,7 +27,9 @@ class AppTextField extends StatefulWidget {
   final Widget? suffixIcon;
   final Widget? title;
   final TextInputType? keyboardType;
-
+  final int? minlines;
+  final int? maxlines;
+  final int? maxLength;
   final TextEditingController? controller;
   final bool obsureText;
 
@@ -92,7 +97,7 @@ class AppTextFieldState extends State<AppTextField> {
           listenable: focusNode,
           builder: (context, _) {
             return Container(
-              height: 46,
+              // height: 46,
               width: double.infinity,
               padding: EdgeInsets.all(1.5),
               decoration: BoxDecoration(
@@ -111,9 +116,13 @@ class AppTextFieldState extends State<AppTextField> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8 - 1.5),
                 child: TextFormField(
+                  minLines: widget.minlines ?? 1,
+                  maxLines: widget.maxlines ?? 1,
+                  maxLength: widget.maxLength,
                   obscureText: widget.obsureText,
                   controller: widget.controller,
                   keyboardType: widget.keyboardType,
+                  cursorHeight: 16,
                   onTapOutside: (event) {
                     FocusManager.instance.primaryFocus?.unfocus();
                   },
@@ -121,8 +130,25 @@ class AppTextFieldState extends State<AppTextField> {
                   focusNode: focusNode,
                   style: AppText.bodyBase,
                   decoration: InputDecoration(
-                    prefixIcon: widget.prefixIcon,
-                    suffixIcon: widget.suffixIcon,
+                    // isDense: true,
+                    prefixIconConstraints: widget.prefixIcon != null
+                        ? BoxConstraints(maxWidth: 40, maxHeight: 40)
+                        : null,
+                    suffixIconConstraints: widget.prefixIcon != null
+                        ? BoxConstraints(maxWidth: 40, maxHeight: 40)
+                        : null,
+                    prefixIcon: widget.prefixIcon != null
+                        ? Container(
+                            alignment: .center,
+                            child: widget.prefixIcon,
+                          )
+                        : null,
+                    suffixIcon: widget.suffixIcon != null
+                        ? Container(
+                            alignment: .center,
+                            child: widget.suffixIcon,
+                          )
+                        : null,
                     hintStyle: AppText.bodyBase.copyWith(
                       color: Color(0xff9CA3AF),
                     ),

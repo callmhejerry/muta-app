@@ -11,7 +11,7 @@ import 'package:muta_app/features/subscription/entities/subscription_plan_entity
 import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router.dart';
+import 'package:muta_app/router/router.dart';
 
 class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
   ISubscriptionRepository subscriptionRepository;

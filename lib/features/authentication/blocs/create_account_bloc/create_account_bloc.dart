@@ -4,9 +4,9 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
-import 'package:muta_app/features/authentication/screens/verify_email_screen.dart';
+import 'package:muta_app/features/authentication/presentation/screens/verify_email_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
-import 'package:muta_app/router.dart';
+import 'package:muta_app/router/router.dart';
 
 class CreateAccountBloc extends Cubit<CreateAccountState> {
   final AuthRepository authRepository;

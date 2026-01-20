@@ -302,11 +302,26 @@ class WeightChart extends StatelessWidget {
               showTitles: true,
               reservedSize: 25,
               interval: switch (selectedWeightRange) {
-                .oneYear => (data.length / 6).ceilToDouble(),
-                .oneMonth => (data.length / 12).ceilToDouble(),
-                .oneWeek => (data.length / 8).ceilToDouble(),
-                .all => (data.length / 5).ceilToDouble(),
-                .sixMonths => (data.length / 6).ceilToDouble(),
+                .oneYear =>
+                  (data.length / 6).ceilToDouble() == 0
+                      ? 1
+                      : (data.length / 6).ceilToDouble(),
+                .oneMonth =>
+                  (data.length / 12).ceilToDouble() == 0
+                      ? 1
+                      : (data.length / 12).ceilToDouble(),
+                .oneWeek =>
+                  (data.length / 8).ceilToDouble() == 0
+                      ? 1
+                      : (data.length / 8).ceilToDouble(),
+                .all =>
+                  (data.length / 5).ceilToDouble() == 0
+                      ? 1
+                      : (data.length / 5).ceilToDouble(),
+                .sixMonths =>
+                  (data.length / 6).ceilToDouble() == 0
+                      ? 1
+                      : (data.length / 6).ceilToDouble(),
               }, // Show every day? Might get crowded.
               getTitlesWidget: (value, meta) {
                 int index = value.toInt();

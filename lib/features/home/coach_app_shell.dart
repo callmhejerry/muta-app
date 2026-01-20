@@ -87,6 +87,19 @@ class _CoachAppShellState extends State<CoachAppShell> {
                   label: 'Chats',
                 ),
                 BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    'assets/svgs/call.svg',
+                    colorFilter: .mode(Color(0xff777777), .srcIn),
+                  ),
+                  activeIcon: SvgPicture.asset(
+                    'assets/svgs/call-filled.svg',
+                    fit: .scaleDown,
+                    height: 22,
+                    colorFilter: .mode(AppColors.primaryColor, .srcIn),
+                  ),
+                  label: 'Calls',
+                ),
+                BottomNavigationBarItem(
                   icon: BlocBuilder<ForumSyncBloc, ForumSyncBlocState>(
                     builder: (context, state) {
                       return Badge.count(

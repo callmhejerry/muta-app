@@ -12,7 +12,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc_state.dart';
-import 'package:muta_app/features/authentication/screens/login_screen.dart';
+import 'package:muta_app/features/authentication/presentation/screens/login_screen.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   static const name = 'reset-password';

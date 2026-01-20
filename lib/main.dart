@@ -13,6 +13,8 @@ import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_
 
 import 'package:muta_app/features/chats/bloc/chat_list_bloc/chat_list_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_overview_bloc/coach_overview_bloc.dart';
+import 'package:muta_app/features/coach/bloc/coach_performance_bloc/coach_performance_bloc.dart';
+import 'package:muta_app/features/coach/bloc/coach_stats_bloc/coach_stats_bloc.dart';
 import 'package:muta_app/features/customer_support/presentation/bloc/customer_support_bloc/customer_support_bloc.dart';
 import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
@@ -218,6 +220,16 @@ Future<void> main() async {
                   healthNuggetRepository: sl(),
                   callRepository: sl(),
                 );
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return CoachPerformanceBloc(coachDashboardRepository: sl());
+              },
+            ),
+            BlocProvider(
+              create: (context) {
+                return CoachStatsBloc(coachDashboardRepository: sl());
               },
             ),
             BlocProvider(

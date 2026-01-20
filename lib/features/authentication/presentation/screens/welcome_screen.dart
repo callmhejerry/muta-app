@@ -8,7 +8,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/authentication/screens/login_screen.dart';
+import 'package:muta_app/features/authentication/presentation/screens/login_screen.dart';
 
 class WelcomeScreen extends StatefulWidget {
   static const name = 'welcome';
@@ -82,25 +82,28 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     padding: EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
                       children: [
-                        Spacer(flex: 93),
-                        SvgPicture.asset('assets/logo/app_logo.svg'),
-                        SvgPicture.asset('assets/logo/app_logo_white.svg'),
-                        Spacer(),
-                        Text(
-                          'Continue as',
-                          style: AppText.bodyLarge.copyWith(
-                            color: AppColors.brandWhite,
+                        Gap(37),
+                        SizedBox(
+                          height: 35,
+                          width: 188,
+                          child: Row(
+                            spacing: 3,
+                            crossAxisAlignment: .start,
+                            mainAxisAlignment: .center,
+                            children: [
+                              SvgPicture.asset(
+                                'assets/logo/app_logo.svg',
+                                height: 25,
+                              ),
+                              Expanded(
+                                child: SvgPicture.asset(
+                                  'assets/logo/app_logo_white.svg',
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Spacer(flex: 35),
-                        AppPrimaryButton(
-                          onTap: () {
-                            AppConfig.setUserType(UserType.user);
-                            context.pushNamed(LoginScreen.name);
-                          },
-                          child: Text('User', style: AppText.buttonText),
-                        ),
-                        Spacer(flex: 9),
+                        Spacer(),
                         Text(
                           'Get fit with personalized plans and expert guidance',
                           textAlign: TextAlign.center,
@@ -108,23 +111,34 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             color: AppColors.brandWhite,
                           ),
                         ),
+                        Gap(50),
+                        AppPrimaryButton(
+                          onTap: () {
+                            AppConfig.setUserType(UserType.user);
+                            context.pushNamed(LoginScreen.name);
+                          },
+                          child: Text(
+                            'Continue as a User',
+                            style: AppText.buttonText,
+                          ),
+                        ),
+
                         Gap(23),
-                        AppGrayButton(
+
+                        InkWell(
                           onTap: () {
                             AppConfig.setUserType(UserType.coach);
                             context.pushNamed(LoginScreen.name);
                           },
-                          child: Text('Coach', style: AppText.buttonText),
-                        ),
-                        Spacer(flex: 9),
-                        Text(
-                          'Share your expertise, mentor clients, and help them achieve their fitness goals',
-                          textAlign: TextAlign.center,
-                          style: AppText.bodyBase.copyWith(
-                            color: AppColors.brandWhite,
+                          child: Padding(
+                            padding: .symmetric(vertical: 10.0),
+                            child: Text(
+                              'Continue as a Coach',
+                              style: AppText.buttonText,
+                            ),
                           ),
                         ),
-                        Spacer(flex: 20),
+                        Gap(30),
                       ],
                     ),
                   ),

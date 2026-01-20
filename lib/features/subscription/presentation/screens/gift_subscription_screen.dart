@@ -21,10 +21,12 @@ class GiftSubscriptionScreen extends StatefulWidget {
 class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
     with FormValidationMixin {
   TextEditingController emailController = TextEditingController();
+  TextEditingController customMessageController = TextEditingController();
 
   @override
   void dispose() {
     emailController.dispose();
+    customMessageController.dispose();
     super.dispose();
   }
 
@@ -50,30 +52,41 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
             Gap(40),
             Align(
               child: Text(
-                'Gift subscription for a MutaFit user',
+                'Gift subscription for a friend or family',
                 style: AppText.bodyLarge,
               ),
             ),
             Gap(16),
             Align(
               child: Text(
-                'Gift subscriptions to your friend,family or loved ones',
+                'Pay for MutaFit Premium for a friend or relative',
                 style: AppText.smallText,
               ),
             ),
             Gap(50),
-            Text(
-              "Enter the email address or phone number",
-              style: AppText.smallText,
-            ),
-            Gap(6),
+
             AppTextField(
+              title: Text(
+                "Recipient’s email address",
+                style: AppText.smallText,
+              ),
               controller: emailController,
-              hintText: 'email or phone',
+              hintText: 'Enter email address',
               prefixIcon: SvgPicture.asset(
                 'assets/svgs/mail.svg',
                 fit: BoxFit.scaleDown,
               ),
+            ),
+            Gap(20),
+            AppTextField(
+              title: Text(
+                "Custom message to recipient (optional)",
+                style: AppText.smallText,
+              ),
+              controller: customMessageController,
+              hintText: 'Write a message... ',
+              minlines: 5,
+              maxlines: 5,
             ),
             Gap(30),
             ListenableBuilder(

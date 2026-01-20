@@ -5,11 +5,11 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_state.dart';
-import 'package:muta_app/features/onboarding/screens/coach_info_page.dart';
-import 'package:muta_app/features/onboarding/screens/coach_specialty_page.dart';
-import 'package:muta_app/features/onboarding/screens/fitness_goal_page.dart';
-import 'package:muta_app/features/onboarding/screens/fitness_info_page.dart';
-import 'package:muta_app/features/onboarding/screens/fitness_level_page.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/coach_info_page.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/coach_specialty_page.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/fitness_goal_page.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/fitness_info_page.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/fitness_level_page.dart';
 
 class GettingStartedScreen extends StatefulWidget {
   static const name = 'getting-started';

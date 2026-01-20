@@ -20,7 +20,7 @@ import 'package:muta_app/features/forum/presentation/widgets/message_input_widge
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ForumScreen extends StatefulWidget {

@@ -8,8 +8,10 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
+import 'package:muta_app/features/calls/presentation/screens/schedule_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
@@ -29,7 +31,9 @@ class ChatScreenHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final popupMenuController = CustomPopupMenuController();
     final callBloc = context.read<CallBloc>();
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 17),
@@ -191,39 +195,118 @@ class ChatScreenHeader extends StatelessWidget {
                 child: SvgPicture.asset('assets/svgs/video.svg'),
               ),
               Gap(20),
-              InkWell(
-                onTap: () {
-                  switch (AppConfig.userType) {
-                    case UserType.coach:
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) {
-                            return ViewUserProfileScreen(user: user);
-                          },
+              if (AppConfig.userType == .coach)
+                CustomPopupMenu(
+                  popupMenuController: popupMenuController,
+                  relativePosition: Offset(-150, 35), // Fixed position
+                  width: 150,
+                  backgroundColor: Colors.white,
+                  borderRadius: 7,
+                  border: Border.all(color: Color(0xffD1D5DB)),
+                  boxShadow: [
+                    BoxShadow(
+                      offset: Offset(0, 4),
+                      color: Colors.black.withValues(alpha: .16),
+                      blurRadius: 4,
+                    ),
+                  ],
+                  content: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(7),
+                      boxShadow: [
+                        BoxShadow(
+                          offset: Offset(0, 4),
+                          color: Colors.black.withValues(alpha: .16),
+                          blurRadius: 4,
+                          spreadRadius: 0,
                         ),
-                      );
-                      break;
-                    case UserType.user:
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) {
-                            return BlocProvider(
-                              create: (context) => CoachGuidanceBloc(
-                                coachGuidanceRepository: sl(),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: .min,
+                      crossAxisAlignment: .start,
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            popupMenuController.removeOverlay();
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return ViewUserProfileScreen(user: user);
+                                },
                               ),
-                              child: PersonalizedGuideScreen(user: user),
                             );
                           },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            child: Text(
+                              "View User Profile",
+                              style: AppText.smallText.copyWith(
+                                color: AppColors.brandBlack,
+                              ),
+                            ),
+                          ),
                         ),
-                      );
-                  }
-                },
-                child: switch (AppConfig.userType) {
-                  .user => SvgPicture.asset("assets/svgs/carbon.svg"),
-                  .coach => Icon(Icons.more_horiz, color: AppColors.brandBlack),
-                },
-              ),
+                        InkWell(
+                          onTap: () {
+                            popupMenuController.removeOverlay();
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return ScheduleCallScreen();
+                                },
+                              ),
+                            );
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            child: Text(
+                              "Schedule Call",
+                              style: AppText.smallText.copyWith(
+                                color: AppColors.brandBlack,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  child: Icon(Icons.more_horiz, color: AppColors.brandBlack),
+                )
+              else
+                InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return BlocProvider(
+                            create: (context) => CoachGuidanceBloc(
+                              coachGuidanceRepository: sl(),
+                            ),
+                            child: PersonalizedGuideScreen(user: user),
+                          );
+                        },
+                      ),
+                    );
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) {
+                          return ViewUserProfileScreen(user: user);
+                        },
+                      ),
+                    );
+                  },
+                  child: SvgPicture.asset("assets/svgs/carbon.svg"),
+                ),
             ],
           ),
         ],

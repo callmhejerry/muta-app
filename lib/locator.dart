@@ -57,7 +57,7 @@ import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_dat
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/workout_plan_repository.dart';
 import 'package:muta_app/features/shared/service/file_picker_service.dart';
-import 'package:muta_app/router.dart';
+import 'package:muta_app/router/router.dart';
 
 final sl = GetIt.instance;
 
