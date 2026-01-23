@@ -10,18 +10,31 @@ plugins {
 
 android {
     namespace = "com.mutafit.app"
-    compileSdk = 36
-    ndkVersion = "29.0.14033849"
+    // compileSdk = 36
+    // ndkVersion = "29.0.14033849"
+
+    // compileOptions {
+    //     isCoreLibraryDesugaringEnabled = true
+    //     sourceCompatibility = JavaVersion.VERSION_11
+    //     targetCompatibility = JavaVersion.VERSION_11
+    // }
+
+    // kotlinOptions {
+    //     jvmTarget = JavaVersion.VERSION_11.toString()
+    //     // languageVersion = "1.8"
+    // }
+
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
-        // languageVersion = "1.8"
+        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -29,7 +42,7 @@ android {
         applicationId = "com.mutafit.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-         minSdk = flutter.minSdkVersion
+        minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
