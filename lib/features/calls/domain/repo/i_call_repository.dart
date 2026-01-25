@@ -1,8 +1,11 @@
+import 'package:flutter/material.dart';
+import 'package:muta_app/core/utils/timeof_day_extension.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_update.dart';
+import 'package:muta_app/router/router.dart';
 
 abstract interface class ICallRepository {
   Future<CallEntity> makeVoiceCall({
@@ -24,6 +27,16 @@ abstract interface class ICallRepository {
   Future<List<CallHistoryEntity>> getCallHistory();
   Future<List<CallHistoryEntity>> getMissedCalls({required CallType? callType});
   Future<bool> markCallsAsRead({String? callId});
+
+  Future<dynamic> scheduleCall({
+    required DateTime callDate,
+    required TimeOfDay startTime,
+    required TimeOfDay endTime,
+    required CallType callType,
+    required String userId,
+    required String coachId,
+    String? description,
+  });
 }
 
 class CallRepository implements ICallRepository {
@@ -94,5 +107,29 @@ class CallRepository implements ICallRepository {
   Future<bool> markCallsAsRead({String? callId}) async {
     await callDatasource.markCallNotificationAsRead(callId: callId);
     return true;
+  }
+
+  @override
+  Future<dynamic> scheduleCall({
+    required DateTime callDate,
+    required TimeOfDay startTime,
+    required TimeOfDay endTime,
+    required CallType callType,
+    String? description,
+    required String coachId,
+    required String userId,
+  }) async {
+    return callDatasource.scheduleCall(
+      callDate: callDate.toIso8601String(),
+      startTime: startTime.formatTimeOfDay(
+        AppRouter.rootNavigatorKey.currentContext!,
+      ),
+      endTime: endTime.formatTimeOfDay(
+        AppRouter.rootNavigatorKey.currentContext!,
+      ),
+      userId: userId,
+      coachId: coachId,
+      callType: callType,
+    );
   }
 }

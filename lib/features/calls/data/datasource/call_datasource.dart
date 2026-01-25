@@ -4,6 +4,7 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_endpoint.dart';
 import 'package:muta_app/features/calls/data/dto/call_history_dto.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
+import 'package:muta_app/features/calls/data/dto/scheduled_call_dto.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_update.dart';
 
@@ -125,5 +126,88 @@ class CallDatasource {
       data: data,
     );
     return response;
+  }
+
+  Future<dynamic> scheduleCall({
+    required String callDate,
+    required String startTime,
+    required String endTime,
+    required String userId,
+    required String coachId,
+    required CallType callType,
+    String? description,
+  }) async {
+    final data = {
+      if (description != null) 'description': description,
+      'callDate': callDate,
+      'startTime': startTime,
+      'endTime': endTime,
+      'userId': userId,
+      'coachId': coachId,
+      'callType': switch (callType) {
+        .audio => "voice",
+        .video => "video",
+        _ => "voice",
+      },
+    };
+    final response = await appClient.post(
+      path: CallEndpoint.scheduleCall,
+      data: data,
+    );
+
+    return response;
+  }
+
+  Future<List<ScheduledCallDto>> getAllScheduledCalls() async {
+    final response = await appClient.get(
+      path: CallEndpoint.getAllScheduledCalls,
+    );
+    return ScheduledCallDto.fromlist(response);
+  }
+
+  Future<ScheduledCallDto> getScheduleCallById({required String callId}) async {
+    final response = await appClient.get(
+      path: CallEndpoint.getScheduledCallById(callId),
+    );
+
+    return ScheduledCallDto.fromJson(response);
+  }
+
+  Future<ScheduledCallDto> deleteScheduleCallById({
+    required String callId,
+  }) async {
+    final response = await appClient.delete(
+      path: CallEndpoint.deleteScheduledCall(callId),
+    );
+
+    return ScheduledCallDto.fromJson(response);
+  }
+
+  Future<ScheduledCallDto> updateScheduledCall({
+    required String callId,
+    String? callDate,
+    String? startTime,
+    String? endTime,
+    CallType? callType,
+    String? description,
+  }) async {
+    final data = {
+      if (description != null) 'description': description,
+      if (callDate != null) 'callDate': callDate,
+      if (startTime != null) 'startTime': startTime,
+      if (endTime != null) 'endTime': endTime,
+      'callType': switch (callType) {
+        .audio => "voice",
+        .video => "video",
+        _ => "voice",
+      },
+    };
+
+    final response = await appClient.put(
+      path: CallEndpoint.updateScheduledCall(callId),
+      data: data,
+    );
+
+    return ScheduledCallDto.fromJson(response);
   }
 }

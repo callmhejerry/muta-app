@@ -10,6 +10,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
+import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bloc.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/schedule_call_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
@@ -258,7 +259,15 @@ class ChatScreenHeader extends StatelessWidget {
                               context,
                               MaterialPageRoute(
                                 builder: (context) {
-                                  return ScheduleCallScreen();
+                                  return BlocProvider(
+                                    create: (context) =>
+                                        ScheduleCallBloc(callRepository: sl()),
+                                    child: ScheduleCallScreen(
+                                      userId: user.id,
+                                      username:
+                                          "${user.firstName} ${user.lastName}",
+                                    ),
+                                  );
                                 },
                               ),
                             );

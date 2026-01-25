@@ -8,4 +8,9 @@ abstract class CallEndpoint {
   static String getCallHistory = '/calls/get-user-call-logs';
   static const missedCalls = '/calls/get-user-missed-calls';
   static const markCallsAsRead = "/calls/mark-call-as-read";
+  static const scheduleCall = '/calls/schedule-call';
+  static const getAllScheduledCalls = '/calls/get-scheduled-calls';
+  static getScheduledCallById(String id) => "/calls/get-scheduled-call/$id";
+  static updateScheduledCall(String id) => "/calls/update-scheduled-call/$id";
+  static deleteScheduledCall(String id) => "/calls/delete-scheduled-call/$id";
 }

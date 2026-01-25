@@ -40,6 +40,7 @@ import 'package:muta_app/router/coach_shell_route.dart';
 import 'package:muta_app/router/user_shell_route.dart';
 
 import '../features/muta_store/presentation/muta_store_routes.dart';
+import '../features/subscription/presentation/subscription_route.dart';
 
 abstract class AppRouter {
   static GlobalKey<NavigatorState> rootNavigatorKey =
@@ -219,6 +220,7 @@ abstract class AppRouter {
 
       /// MUTA STORE ROUTEs
       ...MutaStoreRoutes.routes,
+      SubscriptionRoute.route,
 
       /// COACHES
       GoRoute(
