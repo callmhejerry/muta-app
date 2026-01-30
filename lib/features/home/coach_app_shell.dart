@@ -132,6 +132,10 @@ class _CoachAppShellState extends State<CoachAppShell> {
                   label: 'Forum',
                 ),
                 BottomNavigationBarItem(
+                  icon: Icon(Icons.shopping_cart_outlined),
+                  label: 'Store',
+                ),
+                BottomNavigationBarItem(
                   activeIcon: StreamBuilder(
                     initialData: sl<UserRepository>().user,
                     stream: sl<UserRepository>().userStream,

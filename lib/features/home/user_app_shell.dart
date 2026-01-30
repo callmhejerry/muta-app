@@ -106,16 +106,13 @@ class _UserAppShellState extends State<UserAppShell> {
                   label: 'Forum',
                 ),
                 BottomNavigationBarItem(
-                  icon: SvgPicture.asset('assets/svgs/analysis-inactive.svg'),
-                  activeIcon: SvgPicture.asset(
-                    'assets/svgs/analysis-active.svg',
-                  ),
-                  label: 'Analysis',
+                  icon: Icon(Icons.shopping_cart_outlined),
+                  label: 'Store',
                 ),
                 BottomNavigationBarItem(
                   icon: SvgPicture.asset('assets/svgs/gift-inactive.svg'),
                   activeIcon: SvgPicture.asset('assets/svgs/gift-active.svg'),
-                  label: 'Gift User',
+                  label: 'Gift Fit',
                 ),
                 // BottomNavigationBarItem(
                 //   activeIcon: StreamBuilder(

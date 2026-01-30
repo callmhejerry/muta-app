@@ -12,6 +12,9 @@ class ProductCategoriesScreen extends StatefulWidget {
   static const name = 'product-categories-screen';
   static const path = 'product-categories';
 
+  static const coachName = 'coach-product-categories-screen';
+  static const coachPath = 'coach/product-categories';
+
   final String categoryId;
   final String categoryName;
 

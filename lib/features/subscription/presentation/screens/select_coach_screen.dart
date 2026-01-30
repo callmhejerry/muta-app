@@ -12,6 +12,7 @@ import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/pa
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_state.dart';
 
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
+import 'package:muta_app/features/subscription/presentation/screens/user_sharing_consent_screen.dart';
 import 'package:muta_app/locator.dart';
 
 class SelectCoachScreen extends StatefulWidget {
@@ -187,7 +188,20 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                             return AppPremiumButton(
                               showLoading:
                                   state.stateStatus == StateStatus.loading,
-                              onTap: () {
+                              onTap: () async {
+                                final shouldContinue =
+                                    await Navigator.push<bool>(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) {
+                                          return UserSharingConsentScreen();
+                                        },
+                                      ),
+                                    );
+
+                                if (shouldContinue != true) return;
+                                if (!context.mounted) return;
+
                                 if (widget.email != null) {
                                   context.read<PaymentSubscriptionBloc>().gift(
                                     context: context,
@@ -195,6 +209,7 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                                   );
                                   return;
                                 }
+
                                 context
                                     .read<PaymentSubscriptionBloc>()
                                     .subcribe(context: context);

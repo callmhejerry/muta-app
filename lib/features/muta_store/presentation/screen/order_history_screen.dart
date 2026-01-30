@@ -18,6 +18,9 @@ class OrderHistoryScreen extends StatefulWidget {
   static const name = 'order-history';
   static const path = 'order-history';
 
+  static const coachName = 'coach-order-history';
+  static const coachPath = 'coach/order-history';
+
   const OrderHistoryScreen({super.key});
 
   @override

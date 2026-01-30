@@ -133,7 +133,7 @@ abstract class AppRouter {
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,
         path: WorkoutCategoryScreen.path,
-        name: WorkoutCategoryScreen.path,
+        name: WorkoutCategoryScreen.name,
         builder: (context, state) {
           final params = state.uri.queryParameters;
           final categoryName = params['categoryName']!;

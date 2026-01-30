@@ -34,7 +34,7 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Gift User'),
+        title: Text('Gift Fit'),
         actions: [
           TextButton(
             onPressed: () {

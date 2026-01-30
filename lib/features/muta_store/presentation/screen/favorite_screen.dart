@@ -15,6 +15,9 @@ class FavoriteProductScreen extends StatefulWidget {
   static const name = 'favorite-product';
   static const path = 'favorite-product';
 
+  static const coachName = 'coach-favorite-product';
+  static const coachPath = 'coach/favorite-product';
+
   const FavoriteProductScreen({super.key});
 
   @override

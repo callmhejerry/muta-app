@@ -1,5 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/search_product_screen.dart';
 import 'package:muta_app/router/router.dart';
 
 import '../features/home/coach_app_shell.dart';
@@ -29,6 +33,14 @@ import 'package:muta_app/features/user_profile/presentation/screens/support_scre
 import 'package:muta_app/features/onboarding/presentation/screens/getting_started_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
+
+import '../features/muta_store/bloc/product_category_bloc/product_category_bloc.dart';
+import '../features/muta_store/bloc/search_product_bloc/search_product_bloc.dart';
+import '../features/muta_store/presentation/screen/favorite_screen.dart';
+import '../features/muta_store/presentation/screen/order_history_screen.dart';
+import '../features/muta_store/presentation/screen/payment_confirmed_screen.dart';
+import '../features/muta_store/presentation/screen/product_categories_screen.dart';
+import '../features/muta_store/presentation/screen/select_payment_screen.dart';
 
 abstract class CoachShellRoute {
   static final shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -96,6 +108,100 @@ abstract class CoachShellRoute {
           return ForumScreen();
         },
       ),
+      GoRoute(
+        path: MutaStoreScreen.coachPath,
+        name: MutaStoreScreen.coachName,
+        builder: (context, state) {
+          return MutaStoreScreen();
+        },
+        routes: [
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: SearchProductScreen.coachPath,
+            name: SearchProductScreen.coachName,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => SearchProductBloc(productRepository: sl()),
+                child: SearchProductScreen(),
+              );
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: ProductCategoriesScreen.coachPath,
+            name: ProductCategoriesScreen.coachName,
+            builder: (context, state) {
+              final String categoryName =
+                  state.uri.queryParameters['categoryName']!;
+              final String categoryId =
+                  state.uri.queryParameters['categoryId']!;
+              return BlocProvider(
+                create: (context) =>
+                    ProductCategoryBloc(productRepository: sl()),
+                child: ProductCategoriesScreen(
+                  categoryId: categoryId,
+                  categoryName: categoryName,
+                ),
+              );
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: FavoriteProductScreen.coachPath,
+            name: FavoriteProductScreen.coachName,
+            builder: (context, state) {
+              return FavoriteProductScreen();
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: CartScreen.coachPath,
+            name: CartScreen.coachName,
+            builder: (context, state) {
+              return CartScreen();
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: OrderHistoryScreen.coachPath,
+            name: OrderHistoryScreen.coachName,
+            builder: (context, state) {
+              return OrderHistoryScreen();
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: PaymentConfirmedScreen.coachPath,
+            name: PaymentConfirmedScreen.coachName,
+            builder: (context, state) {
+              final String amount = state.uri.queryParameters['amount']!;
+              return PaymentConfirmedScreen(amount: amount);
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: SelectPaymentScreen.coachPath,
+            name: SelectPaymentScreen.coachName,
+            builder: (context, state) {
+              final int totalItems = int.parse(
+                state.uri.queryParameters['totalItems']!,
+              );
+              final num amount = num.parse(
+                state.uri.queryParameters['amount']!,
+              );
+
+              return BlocProvider(
+                create: (context) => CheckoutBloc(repository: sl()),
+                child: SelectPaymentScreen(
+                  amount: amount,
+                  totalItems: totalItems,
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+
       GoRoute(
         path: CoachUserProfileScreen.path,
         name: CoachUserProfileScreen.name,

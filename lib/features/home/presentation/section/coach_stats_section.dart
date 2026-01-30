@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/coach/bloc/coach_stats_bloc/coach_stats_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_stats_bloc/coach_stats_bloc_state.dart';

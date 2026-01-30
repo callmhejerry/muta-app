@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/router/router.dart';
 
+import '../../analysis/presentation/screens/analysis_screen.dart';
 import 'screens/user_profile_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
@@ -54,6 +55,12 @@ abstract class UserProfileRoute {
             },
           ),
         ],
+      ),
+      GoRoute(
+        parentNavigatorKey: AppRouter.rootNavigatorKey,
+        path: AnalysisScreen.path,
+        name: AnalysisScreen.name,
+        builder: (context, state) => const AnalysisScreen(),
       ),
       GoRoute(
         parentNavigatorKey: AppRouter.rootNavigatorKey,

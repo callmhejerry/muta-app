@@ -13,7 +13,7 @@ import 'package:muta_app/features/calls/presentation/widgets/discard_call_dialog
 import 'package:muta_app/features/calls/presentation/widgets/show_successful_schedule_call_bottom_sheet.dart';
 
 import '../../bloc/schedule_call_bloc/schedule_call_bloc_state.dart';
-import '../widgets/schedule_call_widget.dart';
+import '../widgets/create_schedule_call_widget.dart';
 
 class ScheduleCallScreen extends StatefulWidget {
   final String username;
@@ -90,7 +90,7 @@ class _ScheduleCallScreenState extends State<ScheduleCallScreen> {
               ],
             ),
             Gap(8),
-            ScheduleCallWidget(
+            CreateScheduledCallWidget(
               onCallDateChanged: (callDate) {
                 this.callDate = callDate;
               },

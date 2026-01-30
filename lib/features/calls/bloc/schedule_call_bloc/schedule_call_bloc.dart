@@ -12,7 +12,13 @@ class ScheduleCallBloc extends Cubit<ScheduleCallBlocState> {
   final ICallRepository callRepository;
 
   ScheduleCallBloc({required this.callRepository})
-    : super(ScheduleCallBlocState(stateStatus: .initial));
+    : super(
+        ScheduleCallBlocState(
+          stateStatus: .initial,
+          getScheduledCallsStatus: .initial,
+          scheduledCalls: [],
+        ),
+      );
 
   Future<void> scheduleCall({
     required String userId,
@@ -39,6 +45,27 @@ class ScheduleCallBloc extends Cubit<ScheduleCallBlocState> {
     } catch (e, s) {
       showErrorMessage(e.toString(), stackTrace: s, error: e);
       emit(state.copyWith(stateStatus: .error));
+    }
+  }
+
+  Future<void> getScheduledCalls() async {
+    if (state.getScheduledCallsStatus == .loading) return;
+    try {
+      emit(state.copyWith(getScheduledCallsStatus: .loading));
+      final scheduledCalls = await callRepository.getAllScheduledCalls();
+      emit(
+        state.copyWith(
+          getScheduledCallsStatus: .success,
+          scheduledCalls: scheduledCalls,
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          errorMessage: e.toString(),
+          getScheduledCallsStatus: .error,
+        ),
+      );
     }
   }
 }

@@ -17,7 +17,7 @@ import 'package:muta_app/features/workout_plans/presentation/widgets/workout_pla
 
 class WorkoutCategoryScreen extends StatefulWidget {
   static const name = 'workout-category';
-  static const path = 'workout-category';
+  static const path = '/workout-category';
 
   final String categoryName;
   final String categoryId;

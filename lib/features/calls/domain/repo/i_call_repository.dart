@@ -37,6 +37,16 @@ abstract interface class ICallRepository {
     required String coachId,
     String? description,
   });
+
+  Future<List<dynamic>> getAllScheduledCalls();
+  Future<dynamic> editScheduledCall({
+    required DateTime callDate,
+    required TimeOfDay startTime,
+    required TimeOfDay endTime,
+    required CallType callType,
+    required String callId,
+    String? description,
+  });
 }
 
 class CallRepository implements ICallRepository {
@@ -131,5 +141,32 @@ class CallRepository implements ICallRepository {
       coachId: coachId,
       callType: callType,
     );
+  }
+
+  @override
+  Future<dynamic> editScheduledCall({
+    required String callId,
+    required DateTime callDate,
+    required TimeOfDay startTime,
+    required TimeOfDay endTime,
+    required CallType callType,
+    String? description,
+  }) {
+    return callDatasource.updateScheduledCall(
+      callId: callId,
+      callDate: callDate.toIso8601String(),
+      startTime: startTime.formatTimeOfDay(
+        AppRouter.rootNavigatorKey.currentContext!,
+      ),
+      endTime: endTime.formatTimeOfDay(
+        AppRouter.rootNavigatorKey.currentContext!,
+      ),
+      callType: callType,
+    );
+  }
+
+  @override
+  Future<List<dynamic>> getAllScheduledCalls() {
+    return callDatasource.getAllScheduledCalls();
   }
 }

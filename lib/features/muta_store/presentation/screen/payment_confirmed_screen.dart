@@ -5,14 +5,20 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class PaymentConfirmedScreen extends StatelessWidget {
   static const name = "payment-confirmed-screen";
   static const path = "payment-confirmed";
+
+  static const coachName = "coach-payment-confirmed-screen";
+  static const coachPath = "coach/payment-confirmed";
+
   final String amount;
   const PaymentConfirmedScreen({super.key, required this.amount});
 
@@ -104,7 +110,13 @@ class PaymentConfirmedScreen extends StatelessWidget {
             AppPrimaryButton(
               onTap: () {
                 context.read<OrderBloc>().getOrders();
-                context.replaceNamed(OrderHistoryScreen.name);
+                switch (AppConfig.userType) {
+                  case .coach:
+                    context.replaceNamed(OrderHistoryScreen.coachName);
+                    break;
+                  default:
+                    context.replaceNamed(OrderHistoryScreen.name);
+                }
               },
               child: Text("View Order", style: AppText.buttonText),
             ),

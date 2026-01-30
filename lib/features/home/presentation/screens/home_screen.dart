@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:marquee/marquee.dart';
@@ -16,7 +15,6 @@ import 'package:muta_app/features/home/presentation/widgets/challenge_row.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc_state.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
@@ -122,13 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ],
                         ),
                       ),
-                      Gap(20),
-                      InkWell(
-                        onTap: () {
-                          context.pushNamed(MutaStoreScreen.name);
-                        },
-                        child: SvgPicture.asset('assets/svgs/store.svg'),
-                      ),
+
                       Gap(20),
                       InkWell(
                         onTap: () {

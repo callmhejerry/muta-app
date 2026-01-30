@@ -10,6 +10,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
@@ -210,6 +211,16 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       title: 'Account Settings',
                       onTap: () {
                         context.pushNamed(AccountSettingScreen.name);
+                      },
+                    ),
+                    Divider(color: Color(0xffEDEDED), height: 0),
+                    ProfileTile(
+                      icon: SvgPicture.asset(
+                        'assets/svgs/analysis-inactive.svg',
+                      ),
+                      title: 'Analysis',
+                      onTap: () {
+                        context.pushNamed(AnalysisScreen.name);
                       },
                     ),
                     Divider(color: Color(0xffEDEDED), height: 0),

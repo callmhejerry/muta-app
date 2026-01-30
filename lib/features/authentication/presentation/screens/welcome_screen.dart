@@ -134,7 +134,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             padding: .symmetric(vertical: 10.0),
                             child: Text(
                               'Continue as a Coach',
-                              style: AppText.buttonText,
+                              style: AppText.buttonText.copyWith(fontSize: 12),
                             ),
                           ),
                         ),

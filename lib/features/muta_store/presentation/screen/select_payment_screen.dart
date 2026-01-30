@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
@@ -58,6 +59,8 @@ const Map<String, List<String>> _nigeriaStatesAndCities = {
 class SelectPaymentScreen extends StatefulWidget {
   static const name = 'select-payment';
   static const path = 'select-payment';
+  static const coachName = 'coach-select-payment';
+  static const coachPath = 'coach/select-payment';
 
   final int totalItems;
   final num amount;
@@ -139,12 +142,23 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                   appBarName: 'Pay with paystack',
                   authorizationUrl: state.paymentInfo!.authorizationUrl,
                   onComplete: (isSuccess) {
-                    context.pushReplacementNamed(
-                      PaymentConfirmedScreen.name,
-                      queryParameters: {
-                        'amount': (widget.amount + 1000).toString(),
-                      },
-                    );
+                    switch (AppConfig.userType) {
+                      case .coach:
+                        context.pushReplacementNamed(
+                          PaymentConfirmedScreen.coachName,
+                          queryParameters: {
+                            'amount': (widget.amount + 1000).toString(),
+                          },
+                        );
+                        break;
+                      default:
+                        context.pushReplacementNamed(
+                          PaymentConfirmedScreen.name,
+                          queryParameters: {
+                            'amount': (widget.amount + 1000).toString(),
+                          },
+                        );
+                    }
                   },
                 );
               },

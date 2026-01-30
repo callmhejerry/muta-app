@@ -162,7 +162,7 @@ class CallDatasource {
     final response = await appClient.get(
       path: CallEndpoint.getAllScheduledCalls,
     );
-    return ScheduledCallDto.fromlist(response);
+    return ScheduledCallDto.fromlist(response['data']['message']);
   }
 
   Future<ScheduledCallDto> getScheduleCallById({required String callId}) async {

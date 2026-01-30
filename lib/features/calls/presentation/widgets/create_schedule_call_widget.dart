@@ -10,7 +10,7 @@ import '../../../../core/utils/show_time_picker.dart';
 import '../../../../core/utils/timeof_day_extension.dart';
 import '../../bloc/call_bloc/call_bloc_state.dart';
 
-class ScheduleCallWidget extends StatefulWidget {
+class CreateScheduledCallWidget extends StatefulWidget {
   final CallType? callType;
   final TimeOfDay? startTime;
   final TimeOfDay? endTime;
@@ -21,7 +21,7 @@ class ScheduleCallWidget extends StatefulWidget {
   final Function(TimeOfDay endTime)? onEndTimeChanged;
   final Function(CallType callType)? onCallTypeChanged;
 
-  const ScheduleCallWidget({
+  const CreateScheduledCallWidget({
     super.key,
     this.callType,
     this.onCallTypeChanged,
@@ -34,10 +34,11 @@ class ScheduleCallWidget extends StatefulWidget {
   });
 
   @override
-  State<ScheduleCallWidget> createState() => _ScheduleCallWidgetState();
+  State<CreateScheduledCallWidget> createState() =>
+      _CreateScheduledCallWidgetState();
 }
 
-class _ScheduleCallWidgetState extends State<ScheduleCallWidget> {
+class _CreateScheduledCallWidgetState extends State<CreateScheduledCallWidget> {
   late CallType callType;
   late DateTime callDate;
 

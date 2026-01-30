@@ -7,6 +7,8 @@ import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
 
+import '../../../muta_store/presentation/screen/muta_store_screen.dart';
+
 class CoachNavigationBloc extends Cubit<int> {
   CoachNavigationBloc() : super(0);
 
@@ -25,6 +27,9 @@ class CoachNavigationBloc extends Cubit<int> {
         context.goNamed(ForumScreen.coachName);
         break;
       case 4:
+        context.goNamed(MutaStoreScreen.coachName);
+        break;
+      case 5:
         context.goNamed(CoachUserProfileScreen.name);
         break;
       default:

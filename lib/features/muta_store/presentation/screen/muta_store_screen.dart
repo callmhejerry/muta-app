@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
@@ -28,6 +29,9 @@ import 'package:shimmer/shimmer.dart';
 class MutaStoreScreen extends StatefulWidget {
   static const name = 'muta-store';
   static const path = '/muta-store';
+  static const coachPath = '/coach/muta-store';
+  static const coachName = 'coach-muta-store';
+
   const MutaStoreScreen({super.key});
 
   @override
@@ -152,7 +156,10 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                         return InkWell(
                           onTap: () {
                             context.pushNamed(
-                              ProductCategoriesScreen.name,
+                              switch (AppConfig.userType) {
+                                .coach => ProductCategoriesScreen.coachName,
+                                _ => ProductCategoriesScreen.name,
+                              },
                               queryParameters: {
                                 'categoryId': category.id,
                                 'categoryName': category.title,

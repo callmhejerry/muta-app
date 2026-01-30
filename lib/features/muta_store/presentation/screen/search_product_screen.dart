@@ -13,6 +13,10 @@ import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_ite
 class SearchProductScreen extends StatefulWidget {
   static const name = "search-product-screen";
   static const path = "search-product";
+
+  static const coachName = "coach-search-product-screen";
+  static const coachPath = "coach/search-product";
+
   const SearchProductScreen({super.key});
 
   @override

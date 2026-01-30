@@ -58,103 +58,105 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           }
 
           if (state.stateStatus == StateStatus.success) {
-            return SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  WeightTrendChart(),
-                  Gap(26),
-                  Row(
-                    children: [
+            return SafeArea(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WeightTrendChart(),
+                    Gap(26),
+                    Row(
+                      children: [
+                        Text(
+                          'Body Mass Index (BMI)',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Tooltip(
+                          triggerMode: TooltipTriggerMode.tap,
+                          margin: EdgeInsets.symmetric(horizontal: 50),
+                          verticalOffset: 30,
+                          preferBelow: true,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 10,
+                          ),
+                          waitDuration: Duration(milliseconds: 3500),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(7),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Color(0xff777777).withValues(alpha: .25),
+                                blurRadius: 4,
+                                spreadRadius: 0,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          textStyle: AppText.tinyText.copyWith(
+                            color: Color(0xff4b5563),
+                            fontFamily: 'AlbertSans',
+                          ),
+
+                          message:
+                              'Body mass index (BMI) is a measure of body fat based on height and weight that applies to adult men and women.',
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Icon(
+                              Icons.info_outline,
+                              color: Color(0xff777777),
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Gap(8),
+                    if (state.bmiData.data != null)
+                      BmiInfoWidget(bmiData: state.bmiData.data!),
+                    Gap(26),
+                    if (state.sleepData.data != null) ...[
                       Text(
-                        'Body Mass Index (BMI)',
+                        'Sleep',
                         style: AppText.smallText.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Tooltip(
-                        triggerMode: TooltipTriggerMode.tap,
-                        margin: EdgeInsets.symmetric(horizontal: 50),
-                        verticalOffset: 30,
-                        preferBelow: true,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 10,
-                        ),
-                        waitDuration: Duration(milliseconds: 3500),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(7),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Color(0xff777777).withValues(alpha: .25),
-                              blurRadius: 4,
-                              spreadRadius: 0,
-                              offset: Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        textStyle: AppText.tinyText.copyWith(
-                          color: Color(0xff4b5563),
-                          fontFamily: 'AlbertSans',
-                        ),
-
-                        message:
-                            'Body mass index (BMI) is a measure of body fat based on height and weight that applies to adult men and women.',
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Icon(
-                            Icons.info_outline,
-                            color: Color(0xff777777),
-                            size: 18,
-                          ),
-                        ),
-                      ),
+                      Gap(8),
+                      SleepHoursInfoWidget(sleepLogs: state.sleepData.data!),
                     ],
-                  ),
-                  Gap(8),
-                  if (state.bmiData.data != null)
-                    BmiInfoWidget(bmiData: state.bmiData.data!),
-                  Gap(26),
-                  if (state.sleepData.data != null) ...[
-                    Text(
-                      'Sleep',
-                      style: AppText.smallText.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    Gap(8),
-                    SleepHoursInfoWidget(sleepLogs: state.sleepData.data!),
-                  ],
 
-                  Gap(26),
-                  if (state.waterIntake.status == StateStatus.success) ...[
+                    Gap(26),
+                    if (state.waterIntake.status == StateStatus.success) ...[
+                      Text(
+                        'Daily Water Intake',
+                        style: AppText.smallText.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Gap(8),
+                      WaterIntakeInfoWidget(
+                        waterIntake: state.waterIntake.data?.toDouble(),
+                      ),
+                      Gap(26),
+                    ],
                     Text(
-                      'Daily Water Intake',
+                      'Plans Completed',
                       style: AppText.smallText.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Gap(8),
-                    WaterIntakeInfoWidget(
-                      waterIntake: state.waterIntake.data?.toDouble(),
-                    ),
+                    if (state.completedPlans.data != null)
+                      CompletedPlanInfoWidget(
+                        completedPlans: state.completedPlans.data!,
+                      ),
                     Gap(26),
                   ],
-                  Text(
-                    'Plans Completed',
-                    style: AppText.smallText.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Gap(8),
-                  if (state.completedPlans.data != null)
-                    CompletedPlanInfoWidget(
-                      completedPlans: state.completedPlans.data!,
-                    ),
-                  Gap(26),
-                ],
+                ),
               ),
             );
           }

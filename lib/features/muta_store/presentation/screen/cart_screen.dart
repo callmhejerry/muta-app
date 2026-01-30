@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
@@ -19,6 +20,9 @@ import 'package:muta_app/features/muta_store/presentation/widgets/sort_products_
 class CartScreen extends StatefulWidget {
   static const name = 'cart';
   static const path = 'cart';
+
+  static const coachName = 'coach-cart';
+  static const coachPath = 'coach/cart';
 
   const CartScreen({super.key});
 
@@ -60,7 +64,10 @@ class _CartScreenState extends State<CartScreen> {
                       ),
                       onTap: () {
                         context.pushNamed(
-                          SelectPaymentScreen.name,
+                          switch (AppConfig.userType) {
+                            .coach => SelectPaymentScreen.coachName,
+                            _ => SelectPaymentScreen.name,
+                          },
                           queryParameters: {
                             'totalItems': state.totalItems.toString(),
                             'amount': state.totalAmount.toString(),

@@ -2,17 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc.dart';
 import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc_state.dart';
+import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bloc.dart';
+import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/widgets/call_history_tile.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
+
+import '../widgets/scheduled_call_widget.dart';
 
 class CallHistoryScreen extends StatefulWidget {
   static const name = "call-history-screen";
@@ -40,121 +44,113 @@ class _CallHistoryScreenState extends State<CallHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 2,
-      initialIndex: 0,
-      animationDuration: Durations.medium1,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text("Calls"),
-          bottom: TabBar(
-            indicatorColor: AppColors.primaryColor,
-            labelColor: AppColors.primaryColor,
-            labelStyle: AppText.smallText,
-            tabs: [
-              Tab(text: "All Calls"),
-              Tab(text: 'Scheduled Calls'),
-            ],
-          ),
-        ),
-        body: TabBarView(
-          children: [
-            AllCallsView(
-              currentUser: currentUser,
-              callHistoryBloc: callHistoryBloc,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+    return BlocProvider(
+      create: (context) => ScheduleCallBloc(callRepository: sl()),
+      child: Builder(
+        builder: (context) {
+          return DefaultTabController(
+            length: 2,
+            initialIndex: 0,
+            animationDuration: Durations.medium1,
+            child: Scaffold(
+              appBar: AppBar(
+                title: Text("Calls"),
+                bottom: TabBar(
+                  onTap: (value) {
+                    if (value == 1) {
+                      context.read<ScheduleCallBloc>().getScheduledCalls();
+                    }
+                  },
+                  indicatorColor: AppColors.primaryColor,
+                  labelColor: AppColors.primaryColor,
+                  labelStyle: AppText.smallText,
+                  tabs: [
+                    Tab(text: "All Calls"),
+                    Tab(text: 'Scheduled Calls'),
+                  ],
+                ),
+              ),
+              body: TabBarView(
                 children: [
-                  Container(
-                    width: .infinity,
-                    padding: .symmetric(horizontal: 16, vertical: 10),
-                    decoration: BoxDecoration(
-                      borderRadius: .circular(7),
-                      color: Color(0xffF5FAFF),
-                      border: Border.all(color: AppColors.primaryColor30),
-                    ),
-                    child: Column(
-                      spacing: 16,
-                      crossAxisAlignment: .start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: .start,
-                          spacing: 14,
-                          children: [
-                            CircleAvatar(),
-                            Expanded(
-                              child: Column(
-                                spacing: 2,
-                                crossAxisAlignment: .start,
-                                children: [
-                                  Text(
-                                    "Invitation to Call",
-                                    style: AppText.bodyBase.copyWith(
-                                      fontSize: 15,
-                                      height: 1.6,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Today, 1:00 - 1:30 PM, by Coach Jimmy',
-                                    style: AppText.tinyText.copyWith(
-                                      height: 1.6,
-                                    ),
-                                  ),
-                                  Text(
-                                    "Video Call",
-                                    style: AppText.tinyText.copyWith(
-                                      height: 1.6,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          spacing: 11,
-                          children: [
-                            Expanded(
-                              child: AppSecondaryButton(
-                                onTap: () {},
-                                height: 27,
-                                color: AppColors.error,
-                                child: Text(
-                                  "Decline",
-                                  style: AppText.tinyText.copyWith(
-                                    color: AppColors.error,
-                                    fontWeight: .bold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: AppSecondaryButton(
-                                onTap: () {},
-                                height: 27,
-                                color: AppColors.primaryColor,
-                                child: Text(
-                                  "Accept",
-                                  style: AppText.tinyText.copyWith(
-                                    color: AppColors.primaryColor,
-                                    fontWeight: .bold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                  AllCallsView(
+                    currentUser: currentUser,
+                    callHistoryBloc: callHistoryBloc,
+                  ),
+                  AllScheduledCallsView(),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class AllScheduledCallsView extends StatelessWidget {
+  const AllScheduledCallsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ScheduleCallBloc, ScheduleCallBlocState>(
+      builder: (context, state) {
+        if (state.scheduledCalls.isNotEmpty) {
+          return ListView.separated(
+            padding: const EdgeInsets.all(20.0),
+            itemBuilder: (context, index) {
+              return ScheduleCallWidget();
+            },
+            separatorBuilder: (context, index) => Gap(10),
+            itemCount: state.scheduledCalls.length,
+          );
+        }
+
+        if (state.getScheduledCallsStatus == .success &&
+            state.scheduledCalls.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: .symmetric(horizontal: 20),
+              child: Text(
+                "No scheduled calls yet",
+                textAlign: .center,
+                style: AppText.smallText,
+              ),
+            ),
+          );
+        }
+
+        if (state.getScheduledCallsStatus == .loading) {
+          return Center(
+            child: SpinKitFadingCircle(color: AppColors.primaryColor, size: 25),
+          );
+        }
+
+        if (state.getScheduledCallsStatus == .error) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Column(
+                mainAxisAlignment: .center,
+                children: [
+                  Text(
+                    state.errorMessage ?? "Opps something went wrong",
+                    textAlign: .center,
+                    style: AppText.smallText,
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      context.read<ScheduleCallBloc>().getScheduledCalls();
+                    },
+                    child: Text("Retry"),
                   ),
                 ],
               ),
             ),
-          ],
-        ),
-      ),
+          );
+        }
+
+        return SizedBox();
+      },
     );
   }
 }
