@@ -7,6 +7,7 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/greeting.dart';
+import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
@@ -281,9 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     InkWell(
                                       onTap: () {
-                                        context
-                                            .read<UserBottomNavigationBloc>()
-                                            .onTap(context: context, index: 4);
+                                        context.pushNamed(AnalysisScreen.name);
                                       },
                                       child: Text(
                                         'Go to Analysis',

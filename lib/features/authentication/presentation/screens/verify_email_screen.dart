@@ -17,10 +17,15 @@ import 'package:pinput/pinput.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
   static const name = 'verify-email';
-  static const path = '/auth/verify-email/:email';
-  const VerifyEmailScreen({super.key, required this.email});
+  static const path = '/auth/verify-email';
+  const VerifyEmailScreen({
+    super.key,
+    required this.email,
+    required this.phoneNumber,
+  });
 
   final String email;
+  final String phoneNumber;
 
   @override
   State<VerifyEmailScreen> createState() => _VerifyEmailScreenState();
@@ -31,6 +36,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   final ValueNotifier<int> _start = ValueNotifier(30);
   bool _isResendOtp = false;
   String? _otp;
+  String? _phoneNumberOtp;
 
   VerificationBloc get verificationBloc => context.read<VerificationBloc>();
 
@@ -93,16 +99,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          'Please enter the four digit code sent to:',
+                          'Please enter the six digit code sent to your email and phone number',
                           textAlign: TextAlign.center,
                           style: AppText.smallText,
                         ),
-                        Text(
-                          widget.email,
-                          style: AppText.smallText.copyWith(
-                            color: Color(0xff4b5563),
-                          ),
-                        ),
+
                         SizedBox(width: 7),
                         InkWell(
                           onTap: () {
@@ -120,28 +121,65 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         ),
                       ],
                     ),
-                    Gap(60),
-                    Pinput(
-                      length: 6,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      onCompleted: (value) {
-                        _otp = value;
-                      },
-                      defaultPinTheme: PinTheme(
-                        textStyle: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                        height: 48,
-                        width: 48,
-                        decoration: BoxDecoration(
-                          color: Color(0xffF3F4F6),
-                          border: Border.all(
-                            color: Color(0xffE0E0E0),
-                            width: 1.5,
+                    Gap(30),
+                    Column(
+                      crossAxisAlignment: .start,
+                      spacing: 8,
+                      children: [
+                        Text("Email"),
+                        Pinput(
+                          length: 6,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          onCompleted: (value) {
+                            _otp = value;
+                          },
+                          defaultPinTheme: PinTheme(
+                            textStyle: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                            height: 48,
+                            width: 48,
+                            decoration: BoxDecoration(
+                              color: Color(0xffF3F4F6),
+                              border: Border.all(
+                                color: Color(0xffE0E0E0),
+                                width: 1.5,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
+                      ],
+                    ),
+                    Gap(30),
+                    Column(
+                      crossAxisAlignment: .start,
+                      spacing: 8,
+                      children: [
+                        Text("Phone number"),
+                        Pinput(
+                          length: 6,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          onCompleted: (value) {
+                            _phoneNumberOtp = value;
+                          },
+                          defaultPinTheme: PinTheme(
+                            textStyle: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                            height: 48,
+                            width: 48,
+                            decoration: BoxDecoration(
+                              color: Color(0xffF3F4F6),
+                              border: Border.all(
+                                color: Color(0xffE0E0E0),
+                                width: 1.5,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     Gap(60),
                     BlocBuilder<VerificationBloc, VerificationState>(
@@ -149,10 +187,12 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         return AppPrimaryButton(
                           showLoading: state.status == StateStatus.loading,
                           onTap: () {
-                            if (_otp != null) {
+                            if (_otp != null && _phoneNumberOtp != null) {
                               verificationBloc.verifyEmail(
                                 email: widget.email,
+                                phoneNumber: widget.phoneNumber,
                                 otp: _otp!,
+                                phoneNumberOtp: _phoneNumberOtp!,
                                 onSuccess: () {
                                   showModalBottomSheet(
                                     context: context,
@@ -235,6 +275,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                           startTimer();
                           verificationBloc.resendVerificationEmail(
                             email: widget.email,
+                            phoneNumber: widget.phoneNumber,
                           );
                         },
                         child: Text(

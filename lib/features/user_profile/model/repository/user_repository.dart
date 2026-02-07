@@ -143,7 +143,7 @@ class UserRepository {
   }
 
   Future<UserEntity> completeOnboarding({
-    required int age,
+    required int? age,
     required String name,
     required String lastName,
     required String gender,

@@ -223,6 +223,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
       validateName(state.name);
 
       context.pushNamed(GettingThingsReadyScreen.name);
+      await Future.delayed(Duration(milliseconds: 100));
 
       final (firstName, lastName) = getFirstAndLastName();
 
@@ -242,7 +243,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
         validateWeight(state.weight);
         validateHeight(state.height);
         await userRepository.completeOnboarding(
-          age: state.age!,
+          age: state.age,
           name: firstName,
           lastName: lastName,
           gender: state.gender!,

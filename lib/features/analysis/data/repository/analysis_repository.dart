@@ -84,7 +84,7 @@ class AnalysisRepository implements IAnalysisrepository {
   }
 
   @override
-  Future<double> getWeightLoss() async {
+  Future<double?> getWeightLoss() async {
     return analysisDatasource.getWeightLoss();
   }
 

@@ -96,7 +96,7 @@ class _VerifyResetPasswordScreenState extends State<VerifyResetPasswordScreen> {
                       alignment: WrapAlignment.center,
                       children: [
                         Text(
-                          'Please enter the four digit code sent to:',
+                          'Please enter the six digit code sent to:',
                           textAlign: TextAlign.center,
                           style: AppText.smallText,
                         ),

@@ -136,6 +136,7 @@ class _FitnessInfoDropDownFieldState extends State<FitnessInfoDropDownField> {
                   ),
                   backgroundColor: AppColors.primaryColor10,
                   child: ListView.builder(
+                    shrinkWrap: true,
                     padding: EdgeInsets.symmetric(vertical: 10),
                     itemBuilder: (context, index) => InkWell(
                       onTap: () {

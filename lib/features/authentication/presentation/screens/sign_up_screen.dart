@@ -29,6 +29,7 @@ class SignUpScreen extends StatefulWidget {
 class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
+  late final TextEditingController phoneNumberController;
   final GlobalKey<FormState> _formKey = GlobalKey();
 
   final ValueNotifier<bool> isFormValidated = ValueNotifier(false);
@@ -43,7 +44,9 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
     super.initState();
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    phoneNumberController = TextEditingController();
 
+    phoneNumberController.addListener(validateForm);
     emailController.addListener(validateForm);
     passwordController.addListener(validateForm);
   }
@@ -51,16 +54,27 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
   void validateForm() {
     final isEmailValid = validateEmail(emailController.text) == null;
     final isPasswordValid = validatePassword(passwordController.text) == null;
+    final isPhoneNumberValid =
+        validateNigerianPhoneNumber(phoneNumberController.text) == null;
+
     final isTermsAccepted = termsAccepted.value;
-    isFormValidated.value = isEmailValid && isPasswordValid && isTermsAccepted;
+    isFormValidated.value =
+        isEmailValid &&
+        isPasswordValid &&
+        isTermsAccepted &&
+        isPhoneNumberValid;
   }
 
   @override
   void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
     emailController.removeListener(validateForm);
     passwordController.removeListener(validateForm);
+    phoneNumberController.removeListener(validateForm);
+
+    emailController.dispose();
+    passwordController.dispose();
+    phoneNumberController.dispose();
+
     isFormValidated.dispose();
     termsAccepted.dispose();
     super.dispose();
@@ -102,6 +116,17 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                           hintText: "Enter your email address",
                           prefixIcon: SvgPicture.asset(
                             'assets/svgs/mail.svg',
+                            fit: BoxFit.scaleDown,
+                          ),
+                        ),
+                        Gap(24),
+                        AppTextField(
+                          controller: phoneNumberController,
+                          title: Text('Phone number'),
+                          validator: validateNigerianPhoneNumber,
+                          hintText: "Enter your phone number",
+                          prefixIcon: SvgPicture.asset(
+                            'assets/svgs/call.svg',
                             fit: BoxFit.scaleDown,
                           ),
                         ),
@@ -173,6 +198,7 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                                       .registerWithEmailAndPassword(
                                         email: emailController.text,
                                         password: passwordController.text,
+                                        phoneNumber: phoneNumberController.text,
                                       );
                                 } else {
                                   if (!termsAccepted.value) {

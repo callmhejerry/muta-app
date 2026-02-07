@@ -48,9 +48,9 @@ class AnalysisDatasource {
     return tips;
   }
 
-  Future<double> getWeightLoss() async {
+  Future<double?> getWeightLoss() async {
     final response = await appClient.get(path: AnalysisEndpoint.getWeightLoss);
-    return response['data']['message'].toDouble();
+    return response['data']['message']?.toDouble();
   }
 
   /// Method to get weight trend analysis

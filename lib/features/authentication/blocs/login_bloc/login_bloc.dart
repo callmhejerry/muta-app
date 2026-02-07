@@ -41,10 +41,13 @@ class LoginBloc extends Cubit<LoginBlocState> {
       await transaction.finish(status: const SpanStatus.internalError());
       if (e is AppException) {
         if (e.statusCode == 405) {
-          authRepository.sendVerificationEmail(email: email);
+          authRepository.sendVerificationEmail(
+            email: email,
+            phoneNumber: email,
+          );
           AppRouter.router.pushNamed(
             VerifyEmailScreen.name,
-            pathParameters: {'email': email},
+            queryParameters: {'email': email, 'phoneNumber': email},
           );
         }
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);

@@ -29,6 +29,9 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
   void initState() {
     super.initState();
     final state = onboardingBloc.state;
+
+    gender = state.gender;
+
     nameController = TextEditingController(text: onboardingBloc.state.name);
     ageController = TextEditingController(text: state.age?.toString());
     weightController = TextEditingController(text: state.weight?.toString());

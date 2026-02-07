@@ -147,7 +147,7 @@ class UserDatasource {
     required String name,
     required String lastName,
     required String gender,
-    required int age,
+    required int? age,
     required List<String> focusArea,
     required FitnessLevel fitnessLevel,
     double? weight,
@@ -156,7 +156,7 @@ class UserDatasource {
     final data = {
       'firstName': name,
       'lastName': lastName,
-      'age': age,
+      if (age != null) 'age': age,
       'gender': gender,
       'focusArea': focusArea,
       'fitnessLevel': switch (fitnessLevel) {
