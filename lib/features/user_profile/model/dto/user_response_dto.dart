@@ -39,6 +39,7 @@ class UserResponseDto {
   final Map<String, dynamic>? weight;
   final String? location;
   final int? age;
+  final CoachVerification? coachVerification;
 
   UserResponseDto({
     required this.age,
@@ -62,6 +63,7 @@ class UserResponseDto {
     required this.userType,
     required this.weight,
     required this.yearsOfExperience,
+    required this.coachVerification,
   });
 
   factory UserResponseDto.fromJson(Map<String, dynamic> json) {
@@ -93,6 +95,9 @@ class UserResponseDto {
       weight: json['weight'],
       yearsOfExperience: json['yearsOfExperience'],
       updatedAt: DateTime.tryParse(json['updatedAt']),
+      coachVerification: json['coachVerification'] == null
+          ? null
+          : CoachVerification.fromJson(json['coachVerification']),
     );
   }
 
@@ -126,6 +131,7 @@ class UserResponseDto {
           gender: gender ?? 'nill',
           location: location ?? 'nill',
           specialty: specialty ?? [],
+          coachVerification: coachVerification!,
           yearsOfExperience: yearsOfExperience?.toString() ?? 'nill',
         );
         break;

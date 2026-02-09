@@ -98,7 +98,7 @@ class ChatScreenHeader extends StatelessWidget {
                                       '${user.firstName} ${user.lastName}',
                                   gender: user.profileEntity.gender,
                                   image: user.image?.imageUrl,
-                                  isVerified: user.isVerified,
+                                  isVerified: user.isCoachVerified,
                                   location:
                                       (user.profileEntity as CoachProfileEntity)
                                           .location,
@@ -147,7 +147,11 @@ class ChatScreenHeader extends StatelessWidget {
                                     style: AppText.bodyLarge,
                                   ),
                                 ),
-                                if (user.isVerified)
+                                if (user.profileEntity is CoachProfileEntity &&
+                                    (user.profileEntity as CoachProfileEntity)
+                                            .coachVerification
+                                            .status ==
+                                        .accepted)
                                   Icon(
                                     Icons.verified,
                                     color: AppColors.secondaryColor,

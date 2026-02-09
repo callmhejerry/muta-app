@@ -118,4 +118,9 @@ class UserEntity {
       lastName: lastName ?? this.lastName,
     );
   }
+
+  bool get isCoachVerified =>
+      (profileEntity is CoachProfileEntity &&
+      (profileEntity as CoachProfileEntity).coachVerification.status ==
+          .accepted);
 }

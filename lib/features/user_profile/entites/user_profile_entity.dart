@@ -64,33 +64,87 @@ class UserProfileEntity extends ProfileEntity {
       'weight': weight,
     };
   }
-
-  static UserProfileEntity sample = UserProfileEntity(
-    age: "23",
-    fitnessGoal: ["Body Building"],
-    fitnessLevel: FitnessLevel.advanced,
-    gender: "male",
-    height: {'value': "6'1", 'unit': 'ft'},
-    weight: {"value": "70", "unit": "kg"},
-  );
 }
+
+class CoachVerification {
+  final CoachVerificationStatus status;
+  final String? reviewedAt;
+  final String? submittedAt;
+  final VerificationDocument? coachCertificate;
+  final VerificationDocument? governmentIssuedId;
+
+  CoachVerification({
+    required this.coachCertificate,
+    required this.reviewedAt,
+    required this.status,
+    required this.submittedAt,
+    required this.governmentIssuedId,
+  });
+
+  factory CoachVerification.fromJson(Map<String, dynamic> json) {
+    return CoachVerification(
+      governmentIssuedId: json['governmentIssuedId'] == null
+          ? null
+          : VerificationDocument.fromJson(json['governmentIssuedId']),
+      coachCertificate: json['coachCertificate'] == null
+          ? null
+          : VerificationDocument.fromJson(json['coachCertificate']),
+      reviewedAt: json['reviewdAt'],
+      status: CoachVerificationStatus.values.byName(json['status']),
+      submittedAt: json['submittedAt'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'status': status.name,
+      'reviewedAt': reviewedAt,
+      'submittedAt': submittedAt,
+      'coachCertificate': coachCertificate?.toJson(),
+      'governmentIssuedId': governmentIssuedId?.toJson(),
+    };
+  }
+}
+
+class VerificationDocument {
+  final String? imageUrl;
+  final String? publicId;
+
+  VerificationDocument({required this.imageUrl, required this.publicId});
+
+  factory VerificationDocument.fromJson(Map<String, dynamic> json) {
+    return VerificationDocument(
+      imageUrl: json['imageUrl'],
+      publicId: json['publicId'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'imageUrl': imageUrl, 'publicId': publicId};
+  }
+}
+
+enum CoachVerificationStatus { pending, accepted, rejected }
 
 class CoachProfileEntity extends ProfileEntity {
   final String yearsOfExperience;
   final String location;
   final List<String> specialty;
+  final CoachVerification coachVerification;
 
   CoachProfileEntity({
     required super.gender,
     required this.location,
     required this.specialty,
     required this.yearsOfExperience,
+    required this.coachVerification,
   });
 
   factory CoachProfileEntity.fromJson(Map<String, dynamic> json) {
     return CoachProfileEntity(
       gender: json['gender'],
       location: json['location'],
+      coachVerification: CoachVerification.fromJson(json['coachVerification']),
       specialty: List<String>.from(json['specialty']),
       yearsOfExperience: json['yearsOfExperience'],
     );
@@ -103,13 +157,7 @@ class CoachProfileEntity extends ProfileEntity {
       'location': location,
       'specialty': specialty,
       'yearsOfExperience': yearsOfExperience,
+      'coachVerification': coachVerification.toJson(),
     };
   }
-
-  static CoachProfileEntity sample = CoachProfileEntity(
-    gender: 'male',
-    location: 'Lagos',
-    specialty: ['body building', 'weight lifting'],
-    yearsOfExperience: '5',
-  );
 }

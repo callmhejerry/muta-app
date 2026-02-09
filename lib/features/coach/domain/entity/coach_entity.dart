@@ -20,16 +20,4 @@ class CoachEntity {
     required this.specialties,
     required this.yoe,
   });
-
-  static CoachEntity sample = CoachEntity(
-    yoe: 4,
-    firstName: 'Ben',
-    gender: "male",
-    id: "122324",
-    image: null,
-    isVerified: false,
-    lastName: "Chinedu",
-    location: "Ebonyi",
-    specialties: ['Weight Loss', 'Weight gain', 'Body building'],
-  );
 }

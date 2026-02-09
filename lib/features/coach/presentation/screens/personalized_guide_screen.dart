@@ -111,7 +111,8 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                             "coachName":
                                 "${widget.user.firstName} ${widget.user.lastName}",
                             "coachImage": widget.user.image?.imageUrl,
-                            "isVerified": widget.user.isVerified.toString(),
+                            "isVerified": widget.user.isCoachVerified
+                                .toString(),
                           },
                         );
                       }
@@ -130,7 +131,8 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                             "coachName":
                                 "${widget.user.firstName} ${widget.user.lastName}",
                             "coachImage": widget.user.image?.imageUrl,
-                            "isVerified": widget.user.isVerified.toString(),
+                            "isVerified": widget.user.isCoachVerified
+                                .toString(),
                           },
                         );
                       }

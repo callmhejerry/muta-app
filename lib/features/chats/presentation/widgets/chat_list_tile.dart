@@ -6,6 +6,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
+import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 
 class ChatListTile extends StatelessWidget {
   final ChatListTileEntity chat;
@@ -66,7 +67,13 @@ class ChatListTile extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                if (chat.receiver.isVerified == true)
+                                if (chat.receiver.profileEntity
+                                        is CoachProfileEntity &&
+                                    (chat.receiver.profileEntity
+                                                as CoachProfileEntity)
+                                            .coachVerification
+                                            .status ==
+                                        .accepted)
                                   Icon(
                                     Icons.verified,
                                     color: AppColors.secondaryColor,
