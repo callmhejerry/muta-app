@@ -9,7 +9,6 @@ import 'package:muta_app/features/calls/presentation/screens/video_call_screen.d
 import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
-import 'package:muta_app/features/coach/presentation/screens/coach_explore_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/view_recommeded_workout_plan.dart';
 import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
@@ -150,7 +149,7 @@ abstract class AppRouter {
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,
         path: DietCategoryScreen.path,
-        name: DietCategoryScreen.path,
+        name: DietCategoryScreen.name,
         builder: (context, state) {
           final params = state.uri.queryParameters;
           final categoryName = params['categoryName']!;
@@ -223,13 +222,13 @@ abstract class AppRouter {
       SubscriptionRoute.route,
 
       /// COACHES
-      GoRoute(
-        path: CoachExploreScreen.path,
-        name: CoachExploreScreen.name,
-        builder: (context, state) {
-          return CoachExploreScreen();
-        },
-      ),
+      // GoRoute(
+      //   path: CoachExploreScreen.path,
+      //   name: CoachExploreScreen.name,
+      //   builder: (context, state) {
+      //     return CoachExploreScreen();
+      //   },
+      // ),
       GoRoute(
         path: CoachProfileScreen.path,
         name: CoachProfileScreen.name,

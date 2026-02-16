@@ -9,6 +9,9 @@ import 'package:muta_app/features/subscription/presentation/screens/select_coach
 import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/locator.dart';
 
+import 'bloc/select_coach_bloc/select_coach_bloc.dart';
+import 'bloc/select_coach_bloc/select_coach_bloc_event.dart';
+
 abstract class SubscriptionRoute {
   static final route = GoRoute(
     path: PremuimNoticeScreen.path,
@@ -65,7 +68,12 @@ abstract class SubscriptionRoute {
         name: SelectCoachScreen.name,
         builder: (context, state) {
           final email = state.uri.queryParameters['email'];
-          return SelectCoachScreen(email: email);
+          return BlocProvider(
+            create: (context) =>
+                SelectCoachBloc(subscriptionRepository: sl())
+                  ..add(SelectCoachLoadInitialCoaches()),
+            child: SelectCoachScreen(email: email),
+          );
         },
       ),
     ],

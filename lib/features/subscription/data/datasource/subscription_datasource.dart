@@ -54,12 +54,17 @@ class SubscriptionDatasource {
     return SubscriptionResponseModel.fromJsonList(response['data']['message']);
   }
 
-  Future<List<CoachResponseModel>> getAllCoaches({bool? isVerified}) async {
+  Future<List<CoachResponseModel>> getAllCoaches({
+    bool? isVerified,
+    required int page,
+    required int limit,
+  }) async {
     final response = await appClient.get(
       path: SubscriptionEndpoint.getAllCoaches,
+      queryParameters: {'page': page, 'limit': limit},
     );
 
-    return CoachResponseModel.fromList(response['data']['message']);
+    return CoachResponseModel.fromList(response['data']['data']);
   }
 
   Future<ActiveSubcriptionResponseModel?> getActiveSubscription() async {

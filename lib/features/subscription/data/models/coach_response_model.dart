@@ -1,5 +1,6 @@
+import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
+
 class CoachResponseModel {
-  final bool isVerified;
   final String id;
   final String email;
   final String? image;
@@ -9,6 +10,7 @@ class CoachResponseModel {
   final String? firstName;
   final String? lastName;
   final String? location;
+  final CoachVerification coachVerification;
 
   CoachResponseModel({
     required this.email,
@@ -20,7 +22,7 @@ class CoachResponseModel {
     required this.lastName,
     required this.location,
     required this.specialty,
-    required this.isVerified,
+    required this.coachVerification,
   });
 
   factory CoachResponseModel.fromJson(Map<String, dynamic> json) {
@@ -34,7 +36,7 @@ class CoachResponseModel {
       lastName: json['lastName'],
       location: json['location'],
       specialty: List<String>.from(json['specialty']),
-      isVerified: json['isVerified'],
+      coachVerification: CoachVerification.fromJson(json['coachVerification']),
     );
   }
 

@@ -123,4 +123,8 @@ class UserEntity {
       (profileEntity is CoachProfileEntity &&
       (profileEntity as CoachProfileEntity).coachVerification.status ==
           .accepted);
+
+  static List<UserEntity> fromList(List users) {
+    return users.map((user) => UserEntity.fromJson(user)).toList();
+  }
 }

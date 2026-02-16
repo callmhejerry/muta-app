@@ -122,7 +122,7 @@ class WorkoutCategoryBloc extends Cubit<WorkoutCategoryBlocState> {
         state.copyWith(
           workoutPlans: workoutPlans,
           status: StateStatus.success,
-          hasMore: workoutPlans.isNotEmpty,
+          hasMore: workoutPlans.length >= 6,
         ),
       );
     } catch (e) {

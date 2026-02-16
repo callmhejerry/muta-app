@@ -19,7 +19,8 @@ abstract interface class ISubscriptionRepository {
   Future<ActiveSubscriptoinPlanEntity?> getActiveSubscription();
   Future<bool> cancelSubscription({required String reason});
 
-  Future<List<CoachEntity>> getCoaches();
+  Future<List<CoachEntity>> getCoaches({int page = 1, int limit = 12});
+
   Future<PaymentInitializationResponse> subscribe({
     required SubscriptionCategoryEntity subscriptionCategory,
     required String coachId,

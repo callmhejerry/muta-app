@@ -2,16 +2,21 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
 
 class CoachCard extends StatelessWidget {
-  final CoachEntity coachEntity;
+  final String? image;
+  final String? firstName;
+  final String? lastName;
+  final List<String> specialties;
   final bool showBorder;
   final void Function()? onTap;
   const CoachCard({
     super.key,
     this.onTap,
-    required this.coachEntity,
+    required this.firstName,
+    required this.lastName,
+    required this.image,
+    required this.specialties,
     this.showBorder = false,
   });
 
@@ -40,9 +45,9 @@ class CoachCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            if (coachEntity.image != null)
+            if (image != null)
               CachedNetworkImage(
-                imageUrl: coachEntity.image!,
+                imageUrl: image!,
                 fit: BoxFit.cover,
                 height: 120,
                 width: double.infinity,
@@ -64,7 +69,7 @@ class CoachCard extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          "${coachEntity.firstName} ${coachEntity.lastName}",
+                          "$firstName $lastName",
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppText.smallText.copyWith(
@@ -80,7 +85,7 @@ class CoachCard extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    coachEntity.specialties.join(', '),
+                    specialties.join(', '),
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10,

@@ -75,23 +75,25 @@ class SubscriptionRepository implements ISubscriptionRepository {
   }
 
   @override
-  Future<List<CoachEntity>> getCoaches() async {
-    final response = await subscriptionDatasource.getAllCoaches();
-    return response
-        .map(
-          (c) => CoachEntity(
-            yoe: c.yearsOfExperience,
-            firstName: c.firstName ?? "",
-            gender: c.gender,
-            id: c.id,
-            image: c.image,
-            isVerified: c.isVerified,
-            lastName: c.lastName ?? '',
-            location: c.location ?? '',
-            specialties: c.specialty,
-          ),
-        )
-        .toList();
+  Future<List<CoachEntity>> getCoaches({int page = 1, int limit = 12}) async {
+    final response = await subscriptionDatasource.getAllCoaches(
+      limit: limit,
+      page: page,
+    );
+
+    return response.map((response) {
+      return CoachEntity(
+        firstName: response.firstName ?? "",
+        gender: response.gender,
+        id: response.id,
+        image: response.image,
+        coachVerification: response.coachVerification,
+        lastName: response.lastName ?? '',
+        location: response.location ?? '',
+        specialties: response.specialty,
+        yoe: response.yearsOfExperience,
+      );
+    }).toList();
   }
 
   @override

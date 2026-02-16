@@ -1,3 +1,5 @@
+import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
+
 class CoachEntity {
   final String id;
   final String firstName;
@@ -5,7 +7,7 @@ class CoachEntity {
   final String location;
   final String gender;
   final String? image;
-  final bool isVerified;
+  final CoachVerification coachVerification;
   final List<String> specialties;
   final int yoe;
 
@@ -14,7 +16,7 @@ class CoachEntity {
     required this.gender,
     required this.id,
     required this.image,
-    required this.isVerified,
+    required this.coachVerification,
     required this.lastName,
     required this.location,
     required this.specialties,

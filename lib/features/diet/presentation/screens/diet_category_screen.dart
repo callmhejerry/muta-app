@@ -17,7 +17,7 @@ import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 
 class DietCategoryScreen extends StatefulWidget {
   static const name = 'diet-category';
-  static const path = 'diet-category';
+  static const path = '/diet-category';
 
   final String categoryName;
   final String categoryId;
