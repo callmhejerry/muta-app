@@ -9,13 +9,14 @@ enum CallStatus {
   ringing,
   answered,
   ended,
+  scheduled,
 }
 
 class CallEntity {
   final String callId;
   final String channelId;
   final String? token;
-  final int agoraUid;
+  final int? agoraUid;
   final CallUserEntity callInitiator;
   final CallUserEntity callRecipient;
   final CallType callType;

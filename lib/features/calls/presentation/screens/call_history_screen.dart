@@ -20,7 +20,7 @@ import '../widgets/scheduled_call_widget.dart';
 
 class CallHistoryScreen extends StatefulWidget {
   static const name = "call-history-screen";
-  static const path = "call-history";
+  static const path = "/call-history";
   static const coachPath = '/coach/call-history';
   static const coachName = 'coach-call-history-screen';
 
@@ -98,7 +98,8 @@ class AllScheduledCallsView extends StatelessWidget {
           return ListView.separated(
             padding: const EdgeInsets.all(20.0),
             itemBuilder: (context, index) {
-              return ScheduleCallWidget();
+              final scheduledCall = state.scheduledCalls[index];
+              return ScheduleCallWidget(scheduledCallEntity: scheduledCall);
             },
             separatorBuilder: (context, index) => Gap(10),
             itemCount: state.scheduledCalls.length,

@@ -1,9 +1,11 @@
 import 'package:muta_app/core/enums/state_status.dart';
 
+import '../../domain/entity/scheduled_call_entity.dart';
+
 class ScheduleCallBlocState {
   final StateStatus stateStatus;
   final StateStatus getScheduledCallsStatus;
-  final List<dynamic> scheduledCalls;
+  final List<ScheduledCallEntity> scheduledCalls;
   String? errorMessage;
 
   ScheduleCallBlocState({
@@ -16,7 +18,7 @@ class ScheduleCallBlocState {
   ScheduleCallBlocState copyWith({
     StateStatus? stateStatus,
     StateStatus? getScheduledCallsStatus,
-    List<dynamic>? scheduledCalls,
+    List<ScheduledCallEntity>? scheduledCalls,
     String? errorMessage,
   }) {
     return ScheduleCallBlocState(

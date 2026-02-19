@@ -4,9 +4,11 @@ import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:muta_app/core/constants.dart';
 import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
+import 'package:muta_app/features/calls/data/dto/scheduled_call_dto.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
@@ -87,6 +89,26 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
       final title = message.notification!.title ?? '';
       final body = message.notification!.body ?? '';
       NotificationService.showNotification(title: title, body: body);
+
+      if (payload['notificationType'] == 'scheduledCall') {
+        try {
+          final scheduledCall = ScheduledCallDto.fromJson(payload);
+          await NotificationService.scheduleNotification(
+            id: DateTime.now().millisecondsSinceEpoch % 1000,
+            payload: jsonEncode(payload),
+            date: scheduledCall.scheduledDateTime.subtract(
+              Duration(minutes: 5),
+            ),
+            title: '📞 Upcoming Call in 5 Minutes',
+            body:
+                'Your scheduled call begins in 5 minutes at ${scheduledCall.startTime}. Tap to join.',
+            androidNotificationChannelId:
+                Constants.scheduleCallNotificationChannelId,
+            androidNotificationChannelDescription:
+                Constants.scheduleCallNotificationChannelDescription,
+          );
+        } catch (_) {}
+      }
     }
   }
 }
@@ -196,6 +218,22 @@ class PushNotificationService {
             payload: jsonEncode(message.data),
           );
           break;
+        case .scheduledCall:
+          final scheduledCall = ScheduledCallDto.fromJson(message.data);
+          await NotificationService.scheduleNotification(
+            id: DateTime.now().millisecondsSinceEpoch % 1000,
+            payload: jsonEncode(message.data),
+            date: scheduledCall.scheduledDateTime.subtract(
+              Duration(minutes: 5),
+            ),
+            title: '📞 Upcoming Call in 5 Minutes',
+            body:
+                'Your scheduled call begins in 5 minutes at ${scheduledCall.startTime}. Tap to join.',
+            androidNotificationChannelId:
+                Constants.scheduleCallNotificationChannelId,
+            androidNotificationChannelDescription:
+                Constants.scheduleCallNotificationChannelDescription,
+          );
         default:
       }
 

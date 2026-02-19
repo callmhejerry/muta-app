@@ -234,7 +234,13 @@ class CallBloc extends Cubit<CallBlocState> {
   }
 
   Future setUpAgora({required CallEntity call}) async {
-    if (call.token == null) throw "Token is required";
+    String? agoraToken = call.token;
+    int? agoraUid = call.agoraUid;
+    if (agoraToken == null || agoraUid == null) {
+      final response = await callRepository.getAgoraToken(callId: call.callId);
+      agoraToken = response.token;
+      agoraUid = response.agoraUid;
+    }
 
     await agoraService.initializeEngine();
     await agoraService.initializeLocalView(callType: call.callType);
@@ -270,7 +276,7 @@ class CallBloc extends Cubit<CallBlocState> {
         emit(
           state.copyWith(
             localVideoWidget: state.callType == CallType.video
-                ? agoraService.getLocalUserVideo(userId: call.agoraUid)
+                ? agoraService.getLocalUserVideo(userId: agoraUid!)
                 : null,
           ),
         );
@@ -320,10 +326,10 @@ class CallBloc extends Cubit<CallBlocState> {
     );
 
     await agoraService.joinChannel(
-      token: call.token!,
+      token: agoraToken,
       channelId: call.channelId,
       callType: call.callType,
-      uid: call.agoraUid,
+      uid: agoraUid,
     );
   }
 

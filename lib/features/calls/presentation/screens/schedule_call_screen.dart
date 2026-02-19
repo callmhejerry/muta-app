@@ -155,6 +155,7 @@ class _ScheduleCallScreenState extends State<ScheduleCallScreen> {
                             startTime: startTime,
                             endTime: endTime,
                             callType: callType,
+                            context: context,
                             description: descriptionController.text.trim(),
                           );
                         },

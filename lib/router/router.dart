@@ -261,18 +261,7 @@ abstract class AppRouter {
         builder: (context, state) {
           return ChatListScreen();
         },
-        routes: [
-          GoRoute(
-            path: CallHistoryScreen.path,
-            name: CallHistoryScreen.name,
-            builder: (context, state) {
-              return BlocProvider(
-                create: (context) => CallHistoryBloc(callRepository: sl()),
-                child: CallHistoryScreen(),
-              );
-            },
-          ),
-        ],
+        routes: [],
       ),
       GoRoute(
         path: ChatScreen.path,
@@ -297,6 +286,16 @@ abstract class AppRouter {
         name: VideoCallScreen.name,
         builder: (context, state) {
           return VideoCallScreen();
+        },
+      ),
+      GoRoute(
+        path: CallHistoryScreen.path,
+        name: CallHistoryScreen.name,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => CallHistoryBloc(callRepository: sl()),
+            child: CallHistoryScreen(),
+          );
         },
       ),
     ],

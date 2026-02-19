@@ -2,6 +2,7 @@ import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_endpoint.dart';
+import 'package:muta_app/features/calls/data/dto/agora_token_response_dto.dart';
 import 'package:muta_app/features/calls/data/dto/call_history_dto.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/data/dto/scheduled_call_dto.dart';
@@ -209,5 +210,14 @@ class CallDatasource {
     );
 
     return ScheduledCallDto.fromJson(response);
+  }
+
+  Future<AgoraTokenResponseDto> getAgoraToken({required String callId}) async {
+    final response = await appClient.post(
+      path: CallEndpoint.getAgoraToken,
+      data: {'callId': callId},
+    );
+
+    return AgoraTokenResponseDto.fromJson(response);
   }
 }

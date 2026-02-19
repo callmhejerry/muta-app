@@ -8,7 +8,7 @@ class CallResponseDto {
   final String? token;
   final String callId;
   final String channelId;
-  final int agoraUid;
+  final int? agoraUid;
   final CallParticipantDto caller;
   final CallParticipantDto receiver;
   final String callType;

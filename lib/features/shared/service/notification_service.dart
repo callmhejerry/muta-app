@@ -3,16 +3,19 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/router/router.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_timezone/flutter_timezone.dart';
 
+import '../../home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import '../../home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 
-enum NotificationType { call, general, reminder, chat, forum }
+enum NotificationType { call, general, reminder, chat, forum, scheduledCall }
 
 class NotificationService {
   static const int waterReminder1Id = 101;
@@ -81,8 +84,9 @@ class NotificationService {
 
       switch (notificationType) {
         case NotificationType.reminder:
-          navigateBasedOnNotification(json['reminderType']);
+          navigateBasedOnNotification();
           break;
+        case .scheduledCall:
         case NotificationType.chat:
         default:
           break;
@@ -92,7 +96,17 @@ class NotificationService {
     }
   }
 
-  static navigateBasedOnNotification(String reminderType) {
+  static navigateToCallScreen() {
+    final context = AppRouter.rootNavigatorKey.currentContext;
+    if (context == null) return;
+    if (AppConfig.userType == .user) {
+      context.pushNamed(CallHistoryScreen.name);
+    } else {
+      context.read<CoachNavigationBloc>().onTap(context: context, index: 2);
+    }
+  }
+
+  static navigateBasedOnNotification() {
     if (AppConfig.userType == UserType.user) {
       final context = AppRouter.rootNavigatorKey.currentContext;
       if (context == null) return;

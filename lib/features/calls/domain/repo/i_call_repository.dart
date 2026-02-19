@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:muta_app/core/utils/timeof_day_extension.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
+import 'package:muta_app/features/calls/data/dto/agora_token_response_dto.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_update.dart';
+import 'package:muta_app/features/calls/domain/entity/scheduled_call_entity.dart';
 import 'package:muta_app/router/router.dart';
 
 abstract interface class ICallRepository {
@@ -38,7 +40,7 @@ abstract interface class ICallRepository {
     String? description,
   });
 
-  Future<List<dynamic>> getAllScheduledCalls();
+  Future<List<ScheduledCallEntity>> getAllScheduledCalls();
   Future<dynamic> editScheduledCall({
     required DateTime callDate,
     required TimeOfDay startTime,
@@ -47,6 +49,8 @@ abstract interface class ICallRepository {
     required String callId,
     String? description,
   });
+
+  Future<AgoraTokenResponseDto> getAgoraToken({required String callId});
 }
 
 class CallRepository implements ICallRepository {
@@ -130,6 +134,7 @@ class CallRepository implements ICallRepository {
     required String userId,
   }) async {
     return callDatasource.scheduleCall(
+      description: description,
       callDate: callDate.toIso8601String(),
       startTime: startTime.formatTimeOfDay(
         AppRouter.rootNavigatorKey.currentContext!,
@@ -153,6 +158,7 @@ class CallRepository implements ICallRepository {
     String? description,
   }) {
     return callDatasource.updateScheduledCall(
+      description: description,
       callId: callId,
       callDate: callDate.toIso8601String(),
       startTime: startTime.formatTimeOfDay(
@@ -166,7 +172,13 @@ class CallRepository implements ICallRepository {
   }
 
   @override
-  Future<List<dynamic>> getAllScheduledCalls() {
-    return callDatasource.getAllScheduledCalls();
+  Future<List<ScheduledCallEntity>> getAllScheduledCalls() async {
+    final response = await callDatasource.getAllScheduledCalls();
+    return response.map((scheduledCall) => scheduledCall.toEntity()).toList();
+  }
+
+  @override
+  Future<AgoraTokenResponseDto> getAgoraToken({required String callId}) async {
+    return callDatasource.getAgoraToken(callId: callId);
   }
 }

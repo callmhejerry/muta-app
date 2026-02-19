@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/core/constants.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
+import 'package:muta_app/core/utils/timeof_day_extension.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
@@ -26,6 +29,7 @@ class ScheduleCallBloc extends Cubit<ScheduleCallBlocState> {
     required TimeOfDay startTime,
     required TimeOfDay endTime,
     required CallType callType,
+    required BuildContext context,
     String? description,
   }) async {
     final user = sl.get<UserRepository>().user;
@@ -40,7 +44,26 @@ class ScheduleCallBloc extends Cubit<ScheduleCallBlocState> {
         callType: callType,
         coachId: user.id,
         userId: userId,
+        description: description,
       );
+      if (context.mounted) {
+        NotificationService.scheduleNotification(
+          androidNotificationChannelDescription:
+              Constants.dietPlanAndroidNotificationChannelDescription,
+          androidNotificationChannelId:
+              Constants.dietPlanAndroidNotificationChannelId,
+          body:
+              'Your scheduled call begins in 5 minutes at ${startTime.formatTimeOfDay(context)}. Tap to join.',
+          date: callDate.copyWith(
+            hour: startTime.hour,
+            minute: startTime.minute,
+          ),
+          id: DateTime.now().millisecondsSinceEpoch % 1000,
+          title: '📞 Upcoming Call in 5 Minutes',
+          isDaily: false,
+        );
+      }
+
       emit(state.copyWith(stateStatus: .success));
     } catch (e, s) {
       showErrorMessage(e.toString(), stackTrace: s, error: e);
