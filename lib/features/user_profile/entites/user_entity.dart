@@ -121,7 +121,7 @@ class UserEntity {
 
   bool get isCoachVerified =>
       (profileEntity is CoachProfileEntity &&
-      (profileEntity as CoachProfileEntity).coachVerification.status ==
+      (profileEntity as CoachProfileEntity).coachVerification?.status ==
           .accepted);
 
   static List<UserEntity> fromList(List users) {

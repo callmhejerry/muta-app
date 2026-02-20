@@ -138,7 +138,7 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen>
                           ),
                           Gap(12),
                           Text(
-                            '${user.firstName} ${user.lastName}',
+                            '${user.firstName ?? ""} ${user.lastName ?? ""}',
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.bold,
@@ -161,10 +161,15 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen>
                         fullName = value;
                       },
                       title: 'Name',
-                      validator: validateFullName,
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return "This field cannot be empty";
+                        }
+                        return null;
+                      },
                       isInEditMode: state.inEditMode,
                       toggleEdit: personalOverviewBloc.toggleEditMode,
-                      value: '${user.firstName} ${user.lastName}',
+                      value: '${user.firstName ?? ""} ${user.lastName ?? ""}',
                     ),
                     Gap(24),
                     PersonalTile(

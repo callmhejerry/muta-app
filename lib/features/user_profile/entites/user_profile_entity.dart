@@ -130,7 +130,7 @@ class CoachProfileEntity extends ProfileEntity {
   final String yearsOfExperience;
   final String location;
   final List<String> specialty;
-  final CoachVerification coachVerification;
+  final CoachVerification? coachVerification;
 
   CoachProfileEntity({
     required super.gender,
@@ -157,7 +157,7 @@ class CoachProfileEntity extends ProfileEntity {
       'location': location,
       'specialty': specialty,
       'yearsOfExperience': yearsOfExperience,
-      'coachVerification': coachVerification.toJson(),
+      'coachVerification': coachVerification?.toJson(),
     };
   }
 }
