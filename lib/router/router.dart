@@ -37,8 +37,6 @@ import 'package:muta_app/features/workout_plans/presentation/screen/workout_cate
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/coach_shell_route.dart';
 import 'package:muta_app/router/user_shell_route.dart';
-
-import '../features/muta_store/presentation/muta_store_routes.dart';
 import '../features/subscription/presentation/subscription_route.dart';
 
 abstract class AppRouter {
@@ -218,7 +216,7 @@ abstract class AppRouter {
       ...OnboardingRoutes.routes,
 
       /// MUTA STORE ROUTEs
-      ...MutaStoreRoutes.routes,
+      // ...MutaStoreRoutes.routes,
       SubscriptionRoute.route,
 
       /// COACHES

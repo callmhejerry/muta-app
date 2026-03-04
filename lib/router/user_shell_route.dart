@@ -25,6 +25,9 @@ import 'package:muta_app/features/muta_store/presentation/screen/product_categor
 import 'package:muta_app/features/muta_store/presentation/screen/search_product_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 
+import '../features/muta_store/entities/product_entity.dart';
+import '../features/muta_store/presentation/screen/product_screen.dart';
+
 abstract class UserShellRoute {
   static final route = ShellRoute(
     parentNavigatorKey: AppRouter.rootNavigatorKey,
@@ -82,6 +85,7 @@ abstract class UserShellRoute {
         },
         routes: [
           GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
             path: SearchProductScreen.path,
             name: SearchProductScreen.name,
             builder: (context, state) {
@@ -92,6 +96,16 @@ abstract class UserShellRoute {
             },
           ),
           GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
+            path: ProductScreen.path,
+            name: ProductScreen.name,
+            builder: (context, state) {
+              final product = state.extra as Map<String, dynamic>;
+              return ProductScreen(product: ProductEntity.fromJson(product));
+            },
+          ),
+          GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
             path: ProductCategoriesScreen.path,
             name: ProductCategoriesScreen.name,
             builder: (context, state) {
@@ -110,6 +124,7 @@ abstract class UserShellRoute {
             },
           ),
           GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
             path: FavoriteProductScreen.path,
             name: FavoriteProductScreen.name,
             builder: (context, state) {
@@ -117,6 +132,7 @@ abstract class UserShellRoute {
             },
           ),
           GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
             path: CartScreen.path,
             name: CartScreen.name,
             builder: (context, state) {
@@ -124,6 +140,7 @@ abstract class UserShellRoute {
             },
           ),
           GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
             path: OrderHistoryScreen.path,
             name: OrderHistoryScreen.name,
             builder: (context, state) {
@@ -131,6 +148,7 @@ abstract class UserShellRoute {
             },
           ),
           GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
             path: PaymentConfirmedScreen.path,
             name: PaymentConfirmedScreen.name,
             builder: (context, state) {
@@ -139,6 +157,7 @@ abstract class UserShellRoute {
             },
           ),
           GoRoute(
+            parentNavigatorKey: AppRouter.rootNavigatorKey,
             path: SelectPaymentScreen.path,
             name: SelectPaymentScreen.name,
             builder: (context, state) {

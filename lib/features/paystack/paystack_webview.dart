@@ -37,7 +37,7 @@ class _PaystackWebviewState extends State<PaystackWebview> {
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) {
-            if (context.mounted) {
+            if (mounted) {
               this.progress.value = progress / 100;
             }
           },

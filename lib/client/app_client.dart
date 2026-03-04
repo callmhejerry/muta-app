@@ -11,7 +11,8 @@ class AppClient {
   AppClient() {
     _dio = Dio(
       BaseOptions(
-        baseUrl: 'https://muta-app-backend.onrender.com/api',
+        baseUrl: "https://muta-app-backend-spbz.onrender.com/api",
+        // baseUrl: 'https://muta-app-backend.onrender.com/api',
         connectTimeout: const Duration(seconds: 30),
         receiveTimeout: const Duration(seconds: 30),
         sendTimeout: const Duration(seconds: 30),

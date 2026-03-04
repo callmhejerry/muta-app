@@ -43,22 +43,6 @@ class CheckoutBloc extends Cubit<CheckoutBlocState> {
           paymentInfo: response.paymentInfo,
         ),
       );
-      // final publicKey = String.fromEnvironment(
-      //   "PAYSTACK_PUB_KEY",
-      //   defaultValue: "pk_test_16d87474868d34c1067978c800613f2696a1559a",
-      // );
-      // final success = await paystack.initialize(publicKey, kDebugMode);
-      // if (success) {
-      //   try {
-      //     final paymentResponse = await paystack.launch(
-      //       response.paymentInfo.accessCode,
-      //     );
-      //   } catch (e) {
-      //     showErrorMessage(e.toString(), title: "Failed to make payments");
-      //   }
-      // } else {
-      //   showErrorMessage("Failed to initialize paystack");
-      // }
     } catch (e, stackTrace) {
       showErrorMessage(
         e.toString(),
