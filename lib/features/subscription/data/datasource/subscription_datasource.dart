@@ -72,6 +72,7 @@ class SubscriptionDatasource {
       path: SubscriptionEndpoint.getActiveSubscription,
     );
     if (response['data']['subscription'] == null) return null;
+
     return ActiveSubcriptionResponseModel.fromJson(
       response['data']['subscription'],
     );

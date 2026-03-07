@@ -64,11 +64,13 @@ class SelectPaymentScreen extends StatefulWidget {
 
   final int totalItems;
   final num amount;
+  final num deliveryFee;
 
   const SelectPaymentScreen({
     super.key,
     required this.amount,
     required this.totalItems,
+    required this.deliveryFee,
   });
 
   @override
@@ -227,7 +229,7 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                           Gap(20),
                           Spacer(),
                           Text(
-                            '#1,000',
+                            widget.deliveryFee.formatToNaira(),
                             style: AppText.smallText.copyWith(
                               fontWeight: FontWeight.w600,
                             ),

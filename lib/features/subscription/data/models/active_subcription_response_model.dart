@@ -8,16 +8,15 @@ class ActiveSubcriptionResponseModel {
   final String coachId;
   final Plan plan;
   final String categoryId;
-  final String? reference;
   final String status;
   final DateTime startDate;
-  final DateTime expiryDate;
   final String? paystackSubscriptionId;
   final String? subscriptionCode;
   final String? paystackAuthorizationToken;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final int v;
+  final bool isGift;
+  final DateTime nextPaymentDate;
 
   ActiveSubcriptionResponseModel({
     required this.id,
@@ -25,16 +24,15 @@ class ActiveSubcriptionResponseModel {
     required this.coachId,
     required this.plan,
     required this.categoryId,
-    required this.reference,
     required this.status,
     required this.startDate,
-    required this.expiryDate,
     required this.paystackSubscriptionId,
     required this.subscriptionCode,
     required this.paystackAuthorizationToken,
     required this.createdAt,
     required this.updatedAt,
-    required this.v,
+    required this.isGift,
+    required this.nextPaymentDate,
   });
 
   factory ActiveSubcriptionResponseModel.fromJson(Map<String, dynamic> json) {
@@ -44,16 +42,15 @@ class ActiveSubcriptionResponseModel {
       coachId: json['coachId'],
       plan: Plan.fromJson(json['planId']),
       categoryId: json['categoryId'],
-      reference: json['reference'],
       status: json['status'],
+      nextPaymentDate: DateTime.parse(json['nextPaymentDate']),
       startDate: DateTime.parse(json['startDate']),
-      expiryDate: DateTime.parse(json['expiryDate']),
       paystackSubscriptionId: json['paystackSubscriptionId'],
       subscriptionCode: json['subscriptionCode'],
       paystackAuthorizationToken: json['paystackAuthorizationToken'],
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
-      v: json['__v'],
+      isGift: json['isGift'] ?? false,
     );
   }
 
@@ -64,16 +61,13 @@ class ActiveSubcriptionResponseModel {
       'coachId': coachId,
       'planId': plan.toJson(),
       'categoryId': categoryId,
-      'reference': reference,
       'status': status,
       'startDate': startDate.toIso8601String(),
-      'expiryDate': expiryDate.toIso8601String(),
       'paystackSubscriptionId': paystackSubscriptionId,
       'subscriptionCode': subscriptionCode,
       'paystackAuthorizationToken': paystackAuthorizationToken,
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
-      '__v': v,
     };
   }
 
@@ -83,7 +77,6 @@ class ActiveSubcriptionResponseModel {
     });
 
     return ActiveSubscriptoinPlanEntity(
-      endDate: expiryDate,
       startDate: startDate,
       category: duration.toCategoryEntity(),
       subscriptionPlanEntity: plan.toEntity(),

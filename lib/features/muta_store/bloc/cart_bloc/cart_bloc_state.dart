@@ -10,6 +10,7 @@ sealed class CartState {
     required this.items,
     required this.totalAmount,
     required this.totalItems,
+
     this.hasMore = false,
   });
 }

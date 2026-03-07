@@ -145,7 +145,7 @@ class UserDatasource {
 
   Future<dynamic> completeOnboarding({
     required String name,
-    required String lastName,
+    required String? lastName,
     required String gender,
     required int? age,
     required List<String> focusArea,
@@ -155,7 +155,7 @@ class UserDatasource {
   }) async {
     final data = {
       'firstName': name,
-      'lastName': lastName,
+      if (lastName != null && lastName.isEmpty) 'lastName': lastName,
       if (age != null) 'age': age,
       'gender': gender,
       'focusArea': focusArea,

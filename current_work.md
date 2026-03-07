@@ -33,3 +33,9 @@ Notification Features:
 - i neeed to be able to delete "ALL" notifications
 - i need to be able to mark one or more notification as read.
 - i will need an endpoint to send the device token that will be used to send push notifications
+
+
+
+
+
+- change the gifting from email to phone

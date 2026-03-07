@@ -5,6 +5,7 @@ import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/user_app_shell.dart';
 import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/features/muta_store/bloc/current_order_price_bloc/current_order_price_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
@@ -136,7 +137,11 @@ abstract class UserShellRoute {
             path: CartScreen.path,
             name: CartScreen.name,
             builder: (context, state) {
-              return CartScreen();
+              return BlocProvider<CurrentOrderPriceBloc>(
+                create: (context) =>
+                    CurrentOrderPriceBloc(ordersRepository: sl()),
+                child: CartScreen(),
+              );
             },
           ),
           GoRoute(
@@ -168,11 +173,16 @@ abstract class UserShellRoute {
                 state.uri.queryParameters['amount']!,
               );
 
+              final num deliveryFee = num.parse(
+                state.uri.queryParameters['deliveryFee']!,
+              );
+
               return BlocProvider(
                 create: (context) => CheckoutBloc(repository: sl()),
                 child: SelectPaymentScreen(
                   amount: amount,
                   totalItems: totalItems,
+                  deliveryFee: deliveryFee,
                 ),
               );
             },

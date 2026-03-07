@@ -91,16 +91,20 @@ class ChatRepository implements IChatRepository {
     final chats = <ChatListTileEntity>[];
 
     for (var chat in response) {
-      final participant = chat.pariticipants.firstWhere((p) => p.id != userId);
+      if (chat.pariticipants.isNotEmpty) {
+        final participant = chat.pariticipants.firstWhere(
+          (p) => p.id != userId,
+        );
 
-      chats.add(
-        ChatListTileEntity(
-          createdAt: chat.createdAt,
-          chatMessages: null,
-          chatId: chat.id,
-          receiver: participant.toUserEntity(),
-        ),
-      );
+        chats.add(
+          ChatListTileEntity(
+            createdAt: chat.createdAt,
+            chatMessages: null,
+            chatId: chat.id,
+            receiver: participant.toUserEntity(),
+          ),
+        );
+      }
     }
     return chats;
   }

@@ -38,7 +38,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
             sl<WebSocketClient>().connect(
               token: authState.$2!,
               userId: user.id,
-              url: AppConfig.wsUrl,
+              url: AppConfig.baseUrl,
             );
             NetworkBinding.start(sl<WebSocketClient>());
           }

@@ -13,9 +13,12 @@ import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
+import 'package:muta_app/features/muta_store/bloc/current_order_price_bloc/current_order_price_bloc.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/sort_products_popup_menu.dart';
+
+import '../../bloc/current_order_price_bloc/current_order_price_state.dart';
 
 class CartScreen extends StatefulWidget {
   static const name = 'cart';
@@ -55,26 +58,52 @@ class _CartScreenState extends State<CartScreen> {
                   ),
                   child: SafeArea(
                     top: false,
-                    child: AppPrimaryButton(
-                      child: Text(
-                        'Checkout (${NumberFormat.currency(locale: 'en_NG', symbol: '₦').format(state.totalAmount)})',
-                        style: AppText.buttonText.copyWith(
-                          fontFamilyFallback: ['Inter'],
+                    child:
+                        BlocConsumer<
+                          CurrentOrderPriceBloc,
+                          CurrentOrderPriceState
+                        >(
+                          listenWhen: (previous, current) =>
+                              previous.stateStatus != current.stateStatus,
+                          listener: (context, currentOrderstate) {
+                            if (currentOrderstate.currentOrderPrice != null) {
+                              context.pushNamed(
+                                switch (AppConfig.userType) {
+                                  .coach => SelectPaymentScreen.coachName,
+                                  _ => SelectPaymentScreen.name,
+                                },
+                                queryParameters: {
+                                  'deliveryFee': currentOrderstate
+                                      .currentOrderPrice!
+                                      .deliveryFee
+                                      .toString(),
+                                  'totalItems': state.totalItems.toString(),
+                                  'amount': currentOrderstate
+                                      .currentOrderPrice!
+                                      .totalAmount
+                                      .toString(),
+                                },
+                              );
+                            }
+                          },
+                          builder: (context, currentPriceState) {
+                            return AppPrimaryButton(
+                              showLoading:
+                                  currentPriceState.stateStatus == .loading,
+                              child: Text(
+                                'Checkout (${NumberFormat.currency(locale: 'en_NG', symbol: '₦').format(state.totalAmount)})',
+                                style: AppText.buttonText.copyWith(
+                                  fontFamilyFallback: ['Inter'],
+                                ),
+                              ),
+                              onTap: () {
+                                context
+                                    .read<CurrentOrderPriceBloc>()
+                                    .getCurrentOrderPrice();
+                              },
+                            );
+                          },
                         ),
-                      ),
-                      onTap: () {
-                        context.pushNamed(
-                          switch (AppConfig.userType) {
-                            .coach => SelectPaymentScreen.coachName,
-                            _ => SelectPaymentScreen.name,
-                          },
-                          queryParameters: {
-                            'totalItems': state.totalItems.toString(),
-                            'amount': state.totalAmount.toString(),
-                          },
-                        );
-                      },
-                    ),
                   ),
                 ),
           appBar: AppBar(

@@ -206,8 +206,7 @@ Widget _buildLoadedCoachesState({
                                     '${coach.firstName} ${coach.lastName}',
                                 gender: coach.gender,
                                 image: coach.image,
-                                isVerified:
-                                    coach.coachVerification.status == .accepted,
+                                isVerified: coach.isVerified,
                                 location: coach.location,
                                 specialties: coach.specialties,
                                 yearsOfExperience: coach.yoe.toString(),

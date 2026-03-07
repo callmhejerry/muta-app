@@ -39,6 +39,20 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
     }
   }
 
+  void validateCoachName(String? name) {
+    if (name == null || name.isEmpty) {
+      throw ValidationException(message: "Name cannot be empty");
+    }
+    final names = name.split(RegExp(r'\s+'));
+
+    if (names.length < 2) {
+      throw ValidationException(
+        message: "Please enter your first name and last name",
+      );
+    }
+    return;
+  }
+
   void validateGender(String? gender) {
     if (gender == null) {
       throw ValidationException(message: 'Gender cannot be empty');
@@ -180,7 +194,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
   }) {
     try {
       validateGender(gender);
-      validateName(name);
+      validateCoachName(name);
       validateLocation(location);
       validateYearsOfExperience(yearsOfExperience);
       emit(
@@ -261,7 +275,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
         );
       }
     } catch (e, stackTrace) {
-      if (context.mounted) {
+      if (context.mounted && context.canPop()) {
         context.pop();
       }
       if (e is ValidationException) {

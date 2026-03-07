@@ -131,7 +131,7 @@ class UserResponseDto {
           gender: gender ?? 'nill',
           location: location ?? 'nill',
           specialty: specialty ?? [],
-          coachVerification: coachVerification!,
+          coachVerification: coachVerification,
           yearsOfExperience: yearsOfExperience?.toString() ?? 'nill',
         );
         break;

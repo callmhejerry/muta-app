@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
+import 'package:muta_app/features/muta_store/bloc/current_order_price_bloc/current_order_price_bloc.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/search_product_screen.dart';
@@ -158,7 +159,11 @@ abstract class CoachShellRoute {
             path: CartScreen.coachPath,
             name: CartScreen.coachName,
             builder: (context, state) {
-              return CartScreen();
+              return BlocProvider<CurrentOrderPriceBloc>(
+                create: (context) =>
+                    CurrentOrderPriceBloc(ordersRepository: sl()),
+                child: CartScreen(),
+              );
             },
           ),
           GoRoute(
@@ -190,10 +195,15 @@ abstract class CoachShellRoute {
                 state.uri.queryParameters['amount']!,
               );
 
+              final num deliveryFee = num.parse(
+                state.uri.queryParameters['deliveryFee']!,
+              );
+
               return BlocProvider(
                 create: (context) => CheckoutBloc(repository: sl()),
                 child: SelectPaymentScreen(
                   amount: amount,
+                  deliveryFee: deliveryFee,
                   totalItems: totalItems,
                 ),
               );

@@ -22,6 +22,7 @@ class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
     'Reducing stress',
     'Improving mood',
     'Sleep tracking',
+    'Postpartum recovery',
     'Progress tracking',
     'Workout consistency',
     'Nutrition planning',

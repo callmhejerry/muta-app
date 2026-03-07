@@ -87,11 +87,11 @@ class SubscriptionRepository implements ISubscriptionRepository {
         gender: response.gender,
         id: response.id,
         image: response.image,
-        coachVerification: response.coachVerification,
         lastName: response.lastName ?? '',
         location: response.location ?? '',
         specialties: response.specialty,
         yoe: response.yearsOfExperience,
+        isVerified: response.isCoachVerified,
       );
     }).toList();
   }

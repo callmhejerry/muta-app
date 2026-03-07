@@ -6,12 +6,10 @@ enum SubcriptionStatus { active, cancelled, atttention }
 class ActiveSubscriptoinPlanEntity {
   final SubscriptionPlanEntity subscriptionPlanEntity;
   final DateTime startDate;
-  final DateTime? endDate;
   final SubcriptionStatus status;
   final SubscriptionCategoryEntity category;
 
   ActiveSubscriptoinPlanEntity({
-    required this.endDate,
     required this.startDate,
     required this.subscriptionPlanEntity,
     required this.status,
@@ -20,7 +18,6 @@ class ActiveSubscriptoinPlanEntity {
 
   factory ActiveSubscriptoinPlanEntity.fromJson(Map<String, dynamic> json) {
     return ActiveSubscriptoinPlanEntity(
-      endDate: DateTime.tryParse(json['endDate'] ?? ''),
       startDate: DateTime.tryParse(json['startDate'] ?? '') ?? DateTime.now(),
       subscriptionPlanEntity: SubscriptionPlanEntity.fromJson(
         json['subscriptionPlanEntity'],
@@ -34,7 +31,6 @@ class ActiveSubscriptoinPlanEntity {
     return {
       'subscriptionPlanEntity': subscriptionPlanEntity.toJson(),
       'startDate': startDate.toIso8601String(),
-      'endDate': endDate?.toIso8601String(),
       'status': status.name,
       'category': category.toJson(),
     };

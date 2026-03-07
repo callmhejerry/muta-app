@@ -111,6 +111,8 @@ class CoachClientView extends StatelessWidget {
 
             itemCount: state.privateChats.values.length,
           );
+        } else if (chats.isEmpty) {
+          return Center(child: Text("No clients yet", textAlign: .center));
         }
 
         if (state.privateChatSyncStatus == StateStatus.error) {

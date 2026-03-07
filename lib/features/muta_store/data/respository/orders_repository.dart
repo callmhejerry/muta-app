@@ -1,4 +1,5 @@
 import 'package:muta_app/features/muta_store/data/datasource/orders/order_datasource.dart';
+import 'package:muta_app/features/muta_store/data/dto/order_price_response_dto.dart';
 import 'package:muta_app/features/muta_store/data/dto/place_order_response_dto.dart';
 import 'package:muta_app/features/muta_store/entities/order_entity.dart';
 
@@ -33,5 +34,9 @@ class OrdersRepository {
   Future<dynamic> cancelOrder({required String orderId}) async {
     final resposne = await datasource.cancelOrder(orderId: orderId);
     return resposne;
+  }
+
+  Future<OrderPriceResponseDto> getCurrentOrderPrice() {
+    return datasource.getCurrentOrderPrice();
   }
 }
