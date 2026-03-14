@@ -1,11 +1,12 @@
 import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_endpoint.dart';
 import 'package:muta_app/features/subscription/data/models/active_subcription_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/coach_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/data/models/subscription_response_model.dart';
 
-class SubscriptionDatasource {
+class SubscriptionDatasource with FormValidationMixin {
   final AppClient appClient;
   SubscriptionDatasource({required this.appClient});
 
@@ -19,7 +20,7 @@ class SubscriptionDatasource {
   Future<PaymentInitializationResponse> subcribe({
     required String coachId,
     required String email,
-    required String? recipientEmail,
+    required String? recipientEmailOrPhoneNumber,
     bool isGift = false,
     required num amount,
     required String categoryId,
@@ -35,7 +36,8 @@ class SubscriptionDatasource {
       'isGift': isGift,
       'categoryId': categoryId,
       'coachId': coachId,
-      if (recipientEmail != null) 'recipientEmail': recipientEmail,
+      'recipientEmail': ?isEmail(recipientEmailOrPhoneNumber),
+      'phoneNumber': ?isPhoneNumber(recipientEmailOrPhoneNumber),
       'paystackSubscriptionCode': paystackSubscribtionCode,
     };
     final response = await appClient.post(
@@ -86,5 +88,15 @@ class SubscriptionDatasource {
     );
 
     return response;
+  }
+
+  String? isPhoneNumber(String? phoneNumber) {
+    if (validateNigerianPhoneNumber(phoneNumber) == null) return phoneNumber;
+    return null;
+  }
+
+  String? isEmail(String? email) {
+    if (validateEmail(email) == null) return email;
+    return null;
   }
 }

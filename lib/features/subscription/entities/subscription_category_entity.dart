@@ -5,6 +5,8 @@ enum SubscriptionCategoryDurationType {
   static SubscriptionCategoryDurationType fromName(String name) {
     if (name == SubscriptionCategoryDurationType.annual.name) {
       return SubscriptionCategoryDurationType.annual;
+    } else if (name.toLowerCase() == 'yearly') {
+      return .annual;
     }
     return SubscriptionCategoryDurationType.monthly;
   }

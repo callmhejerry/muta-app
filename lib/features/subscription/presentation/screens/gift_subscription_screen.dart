@@ -20,12 +20,12 @@ class GiftSubscriptionScreen extends StatefulWidget {
 
 class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
     with FormValidationMixin {
-  TextEditingController emailController = TextEditingController();
+  TextEditingController emailOrPhoneController = TextEditingController();
   TextEditingController customMessageController = TextEditingController();
 
   @override
   void dispose() {
-    emailController.dispose();
+    emailOrPhoneController.dispose();
     customMessageController.dispose();
     super.dispose();
   }
@@ -67,11 +67,11 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
 
             AppTextField(
               title: Text(
-                "Recipient’s email address",
+                "Recipient’s email or phone number",
                 style: AppText.smallText,
               ),
-              controller: emailController,
-              hintText: 'Enter email address',
+              controller: emailOrPhoneController,
+              hintText: 'Enter email or phone number',
               prefixIcon: SvgPicture.asset(
                 'assets/svgs/mail.svg',
                 fit: BoxFit.scaleDown,
@@ -90,19 +90,29 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
             ),
             Gap(30),
             ListenableBuilder(
-              listenable: emailController,
+              listenable: emailOrPhoneController,
               builder: (context, _) {
                 return AppPrimaryButton(
                   isDisabled:
-                      emailController.text.trim().isEmpty ||
-                      validateEmail(emailController.text) != null,
+                      validateEmail(emailOrPhoneController.text) != null &&
+                      validateNigerianPhoneNumber(
+                            emailOrPhoneController.text,
+                          ) !=
+                          null,
                   child: Text('Continue', style: AppText.buttonText),
                   onTap: () {
-                    if (emailController.text.trim().isEmpty) return;
-                    if (validateEmail(emailController.text) != null) return;
+                    if (emailOrPhoneController.text.trim().isEmpty) return;
+                    if (validateEmail(emailOrPhoneController.text) != null &&
+                        validateNigerianPhoneNumber(
+                              emailOrPhoneController.text,
+                            ) !=
+                            null) {
+                      return;
+                    }
+
                     context.pushNamed(
                       SelectPlanScreen.name,
-                      queryParameters: {'email': emailController.text},
+                      queryParameters: {'email': emailOrPhoneController.text},
                     );
                   },
                 );

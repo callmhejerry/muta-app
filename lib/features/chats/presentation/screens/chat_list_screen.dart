@@ -149,6 +149,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
               separatorBuilder: (context, index) => Gap(10),
               itemCount: state.privateChats.values.length,
             );
+          } else if (chats.isEmpty) {
+            return Center(child: Text('No chats yet'));
           }
 
           if (state.privateChatSyncStatus == StateStatus.error) {

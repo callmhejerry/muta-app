@@ -82,7 +82,7 @@ class _CoachStatsSectionState extends State<CoachStatsSection> {
                 shrinkWrap: true,
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
-                childAspectRatio: 169 / 134,
+                childAspectRatio: 169 / 136,
                 mainAxisSpacing: 12,
                 padding: .symmetric(horizontal: 20),
                 physics: NeverScrollableScrollPhysics(),

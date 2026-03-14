@@ -128,7 +128,7 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                                           .read<PaymentSubscriptionBloc>()
                                           .gift(
                                             context: context,
-                                            email: widget.email!,
+                                            emailOrPhoneNumber: widget.email!,
                                           );
                                       return;
                                     }

@@ -34,14 +34,14 @@ class SubscriptionRepository implements ISubscriptionRepository {
     required SubscriptionCategoryEntity subscriptionCategory,
     required String giverEmail,
     required String coachId,
-    required String recipientEmail,
+    required String? recipientEmailOrPhoneNumber,
     required String planId,
     required SubscriptionCategoryDurationType duration,
   }) async {
     final response = await subscriptionDatasource.subcribe(
       coachId: coachId,
       email: giverEmail,
-      recipientEmail: recipientEmail,
+      recipientEmailOrPhoneNumber: recipientEmailOrPhoneNumber,
       amount: subscriptionCategory.amount,
       categoryId: subscriptionCategory.id,
       planId: planId,
@@ -68,7 +68,7 @@ class SubscriptionRepository implements ISubscriptionRepository {
       amount: subscriptionCategory.amount,
       categoryId: subscriptionCategory.id,
       planId: planId,
-      recipientEmail: null,
+      recipientEmailOrPhoneNumber: null,
       isGift: false,
       paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
     );

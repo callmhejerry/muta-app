@@ -141,8 +141,7 @@ class _ForumScreenState extends State<ForumScreen> {
           if (AppConfig.userType == UserType.user)
             BlocBuilder<ManageSubcriptionBloc, ManageSubscriptionBlocState>(
               builder: (context, state) {
-                // Todo: change this back to the accurate null check
-                if (state.activeSubscriptionPlanEntity == null) {
+                if (state.activeSubscriptionPlanEntity != null) {
                   return InkWell(
                     onTap: () {
                       context.pushNamed(ChatListScreen.name);

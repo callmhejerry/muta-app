@@ -5,9 +5,8 @@ import 'package:muta_app/features/subscription/entities/subscription_plan_entity
 class ActiveSubcriptionResponseModel {
   final String id;
   final String user;
-  final String coachId;
   final Plan plan;
-  final String categoryId;
+  final Category categoryId;
   final String status;
   final DateTime startDate;
   final String? paystackSubscriptionId;
@@ -16,12 +15,11 @@ class ActiveSubcriptionResponseModel {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final bool isGift;
-  final DateTime nextPaymentDate;
+  final DateTime? nextPaymentDate;
 
   ActiveSubcriptionResponseModel({
     required this.id,
     required this.user,
-    required this.coachId,
     required this.plan,
     required this.categoryId,
     required this.status,
@@ -39,11 +37,12 @@ class ActiveSubcriptionResponseModel {
     return ActiveSubcriptionResponseModel(
       id: json['_id'],
       user: json['user'],
-      coachId: json['coachId'],
       plan: Plan.fromJson(json['planId']),
-      categoryId: json['categoryId'],
+      categoryId: Category.fromJson(json['categoryId']),
       status: json['status'],
-      nextPaymentDate: DateTime.parse(json['nextPaymentDate']),
+      nextPaymentDate: json['nextPaymentDate'] != null
+          ? DateTime.parse(json['nextPaymentDate'])
+          : null,
       startDate: DateTime.parse(json['startDate']),
       paystackSubscriptionId: json['paystackSubscriptionId'],
       subscriptionCode: json['subscriptionCode'],
@@ -58,7 +57,6 @@ class ActiveSubcriptionResponseModel {
     return {
       '_id': id,
       'user': user,
-      'coachId': coachId,
       'planId': plan.toJson(),
       'categoryId': categoryId,
       'status': status,
@@ -72,13 +70,9 @@ class ActiveSubcriptionResponseModel {
   }
 
   ActiveSubscriptoinPlanEntity toSubscriptionEntity() {
-    final duration = plan.categories.firstWhere((cate) {
-      return cate.id == categoryId;
-    });
-
     return ActiveSubscriptoinPlanEntity(
       startDate: startDate,
-      category: duration.toCategoryEntity(),
+      category: categoryId.toCategoryEntity(),
       subscriptionPlanEntity: plan.toEntity(),
       status: switch (status) {
         "active" => SubcriptionStatus.active,

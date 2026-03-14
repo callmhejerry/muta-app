@@ -2,13 +2,11 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
-import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 
 import 'manage_subscription_bloc_state.dart';
 
-class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState>
-    with HydratedMixin {
+class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
   ISubscriptionRepository subscriptionRepository;
   UserRepository userRepository;
   ManageSubcriptionBloc({
@@ -22,9 +20,7 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState>
            error: null,
            errorMessage: null,
          ),
-       ) {
-    hydrate();
-  }
+       );
 
   Future<void> getSubscriptionStatus() async {
     if (state.stateStatus == StateStatus.loading) return;
@@ -71,29 +67,29 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState>
     }
   }
 
-  @override
-  String get storagePrefix =>
-      'manage-subscription-bloc-state-${userRepository.user?.id}';
+  // @override
+  // String get storagePrefix =>
+  //     'manage-subscription-bloc-state-${userRepository.user?.id}';
 
-  @override
-  ManageSubscriptionBlocState? fromJson(Map<String, dynamic> json) {
-    if (json['activeSubscription'] != null) {
-      return ManageSubscriptionBlocState(
-        stateStatus: StateStatus.success,
-        cancelSubscriptionStatus: StateStatus.initial,
-        activeSubscriptionPlanEntity: ActiveSubscriptoinPlanEntity.fromJson(
-          json['activeSubscription'],
-        ),
-        error: null,
-        errorMessage: null,
-      );
-    }
+  // @override
+  // ManageSubscriptionBlocState? fromJson(Map<String, dynamic> json) {
+  //   if (json['activeSubscription'] != null) {
+  //     return ManageSubscriptionBlocState(
+  //       stateStatus: StateStatus.success,
+  //       cancelSubscriptionStatus: StateStatus.initial,
+  //       activeSubscriptionPlanEntity: ActiveSubscriptoinPlanEntity.fromJson(
+  //         json['activeSubscription'],
+  //       ),
+  //       error: null,
+  //       errorMessage: null,
+  //     );
+  //   }
 
-    return null;
-  }
+  //   return null;
+  // }
 
-  @override
-  Map<String, dynamic>? toJson(ManageSubscriptionBlocState state) {
-    return {'activeSubscription': state.activeSubscriptionPlanEntity?.toJson()};
-  }
+  // @override
+  // Map<String, dynamic>? toJson(ManageSubscriptionBlocState state) {
+  //   return {'activeSubscription': state.activeSubscriptionPlanEntity?.toJson()};
+  // }
 }

@@ -11,7 +11,7 @@ abstract interface class ISubscriptionRepository {
     required String giverEmail,
     required String coachId,
     required String planId,
-    required String recipientEmail,
+    required String? recipientEmailOrPhoneNumber,
     required SubscriptionCategoryDurationType duration,
   });
 

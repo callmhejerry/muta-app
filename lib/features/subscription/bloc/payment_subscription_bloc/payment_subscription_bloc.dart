@@ -91,7 +91,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
   }
 
   Future<void> gift({
-    required String email,
+    required String? emailOrPhoneNumber,
     required BuildContext context,
   }) async {
     if (state.selectedCoachId == null) return;
@@ -109,7 +109,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
         subscriptionCategory: state.selectedSubcriptionEntity!,
         coachId: state.selectedCoachId!,
         giverEmail: giver,
-        recipientEmail: email,
+        recipientEmailOrPhoneNumber: emailOrPhoneNumber,
         planId: state.selectedSubscriptionPlan!.id,
       );
 
@@ -119,7 +119,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
         if (rootContext.mounted) {
           _navigate(
             isGift: true,
-            recipientEmail: email,
+            recipientEmail: emailOrPhoneNumber,
             context: context,
             authorizationUrl: response.authorizationUrl!,
           );
