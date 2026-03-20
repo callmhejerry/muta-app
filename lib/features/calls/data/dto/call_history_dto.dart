@@ -11,7 +11,7 @@ class CallHistoryDto {
   final String status;
   final DateTime? startTime;
   final DateTime? endTime;
-  final String sessionId;
+  final String channelId;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final bool isRead;
@@ -23,7 +23,7 @@ class CallHistoryDto {
     required this.createdAt,
     required this.endTime,
     required this.receiver,
-    required this.sessionId,
+    required this.channelId,
     required this.startTime,
     required this.status,
     required this.updatedAt,
@@ -43,7 +43,7 @@ class CallHistoryDto {
           ? DateTime.tryParse(json['endTime'])?.toLocal()
           : null,
       receiver: CallUserDto.fromJson(json['receiverId']),
-      sessionId: json['sessionId'],
+      channelId: json['channelId'],
       startTime: json['startTime'] != null
           ? DateTime.tryParse(json['startTime'])?.toLocal()
           : null,
@@ -65,7 +65,7 @@ class CallHistoryDto {
       callId: callId,
       callStatus: CallStatus.values.byName(status),
       caller: caller.toCallUserEntity(),
-      channelId: sessionId,
+      channelId: channelId,
       createdAt: createdAt,
       receiver: receiver.toCallUserEntity(),
       updatedAt: updatedAt,

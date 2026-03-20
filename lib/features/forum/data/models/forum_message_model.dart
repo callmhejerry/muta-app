@@ -3,7 +3,7 @@ import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
 class ForumMessageModel {
   final String id;
   final String roomId;
-  final List<MessageSender> readBy;
+  final List<String> readBy;
   final DateTime createdAt;
   final DateTime updatedAt;
   final String messageType;
@@ -26,16 +26,26 @@ class ForumMessageModel {
   });
 
   factory ForumMessageModel.fromJson(Map<String, dynamic> json) {
+    final MessageSender? sender = switch (json['senderId']) {
+      Map<String, dynamic> value => MessageSender.fromJson(value),
+      _ => null,
+    };
+    final List<String> readyBy = switch (json['readBy']) {
+      List<Map<String, dynamic>> value => List<Map<String, dynamic>>.from(
+        value,
+      ).map<String>((rb) => rb['_id']).toList(),
+      List<String> value => value,
+      _ => [],
+    };
+
     return ForumMessageModel(
       likesCount: json['likeCount'] ?? 0,
       createdAt: DateTime.parse(json['createdAt']).toLocal(),
       id: json['_id'] ?? '',
       messageType: json['type'] ?? 'text',
       message: json['message'] ?? '',
-      sender: json['senderId'] != null
-          ? MessageSender.fromJson(json['senderId'])
-          : null,
-      readBy: MessageSender.fromList(json['readBy']),
+      sender: sender,
+      readBy: readyBy,
       roomId: json['roomId'] ?? '',
       isLikedByMe: json['isLikedByMe'] ?? false,
       updatedAt: DateTime.parse(json['updatedAt']).toLocal(),

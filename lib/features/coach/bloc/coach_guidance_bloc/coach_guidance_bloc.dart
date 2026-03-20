@@ -1,10 +1,10 @@
 import 'package:bloc/bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_event.dart';
 import 'package:muta_app/features/coach/domain/entity/coach_guidance_entity.dart';
 
+import '../../../../core/utils/app_logger.dart';
 import '../../domain/repo/coach_guidance_repository.dart';
 import 'coach_guidance_bloc_state.dart';
 
@@ -67,7 +67,7 @@ class CoachGuidanceBloc
         ),
       );
     } catch (e, s) {
-      AppLogger.e(e.toString(), e, s);
+      AppLogger.e('Failed to get coach guidance', e, s);
       emit(
         state.copyWith(
           error: e,

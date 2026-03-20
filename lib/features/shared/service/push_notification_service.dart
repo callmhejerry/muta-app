@@ -5,7 +5,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:muta_app/core/constants.dart';
-import 'package:muta_app/core/observability/app_logger.dart';
+import 'package:muta_app/core/utils/app_logger.dart';
 import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
 import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
 import 'package:muta_app/features/calls/data/dto/scheduled_call_dto.dart';
@@ -53,9 +53,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
           callStatus: CallStatus.rejected,
         );
       } catch (e, s) {
-        AppLogger.e("Update call status to declined failed", e, s, {
-          "call": call.toJson(),
-        });
+        AppLogger.e("Update call status to declined failed", e, s);
       }
     });
 
@@ -63,9 +61,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
       try {
         await CallStorage.saveCall(call.toJson());
       } catch (e, s) {
-        AppLogger.e("Failed to save call to local storage", e, s, {
-          "call": call.toJson(),
-        });
+        AppLogger.e("Failed to save call to local storage", e, s);
       }
     });
 
@@ -77,9 +73,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
           callStatus: CallStatus.missed,
         );
       } catch (e, s) {
-        AppLogger.e("Update call status to declined missed", e, s, {
-          "call": call.toJson(),
-        });
+        AppLogger.e("Update call status to declined missed", e, s);
       }
     });
 
@@ -168,27 +162,26 @@ class PushNotificationService {
   }
 
   Future<void> handleForegroundMessages(RemoteMessage message) async {
-    if (kDebugMode) {
-      print("[PushNotificationService] Foreground message received");
-      print("[PushNotificationService] Message data: ${message.data}");
-      print(
-        "[PushNotificationService] Message notification: ${message.notification}, Message type: ${message.messageType}",
-      );
-    }
-
     try {
+      final notification = jsonDecode(message.data['notification']);
       final notificationType = NotificationType.values.byName(
         message.data['notificationType'],
       );
 
+      AppLogger.d({
+        'message': "Foreground message received",
+        'data': message.data,
+        'notification': notification,
+      });
+
       switch (notificationType) {
         case NotificationType.call:
-          final call = CallResponseDto.fromJson(message.data);
+          final call = CallResponseDto.fromJson(notification);
           CallNotificationService.showIncomingCall(call: call.toCallEntity());
           break;
         case NotificationType.general:
-          final title = message.data['title'] ?? "";
-          final body = message.data['body'] ?? "";
+          final title = message.data['notification']['title'] ?? "";
+          final body = message.data['notification']['body'] ?? "";
           NotificationService.showNotification(
             title: title,
             body: body,
@@ -197,9 +190,9 @@ class PushNotificationService {
           break;
         case NotificationType.chat:
           final chatMessage = ChatMessageResponseDto.fromJson(
-            message.data['message'],
+            notification['message'],
           );
-          final senderName = message.data['senderName'];
+          final senderName = notification['senderName'];
           // final senderImage = message.data['senderImage'];
           NotificationService.showNotification(
             title: senderName,
@@ -209,9 +202,9 @@ class PushNotificationService {
           break;
         case NotificationType.forum:
           final forumMessage = ForumMessageModel.fromJson(
-            message.data['message'],
+            notification['message'],
           );
-          final senderName = message.data['senderName'];
+          final senderName = notification['senderName'];
           NotificationService.showNotification(
             title: "Forum",
             body: "$senderName: ${forumMessage.message}",
@@ -219,9 +212,9 @@ class PushNotificationService {
           );
           break;
         case .scheduledCall:
-          final scheduledCall = ScheduledCallDto.fromJson(message.data);
+          final scheduledCall = ScheduledCallDto.fromJson(notification);
           await NotificationService.scheduleNotification(
-            id: DateTime.now().millisecondsSinceEpoch % 1000,
+            id: scheduledCall.hashCode,
             payload: jsonEncode(message.data),
             date: scheduledCall.scheduledDateTime.subtract(
               Duration(minutes: 5),
@@ -237,11 +230,13 @@ class PushNotificationService {
         default:
       }
 
-      if (message.notification != null) {
+      if (message.notification != null && message.data.isEmpty) {
         final title = message.notification!.title ?? '';
         final body = message.notification!.body ?? '';
         NotificationService.showNotification(title: title, body: body);
       }
-    } catch (_) {}
+    } catch (e, s) {
+      AppLogger.e("Failed to show foreground notification", e, s);
+    }
   }
 }

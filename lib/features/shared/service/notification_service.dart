@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:go_router/go_router.dart';
-import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/router/router.dart';
@@ -12,6 +11,7 @@ import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_timezone/flutter_timezone.dart';
 
+import '../../../core/utils/app_logger.dart';
 import '../../home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import '../../home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 
@@ -92,7 +92,7 @@ class NotificationService {
           break;
       }
     } catch (e, s) {
-      AppLogger.e(e.toString(), e, s);
+      AppLogger.e("Failed to handle on receive notification", e, s);
     }
   }
 
@@ -135,7 +135,7 @@ class NotificationService {
     );
 
     await _notificationsPlugin.show(
-      DateTime.now().microsecondsSinceEpoch,
+      title.hashCode,
       title,
       body,
       notificationDetails,

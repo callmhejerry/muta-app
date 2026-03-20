@@ -60,7 +60,7 @@ class CallRepository implements ICallRepository {
 
   @override
   Future<dynamic> joinCall({required CallEntity call}) async {
-    return await callDatasource.acceptCall(sessionId: call.channelId);
+    return await callDatasource.acceptCall(channelId: call.channelId);
   }
 
   @override
@@ -95,7 +95,7 @@ class CallRepository implements ICallRepository {
     required CallStatus callStatus,
   }) async {
     await callDatasource.updateCallStatus(
-      sessionId: call.channelId,
+      channelId: call.channelId,
       status: callStatus,
     );
   }

@@ -20,6 +20,7 @@ class _FitnessGoalPageState extends State<FitnessGoalPage> {
     'Weight gain',
     'Weight loss',
     'Improve physical health',
+    'Post partum recovery',
     'Improve physique',
     'Reducing stress',
     'Improving mood',

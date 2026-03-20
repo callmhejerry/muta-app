@@ -18,16 +18,26 @@ class ChatMessageResponseDto {
   });
 
   factory ChatMessageResponseDto.fromJson(Map<String, dynamic> json) {
-    final readyBy = List<Map<String, dynamic>>.from(
-      json['readBy'],
-    ).map<String>((rb) => rb['_id']).toList();
+    final List<String> readyBy = switch (json['readBy']) {
+      List<Map<String, dynamic>> value => List<Map<String, dynamic>>.from(
+        value,
+      ).map<String>((rb) => rb['_id']).toList(),
+      List<String> value => value,
+      _ => [],
+    };
+
+    final String senderId = switch (json['senderId']) {
+      String value => value,
+      Map<String, dynamic> value => value['_id'],
+      _ => throw "Invalid sender id",
+    };
 
     return ChatMessageResponseDto(
       chatId: json['roomId'],
       createdAt: DateTime.parse(json['createdAt']).toLocal(),
       messageId: json['_id'],
       message: json['message'],
-      senderId: json['senderId']['_id'],
+      senderId: senderId,
       readBy: readyBy,
     );
   }

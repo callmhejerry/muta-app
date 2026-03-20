@@ -173,7 +173,7 @@ class _ScheduleCallTimeState extends State<ScheduleCallTime> {
   @override
   Widget build(BuildContext context) {
     return Row(
-      spacing: 20,
+      spacing: 10,
       children: [
         Expanded(
           child: InkWell(
@@ -199,7 +199,7 @@ class _ScheduleCallTimeState extends State<ScheduleCallTime> {
                 Flexible(
                   child: Text(
                     startTime.formatTimeOfDay(context),
-                    style: AppText.smallText,
+                    style: AppText.tinyText,
                   ),
                 ),
               ],
@@ -232,9 +232,11 @@ class _ScheduleCallTimeState extends State<ScheduleCallTime> {
               spacing: 8,
               children: [
                 Text("End Time:"),
-                Text(
-                  endTime.formatTimeOfDay(context),
-                  style: AppText.smallText,
+                Flexible(
+                  child: Text(
+                    endTime.formatTimeOfDay(context),
+                    style: AppText.tinyText,
+                  ),
                 ),
               ],
             ),

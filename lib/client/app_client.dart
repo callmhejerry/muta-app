@@ -1,10 +1,11 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/client/auth_interceptor.dart';
-import 'package:muta_app/core/observability/dio_observability_interceptor.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/locator.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class AppClient {
   late final Dio _dio;
@@ -21,7 +22,16 @@ class AppClient {
     );
     _dio.interceptors.addAll([
       AuthInterceptor(_dio, sl<AuthKeyManager>()),
-      DioObservabilityInterceptor(),
+      PrettyDioLogger(
+        enabled: kDebugMode,
+        compact: true,
+        error: true,
+        maxWidth: 120,
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+      ),
     ]);
   }
 

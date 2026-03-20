@@ -34,7 +34,7 @@ class MainActivity: FlutterFragmentActivity(){
         super.onDestroy()
     }
 
-    suspend fun updateCallStatus(sessionId: String, status: CallStatus): Any {
+    suspend fun updateCallStatus(channelId: String, status: CallStatus): Any {
     val statusValue = when (status) {
         CallStatus.ANSWERED -> "answered"
         CallStatus.RINGING -> "ringing"
@@ -45,7 +45,7 @@ class MainActivity: FlutterFragmentActivity(){
 
     val json = """
         {
-            "sessionId": "$sessionId",
+            "channelId": "$channelId",
             "status": "$statusValue"
         }
     """.trimIndent()

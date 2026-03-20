@@ -71,4 +71,13 @@ class ChatMessageEntity extends ChangeNotifier {
     senderId: "12443",
     messageStatus: ChatMessageStatus.sent,
   );
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is ChatMessageEntity && other.id == id;
+  }
+
+  @override
+  int get hashCode => id.hashCode;
 }

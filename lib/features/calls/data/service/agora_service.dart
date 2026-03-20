@@ -5,7 +5,7 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class AgoraService {
-  late RtcEngine? engine;
+  RtcEngine? engine;
 
   Future<void> initializeEngine() async {
     engine = createAgoraRtcEngine();

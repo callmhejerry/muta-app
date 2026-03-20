@@ -1,9 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-
-import 'app_logger.dart';
 
 Future<void> initSentry(SentryFlutterOptions options) async {
   const flavor = String.fromEnvironment('FLAVOR', defaultValue: 'dev');
@@ -16,12 +13,11 @@ Future<void> initSentry(SentryFlutterOptions options) async {
   options.dsn = sentryDsn;
   options.tracesSampleRate = _getTracesSampleRate(flavor);
   options.environment = flavor;
-  options.enableLogs = flavor == "prod";
 
   options.beforeSend = (SentryEvent event, Hint? hint) async {
     if (event.request?.data != null) {
       event.request = SentryRequest(
-        data: _maskData(event.request!.data),
+        data: maskData(event.request!.data),
         apiTarget: event.request!.apiTarget,
         cookies: event.request!.cookies,
         headers: event.request!.headers,
@@ -30,15 +26,6 @@ Future<void> initSentry(SentryFlutterOptions options) async {
     }
     return event;
   };
-
-  // Set global meta
-  PackageInfo packageInfo = await PackageInfo.fromPlatform();
-
-  String version = packageInfo.version;
-  String buildNumber = packageInfo.buildNumber;
-  AppLogger.globalMeta['flavor'] = flavor;
-  AppLogger.globalMeta['version'] = version;
-  AppLogger.globalMeta['build_number'] = buildNumber;
 }
 
 Future<String?> _getSentryDsn() async {
@@ -64,7 +51,7 @@ double _getTracesSampleRate(String flavor) {
   }
 }
 
-dynamic _maskData(dynamic data) {
+dynamic maskData(dynamic data) {
   if (data is Map) {
     final maskedData = <String, dynamic>{};
     data.forEach((key, value) {
@@ -72,12 +59,12 @@ dynamic _maskData(dynamic data) {
           (_isSensitive(key as String) || _isSensitive(value))) {
         maskedData[key] = '***';
       } else {
-        maskedData[key] = _maskData(value);
+        maskedData[key] = maskData(value);
       }
     });
     return maskedData;
   } else if (data is List) {
-    return data.map(_maskData).toList();
+    return data.map(maskData).toList();
   }
   return data;
 }

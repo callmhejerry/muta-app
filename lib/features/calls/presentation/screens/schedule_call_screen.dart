@@ -125,6 +125,7 @@ class _ScheduleCallScreenState extends State<ScheduleCallScreen> {
                       if (state.stateStatus == .success) {
                         await showModalBottomSheet(
                           context: context,
+                          isScrollControlled: true,
                           shape: RoundedRectangleBorder(
                             borderRadius: .only(
                               topLeft: .circular(45),

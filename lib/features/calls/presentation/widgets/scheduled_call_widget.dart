@@ -33,20 +33,12 @@ class ScheduleCallWidget extends StatelessWidget {
             spacing: 14,
             children: [
               CircleAvatar(
-                child: switch (AppConfig.userType) {
-                  .coach =>
-                    scheduledCallEntity.call.callRecipient.imageUrl != null
-                        ? Image.network(
-                            scheduledCallEntity.call.callRecipient.imageUrl!,
-                          )
-                        : null,
-                  .user =>
+                backgroundImage:
                     scheduledCallEntity.call.callInitiator.imageUrl != null
-                        ? Image.network(
-                            scheduledCallEntity.call.callInitiator.imageUrl!,
-                          )
-                        : null,
-                },
+                    ? Image.network(
+                        scheduledCallEntity.call.callInitiator.imageUrl!,
+                      ).image
+                    : null,
               ),
               Expanded(
                 child: Column(
@@ -54,19 +46,26 @@ class ScheduleCallWidget extends StatelessWidget {
                   crossAxisAlignment: .start,
                   children: [
                     Text(
-                      "Invitation to Call",
+                      switch (AppConfig.userType) {
+                        .coach => "Scheduled call",
+                        .user => "Invitation to Call",
+                      },
                       style: AppText.bodyBase.copyWith(
                         fontSize: 15,
                         height: 1.6,
                       ),
                     ),
-                    Text(
-                      '${isToday(scheduledCallEntity.callDate) ? "Today" : DateFormat('dd, MMM, yyyy').format(scheduledCallEntity.callDate)}, ${scheduledCallEntity.startTime} - ${scheduledCallEntity.endTime}, by  ${switch (AppConfig.userType) {
-                        .coach => scheduledCallEntity.call.callRecipient.userName,
-                        .user => "Coach ${scheduledCallEntity.call.callInitiator.userName}",
-                      }}',
-                      style: AppText.tinyText.copyWith(height: 1.6),
-                    ),
+
+                    switch (AppConfig.userType) {
+                      .coach => Text(
+                        '${isToday(scheduledCallEntity.callDate) ? "Today" : DateFormat('dd, MMM, yyyy').format(scheduledCallEntity.callDate)}, ${scheduledCallEntity.startTime} - ${scheduledCallEntity.endTime}, you have a call with ${scheduledCallEntity.call.callInitiator.userName}',
+                      ),
+                      .user => Text(
+                        '${isToday(scheduledCallEntity.callDate) ? "Today" : DateFormat('dd, MMM, yyyy').format(scheduledCallEntity.callDate)}, ${scheduledCallEntity.startTime} - ${scheduledCallEntity.endTime}, Coach ${scheduledCallEntity.call.callInitiator.userName}',
+                        style: AppText.tinyText.copyWith(height: 1.6),
+                      ),
+                    },
+
                     Text(switch (scheduledCallEntity.call.callType) {
                       .unknown => "unknown",
                       .audio => 'Audio call',

@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
@@ -9,6 +8,8 @@ import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+
+import '../../../../core/utils/app_logger.dart';
 
 class HomeBloc extends Cubit<HomeBlocState> {
   final HealthNuggetRepository healthNuggetRepository;
@@ -44,6 +45,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
     if (state.stateStatus == StateStatus.loading) return;
 
     try {
+      // throw 'something went wrong';
       emit(state.copyWith(stateStatus: StateStatus.loading));
       await Future.wait([
         _getHealthNugget(),
@@ -59,7 +61,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
 
       emit(state.copyWith(stateStatus: StateStatus.success));
     } catch (e, s) {
-      AppLogger.e(e.toString(), e, s);
+      AppLogger.e('failed to load home screen', e, s);
       showErrorMessage(
         e.toString(),
         title: "Opss something went wrong",
@@ -76,6 +78,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
           state.sleepLogs == null &&
           state.weeklyChallengeEntity == null) {
         emit(state.copyWith(stateStatus: StateStatus.error));
+        return;
       }
       emit(state.copyWith(stateStatus: StateStatus.initial));
     }

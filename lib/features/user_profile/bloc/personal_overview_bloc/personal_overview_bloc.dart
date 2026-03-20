@@ -46,6 +46,7 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
         selectedImageNotifier.value = null;
       }
     } catch (e, stackTrace) {
+      if (isClosed) return;
       emit(state.copyWith(isUploadingImage: false));
       selectedImageNotifier.value = null;
       showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);

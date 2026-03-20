@@ -45,8 +45,8 @@ class CallDatasource {
     return response;
   }
 
-  // Future<dynamic> endCall({required String sessionId}) async {
-  //   final data = {'sessionId': sessionId};
+  // Future<dynamic> endCall({required String channelId}) async {
+  //   final data = {'channelId': channelId};
   //   final response = await appClient.post(
   //     path: CallEndpoint.endCall,
   //     data: data,
@@ -55,11 +55,11 @@ class CallDatasource {
   // }
 
   Future<dynamic> updateCallStatus({
-    required String sessionId,
+    required String channelId,
     required CallStatus status,
   }) async {
     final data = {
-      'sessionId': sessionId,
+      'channelId': channelId,
       'status': switch (status) {
         CallStatus.answered => "answered",
         CallStatus.ringing => "ringing",
@@ -102,8 +102,8 @@ class CallDatasource {
 
   Future<dynamic> markCallsAsRead() async {}
 
-  // Future<dynamic> declineCall({required String sessionId}) async {
-  //   final data = {'sessionId': sessionId};
+  // Future<dynamic> declineCall({required String channelId}) async {
+  //   final data = {'channelId': channelId};
   //   final response = await appClient.post(
   //     path: CallEndpoint.declineCall,
   //     data: data,
@@ -111,8 +111,8 @@ class CallDatasource {
   //   return response;
   // }
 
-  // Future<dynamic> missCall({required String sessionId}) async {
-  //   final data = {'sessionId': sessionId};
+  // Future<dynamic> missCall({required String channelId}) async {
+  //   final data = {'channelId': channelId};
   //   final response = await appClient.post(
   //     path: CallEndpoint.missCall,
   //     data: data,
@@ -120,8 +120,8 @@ class CallDatasource {
   //   return response;
   // }
 
-  Future<dynamic> acceptCall({required String sessionId}) async {
-    final data = {'sessionId': sessionId};
+  Future<dynamic> acceptCall({required String channelId}) async {
+    final data = {'channelId': channelId};
     final response = await appClient.post(
       path: CallEndpoint.acceptCall,
       data: data,
@@ -146,9 +146,9 @@ class CallDatasource {
       'userId': userId,
       'coachId': coachId,
       'callType': switch (callType) {
-        .audio => "voice",
+        .audio => "audio",
         .video => "video",
-        _ => "voice",
+        _ => "audio",
       },
     };
     final response = await appClient.post(
@@ -198,9 +198,9 @@ class CallDatasource {
       if (startTime != null) 'startTime': startTime,
       if (endTime != null) 'endTime': endTime,
       'callType': switch (callType) {
-        .audio => "voice",
+        .audio => "audio",
         .video => "video",
-        _ => "voice",
+        _ => "audio",
       },
     };
 
@@ -218,6 +218,6 @@ class CallDatasource {
       data: {'callId': callId},
     );
 
-    return AgoraTokenResponseDto.fromJson(response);
+    return AgoraTokenResponseDto.fromJson(response['data']['message']);
   }
 }

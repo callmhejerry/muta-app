@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:toastification/toastification.dart';
+
+import 'app_logger.dart';
 
 void showErrorMessage(
   String errorMessage, {

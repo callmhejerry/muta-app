@@ -31,7 +31,10 @@ class CoachOverviewHeader extends StatelessWidget {
                   width: 36,
                   color: AppColors.primaryColor,
                   child: user?.image?.imageUrl != null
-                      ? CachedNetworkImage(imageUrl: user!.image!.imageUrl!)
+                      ? CachedNetworkImage(
+                          imageUrl: user!.image!.imageUrl!,
+                          fit: .cover,
+                        )
                       : null,
                 ),
               ),

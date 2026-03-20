@@ -1,10 +1,10 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/core/observability/app_logger.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 
+import '../../../../core/utils/app_logger.dart';
 import 'notification_reminder_bloc_state.dart';
 
 class NotificationReminderBloc extends Cubit<NotificationReminderBlocState> {
@@ -38,7 +38,7 @@ class NotificationReminderBloc extends Cubit<NotificationReminderBlocState> {
         soundNotificationSetting: true,
       );
     } catch (e, s) {
-      AppLogger.e(e.toString(), e, s);
+      AppLogger.e('Failed to set initial notification', e, s);
     }
   }
 

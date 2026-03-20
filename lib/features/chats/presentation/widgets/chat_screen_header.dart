@@ -25,14 +25,20 @@ import '../../../../client/web_socket_client.dart';
 import '../../../../locator.dart';
 import '../../../coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 
-class ChatScreenHeader extends StatelessWidget {
+class ChatScreenHeader extends StatefulWidget {
   final UserEntity user;
 
   const ChatScreenHeader({super.key, required this.user});
 
   @override
+  State<ChatScreenHeader> createState() => _ChatScreenHeaderState();
+}
+
+class _ChatScreenHeaderState extends State<ChatScreenHeader> {
+  final popupMenuController = CustomPopupMenuController();
+
+  @override
   Widget build(BuildContext context) {
-    final popupMenuController = CustomPopupMenuController();
     final callBloc = context.read<CallBloc>();
 
     return Container(
@@ -83,7 +89,7 @@ class ChatScreenHeader extends StatelessWidget {
                           Navigator.of(context).push(
                             MaterialPageRoute(
                               builder: (context) {
-                                return ViewUserProfileScreen(user: user);
+                                return ViewUserProfileScreen(user: widget.user);
                               },
                             ),
                           );
@@ -95,18 +101,21 @@ class ChatScreenHeader extends StatelessWidget {
                               builder: (context) {
                                 return CoachProfileScreen(
                                   fullname:
-                                      '${user.firstName} ${user.lastName}',
-                                  gender: user.profileEntity.gender,
-                                  image: user.image?.imageUrl,
-                                  isVerified: user.isCoachVerified,
+                                      '${widget.user.firstName} ${widget.user.lastName}',
+                                  gender: widget.user.profileEntity.gender,
+                                  image: widget.user.image?.imageUrl,
+                                  isVerified: widget.user.isCoachVerified,
                                   location:
-                                      (user.profileEntity as CoachProfileEntity)
+                                      (widget.user.profileEntity
+                                              as CoachProfileEntity)
                                           .location,
                                   specialties:
-                                      (user.profileEntity as CoachProfileEntity)
+                                      (widget.user.profileEntity
+                                              as CoachProfileEntity)
                                           .specialty,
                                   yearsOfExperience:
-                                      (user.profileEntity as CoachProfileEntity)
+                                      (widget.user.profileEntity
+                                              as CoachProfileEntity)
                                           .yearsOfExperience
                                           .toString(),
                                 );
@@ -122,10 +131,10 @@ class ChatScreenHeader extends StatelessWidget {
                         children: [
                           CircleAvatar(
                             radius: 20,
-                            backgroundImage: user.image?.imageUrl != null
+                            backgroundImage: widget.user.image?.imageUrl != null
                                 ? Image(
                                     image: CachedNetworkImageProvider(
-                                      user.image!.imageUrl!,
+                                      widget.user.image!.imageUrl!,
                                     ),
                                     errorBuilder:
                                         (context, error, stackTrace) =>
@@ -141,13 +150,13 @@ class ChatScreenHeader extends StatelessWidget {
                               children: [
                                 Flexible(
                                   child: Text(
-                                    "${user.firstName ?? ""} ${user.lastName ?? ""}",
+                                    "${widget.user.firstName ?? ""} ${widget.user.lastName ?? ""}",
                                     maxLines: 1,
                                     overflow: TextOverflow.clip,
                                     style: AppText.bodyLarge,
                                   ),
                                 ),
-                                if (user.isCoachVerified)
+                                if (widget.user.isCoachVerified)
                                   Icon(
                                     Icons.verified,
                                     color: AppColors.secondaryColor,
@@ -170,10 +179,10 @@ class ChatScreenHeader extends StatelessWidget {
                 onTap: () {
                   callBloc.makeVoiceCall(
                     callRecipient: CallUserEntity(
-                      userId: user.id,
+                      userId: widget.user.id,
                       userName:
-                          "${user.firstName ?? ""} ${user.lastName ?? ""}",
-                      imageUrl: user.image?.imageUrl,
+                          "${widget.user.firstName ?? ""} ${widget.user.lastName ?? ""}",
+                      imageUrl: widget.user.image?.imageUrl,
                     ),
                   );
                   context.pushNamed(VoiceCallScreen.name);
@@ -185,10 +194,10 @@ class ChatScreenHeader extends StatelessWidget {
                 onTap: () {
                   callBloc.makeVideoCall(
                     callRecipient: CallUserEntity(
-                      userId: user.id,
+                      userId: widget.user.id,
                       userName:
-                          "${user.firstName ?? ""} ${user.lastName ?? ""}",
-                      imageUrl: user.image?.imageUrl,
+                          "${widget.user.firstName ?? ""} ${widget.user.lastName ?? ""}",
+                      imageUrl: widget.user.image?.imageUrl,
                     ),
                   );
                   context.pushNamed(VideoCallScreen.name);
@@ -234,7 +243,9 @@ class ChatScreenHeader extends StatelessWidget {
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (context) {
-                                  return ViewUserProfileScreen(user: user);
+                                  return ViewUserProfileScreen(
+                                    user: widget.user,
+                                  );
                                 },
                               ),
                             );
@@ -263,9 +274,9 @@ class ChatScreenHeader extends StatelessWidget {
                                     create: (context) =>
                                         ScheduleCallBloc(callRepository: sl()),
                                     child: ScheduleCallScreen(
-                                      userId: user.id,
+                                      userId: widget.user.id,
                                       username:
-                                          "${user.firstName} ${user.lastName}",
+                                          "${widget.user.firstName} ${widget.user.lastName}",
                                     ),
                                   );
                                 },
@@ -301,7 +312,7 @@ class ChatScreenHeader extends StatelessWidget {
                             create: (context) => CoachGuidanceBloc(
                               coachGuidanceRepository: sl(),
                             ),
-                            child: PersonalizedGuideScreen(user: user),
+                            child: PersonalizedGuideScreen(user: widget.user),
                           );
                         },
                       ),
@@ -309,7 +320,7 @@ class ChatScreenHeader extends StatelessWidget {
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) {
-                          return ViewUserProfileScreen(user: user);
+                          return ViewUserProfileScreen(user: widget.user);
                         },
                       ),
                     );

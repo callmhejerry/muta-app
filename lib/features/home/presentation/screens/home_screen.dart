@@ -78,6 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: user?.image?.imageUrl != null
                                 ? CachedNetworkImage(
                                     imageUrl: user!.image!.imageUrl!,
+                                    fit: .cover,
                                   )
                                 : null,
                           ),
@@ -486,6 +487,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   highlightColor: Colors.grey[100]!,
                                   child: ListView.separated(
                                     itemCount: 4,
+                                    scrollDirection: .horizontal,
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20,
                                     ),
@@ -570,6 +572,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   baseColor: Colors.grey[300]!,
                                   highlightColor: Colors.grey[100]!,
                                   child: ListView.separated(
+                                    scrollDirection: .horizontal,
                                     itemCount: 4,
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20,
@@ -670,6 +673,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   highlightColor: Colors.grey[100]!,
                                   child: ListView.separated(
                                     itemCount: 4,
+                                    scrollDirection: .horizontal,
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20,
                                     ),

@@ -89,10 +89,12 @@ class _ChatScreenState extends State<ChatScreen> {
 
                                 if (message.senderId == userId) {
                                   return SenderChatMessageBox(
+                                    key: ValueKey(message.id),
                                     messageEntity: message,
                                   );
                                 }
                                 return ReceiverChatMessageBox(
+                                  key: ValueKey(message.id),
                                   messageEntity: message,
                                 );
                               },

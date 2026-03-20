@@ -135,6 +135,7 @@ class ChatListTileEntity extends ChangeNotifier {
   void insert({required int index, required ChatMessageEntity message}) {
     if (chatMessages != null) {
       chatMessages!.insert(index, message);
+      chatMessages = chatMessages!.toSet().toList();
     } else {
       chatMessages = [message];
     }
