@@ -1,6 +1,7 @@
 import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_datasource.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
+import 'package:muta_app/features/subscription/data/models/verify_gift_dto.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
@@ -99,5 +100,12 @@ class SubscriptionRepository implements ISubscriptionRepository {
   @override
   Future<void> redeemSubscription({required String redeemCode}) {
     return subscriptionDatasource.redeemSubscription(redeemCode: redeemCode);
+  }
+
+  @override
+  Future<VerifyGiftDto> verifyGiftPayment({required String paystackReference}) {
+    return subscriptionDatasource.verifyGiftDto(
+      paystackReferenceId: paystackReference,
+    );
   }
 }

@@ -7,4 +7,7 @@ abstract class SubscriptionEndpoint {
   static const initializePayment = '/utils/initialize-payment';
   static const getActiveSubscription = "/users/get-subscription-status";
   static const cancelSubscriptionPlan = "/users/cancel-plan";
+
+  static String verifyGiftPayment(String paystackReference) =>
+      '/utils/verify-reference/$paystackReference';
 }

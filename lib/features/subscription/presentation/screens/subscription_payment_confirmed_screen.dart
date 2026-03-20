@@ -8,6 +8,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
 import 'package:provider/provider.dart';
 
 class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
@@ -17,12 +18,14 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
   final String duration;
   final bool isGift;
   final String? recipientEmail;
+  final String? paystackReference;
   const SubscriptionPaymentConfirmedScreen({
     super.key,
     required this.amount,
     required this.duration,
     required this.isGift,
     required this.recipientEmail,
+    required this.paystackReference,
   });
 
   @override
@@ -118,12 +121,12 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
                       ),
                     ),
                     Gap(60),
-                    Divider(height: 18 * 2, color: Color(0xffD9D9D9)),
-                    Text(
-                      "demo@paystack.com",
-                      style: TextStyle(fontSize: 13, color: Color(0xff4D4D4D)),
-                    ),
-                    Gap(25),
+                    // Divider(height: 18 * 2, color: Color(0xffD9D9D9)),
+                    // Text(
+                    //   "demo@paystack.com",
+                    //   style: TextStyle(fontSize: 13, color: Color(0xff4D4D4D)),
+                    // ),
+                    // Gap(25),
                   ],
                 ),
               ),
@@ -132,6 +135,15 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
               AppPremiumButton(
                 onTap: () {
                   if (isGift) {
+                    if (paystackReference != null) {
+                      context.pushNamed(
+                        ViewRedeemCodeScreen.name,
+                        queryParameters: {
+                          'paystackReferenceCode': paystackReference,
+                        },
+                      );
+                      return;
+                    }
                     context.read<UserBottomNavigationBloc>().onTap(
                       context: context,
                       index: 0,
@@ -141,10 +153,7 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
                   context.read<ManageSubcriptionBloc>().getSubscriptionStatus();
                   context.pushNamed(ManageSubscriptionScreen.name);
                 },
-                child: Text(
-                  isGift ? "Go back home" : "Continue",
-                  style: AppText.buttonText,
-                ),
+                child: Text("Continue", style: AppText.buttonText),
               ),
               Gap(10),
             ],

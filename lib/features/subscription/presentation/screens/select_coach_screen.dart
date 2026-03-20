@@ -12,11 +12,11 @@ import 'package:muta_app/features/coach/presentation/widgets/coach_card.dart';
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_state.dart';
 
-import 'package:muta_app/features/subscription/presentation/bloc/select_coach_bloc/select_coach_bloc.dart';
-import 'package:muta_app/features/subscription/presentation/bloc/select_coach_bloc/select_coach_bloc_event.dart';
+import 'package:muta_app/features/subscription/bloc/select_coach_bloc/select_coach_bloc.dart';
+import 'package:muta_app/features/subscription/bloc/select_coach_bloc/select_coach_bloc_event.dart';
 import 'package:muta_app/features/subscription/presentation/screens/user_sharing_consent_screen.dart';
 
-import '../bloc/select_coach_bloc/select_coach_bloc_state.dart';
+import '../../bloc/select_coach_bloc/select_coach_bloc_state.dart';
 
 class SelectCoachScreen extends StatefulWidget {
   static const name = 'select-coach-screen';

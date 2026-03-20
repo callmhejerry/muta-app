@@ -6,8 +6,10 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
-import 'package:muta_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
+
 import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
+
+import 'redeem_subscription_screen.dart';
 
 class GiftSubscriptionScreen extends StatefulWidget {
   static const name = 'gift-subscription';

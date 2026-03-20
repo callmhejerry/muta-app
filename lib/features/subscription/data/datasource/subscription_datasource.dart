@@ -5,6 +5,7 @@ import 'package:muta_app/features/subscription/data/models/active_subcription_re
 import 'package:muta_app/features/subscription/data/models/coach_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/data/models/subscription_response_model.dart';
+import 'package:muta_app/features/subscription/data/models/verify_gift_dto.dart';
 
 class SubscriptionDatasource with FormValidationMixin {
   final AppClient appClient;
@@ -98,5 +99,14 @@ class SubscriptionDatasource with FormValidationMixin {
   String? isEmail(String? email) {
     if (validateEmail(email) == null) return email;
     return null;
+  }
+
+  Future<VerifyGiftDto> verifyGiftDto({
+    required String paystackReferenceId,
+  }) async {
+    final response = await appClient.get(
+      path: SubscriptionEndpoint.verifyGiftPayment(paystackReferenceId),
+    );
+    return VerifyGiftDto.fromJson(response['data']['message']);
   }
 }

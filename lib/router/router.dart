@@ -23,7 +23,9 @@ import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
 import 'package:muta_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
+import 'package:muta_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
@@ -68,6 +70,21 @@ abstract class AppRouter {
             create: (context) =>
                 RedeemSubscriptionBloc(subscriptionRepository: sl()),
             child: RedeemSubscriptionScreen(),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: ViewRedeemCodeScreen.path,
+        name: ViewRedeemCodeScreen.name,
+        builder: (context, state) {
+          final paystackReferenceCode =
+              state.uri.queryParameters['paystackReferenceCode'];
+          return BlocProvider(
+            create: (context) => ViewGiftCodeBloc(subscriptionRepository: sl()),
+            child: ViewRedeemCodeScreen(
+              paystackReferenceCode: paystackReferenceCode ?? '',
+            ),
           );
         },
       ),

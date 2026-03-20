@@ -9,8 +9,8 @@ import 'package:muta_app/features/subscription/presentation/screens/select_coach
 import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/locator.dart';
 
-import 'bloc/select_coach_bloc/select_coach_bloc.dart';
-import 'bloc/select_coach_bloc/select_coach_bloc_event.dart';
+import '../bloc/select_coach_bloc/select_coach_bloc.dart';
+import '../bloc/select_coach_bloc/select_coach_bloc_event.dart';
 
 abstract class SubscriptionRoute {
   static final route = GoRoute(
@@ -36,11 +36,13 @@ abstract class SubscriptionRoute {
           final String amount = query['amount']!;
           final String duration = query['duration']!;
           final String? isGift = query['isGift'];
+          final String? paystackReference = query['paystackReference'];
           final recipientEmail = query['recipientEmail'];
 
           return SubscriptionPaymentConfirmedScreen(
             amount: amount,
             duration: duration,
+            paystackReference: paystackReference,
             isGift: isGift == null || isGift == "false" ? false : true,
             recipientEmail: recipientEmail,
           );

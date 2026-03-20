@@ -65,6 +65,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
       if (response.authorizationUrl != null) {
         if (rootContext.mounted) {
           _navigate(
+            paystackReference: response.reference,
             context: context,
             isGift: false,
             recipientEmail: null,
@@ -118,6 +119,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
       if (response.authorizationUrl != null) {
         if (rootContext.mounted) {
           _navigate(
+            paystackReference: response.reference,
             isGift: true,
             recipientEmail: emailOrPhoneNumber,
             context: context,
@@ -146,6 +148,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
   void _navigate({
     required BuildContext context,
     required String authorizationUrl,
+    required String? paystackReference,
     required bool isGift,
     required String? recipientEmail,
   }) {
@@ -159,6 +162,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
                 context.pushReplacementNamed(
                   SubscriptionPaymentConfirmedScreen.name,
                   queryParameters: {
+                    'paystackReference': paystackReference,
                     'isGift': isGift.toString(),
                     "recipientEmail": recipientEmail,
                     'amount': (state.selectedSubcriptionEntity!.amount)
