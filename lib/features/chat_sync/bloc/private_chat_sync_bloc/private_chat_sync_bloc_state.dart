@@ -28,4 +28,12 @@ class PrivateChatSyncBlocState {
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
+
+  int get totalUnreadMessage {
+    int totalUnreadMessages = 0;
+    for (var chat in privateChats.values) {
+      totalUnreadMessages += chat.unreadMessageCount ?? 0;
+    }
+    return totalUnreadMessages;
+  }
 }
