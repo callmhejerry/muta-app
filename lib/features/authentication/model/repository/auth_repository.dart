@@ -163,15 +163,8 @@ class AuthRepository {
   Future<dynamic> verifyOtp({
     required String email,
     required String otp,
-    required String phoneNumberOtp,
-    required String phoneNumber,
   }) async {
-    final response = await authDatasource.verifyOtp(
-      email: email,
-      otp: otp,
-      phoneNumber: phoneNumber,
-      phoneNumberOtp: phoneNumberOtp,
-    );
+    final response = await authDatasource.verifyOtp(email: email, otp: otp);
     final token = response.token;
     await authKeyManager.setAuthKey(token);
     await userRepository.saveUser(response.user.toUserEntity());

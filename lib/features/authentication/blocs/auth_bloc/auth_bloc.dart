@@ -25,7 +25,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
   AuthBloc({required this.authRepository})
     : super(AuthBlocState(authState: AuthState.unknown, token: null)) {
     _authStreamSubscription = authRepository.onStateChanged.listen((authState) {
-      emit(state.copyWith(authState: authState.$1));
+      emit(state.copyWith(authState: authState.$1, token: authState.$2));
 
       if (authState.$1 == AuthState.unauthenticated) {
         AppRouter.router.goNamed(WelcomeScreen.name);
@@ -62,7 +62,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
   }
 
   void logout() {
-    emit(state.copyWith(authState: AuthState.unauthenticated));
+    emit(state.copyWith(authState: AuthState.unauthenticated, token: null));
     AppRouter.router.goNamed(WelcomeScreen.name);
   }
 

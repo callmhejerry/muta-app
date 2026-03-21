@@ -21,8 +21,8 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
   WebSocketClient webSocketClient;
 
   late StreamSubscription reconnectSubscription;
-  late StreamSubscription? incomingMessageSubscription;
-  late StreamSubscription? likeMessageSubcription;
+  StreamSubscription? incomingMessageSubscription;
+  StreamSubscription? likeMessageSubcription;
 
   List<ForumMessageEntity> _allMessages = [];
 

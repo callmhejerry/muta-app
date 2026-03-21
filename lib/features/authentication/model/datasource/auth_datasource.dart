@@ -91,16 +91,9 @@ class AuthDatasource {
 
   Future<LoginResponseDto> verifyOtp({
     required String email,
-    required String phoneNumber,
     required String otp,
-    required String phoneNumberOtp,
   }) async {
-    final data = {
-      'email': email,
-      'otp': otp,
-      'otpPhoneNumber': phoneNumberOtp,
-      'phoneNumber': phoneNumber,
-    };
+    final data = {'email': email, 'otp': otp};
     final response = await appClient.post(
       path: AuthEndpoint.verifyOtp,
       data: data,

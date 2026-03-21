@@ -16,20 +16,13 @@ class VerificationBloc extends Cubit<VerificationState> {
   Future<void> verifyEmail({
     required String email,
     required String otp,
-    required String phoneNumberOtp,
-    required String phoneNumber,
     VoidCallback? onSuccess,
   }) async {
     if (state.status == StateStatus.loading) return;
 
     try {
       emit(state.copyWith(status: StateStatus.loading));
-      await authRepository.verifyOtp(
-        email: email,
-        otp: otp,
-        phoneNumber: phoneNumber,
-        phoneNumberOtp: phoneNumberOtp,
-      );
+      await authRepository.verifyOtp(email: email, otp: otp);
       if (onSuccess != null) {
         onSuccess();
       }

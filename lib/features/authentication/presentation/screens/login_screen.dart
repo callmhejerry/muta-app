@@ -80,8 +80,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       AppTextField(
                         controller: emailController,
-                        title: Text('Email or Phone'),
-                        hintText: "Enter your email or phone number",
+                        title: Text('Email'),
+                        hintText: "Enter your email",
                         prefixIcon: SvgPicture.asset(
                           'assets/svgs/mail.svg',
                           fit: BoxFit.scaleDown,

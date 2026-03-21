@@ -36,7 +36,6 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   final ValueNotifier<int> _start = ValueNotifier(30);
   bool _isResendOtp = false;
   String? _otp;
-  String? _phoneNumberOtp;
 
   VerificationBloc get verificationBloc => context.read<VerificationBloc>();
 
@@ -151,48 +150,18 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         ),
                       ],
                     ),
-                    Gap(30),
-                    Column(
-                      crossAxisAlignment: .start,
-                      spacing: 8,
-                      children: [
-                        Text("Phone number"),
-                        Pinput(
-                          length: 6,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          onCompleted: (value) {
-                            _phoneNumberOtp = value;
-                          },
-                          defaultPinTheme: PinTheme(
-                            textStyle: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                            ),
-                            height: 48,
-                            width: 48,
-                            decoration: BoxDecoration(
-                              color: Color(0xffF3F4F6),
-                              border: Border.all(
-                                color: Color(0xffE0E0E0),
-                                width: 1.5,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+
                     Gap(60),
                     BlocBuilder<VerificationBloc, VerificationState>(
                       builder: (context, state) {
                         return AppPrimaryButton(
                           showLoading: state.status == StateStatus.loading,
                           onTap: () {
-                            if (_otp != null && _phoneNumberOtp != null) {
+                            if (_otp != null) {
                               verificationBloc.verifyEmail(
                                 email: widget.email,
-                                phoneNumber: widget.phoneNumber,
+
                                 otp: _otp!,
-                                phoneNumberOtp: _phoneNumberOtp!,
                                 onSuccess: () {
                                   showModalBottomSheet(
                                     context: context,
