@@ -76,7 +76,10 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Create Personalized Guide"),
+        title: Text(switch (AppConfig.userType) {
+          .coach => "Create Personalized Guide",
+          .user => "From Coach ${widget.user.firstName} to you",
+        }),
         leadingWidth: 40,
       ),
       body: Stack(
@@ -89,7 +92,12 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                 children: [
                   const Gap(16),
                   Text(
-                    "Create personalized workout & diet plans for chinedu to help him reach his fitness goals faster",
+                    switch (AppConfig.userType) {
+                      .coach =>
+                        "Create personalized workout & diet plans for chinedu to help him reach his fitness goals faster",
+                      .user =>
+                        'Coach ${widget.user.firstName} personalized workout & diet plans are waiting for you – check them out below!',
+                    },
                     textAlign: TextAlign.center,
                     style: AppText.smallText.copyWith(
                       color: AppColors.neutrals,

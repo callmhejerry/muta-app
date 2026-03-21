@@ -317,13 +317,6 @@ class _ChatScreenHeaderState extends State<ChatScreenHeader> {
                         },
                       ),
                     );
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) {
-                          return ViewUserProfileScreen(user: widget.user);
-                        },
-                      ),
-                    );
                   },
                   child: SvgPicture.asset("assets/svgs/carbon.svg"),
                 ),
