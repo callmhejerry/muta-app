@@ -248,7 +248,8 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                             ),
                           ),
                           Text(
-                            (widget.amount + 1000).formatToNaira(),
+                            (widget.amount + widget.deliveryFee)
+                                .formatToNaira(),
                             style: TextStyle(
                               fontFamilyFallback: [
                                 'Inter',

@@ -55,6 +55,6 @@ class OrderDatasource {
       path: OrdersEndpoint.getCurrentOrderPrice,
     );
 
-    return OrderPriceResponseDto.fromJson(response['message']);
+    return OrderPriceResponseDto.fromJson(response['data']['message']);
   }
 }

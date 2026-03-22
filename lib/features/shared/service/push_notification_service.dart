@@ -163,71 +163,74 @@ class PushNotificationService {
 
   Future<void> handleForegroundMessages(RemoteMessage message) async {
     try {
-      final notification = jsonDecode(message.data['notification']);
-      final notificationType = NotificationType.values.byName(
-        message.data['notificationType'],
-      );
+      if (message.data.isNotEmpty) {
+        AppLogger.d(message.data);
+        final notification = jsonDecode(message.data['notification']);
+        final notificationType = NotificationType.values.byName(
+          message.data['notificationType'],
+        );
 
-      AppLogger.d({
-        'message': "Foreground message received",
-        'data': message.data,
-        'notification': notification,
-      });
+        AppLogger.d({
+          'message': "Foreground message received",
+          'data': message.data,
+          'notification': notification,
+        });
 
-      switch (notificationType) {
-        case NotificationType.call:
-          final call = CallResponseDto.fromJson(notification);
-          CallNotificationService.showIncomingCall(call: call.toCallEntity());
-          break;
-        case NotificationType.general:
-          final title = message.data['notification']['title'] ?? "";
-          final body = message.data['notification']['body'] ?? "";
-          NotificationService.showNotification(
-            title: title,
-            body: body,
-            payload: jsonEncode(message.data),
-          );
-          break;
-        case NotificationType.chat:
-          final chatMessage = ChatMessageResponseDto.fromJson(
-            notification['message'],
-          );
-          final senderName = notification['senderName'];
-          // final senderImage = message.data['senderImage'];
-          NotificationService.showNotification(
-            title: senderName,
-            body: chatMessage.message,
-            payload: jsonEncode(message.data),
-          );
-          break;
-        case NotificationType.forum:
-          final forumMessage = ForumMessageModel.fromJson(
-            notification['message'],
-          );
-          final senderName = notification['senderName'];
-          NotificationService.showNotification(
-            title: "Forum",
-            body: "$senderName: ${forumMessage.message}",
-            payload: jsonEncode(message.data),
-          );
-          break;
-        case .scheduledCall:
-          final scheduledCall = ScheduledCallDto.fromJson(notification);
-          await NotificationService.scheduleNotification(
-            id: scheduledCall.hashCode,
-            payload: jsonEncode(message.data),
-            date: scheduledCall.scheduledDateTime.subtract(
-              Duration(minutes: 5),
-            ),
-            title: '📞 Upcoming Call in 5 Minutes',
-            body:
-                'Your scheduled call begins in 5 minutes at ${scheduledCall.startTime}. Tap to join.',
-            androidNotificationChannelId:
-                Constants.scheduleCallNotificationChannelId,
-            androidNotificationChannelDescription:
-                Constants.scheduleCallNotificationChannelDescription,
-          );
-        default:
+        switch (notificationType) {
+          case NotificationType.call:
+            final call = CallResponseDto.fromJson(notification);
+            CallNotificationService.showIncomingCall(call: call.toCallEntity());
+            break;
+          case NotificationType.general:
+            final title = message.data['notification']['title'] ?? "";
+            final body = message.data['notification']['body'] ?? "";
+            NotificationService.showNotification(
+              title: title,
+              body: body,
+              payload: jsonEncode(message.data),
+            );
+            break;
+          case NotificationType.chat:
+            final chatMessage = ChatMessageResponseDto.fromJson(
+              notification['message'],
+            );
+            final senderName = notification['senderName'];
+            // final senderImage = message.data['senderImage'];
+            NotificationService.showNotification(
+              title: senderName,
+              body: chatMessage.message,
+              payload: jsonEncode(message.data),
+            );
+            break;
+          case NotificationType.forum:
+            final forumMessage = ForumMessageModel.fromJson(
+              notification['message'],
+            );
+            final senderName = notification['senderName'];
+            NotificationService.showNotification(
+              title: "Forum",
+              body: "$senderName: ${forumMessage.message}",
+              payload: jsonEncode(message.data),
+            );
+            break;
+          case .scheduledCall:
+            final scheduledCall = ScheduledCallDto.fromJson(notification);
+            await NotificationService.scheduleNotification(
+              id: scheduledCall.hashCode,
+              payload: jsonEncode(message.data),
+              date: scheduledCall.scheduledDateTime.subtract(
+                Duration(minutes: 5),
+              ),
+              title: '📞 Upcoming Call in 5 Minutes',
+              body:
+                  'Your scheduled call begins in 5 minutes at ${scheduledCall.startTime}. Tap to join.',
+              androidNotificationChannelId:
+                  Constants.scheduleCallNotificationChannelId,
+              androidNotificationChannelDescription:
+                  Constants.scheduleCallNotificationChannelDescription,
+            );
+          default:
+        }
       }
 
       if (message.notification != null && message.data.isEmpty) {

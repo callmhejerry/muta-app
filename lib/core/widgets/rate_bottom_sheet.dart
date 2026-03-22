@@ -65,7 +65,7 @@ class _RateBottomSheetState extends State<RateBottomSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Text(
-                'Please let\'s know yout honest review about this ${widget.type}',
+                'Please let\'s know your honest review about this ${widget.type}',
                 textAlign: TextAlign.center,
                 style: AppText.bodyBase.copyWith(color: AppColors.neutrals),
               ),
@@ -93,7 +93,7 @@ class _RateBottomSheetState extends State<RateBottomSheet> {
               child: TextFormField(
                 minLines: 3,
                 maxLines: 3,
-                controller: widget.controller,
+                controller: _controller,
                 onTapOutside: (event) {
                   FocusManager.instance.primaryFocus?.unfocus();
                 },

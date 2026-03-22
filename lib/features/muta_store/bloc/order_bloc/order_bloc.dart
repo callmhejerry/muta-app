@@ -43,7 +43,13 @@ class OrderBloc extends Cubit<OrderBlocState> {
         );
       }
 
-      emit(state.copyWith(error: e, errorMessage: e.toString()));
+      emit(
+        state.copyWith(
+          error: e,
+          errorMessage: e.toString(),
+          stateStatus: .error,
+        ),
+      );
     }
   }
 

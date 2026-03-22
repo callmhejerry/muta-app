@@ -12,7 +12,6 @@ import 'package:muta_app/locator.dart';
 
 import 'package:muta_app/router/router.dart';
 import 'package:muta_app/shared/bloc_providers.dart';
-import 'package:provider/provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:toastification/toastification.dart';
 

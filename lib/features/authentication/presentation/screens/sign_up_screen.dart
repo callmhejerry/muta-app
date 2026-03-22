@@ -120,17 +120,17 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                           ),
                         ),
                         Gap(24),
-                        AppTextField(
-                          controller: phoneNumberController,
-                          title: Text('Phone number'),
-                          validator: validateNigerianPhoneNumber,
-                          hintText: "Enter your phone number",
-                          prefixIcon: SvgPicture.asset(
-                            'assets/svgs/call.svg',
-                            fit: BoxFit.scaleDown,
-                          ),
-                        ),
-                        Gap(24),
+                        // AppTextField(
+                        //   controller: phoneNumberController,
+                        //   title: Text('Phone number'),
+                        //   validator: validateNigerianPhoneNumber,
+                        //   hintText: "Enter your phone number",
+                        //   prefixIcon: SvgPicture.asset(
+                        //     'assets/svgs/call.svg',
+                        //     fit: BoxFit.scaleDown,
+                        //   ),
+                        // ),
+                        // Gap(24),
                         AppTextField(
                           controller: passwordController,
                           title: Text('Password'),
