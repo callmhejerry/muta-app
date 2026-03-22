@@ -14,7 +14,7 @@ abstract class WorkoutPlanEndpoint {
   static const getRecommendedWorkoutPlans =
       '/workoutplan/recommended-workoutplans';
   static String rateWorkoutPlan(String workoutPlanId) =>
-      '/rate-workoutplan/$workoutPlanId';
+      '/workoutplan/rate-workoutplan/$workoutPlanId';
 
   static const resetWorkoutPlanAction = '/workoutplan/reset-workoutplan-action';
   static const getWorkoutCategories = '/categories/category';
