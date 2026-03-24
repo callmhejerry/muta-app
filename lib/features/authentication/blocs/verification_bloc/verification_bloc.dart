@@ -38,15 +38,9 @@ class VerificationBloc extends Cubit<VerificationState> {
     }
   }
 
-  Future<void> resendVerificationEmail({
-    required String email,
-    required String phoneNumber,
-  }) async {
+  Future<void> resendVerificationEmail({required String email}) async {
     try {
-      await authRepository.sendVerificationEmail(
-        email: email,
-        phoneNumber: phoneNumber,
-      );
+      await authRepository.sendVerificationEmail(email: email);
     } catch (_) {}
   }
 

@@ -18,14 +18,9 @@ import 'package:pinput/pinput.dart';
 class VerifyEmailScreen extends StatefulWidget {
   static const name = 'verify-email';
   static const path = '/auth/verify-email';
-  const VerifyEmailScreen({
-    super.key,
-    required this.email,
-    required this.phoneNumber,
-  });
+  const VerifyEmailScreen({super.key, required this.email});
 
   final String email;
-  final String phoneNumber;
 
   @override
   State<VerifyEmailScreen> createState() => _VerifyEmailScreenState();
@@ -98,7 +93,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          'Please enter the six digit code sent to your email and phone number',
+                          'Please enter the six digit code sent to your ${widget.email}',
                           textAlign: TextAlign.center,
                           style: AppText.smallText,
                         ),
@@ -244,7 +239,6 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                           startTimer();
                           verificationBloc.resendVerificationEmail(
                             email: widget.email,
-                            phoneNumber: widget.phoneNumber,
                           );
                         },
                         child: Text(

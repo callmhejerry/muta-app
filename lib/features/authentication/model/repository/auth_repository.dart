@@ -150,13 +150,11 @@ class AuthRepository {
   Future<dynamic> registerWithEmailAndPassword({
     required String email,
     required String password,
-    required String phoneNumber,
   }) async {
     await authDatasource.registerWithEmailAndPassword(
       email: email,
       password: password,
       user: AppConfig.userType.name,
-      phoneNumber: phoneNumber,
     );
   }
 
@@ -189,14 +187,8 @@ class AuthRepository {
     await authDatasource.verifyPasswordOtp(email: email, otp: otp);
   }
 
-  Future<dynamic> sendVerificationEmail({
-    required String email,
-    required String phoneNumber,
-  }) async {
-    await authDatasource.sendAccountVerificationEmail(
-      email: email,
-      phoneNumber: phoneNumber,
-    );
+  Future<dynamic> sendVerificationEmail({required String email}) async {
+    await authDatasource.sendAccountVerificationEmail(email: email);
   }
 
   Future<void> logout() async {

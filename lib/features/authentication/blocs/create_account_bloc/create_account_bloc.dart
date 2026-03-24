@@ -16,7 +16,6 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
   Future<void> registerWithEmailAndPassword({
     required String email,
     required String password,
-    required String phoneNumber,
   }) async {
     if (state.status == StateStatus.loading) return;
 
@@ -30,7 +29,6 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
       await authRepository.registerWithEmailAndPassword(
         email: email,
         password: password,
-        phoneNumber: phoneNumber,
       );
       showSuccessMessage(
         'We have sent you a verification email. Please check your inbox.',
@@ -38,7 +36,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
       );
       AppRouter.router.pushNamed(
         VerifyEmailScreen.name,
-        queryParameters: {'email': email, 'phoneNumber': phoneNumber},
+        queryParameters: {'email': email},
       );
     } catch (e, stackTrace) {
       if (e is AppException) {

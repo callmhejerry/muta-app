@@ -77,13 +77,9 @@ abstract class AuthRoutes {
       name: VerifyEmailScreen.name,
       builder: (context, state) {
         final email = state.uri.queryParameters['email'];
-        final phoneNumber = state.uri.queryParameters['phoneNumber'];
         return BlocProvider(
           create: (context) => VerificationBloc(authRepository: sl()),
-          child: VerifyEmailScreen(
-            email: email ?? '',
-            phoneNumber: phoneNumber ?? '',
-          ),
+          child: VerifyEmailScreen(email: email ?? ''),
         );
       },
     ),

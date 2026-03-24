@@ -37,11 +37,8 @@ class AuthDatasource {
     return LoginResponseDto.fromJson(response['data']);
   }
 
-  Future<dynamic> sendAccountVerificationEmail({
-    required String email,
-    required String phoneNumber,
-  }) async {
-    final data = {'email': email, 'phoneNumber': phoneNumber};
+  Future<dynamic> sendAccountVerificationEmail({required String email}) async {
+    final data = {'email': email};
     final response = await appClient.post(
       path: AuthEndpoint.sendOtp,
       data: data,
@@ -53,14 +50,8 @@ class AuthDatasource {
     required String email,
     required String password,
     required String user,
-    required String phoneNumber,
   }) async {
-    final data = {
-      'email': email,
-      'password': password,
-      'userType': user,
-      'phoneNumber': phoneNumber,
-    };
+    final data = {'email': email, 'password': password, 'userType': user};
     final response = await appClient.post(
       path: AuthEndpoint.registerWithEmailAndPassword,
       data: data,

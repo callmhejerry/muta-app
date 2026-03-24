@@ -14,7 +14,7 @@ void showErrorMessage(
 }) {
   AppLogger.e(errorMessage, error, stackTrace);
   toastification.show(
-    callbacks: ToastificationCallbacks(),
+    callbacks: ToastificationCallbacks(onDismissed: (value) {}),
     context: context,
     type: ToastificationType.error,
     style: ToastificationStyle.fillColored,
