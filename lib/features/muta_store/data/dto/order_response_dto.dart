@@ -7,7 +7,7 @@ class OrderResponseDto {
   final String orderId;
   final String userId;
   final List<OrderItemDto> items;
-  final int totalAmount;
+  final double totalAmount;
   final String paymentStatus;
   final String paymentMethod;
   final String orderStatus;
@@ -16,6 +16,7 @@ class OrderResponseDto {
   final DateTime? paymentDate;
   final String? paymentReference;
   final int version;
+  final double? deliveryPrice;
 
   OrderResponseDto({
     required this.shippingAddress,
@@ -28,6 +29,7 @@ class OrderResponseDto {
     required this.orderStatus,
     required this.createdAt,
     required this.updatedAt,
+    required this.deliveryPrice,
     this.paymentDate,
     this.paymentReference,
     this.version = 0,
@@ -36,6 +38,7 @@ class OrderResponseDto {
   factory OrderResponseDto.fromJson(Map<String, dynamic> json) {
     final rawItems = (json['items'] as List<dynamic>? ?? const []);
     return OrderResponseDto(
+      deliveryPrice: json['deliveryPrice'],
       shippingAddress: ShippingAddressResponseDto.fromJson(
         Map<String, dynamic>.from(
           (json['shippingAddress'] as Map<String, dynamic>? ?? const {}),
@@ -51,7 +54,7 @@ class OrderResponseDto {
           )
           .map(OrderItemDto.fromJson)
           .toList(),
-      totalAmount: (json['totalAmount'] as num?)?.toInt() ?? 0,
+      totalAmount: (json['totalAmount']),
       paymentStatus: json['paymentStatus']?.toString() ?? '',
       paymentMethod: json['paymentMethod']?.toString() ?? '',
       orderStatus: json['orderStatus']?.toString() ?? '',
@@ -95,19 +98,13 @@ class OrderResponseDto {
       0,
       (sum, item) => sum + item.quantity,
     );
-    final itemsSubtotal = items.fold<double>(
-      0,
-      (sum, item) => sum + (item.price * item.quantity),
-    );
-    final calculatedFee = totalAmount - itemsSubtotal.round();
-    final deliveryFee = calculatedFee > 0 ? calculatedFee : 0;
 
     return OrderEntity(
       id: orderId,
       dateOrdered: createdAt,
       paymentReference: paymentReference,
       paymentStatus: paymentStatus,
-      deliveryFee: deliveryFee,
+      deliveryFee: deliveryPrice ?? 0,
       paymentMethod: paymentMethod,
       quantity: totalQuantity,
       totalAmount: totalAmount,

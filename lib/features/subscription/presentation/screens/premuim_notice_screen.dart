@@ -235,7 +235,7 @@ class SubscriptionView extends StatelessWidget {
                 style: AppText.buttonText,
               ),
               onTap: () {
-                context.pushNamed(
+                context.pushReplacementNamed(
                   MutaFeaturesScreens.name,
                   extra: subscriptionPlanEntity.toJson(),
                 );

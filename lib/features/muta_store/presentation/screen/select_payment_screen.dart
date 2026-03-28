@@ -211,7 +211,8 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                           Gap(20),
                           Spacer(),
                           Text(
-                            widget.amount.formatToNaira(),
+                            (widget.amount - widget.deliveryFee)
+                                .formatToNaira(),
                             style: AppText.smallText.copyWith(
                               fontWeight: FontWeight.w600,
                               fontFamilyFallback: [
@@ -248,8 +249,7 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                             ),
                           ),
                           Text(
-                            (widget.amount + widget.deliveryFee)
-                                .formatToNaira(),
+                            (widget.amount).formatToNaira(),
                             style: TextStyle(
                               fontFamilyFallback: [
                                 'Inter',

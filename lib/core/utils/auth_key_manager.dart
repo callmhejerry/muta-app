@@ -10,6 +10,7 @@ class AuthKeyManager {
   final String _refreshTokenCacheKey = 'refresh';
 
   Future<void> setAuthKey(String authKey) async {
+    if (authKey.isEmpty) return;
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString(_accessTokenCacheKey, authKey);
     _authKey = authKey;

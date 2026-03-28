@@ -53,8 +53,8 @@ class UserRepository {
     await userDatasource.updatePhoneNumber(phoneNumber: phoneNumber, otp: otp);
     if (user == null) return;
 
-    user!.copyWith(phoneNumber: phoneNumber);
-    await saveUser(user!);
+    final updatedUser = user!.copyWith(phoneNumber: phoneNumber);
+    await saveUser(updatedUser);
   }
 
   Future<UserEntity> getAccount({bool forceRefresh = false}) async {

@@ -55,10 +55,11 @@ class AuthRepository {
   Future<String?> getUser() async {
     try {
       final authToken = await authKeyManager.loadAuthKey();
-      await userRepository.getAccount();
+
       if (authToken == null) {
         _authStateController.add((AuthState.unauthenticated, null));
       } else {
+        await userRepository.getAccount();
         _authStateController.add((AuthState.authenticated, authToken));
       }
       return authToken;
@@ -166,7 +167,7 @@ class AuthRepository {
     final token = response.token;
     await authKeyManager.setAuthKey(token);
     await userRepository.saveUser(response.user.toUserEntity());
-    _authStateController.add((AuthState.authenticated, token));
+    // _authStateController.add((AuthState.authenticated, token));
   }
 
   Future<dynamic> sendPasswordResetEmail({required String email}) async {

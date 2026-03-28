@@ -107,7 +107,7 @@ class _MutaFeaturesScreensState extends State<MutaFeaturesScreens> {
               AppPremiumButton(
                 child: Text('Proceed to pay', style: AppText.buttonText),
                 onTap: () {
-                  context.pushNamed(SelectCoachScreen.name);
+                  context.pushReplacementNamed(SelectCoachScreen.name);
                 },
               ),
               Gap(27),

@@ -7,13 +7,13 @@ class OrderEntity {
   final OrderStatus status;
   final DateTime dateOrdered;
   final DateTime paymentDate;
-  final int totalAmount;
+  final double totalAmount;
   final int totalItems;
   final String paymentMethod;
   final String? paymentStatus;
   final String? paymentReference;
   final int quantity;
-  final int deliveryFee;
+  final double deliveryFee;
 
   OrderEntity({
     required this.id,

@@ -14,7 +14,8 @@ class SubscriptionRepository implements ISubscriptionRepository {
 
   @override
   Future<bool> cancelSubscription({required String reason}) async {
-    return await subscriptionDatasource.cancelSubscription(reason: reason);
+    await subscriptionDatasource.cancelSubscription(reason: reason);
+    return true;
   }
 
   @override

@@ -155,7 +155,6 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                             if (_otp != null) {
                               verificationBloc.verifyEmail(
                                 email: widget.email,
-
                                 otp: _otp!,
                                 onSuccess: () {
                                   showModalBottomSheet(
@@ -163,7 +162,6 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                                     isDismissible: false,
                                     useSafeArea: true,
                                     enableDrag: false,
-
                                     builder: (context) {
                                       return BottomSheet(
                                         onClosing: () {},

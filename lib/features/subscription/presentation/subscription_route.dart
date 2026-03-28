@@ -29,6 +29,16 @@ abstract class SubscriptionRoute {
     },
     routes: [
       GoRoute(
+        path: MutaFeaturesScreens.path,
+        name: MutaFeaturesScreens.name,
+        builder: (context, state) {
+          final subcriptionPlan = SubscriptionPlanEntity.fromJson(
+            state.extra as Map<String, dynamic>,
+          );
+          return MutaFeaturesScreens(subscriptionPlanEntity: subcriptionPlan);
+        },
+      ),
+      GoRoute(
         path: SubscriptionPaymentConfirmedScreen.path,
         name: SubscriptionPaymentConfirmedScreen.name,
         builder: (context, state) {
@@ -55,16 +65,7 @@ abstract class SubscriptionRoute {
           return ManageSubscriptionScreen();
         },
       ),
-      GoRoute(
-        path: MutaFeaturesScreens.path,
-        name: MutaFeaturesScreens.name,
-        builder: (context, state) {
-          final subcriptionPlan = SubscriptionPlanEntity.fromJson(
-            state.extra as Map<String, dynamic>,
-          );
-          return MutaFeaturesScreens(subscriptionPlanEntity: subcriptionPlan);
-        },
-      ),
+
       GoRoute(
         path: SelectCoachScreen.path,
         name: SelectCoachScreen.name,

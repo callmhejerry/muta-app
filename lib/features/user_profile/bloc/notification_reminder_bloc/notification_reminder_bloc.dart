@@ -58,6 +58,7 @@ class NotificationReminderBloc extends Cubit<NotificationReminderBlocState> {
       final pushNotificationSetting = result[2] as bool;
       final soundNotificationSetting = result[3] as bool;
 
+      if (isClosed) return;
       emit(
         state.copyWith(
           waterReminderNotification:

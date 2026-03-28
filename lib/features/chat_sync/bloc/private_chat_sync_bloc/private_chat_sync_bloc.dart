@@ -40,7 +40,7 @@ class PrivateChatSyncBloc
     on<PrivateChatSyncBlocEventResendChatMessage>(_resendMessage);
 
     webSocketClient.websocketConnectionStateStream.listen((state) {
-      if (state == WebsocketConnectionState.connected) {
+      if (state == WebsocketConnectionState.connected && !isClosed) {
         add(PrivateChatSyncBlocEventSyncPrivateChat());
       }
     });

@@ -126,7 +126,7 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                           AppPremiumButton(
                             child: Text('Continue', style: AppText.buttonText),
                             onTap: () {
-                              context.pushNamed(
+                              context.pushReplacementNamed(
                                 SelectCoachScreen.name,
                                 queryParameters: {'email': widget.email},
                               );

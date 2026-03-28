@@ -12,7 +12,6 @@ import 'package:muta_app/features/shared/service/notification_service.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/muta.dart';
-import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -37,7 +36,7 @@ Future<void> main() async {
         OnboardingViewModel.getFirstTimeUser(),
         AppConfig.getUserType(),
       ]);
-      sl.get<RemoteConfigService>().initialize();
+
       NotificationService.initialize();
 
       await initSentry(options);
