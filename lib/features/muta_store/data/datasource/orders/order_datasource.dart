@@ -10,6 +10,7 @@ class OrderDatasource {
   OrderDatasource({required this.appClient});
 
   Future<PlaceOrderResponseDto> createOrder({
+    required String? orderId,
     required String paymentMethod,
     required String fullname,
     required String address,
@@ -19,6 +20,7 @@ class OrderDatasource {
     String? deliveryNote,
   }) async {
     final data = {
+      'orderId': ?orderId,
       'paymentMethod': paymentMethod,
       'shippingAddress': {
         'address': address,

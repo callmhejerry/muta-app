@@ -76,7 +76,7 @@ import flutter_local_notifications
     SwiftFlutterCallkitIncomingPlugin.sharedInstance?.showCallkitIncoming(data, fromPushKit: true) {
       if let token = jwtToken, !channelId.isEmpty {
         Task {
-          await self.updateCallStatus(channeldId: channelId, status: .rejected, token: token!)
+          await self.updateCallStatus(channelId: channelId, status: .rejected, token: token!)
         }
       }
       // completion will be called by defer at method end

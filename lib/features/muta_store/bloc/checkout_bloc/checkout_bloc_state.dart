@@ -1,4 +1,5 @@
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/features/muta_store/data/dto/delivery_address_info.dart';
 import 'package:muta_app/features/muta_store/data/dto/place_order_response_dto.dart';
 
 enum PaymentMethod { paystack, payOnDelivery }
@@ -9,6 +10,7 @@ class CheckoutBlocState {
   final String? errorMessage;
   final PaymentMethod? paymentMethod;
   final PaymentInfo? paymentInfo;
+  final DeliveryAddressInfo? deliveryAddressInfo;
 
   CheckoutBlocState({
     required this.error,
@@ -16,6 +18,7 @@ class CheckoutBlocState {
     required this.paymentMethod,
     required this.paymentInfo,
     required this.stateStatus,
+    this.deliveryAddressInfo,
   });
 
   CheckoutBlocState copyWith({
@@ -24,8 +27,10 @@ class CheckoutBlocState {
     String? errorMessage,
     PaymentMethod? paymentMethod,
     PaymentInfo? paymentInfo,
+    DeliveryAddressInfo? deliveryAddressInfo,
   }) {
     return CheckoutBlocState(
+      deliveryAddressInfo: deliveryAddressInfo ?? this.deliveryAddressInfo,
       paymentInfo: paymentInfo ?? this.paymentInfo,
       error: error ?? this.error,
       errorMessage: errorMessage ?? this.errorMessage,

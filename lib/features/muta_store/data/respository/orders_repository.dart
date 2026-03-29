@@ -9,14 +9,18 @@ class OrdersRepository {
   OrdersRepository({required this.datasource});
 
   Future<PlaceOrderResponseDto> createOrder({
+    required String? orderId,
     required String paymentMethod,
     required String fullName,
     required String address,
     required String phoneNumber,
     required String city,
     required String region,
+    required String? deliveryNote,
   }) async {
     return await datasource.createOrder(
+      orderId: orderId,
+      deliveryNote: deliveryNote,
       paymentMethod: paymentMethod,
       fullname: fullName,
       address: address,

@@ -32,6 +32,7 @@ import 'package:muta_app/features/home/data/data_source/health_nugget_datasource
 import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
 import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasource.dart';
+import 'package:muta_app/features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
 import 'package:muta_app/features/muta_store/data/datasource/orders/order_datasource.dart';
 import 'package:muta_app/features/muta_store/data/datasource/products/product_datasource.dart';
 import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
@@ -143,6 +144,8 @@ void registerDataSources() {
   sl.registerLazySingleton<CoachGuidanceDatasource>(
     () => CoachGuidanceDatasource(appClient: sl()),
   );
+
+  sl.registerLazySingleton(() => DeliveryAddressLocalDatasource());
 }
 
 void registerRepositories() {

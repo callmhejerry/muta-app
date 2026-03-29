@@ -38,7 +38,7 @@ class OrderResponseDto {
   factory OrderResponseDto.fromJson(Map<String, dynamic> json) {
     final rawItems = (json['items'] as List<dynamic>? ?? const []);
     return OrderResponseDto(
-      deliveryPrice: json['deliveryPrice'],
+      deliveryPrice: _parseSafeDouble(json['deliveryPrice']),
       shippingAddress: ShippingAddressResponseDto.fromJson(
         Map<String, dynamic>.from(
           (json['shippingAddress'] as Map<String, dynamic>? ?? const {}),
@@ -113,6 +113,13 @@ class OrderResponseDto {
       items: orderItems,
       status: _mapOrderStatus(orderStatus),
     );
+  }
+
+  static double? _parseSafeDouble(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toDouble(); // Safely converts int to double
+    if (value is String) return double.tryParse(value);
+    return null;
   }
 
   static DateTime _parseDate(dynamic value) {

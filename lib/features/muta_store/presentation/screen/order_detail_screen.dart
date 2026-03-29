@@ -3,9 +3,11 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
+import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cancel_order_dialog.dart';
 import 'package:provider/provider.dart';
 
@@ -113,7 +115,7 @@ class OrderDetailScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Status',
+                          'Order Status',
                           style: AppText.smallText.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
@@ -132,7 +134,8 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          orderEntity.totalAmount.formatToNaira(),
+                          (orderEntity.totalAmount - orderEntity.deliveryFee)
+                              .formatToNaira(),
                           style: TextStyle(
                             fontFamilyFallback: [
                               'Inter',
@@ -157,7 +160,7 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '₦1,000',
+                          (orderEntity.deliveryFee).formatToNaira(),
                           style: TextStyle(
                             fontFamilyFallback: ['Inter'],
                             fontSize: 14,
@@ -198,7 +201,7 @@ class OrderDetailScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          (1000 + orderEntity.totalAmount).formatToNaira(),
+                          (orderEntity.totalAmount).formatToNaira(),
                           style: AppText.smallText.copyWith(
                             fontFamilyFallback: [
                               'Inter',
@@ -216,7 +219,29 @@ class OrderDetailScreen extends StatelessWidget {
                   ],
                 ),
               ),
+
               Gap(22),
+              if (orderEntity.paymentStatus == 'pending') ...[
+                AppPrimaryButton(
+                  child: Text("Make payment", style: AppText.buttonText),
+                  onTap: () {
+                    context.pushNamed(
+                      switch (AppConfig.userType) {
+                        .coach => SelectPaymentScreen.coachName,
+                        _ => SelectPaymentScreen.name,
+                      },
+                      queryParameters: {
+                        'orderId': orderEntity.id,
+                        'deliveryFee': orderEntity.deliveryFee.toString(),
+                        'totalItems': orderEntity.quantity.toString(),
+                        'amount': orderEntity.totalAmount.toString(),
+                      },
+                    );
+                  },
+                ),
+                Gap(22),
+              ],
+
               if (orderEntity.status == OrderStatus.pending)
                 AppSecondaryButton(
                   onTap: () {

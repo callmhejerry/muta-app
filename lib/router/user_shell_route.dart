@@ -178,8 +178,12 @@ abstract class UserShellRoute {
               );
 
               return BlocProvider(
-                create: (context) => CheckoutBloc(repository: sl()),
+                create: (context) => CheckoutBloc(
+                  repository: sl(),
+                  deliveryAddressLocalDatasource: sl(),
+                ),
                 child: SelectPaymentScreen(
+                  orderId: state.uri.queryParameters['orderId'],
                   amount: amount,
                   totalItems: totalItems,
                   deliveryFee: deliveryFee,

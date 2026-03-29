@@ -65,10 +65,12 @@ class SelectPaymentScreen extends StatefulWidget {
   final int totalItems;
   final num amount;
   final num deliveryFee;
+  final String? orderId;
 
   const SelectPaymentScreen({
     super.key,
     required this.amount,
+    required this.orderId,
     required this.totalItems,
     required this.deliveryFee,
   });
@@ -89,13 +91,26 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
+  CheckoutBloc get checkoutBloc => context.read<CheckoutBloc>();
+
   @override
   void initState() {
     super.initState();
-    _fullNameController = TextEditingController();
-    _phoneNumberController = TextEditingController();
-    _deliveryAddressController = TextEditingController();
-    _deliveryNoteController = TextEditingController();
+
+    final deliveryInfo = checkoutBloc.state.deliveryAddressInfo;
+
+    _fullNameController = TextEditingController(
+      text: deliveryInfo?.fullName ?? '',
+    );
+    _phoneNumberController = TextEditingController(
+      text: deliveryInfo?.phoneNumber ?? '',
+    );
+    _deliveryAddressController = TextEditingController(
+      text: deliveryInfo?.address ?? '',
+    );
+    _deliveryNoteController = TextEditingController(
+      text: deliveryInfo?.deliveryNote ?? '',
+    );
     _states = _nigeriaStatesAndCities.keys.toList()..sort();
     _fullNameController.addListener(_onFormChanged);
     _phoneNumberController.addListener(_onFormChanged);
@@ -442,8 +457,13 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                         child: Text('Place Order', style: AppText.buttonText),
                         onTap: () {
                           if (!_isPlaceOrderEnabled) return;
-                          final checkoutBloc = context.read<CheckoutBloc>();
+
                           checkoutBloc.placeOrder(
+                            orderId: widget.orderId,
+                            deliveryNote:
+                                _deliveryNoteController.text.trim().isEmpty
+                                ? null
+                                : _deliveryNoteController.text.trim(),
                             fullName: _fullNameController.text,
                             address: _deliveryAddressController.text,
                             phoneNumber: _phoneNumberController.text,

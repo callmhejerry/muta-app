@@ -198,10 +198,15 @@ abstract class CoachShellRoute {
               final num deliveryFee = num.parse(
                 state.uri.queryParameters['deliveryFee']!,
               );
+              final String? orderId = state.uri.queryParameters['orderId'];
 
               return BlocProvider(
-                create: (context) => CheckoutBloc(repository: sl()),
+                create: (context) => CheckoutBloc(
+                  repository: sl(),
+                  deliveryAddressLocalDatasource: sl(),
+                ),
                 child: SelectPaymentScreen(
+                  orderId: orderId,
                   amount: amount,
                   deliveryFee: deliveryFee,
                   totalItems: totalItems,
