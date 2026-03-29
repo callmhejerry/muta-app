@@ -97,24 +97,25 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
   void initState() {
     super.initState();
 
-    final deliveryInfo = checkoutBloc.state.deliveryAddressInfo;
-
-    _fullNameController = TextEditingController(
-      text: deliveryInfo?.fullName ?? '',
-    );
-    _phoneNumberController = TextEditingController(
-      text: deliveryInfo?.phoneNumber ?? '',
-    );
-    _deliveryAddressController = TextEditingController(
-      text: deliveryInfo?.address ?? '',
-    );
-    _deliveryNoteController = TextEditingController(
-      text: deliveryInfo?.deliveryNote ?? '',
-    );
+    _fullNameController = TextEditingController();
+    _phoneNumberController = TextEditingController();
+    _deliveryAddressController = TextEditingController();
+    _deliveryNoteController = TextEditingController();
     _states = _nigeriaStatesAndCities.keys.toList()..sort();
     _fullNameController.addListener(_onFormChanged);
     _phoneNumberController.addListener(_onFormChanged);
     _deliveryAddressController.addListener(_onFormChanged);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final deliveryInfo = checkoutBloc.state.deliveryAddressInfo;
+      if (deliveryInfo != null) {
+        _fullNameController.text = deliveryInfo.fullName;
+        _phoneNumberController.text = deliveryInfo.phoneNumber;
+        _deliveryAddressController.text = deliveryInfo.address;
+        selectedState = deliveryInfo.city;
+        selectedCity = deliveryInfo.region;
+      }
+    });
   }
 
   @override

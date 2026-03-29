@@ -6,6 +6,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/observability/sentry_init.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
 
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
@@ -35,6 +36,7 @@ Future<void> main() async {
       await Future.wait([
         OnboardingViewModel.getFirstTimeUser(),
         AppConfig.getUserType(),
+        sl<DeliveryAddressLocalDatasource>().getDeliveryAddress(),
       ]);
 
       NotificationService.initialize();

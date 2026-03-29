@@ -66,7 +66,8 @@ class _CartScreenState extends State<CartScreen> {
                           listenWhen: (previous, current) =>
                               previous.stateStatus != current.stateStatus,
                           listener: (context, currentOrderstate) {
-                            if (currentOrderstate.currentOrderPrice != null) {
+                            if (currentOrderstate.currentOrderPrice != null &&
+                                currentOrderstate.stateStatus == .success) {
                               context.pushNamed(
                                 switch (AppConfig.userType) {
                                   .coach => SelectPaymentScreen.coachName,

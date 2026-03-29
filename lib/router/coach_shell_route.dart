@@ -205,6 +205,7 @@ abstract class CoachShellRoute {
                   repository: sl(),
                   deliveryAddressLocalDatasource: sl(),
                 ),
+                lazy: false,
                 child: SelectPaymentScreen(
                   orderId: orderId,
                   amount: amount,

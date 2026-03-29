@@ -21,9 +21,13 @@ class CheckoutBloc extends Cubit<CheckoutBlocState> {
            errorMessage: null,
            paymentMethod: null,
            stateStatus: StateStatus.initial,
+           deliveryAddressInfo:
+               deliveryAddressLocalDatasource.cachedDeliveryAddress,
          ),
        ) {
-    loadDeliveryAddress();
+    if (state.deliveryAddressInfo == null) {
+      loadDeliveryAddress();
+    }
   }
 
   Future<void> loadDeliveryAddress() async {

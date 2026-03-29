@@ -182,6 +182,7 @@ abstract class UserShellRoute {
                   repository: sl(),
                   deliveryAddressLocalDatasource: sl(),
                 ),
+                lazy: false,
                 child: SelectPaymentScreen(
                   orderId: state.uri.queryParameters['orderId'],
                   amount: amount,
