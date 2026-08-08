@@ -166,8 +166,9 @@ import flutter_local_notifications
 
   func didActivateAudioSession(_ audioSession: AVAudioSession) {}
 
-  // Func Callback Toggle Audio Session
   func didDeactivateAudioSession(_ audioSession: AVAudioSession) {}
+
+  func providerDidReset() {}
 }
 
 // MARK: - Enums (adjust cases to your domain)

@@ -36,7 +36,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
     final ICallRepository callRepository = sl.get<ICallRepository>();
 
     callRepository.updateCallStatus(
-      call: call.toCallEntity(),
+      channelId: call.toCallEntity().channelId,
       callStatus: CallStatus.ringing,
     );
 
@@ -49,7 +49,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
     CallNotificationService.onCallDeclined.listen((call) {
       try {
         callRepository.updateCallStatus(
-          call: call,
+          channelId: call.channelId,
           callStatus: CallStatus.rejected,
         );
       } catch (e, s) {
@@ -65,11 +65,11 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
       }
     });
 
-    CallNotificationService.onMissedCallStream.listen((call) {
+    CallNotificationService.onMissedCallStream.listen((channelId) {
       try {
         final ICallRepository callRepository = sl.get<ICallRepository>();
         callRepository.updateCallStatus(
-          call: call,
+          channelId: channelId,
           callStatus: CallStatus.missed,
         );
       } catch (e, s) {

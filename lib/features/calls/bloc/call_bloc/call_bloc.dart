@@ -75,10 +75,10 @@ class CallBloc extends Cubit<CallBlocState> {
     }
   }
 
-  Future<void> missCall(CallEntity call) async {
+  Future<void> missCall(String channelId) async {
     try {
       await callRepository.updateCallStatus(
-        call: call,
+        channelId: channelId,
         callStatus: CallStatus.missed,
       );
     } catch (_) {}
@@ -87,7 +87,7 @@ class CallBloc extends Cubit<CallBlocState> {
   Future<void> ringCall(CallEntity call) async {
     try {
       await callRepository.updateCallStatus(
-        call: call,
+        channelId: call.channelId,
         callStatus: CallStatus.ringing,
       );
     } catch (_) {}
@@ -96,7 +96,7 @@ class CallBloc extends Cubit<CallBlocState> {
   Future<void> declineCall(CallEntity call) async {
     try {
       await callRepository.updateCallStatus(
-        call: call,
+        channelId: call.channelId,
         callStatus: CallStatus.rejected,
       );
     } catch (_) {}
@@ -285,7 +285,7 @@ class CallBloc extends Cubit<CallBlocState> {
               state.callState == CallState.ringing) {
             await agoraService.leaveChannel();
             await callRepository.updateCallStatus(
-              call: call,
+              channelId: call.channelId,
               callStatus: CallStatus.ended,
             );
             emit(state.copyWith(callState: CallState.unknown));
@@ -395,7 +395,7 @@ class CallBloc extends Cubit<CallBlocState> {
       await agoraService.leaveChannel();
       if (state.call != null) {
         await callRepository.updateCallStatus(
-          call: state.call!,
+          channelId: state.call!.channelId,
           callStatus: CallStatus.ended,
         );
       }

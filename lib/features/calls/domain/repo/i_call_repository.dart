@@ -20,7 +20,7 @@ abstract interface class ICallRepository {
   });
   Future<dynamic> joinCall({required CallEntity call});
   Future<dynamic> updateCallStatus({
-    required CallEntity call,
+    required String channelId,
     required CallStatus callStatus,
   });
 
@@ -91,11 +91,11 @@ class CallRepository implements ICallRepository {
 
   @override
   Future updateCallStatus({
-    required CallEntity call,
+    required String channelId,
     required CallStatus callStatus,
   }) async {
     await callDatasource.updateCallStatus(
-      channelId: call.channelId,
+      channelId: channelId,
       status: callStatus,
     );
   }

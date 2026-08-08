@@ -29,7 +29,7 @@ class CallNotificationService {
   static final StreamController<CallEntity> _endCallStreamController =
       StreamController.broadcast();
 
-  static final StreamController<CallEntity> _missedCallStreamController =
+  static final StreamController<String> _missedCallStreamController =
       StreamController.broadcast();
 
   static Stream<CallEntity> incomingCallStream =
@@ -38,8 +38,7 @@ class CallNotificationService {
       _acceptedCallStreamController.stream;
   static Stream<CallEntity> onCallDeclined =
       _declineCallStreamController.stream;
-  static Stream<CallEntity> onMissedCallStream =
-      _missedCallStreamController.stream;
+  static Stream<String> onMissedCallStream = _missedCallStreamController.stream;
   static Stream<CallEntity> onCallEndStream = _endCallStreamController.stream;
 
   static int convertCallTypeToIntforCallNotification(CallType callType) {
@@ -64,14 +63,12 @@ class CallNotificationService {
   static Future<void> showIncomingCall({required CallEntity call}) async {
     currentCallUUID = call.callId;
     CallKitParams callKitParams = CallKitParams(
-      id: currentCallUUID,
+      id: currentCallUUID!,
       nameCaller: call.callInitiator.userName,
       appName: 'Muta Fit',
       avatar: call.callInitiator.imageUrl,
       handle: call.callInitiator.userName,
       type: convertCallTypeToIntforCallNotification(call.callType),
-      textAccept: 'Accept',
-      textDecline: 'Decline',
       missedCallNotification: NotificationParams(
         showNotification: false,
         isShowCallback: false,
@@ -162,42 +159,41 @@ class CallNotificationService {
     // TODO: IMPLEMENT SENDING THE PUSH TOKEN TO BACKEND
   }
 
-  static CallEntity getCallFromEvent(CallEvent callEvent) {
-    final body = Map<String, dynamic>.from(callEvent.body['extra']);
-    final call = CallEntity.fromJson(body);
+  static CallEntity getCallFromEvent(Map<String, dynamic> data) {
+    final call = CallEntity.fromJson(data);
     return call;
   }
 
   static StreamSubscription<CallEvent?> listenToEvent() {
     return FlutterCallkitIncoming.onEvent.listen((event) {
-      switch (event!.event) {
-        case Event.actionCallIncoming:
-          _incomingCallStreamController.add(getCallFromEvent(event));
+      switch (event) {
+        case CallEventActionCallIncoming d:
+          _incomingCallStreamController.add(
+            getCallFromEvent(d.callKitParams.extra!),
+          );
           break;
-        case Event.actionCallAccept:
-          _acceptedCallStreamController.add(getCallFromEvent(event));
+        case CallEventActionCallAccept callAccept:
+          _acceptedCallStreamController.add(
+            getCallFromEvent(callAccept.callKitParams.extra!),
+          );
           break;
-        case Event.actionCallDecline:
-          _declineCallStreamController.add(getCallFromEvent(event));
+        case CallEventActionCallDecline callDecline:
+          _declineCallStreamController.add(
+            getCallFromEvent(callDecline.callKitParams.extra!),
+          );
           break;
-        case Event.actionCallEnded:
-          _endCallStreamController.add(getCallFromEvent(event));
+        case CallEventActionCallEnded callEnded:
+          _endCallStreamController.add(
+            getCallFromEvent(callEnded.callKitParams.extra!),
+          );
           break;
-        case Event.actionCallTimeout:
-          _missedCallStreamController.add(getCallFromEvent(event));
+        case CallEventActionCallTimeout callTimeout:
+          _missedCallStreamController.add(callTimeout.id);
           break;
-        case Event.actionCallStart:
-        case Event.actionCallCallback:
-        case Event.actionCallToggleHold:
-        case Event.actionCallToggleMute:
-        case Event.actionCallToggleDmtf:
-        case Event.actionCallToggleGroup:
-        case Event.actionCallToggleAudioSession:
-        case Event.actionCallCustom:
-        case Event.actionCallConnected:
-          break;
-        case Event.actionDidUpdateDevicePushTokenVoip:
+        case CallEventActionDidUpdateDevicePushTokenVoip _:
           getDevicePushVoipToken();
+          break;
+        default:
           break;
       }
     });
