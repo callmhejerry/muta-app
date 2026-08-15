@@ -52,6 +52,7 @@ final List<SingleChildWidget> blocProviders = [
         dietRepository: sl(),
         workoutPlanRepository: sl(),
         analysisrepository: sl(),
+        subscriptionRepository: sl(),
       );
     },
   ),

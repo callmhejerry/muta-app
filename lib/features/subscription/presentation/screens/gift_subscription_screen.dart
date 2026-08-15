@@ -23,12 +23,16 @@ class GiftSubscriptionScreen extends StatefulWidget {
 class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
     with FormValidationMixin {
   TextEditingController emailOrPhoneController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
+  TextEditingController firstNameController = TextEditingController();
   TextEditingController customMessageController = TextEditingController();
 
   @override
   void dispose() {
     emailOrPhoneController.dispose();
     customMessageController.dispose();
+    phoneController.dispose();
+    firstNameController.dispose();
     super.dispose();
   }
 

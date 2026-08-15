@@ -7,6 +7,7 @@ import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
+import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 
 import '../../../../core/utils/app_logger.dart';
@@ -17,11 +18,13 @@ class HomeBloc extends Cubit<HomeBlocState> {
   final IDietRepository dietRepository;
   final IWorkoutPlanRepository workoutPlanRepository;
   final IAnalysisrepository analysisrepository;
+  final ISubscriptionRepository subscriptionRepository;
 
   HomeBloc({
     required this.healthNuggetRepository,
     required this.challengeRepository,
     required this.dietRepository,
+    required this.subscriptionRepository,
     required this.workoutPlanRepository,
     required this.analysisrepository,
   }) : super(
@@ -36,7 +39,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
            dailyChallengeEntity: null,
            weeklyChallengeEntity: null,
            bmiData: null,
-
+           couponBalance: null,
            sleepLogs: null,
          ),
        );
@@ -57,6 +60,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
         _loadSleepData(),
         _loadBMIData(),
         _getOnGoingWorkoutPlan(),
+        _getCouponBalance(),
       ]);
 
       emit(state.copyWith(stateStatus: StateStatus.success));
@@ -90,6 +94,11 @@ class HomeBloc extends Cubit<HomeBlocState> {
       limit: 4,
     );
     emit(state.copyWith(ongoingWorkoutplan: activeWorkouts));
+  }
+
+  Future<void> _getCouponBalance() async {
+    final couponBalance = await subscriptionRepository.getCouponBalance();
+    emit(state.copyWith(couponBalance: couponBalance));
   }
 
   Future<void> _getHealthNugget() async {

@@ -16,6 +16,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
   Future<void> registerWithEmailAndPassword({
     required String email,
     required String password,
+    required String phoneNumber,
   }) async {
     if (state.status == StateStatus.loading) return;
 
@@ -28,6 +29,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
       );
       await authRepository.registerWithEmailAndPassword(
         email: email,
+        phoneNumber: phoneNumber,
         password: password,
       );
       showSuccessMessage(

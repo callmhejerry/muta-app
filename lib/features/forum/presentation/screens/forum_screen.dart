@@ -146,7 +146,33 @@ class _ForumScreenState extends State<ForumScreen> {
                     onTap: () {
                       context.pushNamed(ChatListScreen.name);
                     },
-                    child: SvgPicture.asset('assets/svgs/people-group.svg'),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Color(0xffE5E7F3),
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: Row(
+                        spacing: 6,
+                        children: [
+                          Text(
+                            "Talk to a Coach",
+                            style: AppText.tinyText.copyWith(
+                              color: Colors.black,
+                              fontWeight: .w600,
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            'assets/svgs/people-group.svg',
+                            height: 16,
+                            width: 16,
+                          ),
+                        ],
+                      ),
+                    ),
                   );
                 }
                 return SizedBox.shrink();

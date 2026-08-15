@@ -151,10 +151,12 @@ class AuthRepository {
   Future<dynamic> registerWithEmailAndPassword({
     required String email,
     required String password,
+    required String phoneNumber,
   }) async {
     await authDatasource.registerWithEmailAndPassword(
       email: email,
       password: password,
+      phoneNumber: phoneNumber,
       user: AppConfig.userType.name,
     );
   }

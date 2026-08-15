@@ -8,6 +8,8 @@ import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 
+import '../../../subscription/data/models/coupon_balance_response_dto.dart';
+
 class HomeBlocState {
   final StateStatus stateStatus;
   final HealthNuggetEntity? healthNugget;
@@ -18,6 +20,7 @@ class HomeBlocState {
   final List<DietPlanEntity>? recommendedDietPlan;
   final List<WorkoutPlanEntity>? popularWorkoutPlan;
   final List<SleepLogEntity>? sleepLogs;
+  final CouponBalanceResponseDTO? couponBalance;
   final BMIData? bmiData;
   final String? errorMessage;
 
@@ -33,6 +36,7 @@ class HomeBlocState {
     required this.weeklyChallengeEntity,
     required this.dailyChallengeEntity,
     required this.errorMessage,
+    required this.couponBalance,
   });
 
   HomeBlocState copyWith({
@@ -48,8 +52,10 @@ class HomeBlocState {
     BMIData? bmiData,
     List<SleepLogEntity>? sleepLogs,
     String? errorMessage,
+    CouponBalanceResponseDTO? couponBalance,
   }) {
     return HomeBlocState(
+      couponBalance: couponBalance ?? this.couponBalance,
       errorMessage: errorMessage ?? this.errorMessage,
       bmiData: bmiData ?? this.bmiData,
       sleepLogs: sleepLogs ?? this.sleepLogs,

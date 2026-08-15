@@ -3,9 +3,12 @@ import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_endpoint.dart';
 import 'package:muta_app/features/subscription/data/models/active_subcription_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/coach_response_model.dart';
+import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/data/models/subscription_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/verify_gift_dto.dart';
+
+import '../models/coupon_list_response_model.dart';
 
 class SubscriptionDatasource with FormValidationMixin {
   final AppClient appClient;
@@ -108,5 +111,19 @@ class SubscriptionDatasource with FormValidationMixin {
       path: SubscriptionEndpoint.verifyGiftPayment(paystackReferenceId),
     );
     return VerifyGiftDto.fromJson(response['data']['message']);
+  }
+
+  Future<CouponListResponseModel> getCouponList() async {
+    final response = await appClient.get(
+      path: SubscriptionEndpoint.getCouponList,
+    );
+    return CouponListResponseModel.fromJson(response["data"]["message"]);
+  }
+
+  Future<CouponBalanceResponseDTO> getCouponBalance() async {
+    final response = await appClient.get(
+      path: SubscriptionEndpoint.getCouponBalance,
+    );
+    return CouponBalanceResponseDTO.fromJson(response["data"]["message"]);
   }
 }

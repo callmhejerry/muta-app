@@ -10,4 +10,6 @@ abstract class SubscriptionEndpoint {
 
   static String verifyGiftPayment(String paystackReference) =>
       '/utils/verify-reference/$paystackReference';
+  static const getCouponBalance = "/users/coupon-balance";
+  static const getCouponList = "/users/my-coupons";
 }

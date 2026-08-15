@@ -332,6 +332,7 @@ class _ProfileImageAvatarState extends State<ProfileImageAvatar> {
                   padding: const EdgeInsets.symmetric(horizontal: 40.0),
                   child: Text(
                     'Click to add a profile picture',
+                    textAlign: .center,
                     style: AppText.smallText.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

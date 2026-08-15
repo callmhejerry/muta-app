@@ -48,10 +48,16 @@ class AuthDatasource {
 
   Future<dynamic> registerWithEmailAndPassword({
     required String email,
+    required String phoneNumber,
     required String password,
     required String user,
   }) async {
-    final data = {'email': email, 'password': password, 'userType': user};
+    final data = {
+      'email': email,
+      'password': password,
+      'userType': user,
+      "phoneNumber": phoneNumber,
+    };
     final response = await appClient.post(
       path: AuthEndpoint.registerWithEmailAndPassword,
       data: data,
