@@ -3,12 +3,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/authentication/presentation/screens/login_screen.dart';
+
+import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 
 class WelcomeScreen extends StatefulWidget {
   static const name = 'welcome';
@@ -115,7 +115,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         AppPrimaryButton(
                           onTap: () {
                             AppConfig.setUserType(UserType.user);
-                            context.pushNamed(LoginScreen.name);
+                            const LoginRoute().push(context);
                           },
                           child: Text(
                             'Continue as a User',
@@ -128,7 +128,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                         InkWell(
                           onTap: () {
                             AppConfig.setUserType(UserType.coach);
-                            context.pushNamed(LoginScreen.name);
+                            const LoginRoute().push(context);
                           },
                           child: Padding(
                             padding: .symmetric(vertical: 10.0),

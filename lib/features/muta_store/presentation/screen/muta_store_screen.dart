@@ -19,12 +19,13 @@ import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_blo
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc_state.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/search_product_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/favorite_product_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/order_items_badge.dart';
 import 'package:shimmer/shimmer.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
 
 class MutaStoreScreen extends StatefulWidget {
   static const name = 'muta-store';
@@ -125,7 +126,7 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                     child: TextField(
                       canRequestFocus: false,
                       onTap: () {
-                        context.pushNamed(SearchProductScreen.name);
+                        const SearchProductRoute().push(context);
                       },
                       decoration: searchInputDecoration(
                         hintText: 'Search products',

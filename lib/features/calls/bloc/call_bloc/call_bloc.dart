@@ -10,8 +10,6 @@ import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_update.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
-import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';
@@ -132,9 +130,9 @@ class CallBloc extends Cubit<CallBlocState> {
       );
 
       if (call.callType == CallType.audio) {
-        AppRouter.router.pushNamed(VoiceCallScreen.name);
+        const VoiceCallRoute().push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
       } else {
-        AppRouter.router.pushNamed(VideoCallScreen.name);
+        const VideoCallRoute().push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
       }
 
       if (!await checkPermission()) return;

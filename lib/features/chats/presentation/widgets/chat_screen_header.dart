@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
@@ -13,8 +12,6 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bloc.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/schedule_call_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/personalized_guide_screen.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
@@ -24,6 +21,8 @@ import 'package:muta_app/features/user_profile/presentation/screens/view_user_pr
 import '../../../../client/web_socket_client.dart';
 import '../../../../locator.dart';
 import '../../../coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
+
+import 'package:muta_app/router/router.dart';
 
 class ChatScreenHeader extends StatefulWidget {
   final UserEntity user;
@@ -185,7 +184,7 @@ class _ChatScreenHeaderState extends State<ChatScreenHeader> {
                       imageUrl: widget.user.image?.imageUrl,
                     ),
                   );
-                  context.pushNamed(VoiceCallScreen.name);
+                  const VoiceCallRoute().push(context);
                 },
                 child: SvgPicture.asset('assets/svgs/call.svg'),
               ),
@@ -200,7 +199,7 @@ class _ChatScreenHeaderState extends State<ChatScreenHeader> {
                       imageUrl: widget.user.image?.imageUrl,
                     ),
                   );
-                  context.pushNamed(VideoCallScreen.name);
+                  const VideoCallRoute().push(context);
                 },
                 child: SvgPicture.asset('assets/svgs/video.svg'),
               ),

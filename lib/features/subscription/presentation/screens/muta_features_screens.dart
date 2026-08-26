@@ -113,7 +113,7 @@ class _MutaFeaturesScreensState extends State<MutaFeaturesScreens> {
               Gap(27),
               // InkWell(
               //   onTap: () {
-              //     context.pushNamed(GiftSubscriptionScreen.name);
+              //     const GiftSubscriptionRoute().push(context);
               //   },
               //   child: Padding(
               //     padding: EdgeInsets.symmetric(horizontal: 38, vertical: 10),

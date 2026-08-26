@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/datetime_extention.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
+
+import 'package:muta_app/router/router.dart';
 
 class DailyChallengeCard extends StatelessWidget {
   final DailyChallengeEntity dailyChallengeEntity;
@@ -20,7 +20,7 @@ class DailyChallengeCard extends StatelessWidget {
         context.read<DailyChallengeBloc>().getChallengeResult(
           challengeId: dailyChallengeEntity.id,
         );
-        context.pushNamed(DailyChallengeScreen.name);
+        const DailyChallengeRoute().push(context);
       },
       child: LayoutBuilder(
         builder: (context, constraint) {

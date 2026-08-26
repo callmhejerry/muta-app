@@ -8,14 +8,15 @@ import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
-import 'package:muta_app/features/authentication/presentation/screens/welcome_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
+import 'package:muta_app/router/coach_shell_route.dart';
+import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 
 class AuthBloc extends Cubit<AuthBlocState> {
   final AuthRepository authRepository;
@@ -28,7 +29,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
       emit(state.copyWith(authState: authState.$1, token: authState.$2));
 
       if (authState.$1 == AuthState.unauthenticated) {
-        AppRouter.router.goNamed(WelcomeScreen.name);
+        const WelcomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
       } else if (authState.$1 == AuthState.authenticated) {
         sl.get<PushNotificationService>().initialize();
         if (authState.$2 != null) {
@@ -45,10 +46,10 @@ class AuthBloc extends Cubit<AuthBlocState> {
         }
         switch (AppConfig.userType) {
           case UserType.coach:
-            AppRouter.router.goNamed(CoachOverviewScreen.name);
+            const CoachOverviewRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
             break;
           case UserType.user:
-            AppRouter.router.goNamed(HomeScreen.name);
+            const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
             break;
         }
       }
@@ -63,7 +64,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
 
   void logout() {
     emit(state.copyWith(authState: AuthState.unauthenticated, token: null));
-    AppRouter.router.goNamed(WelcomeScreen.name);
+    const WelcomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
   }
 
   @override

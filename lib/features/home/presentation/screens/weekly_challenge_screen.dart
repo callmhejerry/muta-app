@@ -21,6 +21,8 @@ import 'package:muta_app/features/home/presentation/widgets/exit_challenge_notic
 import 'package:muta_app/features/home/presentation/widgets/failed_challenge_notice_dialog.dart';
 import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_big_card.dart';
 
+import 'package:muta_app/router/user_shell_route.dart';
+
 class WeeklyChallengeScreen extends StatefulWidget {
   static const name = 'weekly-challenge-screen';
   static const path = '/weekly-challenge';
@@ -267,7 +269,7 @@ class _WeeklyChallengeScreenState extends State<WeeklyChallengeScreen> {
                                 child: ExitChallengeNoticeDialog(
                                   onAccept: () {
                                     weeklyChallengeBloc.reset();
-                                    context.goNamed(HomeScreen.name);
+                                    const HomeRoute().go(context);
                                   },
                                 ),
                               );
@@ -359,7 +361,7 @@ class _WeeklyChallengeScreenState extends State<WeeklyChallengeScreen> {
                           child: CompletedChallengeNoticeDialog(
                             challengeType: ChallengeType.weekly,
                             onAccept: () {
-                              context.goNamed(HomeScreen.name);
+                              const HomeRoute().go(context);
                             },
                           ),
                         );

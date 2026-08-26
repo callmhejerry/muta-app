@@ -63,6 +63,7 @@ class HomeBloc extends Cubit<HomeBlocState> {
         _getCouponBalance(),
       ]);
 
+      if (isClosed) return;
       emit(state.copyWith(stateStatus: StateStatus.success));
     } catch (e, s) {
       AppLogger.e('failed to load home screen', e, s);
@@ -81,10 +82,10 @@ class HomeBloc extends Cubit<HomeBlocState> {
           state.recommendedWorkoutPlan == null &&
           state.sleepLogs == null &&
           state.weeklyChallengeEntity == null) {
-        emit(state.copyWith(stateStatus: StateStatus.error));
+        if (!isClosed) emit(state.copyWith(stateStatus: StateStatus.error));
         return;
       }
-      emit(state.copyWith(stateStatus: StateStatus.initial));
+      if (!isClosed) emit(state.copyWith(stateStatus: StateStatus.initial));
     }
   }
 
@@ -93,41 +94,41 @@ class HomeBloc extends Cubit<HomeBlocState> {
       page: 1,
       limit: 4,
     );
-    emit(state.copyWith(ongoingWorkoutplan: activeWorkouts));
+    if (!isClosed) emit(state.copyWith(ongoingWorkoutplan: activeWorkouts));
   }
 
   Future<void> _getCouponBalance() async {
     final couponBalance = await subscriptionRepository.getCouponBalance();
-    emit(state.copyWith(couponBalance: couponBalance));
+    if (!isClosed) emit(state.copyWith(couponBalance: couponBalance));
   }
 
   Future<void> _getHealthNugget() async {
     final healthNugget = await healthNuggetRepository.getHealthNugget();
-    emit(state.copyWith(healthNugget: healthNugget));
+    if (!isClosed) emit(state.copyWith(healthNugget: healthNugget));
   }
 
   Future<void> _getWeeklyChallenge() async {
     final weeklyChallenge = await challengeRepository
         .getWeeklyChallengeEntity();
-    emit(state.copyWith(weeklyChallengeEntity: weeklyChallenge));
+    if (!isClosed) emit(state.copyWith(weeklyChallengeEntity: weeklyChallenge));
   }
 
   Future<void> _getDailyChallenge() async {
     final dailyChallengeFromBackend = await challengeRepository
         .getDailyChallengeEntity();
-    emit(state.copyWith(dailyChallengeEntity: dailyChallengeFromBackend));
+    if (!isClosed) emit(state.copyWith(dailyChallengeEntity: dailyChallengeFromBackend));
   }
 
   Future<void> _getRecommendedDietPlans() async {
     final recommendedDietPlans = await dietRepository.getRecommendedDietPlans();
-    emit(state.copyWith(recommendedDietPlan: recommendedDietPlans));
+    if (!isClosed) emit(state.copyWith(recommendedDietPlan: recommendedDietPlans));
   }
 
   Future<void> _getRecommendedWorkoutPlan() async {
     final recommendedWorkout = await workoutPlanRepository
         .getRecommendedWorkoutPlans(limit: 4, page: 1);
 
-    emit(state.copyWith(recommendedWorkoutPlan: recommendedWorkout));
+    if (!isClosed) emit(state.copyWith(recommendedWorkoutPlan: recommendedWorkout));
   }
 
   Future<void> _getPopularWorkoutplan() async {
@@ -136,12 +137,12 @@ class HomeBloc extends Cubit<HomeBlocState> {
       page: 1,
     );
 
-    emit(state.copyWith(popularWorkoutPlan: popularWorkout));
+    if (!isClosed) emit(state.copyWith(popularWorkoutPlan: popularWorkout));
   }
 
   Future<void> _loadSleepData() async {
     final result = await analysisrepository.getSleepData();
-    emit(state.copyWith(sleepLogs: result));
+    if (!isClosed) emit(state.copyWith(sleepLogs: result));
   }
 
   Future<void> _loadBMIData() async {
@@ -157,6 +158,6 @@ class HomeBloc extends Cubit<HomeBlocState> {
       currentWeight: weight,
       weightGoalLoss: weightLoss,
     );
-    emit(state.copyWith(bmiData: bmiData));
+    if (!isClosed) emit(state.copyWith(bmiData: bmiData));
   }
 }

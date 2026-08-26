@@ -3,14 +3,14 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/authentication/presentation/screens/welcome_screen.dart';
 import 'package:muta_app/features/onboarding/model/onboarding_content_entity.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 
 class OnboardingScreen extends StatefulWidget {
   static const name = 'onboarding';
@@ -152,7 +152,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           SvgPicture.asset('assets/logo/app_logo.svg'),
                           TextButton(
                             onPressed: () {
-                              context.goNamed(WelcomeScreen.name);
+                              const WelcomeRoute().go(context);
                             },
                             child: Text(
                               "SKIP",
@@ -221,7 +221,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     onTap: () {
                                       if (pageController.page ==
                                           onboardingContents.length - 1) {
-                                        context.goNamed(WelcomeScreen.name);
+                                        const WelcomeRoute().go(context);
                                       } else {
                                         pageController.nextPage(
                                           duration: Duration(milliseconds: 300),

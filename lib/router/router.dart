@@ -19,7 +19,6 @@ import 'package:muta_app/features/diet/presentation/screens/diet_category_screen
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
 import 'package:muta_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
@@ -33,286 +32,314 @@ import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dar
 import 'package:muta_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
-import 'package:muta_app/features/onboarding/presentation/screens/onboarding_screen.dart';
-import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_category_screen.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/coach_shell_route.dart';
 import 'package:muta_app/router/user_shell_route.dart';
-import '../features/subscription/presentation/subscription_route.dart';
+import 'package:muta_app/router/redirect.dart';
+import 'package:muta_app/router/go_router_refresh_stream.dart';
+import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
+
+part 'router.g.dart';
 
 abstract class AppRouter {
   static GlobalKey<NavigatorState> rootNavigatorKey =
       GlobalKey<NavigatorState>();
 
-  static final router = GoRouter(
-    navigatorKey: rootNavigatorKey,
-    initialLocation: HomeScreen.path,
-    debugLogDiagnostics: kDebugMode,
-    redirect: (context, state) {
-      final isFirstTimeUser = OnboardingViewModel.isFirstTimeUser;
-      if (isFirstTimeUser) {
-        return OnboardingScreen.path;
-      }
-      return null;
-    },
-    routes: [
-      CoachShellRoute.route,
-      UserShellRoute.route,
-      UserProfileRoute.route,
+  static late final GoRouter router;
+  static bool _isInitialized = false;
 
-      GoRoute(
-        parentNavigatorKey: rootNavigatorKey,
-        path: RedeemSubscriptionScreen.path,
-        name: RedeemSubscriptionScreen.name,
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) =>
-                RedeemSubscriptionBloc(subscriptionRepository: sl()),
-            child: RedeemSubscriptionScreen(),
-          );
-        },
-      ),
+  static void setupRouter(AuthBloc authBloc) {
+    if (_isInitialized) return;
+    _isInitialized = true;
+    router = GoRouter(
+      navigatorKey: rootNavigatorKey,
+      initialLocation: '/home',
+      debugLogDiagnostics: kDebugMode,
+      refreshListenable: GoRouterRefreshStream(authBloc.stream),
+      redirect: (context, state) {
+        return redirectLogic(
+          currentPath: state.uri.path,
+          authBlocState: authBloc.state,
+          allowedRoutes: [
+            '/auth/welcome',
+            '/auth/login',
+            '/auth/sign-up',
+            '/auth/forgot-password',
+            '/auth/verify-reset-password',
+            '/auth/reset-password',
+            '/auth/verify-email',
+            '/getting-started',
+            '/getting-things-ready',
+            '/onboarding',
+            '/profile-image',
+          ],
+        );
+      },
+      routes: [
+        $coachShellRouteData,
+        $userShellRouteData,
+        ...userProfileRoutes,
+        ...subscriptionRoutes,
+        ...authRoutes,
+        ...onboardingRoutes,
+        ...$appRoutes,
+      ],
+    );
+  }
+}
 
-      GoRoute(
-        path: ViewRedeemCodeScreen.path,
-        name: ViewRedeemCodeScreen.name,
-        builder: (context, state) {
-          final paystackReferenceCode =
-              state.uri.queryParameters['paystackReferenceCode'];
-          return BlocProvider(
-            create: (context) => ViewGiftCodeBloc(subscriptionRepository: sl()),
-            child: ViewRedeemCodeScreen(
-              paystackReferenceCode: paystackReferenceCode ?? '',
-            ),
-          );
-        },
-      ),
+@TypedGoRoute<RedeemSubscriptionRoute>(path: '/redeem-code')
+class RedeemSubscriptionRoute extends GoRouteData
+    with $RedeemSubscriptionRoute {
+  const RedeemSubscriptionRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => RedeemSubscriptionBloc(subscriptionRepository: sl()),
+      child: RedeemSubscriptionScreen(),
+    );
+  }
+}
 
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: ViewWorkoutPlansScreen.path,
-        name: ViewWorkoutPlansScreen.name,
-        builder: (context, state) => const ViewWorkoutPlansScreen(),
-      ),
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: ViewAllDietScreen.path,
-        name: ViewAllDietScreen.name,
-        builder: (context, state) => const ViewAllDietScreen(),
-      ),
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: ViewRecommendedDietplanScreen.path,
-        name: ViewRecommendedDietplanScreen.name,
-        builder: (context, state) {
-          final coachImage = state.uri.queryParameters['coachImage'];
-          final coachName = state.uri.queryParameters['coachName'];
-          final isVerified = state.uri.queryParameters['isVerified'];
-          final coachId = state.uri.queryParameters['coachId']!;
-          return ViewRecommendedDietplanScreen(
-            coachImage: coachImage,
-            coachName: coachName ?? "",
-            coachId: coachId,
-            isVerified: isVerified == 'true',
-          );
-        },
-      ),
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: ViewRecommededWorkoutPlan.path,
-        name: ViewRecommededWorkoutPlan.name,
-        builder: (context, state) {
-          final coachImage = state.uri.queryParameters['coachImage'];
-          final coachName = state.uri.queryParameters['coachName'];
-          final isVerified = state.uri.queryParameters['isVerified'];
-          final coachId = state.uri.queryParameters['coachId']!;
-          return ViewRecommededWorkoutPlan(
-            coachImage: coachImage,
-            coachName: coachName ?? "",
-            isVerified: isVerified == 'true',
-            coachId: coachId,
-          );
-        },
-      ),
+@TypedGoRoute<ViewRedeemCodeRoute>(path: '/view-redeem-code-screen')
+class ViewRedeemCodeRoute extends GoRouteData with $ViewRedeemCodeRoute {
+  const ViewRedeemCodeRoute({this.paystackReferenceCode});
+  final String? paystackReferenceCode;
 
-      GoRoute(
-        parentNavigatorKey: rootNavigatorKey,
-        path: WorkoutCategoryScreen.path,
-        name: WorkoutCategoryScreen.name,
-        builder: (context, state) {
-          final params = state.uri.queryParameters;
-          final categoryName = params['categoryName']!;
-          final categoryId = params['categoryId'];
-          return BlocProvider(
-            create: (context) => WorkoutCategoryBloc(workoutRepository: sl()),
-            child: WorkoutCategoryScreen(
-              categoryName: categoryName,
-              categoryId: categoryId!,
-            ),
-          );
-        },
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => ViewGiftCodeBloc(subscriptionRepository: sl()),
+      child: ViewRedeemCodeScreen(
+        paystackReferenceCode: paystackReferenceCode ?? '',
       ),
-      GoRoute(
-        parentNavigatorKey: rootNavigatorKey,
-        path: DietCategoryScreen.path,
-        name: DietCategoryScreen.name,
-        builder: (context, state) {
-          final params = state.uri.queryParameters;
-          final categoryName = params['categoryName']!;
-          final categoryId = params['categoryId']!;
-          return BlocProvider(
-            create: (context) => DietCategoryBloc(dietRepository: sl()),
-            child: DietCategoryScreen(
-              categoryName: categoryName,
-              categoryId: categoryId,
-            ),
-          );
-        },
-      ),
+    );
+  }
+}
 
-      GoRoute(
-        path: WorkoutDetailsScreen.path,
-        name: WorkoutDetailsScreen.name,
-        builder: (context, state) {
-          final workoutPlan = state.extra as WorkoutPlanEntity;
-          return BlocProvider(
-            create: (context) => WorkoutDetailsBloc(
-              workoutPlan: workoutPlan,
-              workoutPlanRepository: sl(),
-            ),
-            child: WorkoutDetailsScreen(),
-          );
-        },
-      ),
-      GoRoute(
-        path: DietDetailsScreen.path,
-        name: DietDetailsScreen.name,
-        builder: (context, state) {
-          final dietPlan = state.extra as DietPlanEntity?;
-          return BlocProvider(
-            create: (context) =>
-                DietPlanBloc(dietPlan: dietPlan!, dietRepository: sl())
-                  ..getDietMealPlans(dietPlanId: dietPlan.id),
-            child: DietDetailsScreen(),
-          );
-        },
-      ),
+@TypedGoRoute<ViewWorkoutPlansRoute>(path: '/view-workout-plan')
+class ViewWorkoutPlansRoute extends GoRouteData with $ViewWorkoutPlansRoute {
+  const ViewWorkoutPlansRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ViewWorkoutPlansScreen();
+}
 
-      GoRoute(
-        path: DailyChallengeScreen.path,
-        name: DailyChallengeScreen.name,
-        builder: (context, state) => DailyChallengeScreen(),
-      ),
-      GoRoute(
-        path: WeeklyChallengeScreen.path,
-        name: WeeklyChallengeScreen.name,
-        builder: (context, state) => WeeklyChallengeScreen(),
-      ),
+@TypedGoRoute<ViewAllDietRoute>(path: '/all-diet')
+class ViewAllDietRoute extends GoRouteData with $ViewAllDietRoute {
+  const ViewAllDietRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ViewAllDietScreen();
+}
 
-      GoRoute(
-        path: NotificationScreen.path,
-        name: NotificationScreen.name,
-        builder: (context, state) {
-          return const NotificationScreen();
-        },
+@TypedGoRoute<ViewRecommendedDietplanRoute>(path: '/view-recommended-dietplan')
+class ViewRecommendedDietplanRoute extends GoRouteData
+    with $ViewRecommendedDietplanRoute {
+  const ViewRecommendedDietplanRoute({
+    this.coachImage,
+    required this.coachName,
+    required this.isVerified,
+    required this.coachId,
+  });
+  final String? coachImage;
+  final String coachName;
+  final bool isVerified;
+  final String coachId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return ViewRecommendedDietplanScreen(
+      coachImage: coachImage,
+      coachName: coachName,
+      coachId: coachId,
+      isVerified: isVerified,
+    );
+  }
+}
+
+@TypedGoRoute<ViewRecommededWorkoutPlanRoute>(
+  path: '/view-recommended-workoutplan',
+)
+class ViewRecommededWorkoutPlanRoute extends GoRouteData
+    with $ViewRecommededWorkoutPlanRoute {
+  const ViewRecommededWorkoutPlanRoute({
+    this.coachImage,
+    required this.coachName,
+    required this.isVerified,
+    required this.coachId,
+  });
+  final String? coachImage;
+  final String coachName;
+  final bool isVerified;
+  final String coachId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return ViewRecommededWorkoutPlan(
+      coachImage: coachImage,
+      coachName: coachName,
+      isVerified: isVerified,
+      coachId: coachId,
+    );
+  }
+}
+
+@TypedGoRoute<WorkoutCategoryRoute>(path: '/workout-category')
+class WorkoutCategoryRoute extends GoRouteData with $WorkoutCategoryRoute {
+  const WorkoutCategoryRoute({
+    required this.categoryName,
+    required this.categoryId,
+  });
+  final String categoryName;
+  final String categoryId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => WorkoutCategoryBloc(workoutRepository: sl()),
+      child: WorkoutCategoryScreen(
+        categoryName: categoryName,
+        categoryId: categoryId,
       ),
+    );
+  }
+}
 
-      // Auth Routes
-      ...AuthRoutes.routes,
+@TypedGoRoute<DietCategoryRoute>(path: '/diet-category')
+class DietCategoryRoute extends GoRouteData with $DietCategoryRoute {
+  const DietCategoryRoute({
+    required this.categoryName,
+    required this.categoryId,
+  });
+  final String categoryName;
+  final String categoryId;
 
-      // Onboarding Routes
-      ...OnboardingRoutes.routes,
-
-      /// MUTA STORE ROUTEs
-      // ...MutaStoreRoutes.routes,
-      SubscriptionRoute.route,
-
-      /// COACHES
-      // GoRoute(
-      //   path: CoachExploreScreen.path,
-      //   name: CoachExploreScreen.name,
-      //   builder: (context, state) {
-      //     return CoachExploreScreen();
-      //   },
-      // ),
-      GoRoute(
-        path: CoachProfileScreen.path,
-        name: CoachProfileScreen.name,
-        builder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          final String fullName = data['fullName'];
-          final String gender = data['gender'];
-          final String exp = data['yearsOfExperience'];
-          final String location = data['location'];
-          final List<String> specialties = data['specialties'];
-          final String? image = data['image'];
-          final bool isVerified = data['isVerified'];
-
-          return CoachProfileScreen(
-            fullname: fullName,
-            gender: gender,
-            image: image,
-            isVerified: isVerified,
-            location: location,
-            specialties: specialties,
-            yearsOfExperience: exp,
-          );
-        },
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => DietCategoryBloc(dietRepository: sl()),
+      child: DietCategoryScreen(
+        categoryName: categoryName,
+        categoryId: categoryId,
       ),
+    );
+  }
+}
 
-      /// CHATS
-      GoRoute(
-        path: ChatListScreen.path,
-        name: ChatListScreen.name,
-        builder: (context, state) {
-          return ChatListScreen();
-        },
-        routes: [],
-      ),
-      GoRoute(
-        path: ChatScreen.path,
-        name: ChatScreen.name,
-        builder: (context, state) {
-          final chatId = state.uri.queryParameters['chatId']!;
+@TypedGoRoute<WorkoutDetailsRoute>(path: '/workout-details')
+class WorkoutDetailsRoute extends GoRouteData with $WorkoutDetailsRoute {
+  const WorkoutDetailsRoute({required this.$extra});
+  final WorkoutPlanEntity? $extra;
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) =>
+          WorkoutDetailsBloc(workoutPlan: $extra!, workoutPlanRepository: sl()),
+      child: WorkoutDetailsScreen(),
+    );
+  }
+}
 
-          return ChatScreen(chatId: chatId);
-        },
-      ),
+@TypedGoRoute<DietDetailsRoute>(path: '/diet-details')
+class DietDetailsRoute extends GoRouteData with $DietDetailsRoute {
+  const DietDetailsRoute({required this.$extra});
+  final DietPlanEntity? $extra;
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) =>
+          DietPlanBloc(dietPlan: $extra!, dietRepository: sl())
+            ..getDietMealPlans(dietPlanId: $extra!.id),
+      child: DietDetailsScreen(),
+    );
+  }
+}
 
-      /// CALLS
-      GoRoute(
-        path: VoiceCallScreen.path,
-        name: VoiceCallScreen.name,
-        builder: (context, state) {
-          return VoiceCallScreen();
-        },
-      ),
-      GoRoute(
-        path: VideoCallScreen.path,
-        name: VideoCallScreen.name,
-        builder: (context, state) {
-          return VideoCallScreen();
-        },
-      ),
-      GoRoute(
-        path: CallHistoryScreen.path,
-        name: CallHistoryScreen.name,
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) => CallHistoryBloc(callRepository: sl()),
-            child: CallHistoryScreen(),
-          );
-        },
-      ),
-    ],
-  );
+@TypedGoRoute<DailyChallengeRoute>(path: '/daily-challenge')
+class DailyChallengeRoute extends GoRouteData with $DailyChallengeRoute {
+  const DailyChallengeRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      DailyChallengeScreen();
+}
+
+@TypedGoRoute<WeeklyChallengeRoute>(path: '/weekly-challenge')
+class WeeklyChallengeRoute extends GoRouteData with $WeeklyChallengeRoute {
+  const WeeklyChallengeRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      WeeklyChallengeScreen();
+}
+
+@TypedGoRoute<NotificationRoute>(path: '/notification')
+class NotificationRoute extends GoRouteData with $NotificationRoute {
+  const NotificationRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const NotificationScreen();
+}
+
+@TypedGoRoute<CoachProfileRootRoute>(path: '/coach-profile')
+class CoachProfileRootRoute extends GoRouteData with $CoachProfileRootRoute {
+  const CoachProfileRootRoute({required this.$extra});
+  final Map<String, dynamic>? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    final data = $extra!;
+    return CoachProfileScreen(
+      fullname: data['fullName'],
+      gender: data['gender'],
+      image: data['image'],
+      isVerified: data['isVerified'],
+      location: data['location'],
+      specialties: data['specialties'],
+      yearsOfExperience: data['yearsOfExperience'],
+    );
+  }
+}
+
+@TypedGoRoute<ChatListRootRoute>(path: '/chat-list')
+class ChatListRootRoute extends GoRouteData with $ChatListRootRoute {
+  const ChatListRootRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => ChatListScreen();
+}
+
+@TypedGoRoute<ChatRootRoute>(path: '/chat')
+class ChatRootRoute extends GoRouteData with $ChatRootRoute {
+  const ChatRootRoute({required this.chatId});
+  final String chatId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ChatScreen(chatId: chatId);
+}
+
+@TypedGoRoute<VoiceCallRoute>(path: '/voice-call')
+class VoiceCallRoute extends GoRouteData with $VoiceCallRoute {
+  const VoiceCallRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => VoiceCallScreen();
+}
+
+@TypedGoRoute<VideoCallRoute>(path: '/video-call')
+class VideoCallRoute extends GoRouteData with $VideoCallRoute {
+  const VideoCallRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => VideoCallScreen();
+}
+
+@TypedGoRoute<CallHistoryRootRoute>(path: '/call-history')
+class CallHistoryRootRoute extends GoRouteData with $CallHistoryRootRoute {
+  const CallHistoryRootRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => CallHistoryBloc(callRepository: sl()),
+      child: CallHistoryScreen(),
+    );
+  }
 }

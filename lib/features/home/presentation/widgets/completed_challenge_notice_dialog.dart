@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/challenge_type.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
 
 class CompletedChallengeNoticeDialog extends StatelessWidget {
   final VoidCallback? onAccept;
@@ -49,7 +49,7 @@ class CompletedChallengeNoticeDialog extends StatelessWidget {
               if (onAccept != null) {
                 onAccept!();
               }
-              context.goNamed(HomeScreen.name);
+              const HomeRoute().go(context);
             },
           ),
         ],

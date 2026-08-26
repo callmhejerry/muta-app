@@ -8,8 +8,9 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
 
 class PaymentConfirmedScreen extends StatelessWidget {
   static const name = "payment-confirmed-screen";
@@ -122,7 +123,7 @@ class PaymentConfirmedScreen extends StatelessWidget {
             Gap(23),
             AppSecondaryButton(
               onTap: () {
-                context.goNamed(MutaStoreScreen.name);
+                const MutaStoreRoute().go(context);
               },
               child: Text("Back to store", style: AppText.secButtonText),
             ),

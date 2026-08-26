@@ -1,6 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:muta_app/features/authentication/presentation/screens/welcome_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/user_app_shell.dart';
@@ -9,11 +9,8 @@ import 'package:muta_app/features/muta_store/bloc/current_order_price_bloc/curre
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
-import 'package:muta_app/features/onboarding/presentation/screens/getting_started_screen.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_plans_screen.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router/router.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/product_category_bloc/product_category_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/search_product_bloc/search_product_bloc.dart';
@@ -29,205 +26,205 @@ import 'package:muta_app/features/muta_store/presentation/screen/select_payment_
 import '../features/muta_store/entities/product_entity.dart';
 import '../features/muta_store/presentation/screen/product_screen.dart';
 
-abstract class UserShellRoute {
-  static final route = ShellRoute(
-    parentNavigatorKey: AppRouter.rootNavigatorKey,
-    builder: (context, state, child) {
-      return UserAppShell(child: child);
-    },
-    routes: [
-      GoRoute(
-        redirect: (context, state) {
-          final userRepository = sl.get<UserRepository>();
-          final user = userRepository.user;
-          if (user == null) {
-            return WelcomeScreen.path;
-          }
-          if (!user.isRegistrationComplete) {
-            return GettingStartedScreen.path;
-          }
-          return null;
-        },
-        path: HomeScreen.path,
-        name: HomeScreen.name,
-        builder: (context, state) => const HomeScreen(),
-      ),
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: DietScreen.path,
-        name: DietScreen.name,
-        builder: (context, state) => const DietScreen(),
-      ),
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: WorkoutPlansScreen.path,
-        name: WorkoutPlansScreen.name,
-        builder: (context, state) => const WorkoutPlansScreen(),
-        routes: [],
-      ),
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: ForumScreen.path,
-        name: ForumScreen.name,
-        builder: (context, state) => const ForumScreen(),
-      ),
+part 'user_shell_route.g.dart';
 
-      GoRoute(
-        path: MutaStoreScreen.path,
-        name: MutaStoreScreen.name,
-        builder: (context, state) {
-          return MutaStoreScreen();
-        },
-        routes: [
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: SearchProductScreen.path,
-            name: SearchProductScreen.name,
-            builder: (context, state) {
-              return BlocProvider(
-                create: (context) => SearchProductBloc(productRepository: sl()),
-                child: SearchProductScreen(),
-              );
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: ProductScreen.path,
-            name: ProductScreen.name,
-            builder: (context, state) {
-              final product = state.extra as Map<String, dynamic>;
-              return ProductScreen(product: ProductEntity.fromJson(product));
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: ProductCategoriesScreen.path,
-            name: ProductCategoriesScreen.name,
-            builder: (context, state) {
-              final String categoryName =
-                  state.uri.queryParameters['categoryName']!;
-              final String categoryId =
-                  state.uri.queryParameters['categoryId']!;
-              return BlocProvider(
-                create: (context) =>
-                    ProductCategoryBloc(productRepository: sl()),
-                child: ProductCategoriesScreen(
-                  categoryId: categoryId,
-                  categoryName: categoryName,
-                ),
-              );
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: FavoriteProductScreen.path,
-            name: FavoriteProductScreen.name,
-            builder: (context, state) {
-              return FavoriteProductScreen();
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: CartScreen.path,
-            name: CartScreen.name,
-            builder: (context, state) {
-              return BlocProvider<CurrentOrderPriceBloc>(
-                create: (context) =>
-                    CurrentOrderPriceBloc(ordersRepository: sl()),
-                child: CartScreen(),
-              );
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: OrderHistoryScreen.path,
-            name: OrderHistoryScreen.name,
-            builder: (context, state) {
-              return OrderHistoryScreen();
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: PaymentConfirmedScreen.path,
-            name: PaymentConfirmedScreen.name,
-            builder: (context, state) {
-              final String amount = state.uri.queryParameters['amount']!;
-              return PaymentConfirmedScreen(amount: amount);
-            },
-          ),
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: SelectPaymentScreen.path,
-            name: SelectPaymentScreen.name,
-            builder: (context, state) {
-              final int totalItems = int.parse(
-                state.uri.queryParameters['totalItems']!,
-              );
-              final num amount = num.parse(
-                state.uri.queryParameters['amount']!,
-              );
+final GlobalKey<NavigatorState> userShellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'userShell');
 
-              final num deliveryFee = num.parse(
-                state.uri.queryParameters['deliveryFee']!,
-              );
+@TypedShellRoute<UserShellRouteData>(
+  routes: [
+    TypedGoRoute<HomeRoute>(path: '/home'),
+    TypedGoRoute<DietRoute>(path: '/diet-screen'),
+    TypedGoRoute<WorkoutPlansRoute>(path: '/workout-plan'),
+    TypedGoRoute<ForumRoute>(path: '/forum'),
+    TypedGoRoute<MutaStoreRoute>(
+      path: '/muta-store',
+      routes: [
+        TypedGoRoute<SearchProductRoute>(path: 'search-product'),
+        TypedGoRoute<ProductRoute>(path: 'product-screen'),
+        TypedGoRoute<ProductCategoriesRoute>(path: 'product-categories'),
+        TypedGoRoute<FavoriteProductRoute>(path: 'favorite-product'),
+        TypedGoRoute<CartRoute>(path: 'cart'),
+        TypedGoRoute<OrderHistoryRoute>(path: 'order-history'),
+        TypedGoRoute<PaymentConfirmedRoute>(path: 'payment-confirmed'),
+        TypedGoRoute<SelectPaymentRoute>(path: 'select-payment'),
+      ]
+    ),
+    TypedGoRoute<GiftSubscriptionRoute>(
+      path: '/gift-subcription',
+      routes: [
+        TypedGoRoute<SelectPlanRoute>(path: 'select-plan'),
+      ]
+    ),
+  ]
+)
+class UserShellRouteData extends ShellRouteData {
+  const UserShellRouteData();
+  static final GlobalKey<NavigatorState> $navigatorKey = userShellNavigatorKey;
+  
+  @override
+  Widget builder(BuildContext context, GoRouterState state, Widget navigator) {
+    return UserAppShell(child: navigator);
+  }
+}
 
-              return BlocProvider(
-                create: (context) => CheckoutBloc(
-                  repository: sl(),
-                  deliveryAddressLocalDatasource: sl(),
-                ),
-                lazy: false,
-                child: SelectPaymentScreen(
-                  orderId: state.uri.queryParameters['orderId'],
-                  amount: amount,
-                  totalItems: totalItems,
-                  deliveryFee: deliveryFee,
-                ),
-              );
-            },
-          ),
-        ],
+class HomeRoute extends GoRouteData with $HomeRoute {
+  const HomeRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const HomeScreen();
+}
+
+class DietRoute extends GoRouteData with $DietRoute {
+  const DietRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const DietScreen();
+}
+
+class WorkoutPlansRoute extends GoRouteData with $WorkoutPlansRoute {
+  const WorkoutPlansRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const WorkoutPlansScreen();
+}
+
+class ForumRoute extends GoRouteData with $ForumRoute {
+  const ForumRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const ForumScreen();
+}
+
+class MutaStoreRoute extends GoRouteData with $MutaStoreRoute {
+  const MutaStoreRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => MutaStoreScreen();
+}
+
+class SearchProductRoute extends GoRouteData with $SearchProductRoute {
+  const SearchProductRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => SearchProductBloc(productRepository: sl()),
+      child: SearchProductScreen(),
+    );
+  }
+}
+
+class ProductRoute extends GoRouteData with $ProductRoute {
+  const ProductRoute({required this.$extra});
+  final Map<String, dynamic>? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return ProductScreen(product: ProductEntity.fromJson($extra ?? {}));
+  }
+}
+
+class ProductCategoriesRoute extends GoRouteData with $ProductCategoriesRoute {
+  const ProductCategoriesRoute({required this.categoryName, required this.categoryId});
+  final String categoryName;
+  final String categoryId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => ProductCategoryBloc(productRepository: sl()),
+      child: ProductCategoriesScreen(
+        categoryId: categoryId,
+        categoryName: categoryName,
       ),
+    );
+  }
+}
 
-      GoRoute(
-        redirect: (context, state) {
-          return null;
-        },
-        path: GiftSubscriptionScreen.path,
-        name: GiftSubscriptionScreen.name,
-        builder: (context, state) => const GiftSubscriptionScreen(),
-        routes: [
-          GoRoute(
-            parentNavigatorKey: AppRouter.rootNavigatorKey,
-            path: SelectPlanScreen.path,
-            name: SelectPlanScreen.name,
-            builder: (context, state) {
-              final email = state.uri.queryParameters['email'];
+class FavoriteProductRoute extends GoRouteData with $FavoriteProductRoute {
+  const FavoriteProductRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => FavoriteProductScreen();
+}
 
-              final phoneNumber = state.uri.queryParameters['phoneNumber'];
-              final recipientName = state.uri.queryParameters['recipientName'];
-              final isGift = state.uri.queryParameters['isGift'] == "true";
+class CartRoute extends GoRouteData with $CartRoute {
+  const CartRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider<CurrentOrderPriceBloc>(
+      create: (context) => CurrentOrderPriceBloc(ordersRepository: sl()),
+      child: CartScreen(),
+    );
+  }
+}
 
-              return BlocProvider(
-                create: (context) =>
-                    GetSubscriptionBloc(subscriptionRepository: sl()),
-                child: SelectPlanScreen(
-                  email: email!,
-                  isGift: isGift,
-                  phoneNumber: phoneNumber,
-                  recipientName: recipientName,
-                ),
-              );
-            },
-          ),
-        ],
+class OrderHistoryRoute extends GoRouteData with $OrderHistoryRoute {
+  const OrderHistoryRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => OrderHistoryScreen();
+}
+
+class PaymentConfirmedRoute extends GoRouteData with $PaymentConfirmedRoute {
+  const PaymentConfirmedRoute({required this.amount});
+  final String amount;
+  @override
+  Widget build(BuildContext context, GoRouterState state) => PaymentConfirmedScreen(amount: amount);
+}
+
+class SelectPaymentRoute extends GoRouteData with $SelectPaymentRoute {
+  const SelectPaymentRoute({
+    required this.totalItems,
+    required this.amount,
+    required this.deliveryFee,
+    this.orderId,
+  });
+  
+  final int totalItems;
+  final num amount;
+  final num deliveryFee;
+  final String? orderId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => CheckoutBloc(
+        repository: sl(),
+        deliveryAddressLocalDatasource: sl(),
       ),
-    ],
-  );
+      lazy: false,
+      child: SelectPaymentScreen(
+        orderId: orderId,
+        amount: amount,
+        totalItems: totalItems,
+        deliveryFee: deliveryFee,
+      ),
+    );
+  }
+}
+
+class GiftSubscriptionRoute extends GoRouteData with $GiftSubscriptionRoute {
+  const GiftSubscriptionRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const GiftSubscriptionScreen();
+}
+
+class SelectPlanRoute extends GoRouteData with $SelectPlanRoute {
+  const SelectPlanRoute({
+    required this.email,
+    this.phoneNumber,
+    this.recipientName,
+    this.isGift = false,
+  });
+  
+  final String email;
+  final String? phoneNumber;
+  final String? recipientName;
+  final bool isGift;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => GetSubscriptionBloc(subscriptionRepository: sl()),
+      child: SelectPlanScreen(
+        email: email,
+        isGift: isGift,
+        phoneNumber: phoneNumber,
+        recipientName: recipientName,
+      ),
+    );
+  }
 }

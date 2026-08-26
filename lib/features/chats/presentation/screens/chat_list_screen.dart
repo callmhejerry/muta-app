@@ -9,7 +9,6 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_state.dart';
@@ -19,6 +18,9 @@ import 'package:muta_app/features/chats/presentation/widgets/chat_list_tile.dart
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../locator.dart';
+
+import 'package:muta_app/router/router.dart';
+import 'package:muta_app/router/coach_shell_route.dart';
 
 class ChatListScreen extends StatefulWidget {
   static const coachName = 'coach-chat-list';
@@ -106,10 +108,10 @@ class _ChatListScreenState extends State<ChatListScreen> {
           IconButton(
             onPressed: () {
               if (AppConfig.userType == UserType.coach) {
-                context.pushNamed(CallHistoryScreen.coachName);
+                const CoachCallHistoryRoute().push(context);
                 return;
               }
-              context.pushNamed(CallHistoryScreen.name);
+              const CallHistoryRootRoute().push(context);
             },
             icon: SvgPicture.asset('assets/svgs/call.svg'),
           ),

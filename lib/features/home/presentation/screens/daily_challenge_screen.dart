@@ -20,6 +20,8 @@ import 'package:muta_app/features/home/presentation/widgets/daily_challenge_big_
 import 'package:muta_app/features/home/presentation/widgets/exit_challenge_notice_dialog.dart';
 import 'package:muta_app/features/home/presentation/widgets/failed_challenge_notice_dialog.dart';
 
+import 'package:muta_app/router/user_shell_route.dart';
+
 class DailyChallengeScreen extends StatefulWidget {
   static const name = 'Daily-challenge-screen';
   static const path = '/daily-challenge';
@@ -268,7 +270,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                                 child: ExitChallengeNoticeDialog(
                                   onAccept: () {
                                     dailyChallengeBloc.reset();
-                                    context.goNamed(HomeScreen.name);
+                                    const HomeRoute().go(context);
                                   },
                                 ),
                               );
@@ -320,7 +322,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                           child: CompletedChallengeNoticeDialog(
                             challengeType: ChallengeType.daily,
                             onAccept: () {
-                              context.goNamed(HomeScreen.name);
+                              const HomeRoute().go(context);
                             },
                           ),
                         );

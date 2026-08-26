@@ -29,6 +29,7 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     CallNotificationService.init();
+    AppRouter.setupRouter(context.read<AuthBloc>());
     widget.startupTransaction?.finish(status: const SpanStatus.ok());
   }
 

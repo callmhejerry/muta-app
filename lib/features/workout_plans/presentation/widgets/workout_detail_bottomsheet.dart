@@ -12,13 +12,14 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
-import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottom_sheet_bottom_button.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../../entities/workout_exercise_entity.dart';
+
+import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
 
 class WorkoutDetailBottomSheet extends StatefulWidget {
   final WorkoutExerciseInstructionType workoutExerciseInstructionType;
@@ -501,7 +502,7 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                       style: AppText.buttonText,
                     ),
                     onTap: () {
-                      context.pushNamed(PremuimNoticeScreen.name);
+                      const PremuimNoticeRoute().push(context);
                     },
                   );
                 },

@@ -7,12 +7,10 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
-import 'package:muta_app/features/subscription/presentation/screens/coupon_codes_screen.dart';
-import 'package:muta_app/features/subscription/presentation/screens/gift_sent_screen.dart';
 
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
-import 'gift_received_screen.dart';
-import 'subscription_history_screen.dart';
+
+import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
 
 class ManageSubscriptionNewScreen extends StatefulWidget {
   const ManageSubscriptionNewScreen({super.key});
@@ -92,7 +90,7 @@ class _ManageSubscriptionNewScreenState
                     InkWell(
                       borderRadius: .circular(10),
                       onTap: () {
-                        context.pushNamed(SubscriptionHistoryScreen.name);
+                        const SubscriptionHistoryRoute().push(context);
                       },
                       child: Container(
                         padding: .all(24),
@@ -119,7 +117,7 @@ class _ManageSubscriptionNewScreenState
                     ),
                     InkWell(
                       onTap: () {
-                        context.pushNamed(CouponCodesScreen.name);
+                        const CouponCodesRoute().push(context);
                       },
                       child: Container(
                         padding: .all(24),
@@ -159,7 +157,7 @@ class _ManageSubscriptionNewScreenState
                     ),
                     InkWell(
                       onTap: () {
-                        context.pushNamed(GiftSentScreen.name);
+                        const GiftSentRoute().push(context);
                       },
                       child: Container(
                         padding: .all(24),
@@ -199,7 +197,7 @@ class _ManageSubscriptionNewScreenState
                     ),
                     InkWell(
                       onTap: () {
-                        context.pushNamed(GiftReceivedScreen.name);
+                        const GiftReceivedRoute().push(context);
                       },
                       child: Container(
                         padding: .all(24),

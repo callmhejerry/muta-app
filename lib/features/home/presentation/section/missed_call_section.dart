@@ -12,15 +12,14 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
-import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+
+import 'package:muta_app/router/router.dart';
 
 class MissedCallsSection extends StatelessWidget {
   final List<CallHistoryEntity>? missedAudioCalls;
@@ -87,7 +86,7 @@ class MissedCallsSection extends StatelessWidget {
               ),
               InkWell(
                 onTap: () {
-                  context.pushNamed(CallHistoryScreen.name);
+                  const CallHistoryRootRoute().push(context);
                 },
                 child: Text(
                   "Go to Calls",
@@ -168,7 +167,7 @@ class MissedCallsSection extends StatelessWidget {
                               imageUrl: caller.imageUrl,
                             ),
                           );
-                          context.pushNamed(VoiceCallScreen.name);
+                          const VoiceCallRoute().push(context);
                         } else {
                           callBloc.makeVideoCall(
                             callRecipient: CallUserEntity(
@@ -177,7 +176,7 @@ class MissedCallsSection extends StatelessWidget {
                               imageUrl: caller.imageUrl,
                             ),
                           );
-                          context.pushNamed(VideoCallScreen.name);
+                          const VideoCallRoute().push(context);
                         }
                       },
                       child: Row(

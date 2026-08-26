@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -10,7 +9,6 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
 import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_state.dart';
-import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_state.dart';
 import 'package:muta_app/features/forum/bloc/forum_search_bloc/forum_search_bloc.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_search_screen.dart';
@@ -144,7 +142,7 @@ class _ForumScreenState extends State<ForumScreen> {
                 if (state.activeSubscriptionPlanEntity != null) {
                   return InkWell(
                     onTap: () {
-                      context.pushNamed(ChatListScreen.name);
+                      const ChatListRootRoute().push(context);
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(

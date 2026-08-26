@@ -3,9 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/router/router.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -100,7 +98,7 @@ class NotificationService {
     final context = AppRouter.rootNavigatorKey.currentContext;
     if (context == null) return;
     if (AppConfig.userType == .user) {
-      context.pushNamed(CallHistoryScreen.name);
+      const CallHistoryRootRoute().push(context);
     } else {
       context.read<CoachNavigationBloc>().onTap(context: context, index: 2);
     }

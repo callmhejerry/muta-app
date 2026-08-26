@@ -30,13 +30,16 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
     try {
       emit(state.copyWith(getSubscriptionStatsStatus: .loading));
       final response = await subscriptionRepository.getSubscriptionStats();
-      emit(
-        state.copyWith(
-          getSubscriptionStatsStatus: .success,
-          subscriptionStatResponseModel: response,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            getSubscriptionStatsStatus: .success,
+            subscriptionStatResponseModel: response,
+          ),
+        );
+      }
     } catch (e) {
+      if (isClosed) return;
       emit(
         state.copyWith(
           getSubscriptionStatsStatus: .error,
@@ -51,6 +54,7 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
       final response = await subscriptionRepository.getActiveSubscription();
+      if (isClosed) return;
       emit(
         state.copyWith(
           activeSubscriptionPlanEntity: response,
@@ -58,6 +62,7 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
         ),
       );
     } catch (e) {
+      if (isClosed) return;
       emit(
         state.copyWith(
           stateStatus: StateStatus.error,
@@ -74,13 +79,16 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
       emit(state.copyWith(cancelSubscriptionStatus: StateStatus.loading));
       await subscriptionRepository.cancelSubscription(reason: reason);
       final response = await subscriptionRepository.getActiveSubscription();
-      emit(
-        state.copyWith(
-          cancelSubscriptionStatus: StateStatus.success,
-          activeSubscriptionPlanEntity: response,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            cancelSubscriptionStatus: StateStatus.success,
+            activeSubscriptionPlanEntity: response,
+          ),
+        );
+      }
     } catch (e, stackTrace) {
+      if (isClosed) return;
       emit(state.copyWith(cancelSubscriptionStatus: StateStatus.error));
       showErrorMessage(
         e.toString(),

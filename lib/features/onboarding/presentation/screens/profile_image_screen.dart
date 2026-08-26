@@ -10,10 +10,12 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
+import 'package:muta_app/router/coach_shell_route.dart';
 
 class ProfileImageScreen extends StatefulWidget {
   static const name = 'profile-image';
@@ -171,7 +173,7 @@ class _ProfileImageScreenState extends State<ProfileImageScreen>
                                         uploadImage();
                                         if (AppConfig.userType ==
                                             UserType.user) {
-                                          context.goNamed(HomeScreen.name);
+                                          const HomeRoute().go(context);
                                         } else {
                                           context.goNamed(
                                             CoachOverviewScreen.name,
@@ -191,9 +193,9 @@ class _ProfileImageScreenState extends State<ProfileImageScreen>
                               InkWell(
                                 onTap: () {
                                   if (AppConfig.userType == UserType.user) {
-                                    context.goNamed(HomeScreen.name);
+                                    const HomeRoute().go(context);
                                   } else {
-                                    context.goNamed(CoachOverviewScreen.name);
+                                    const CoachOverviewRoute().go(context);
                                   }
                                 },
                                 child: Text(

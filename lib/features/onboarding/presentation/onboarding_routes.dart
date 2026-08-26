@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_bloc.dart';
@@ -7,40 +8,50 @@ import 'package:muta_app/features/onboarding/presentation/screens/onboarding_scr
 import 'package:muta_app/features/onboarding/presentation/screens/profile_image_screen.dart';
 import 'package:muta_app/locator.dart';
 
-abstract class OnboardingRoutes {
-  static final routes = [
-    GoRoute(
-      path: GettingThingsReadyScreen.path,
-      name: GettingThingsReadyScreen.name,
-      builder: (context, state) {
-        return GettingThingsReadyScreen();
-      },
-    ),
-    GoRoute(
-      path: GettingStartedScreen.path,
-      name: GettingStartedScreen.name,
-      builder: (context, state) {
-        return BlocProvider(
-          create: (context) => OnboardingBloc(userRepository: sl()),
-          child: GettingStartedScreen(),
-        );
-      },
-    ),
-    GoRoute(
-      path: OnboardingScreen.path,
-      name: OnboardingScreen.name,
-      builder: (context, state) {
-        return OnboardingScreen();
-      },
-    ),
-    GoRoute(
-      path: ProfileImageScreen.path,
-      name: ProfileImageScreen.name,
-      builder: (context, state) {
-        final queryParam = state.uri.queryParameters;
-        final firstName = queryParam['firstName'];
-        return ProfileImageScreen(firstName: firstName ?? '');
-      },
-    ),
-  ];
+part 'onboarding_routes.g.dart';
+
+@TypedGoRoute<GettingThingsReadyRoute>(path: '/getting-things-ready')
+class GettingThingsReadyRoute extends GoRouteData with $GettingThingsReadyRoute {
+  const GettingThingsReadyRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return GettingThingsReadyScreen();
+  }
 }
+
+@TypedGoRoute<GettingStartedRoute>(path: '/getting-started')
+class GettingStartedRoute extends GoRouteData with $GettingStartedRoute {
+  const GettingStartedRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => OnboardingBloc(userRepository: sl()),
+      child: GettingStartedScreen(),
+    );
+  }
+}
+
+@TypedGoRoute<OnboardingRoute>(path: '/onboarding')
+class OnboardingRoute extends GoRouteData with $OnboardingRoute {
+  const OnboardingRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return OnboardingScreen();
+  }
+}
+
+@TypedGoRoute<ProfileImageRoute>(path: '/profile-image')
+class ProfileImageRoute extends GoRouteData with $ProfileImageRoute {
+  const ProfileImageRoute({this.firstName});
+  
+  final String? firstName;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return ProfileImageScreen(firstName: firstName ?? '');
+  }
+}
+List<RouteBase> get onboardingRoutes => $appRoutes;

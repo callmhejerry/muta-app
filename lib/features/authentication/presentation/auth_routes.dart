@@ -1,5 +1,7 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
@@ -13,75 +15,98 @@ import 'package:muta_app/features/authentication/presentation/screens/verify_res
 import 'package:muta_app/features/authentication/presentation/screens/welcome_screen.dart';
 import 'package:muta_app/locator.dart';
 
-abstract class AuthRoutes {
-  static final routes = [
-    GoRoute(
-      path: WelcomeScreen.path,
-      name: WelcomeScreen.name,
-      builder: (context, state) {
-        return WelcomeScreen();
-      },
-    ),
-    GoRoute(
-      path: SignUpScreen.path,
-      name: SignUpScreen.name,
-      builder: (context, state) {
-        return BlocProvider(
-          create: (context) => CreateAccountBloc(authRepository: sl()),
-          child: SignUpScreen(),
-        );
-      },
-    ),
-    GoRoute(
-      path: LoginScreen.path,
-      name: LoginScreen.name,
-      builder: (context, state) {
-        return BlocProvider(
-          create: (context) => LoginBloc(authRepository: sl()),
-          child: LoginScreen(),
-        );
-      },
-    ),
-    GoRoute(
-      path: ForgotPasswordScreen.path,
-      name: ForgotPasswordScreen.name,
-      builder: (context, state) {
-        final email = state.uri.queryParameters['email'];
-        return ForgotPasswordScreen(email: email ?? '');
-      },
-    ),
-    GoRoute(
-      path: VerifyResetPasswordScreen.path,
-      name: VerifyResetPasswordScreen.name,
-      builder: (context, state) {
-        final email = state.pathParameters['email'];
-        return BlocProvider(
-          create: (context) => VerificationBloc(authRepository: sl()),
-          child: VerifyResetPasswordScreen(email: email ?? ''),
-        );
-      },
-    ),
-    GoRoute(
-      path: ResetPasswordScreen.path,
-      name: ResetPasswordScreen.name,
-      builder: (context, state) {
-        final email = state.pathParameters['email'];
-        return BlocProvider(
-          create: (context) => ResetPasswordBloc(authRepository: sl()),
-          child: ResetPasswordScreen(email: email!),
-        );
-      },
-    ),
-    GoRoute(
-      path: VerifyEmailScreen.path,
-      name: VerifyEmailScreen.name,
-      builder: (context, state) {
-        final email = state.uri.queryParameters['email'];
-        return BlocProvider(
-          create: (context) => VerificationBloc(authRepository: sl()),
-          child: VerifyEmailScreen(email: email ?? ''),
-        );
-      },
-    ),
-  ];
+part 'auth_routes.g.dart';
+
+@TypedGoRoute<WelcomeRoute>(path: '/auth/welcome')
+class WelcomeRoute extends GoRouteData with $WelcomeRoute {
+  const WelcomeRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return WelcomeScreen();
+  }
 }
+
+@TypedGoRoute<SignUpRoute>(path: '/auth/sign-up')
+class SignUpRoute extends GoRouteData with $SignUpRoute {
+  const SignUpRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => CreateAccountBloc(authRepository: sl()),
+      child: SignUpScreen(),
+    );
+  }
+}
+
+@TypedGoRoute<LoginRoute>(path: '/auth/login')
+class LoginRoute extends GoRouteData with $LoginRoute {
+  const LoginRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => LoginBloc(authRepository: sl()),
+      child: LoginScreen(),
+    );
+  }
+}
+
+@TypedGoRoute<ForgotPasswordRoute>(path: '/auth/forgot-password')
+class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
+  const ForgotPasswordRoute({this.email});
+  
+  final String? email;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return ForgotPasswordScreen(email: email ?? '');
+  }
+}
+
+@TypedGoRoute<VerifyResetPasswordRoute>(path: '/auth/verify-reset-password/:email')
+class VerifyResetPasswordRoute extends GoRouteData with $VerifyResetPasswordRoute {
+  const VerifyResetPasswordRoute({required this.email});
+  
+  final String email;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => VerificationBloc(authRepository: sl()),
+      child: VerifyResetPasswordScreen(email: email),
+    );
+  }
+}
+
+@TypedGoRoute<ResetPasswordRoute>(path: '/auth/reset-password/:email')
+class ResetPasswordRoute extends GoRouteData with $ResetPasswordRoute {
+  const ResetPasswordRoute({required this.email});
+  
+  final String email;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => ResetPasswordBloc(authRepository: sl()),
+      child: ResetPasswordScreen(email: email),
+    );
+  }
+}
+
+@TypedGoRoute<VerifyEmailRoute>(path: '/auth/verify-email')
+class VerifyEmailRoute extends GoRouteData with $VerifyEmailRoute {
+  const VerifyEmailRoute({this.email});
+  
+  final String? email;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => VerificationBloc(authRepository: sl()),
+      child: VerifyEmailScreen(email: email ?? ''),
+    );
+  }
+}
+List<RouteBase> get authRoutes => $appRoutes;

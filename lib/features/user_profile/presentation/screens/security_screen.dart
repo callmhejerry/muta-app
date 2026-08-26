@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
+
+import 'package:muta_app/router/coach_shell_route.dart';
+import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 
 class SecurityScreen extends StatelessWidget {
   static const name = 'security-screen';
@@ -26,9 +27,9 @@ class SecurityScreen extends StatelessWidget {
             InkWell(
               onTap: () {
                 if (AppConfig.userType == UserType.coach) {
-                  context.pushNamed(ChangePasswordScreen.coachName);
+                  const CoachChangePasswordRoute().push(context);
                 } else {
-                  context.pushNamed(ChangePasswordScreen.name);
+                  const ChangePasswordRoute().push(context);
                 }
               },
               child: Container(

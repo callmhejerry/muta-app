@@ -5,8 +5,9 @@ import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
 import 'package:muta_app/features/authentication/presentation/screens/verify_email_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/router/router.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
 
 class CreateAccountBloc extends Cubit<CreateAccountState> {
   final AuthRepository authRepository;
@@ -61,7 +62,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         ),
       );
       await authRepository.signInWithApple();
-      AppRouter.router.goNamed(HomeScreen.name);
+      const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);
@@ -83,7 +84,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         ),
       );
       await authRepository.signInWithGoogle();
-      AppRouter.router.goNamed(HomeScreen.name);
+      const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);

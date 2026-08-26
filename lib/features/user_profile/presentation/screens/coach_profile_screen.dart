@@ -2,19 +2,16 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
-import 'package:muta_app/features/coach/presentation/screens/coach_personal_overview_screen.dart';
-import 'package:muta_app/features/coach/presentation/screens/coach_verification_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/logout_dialog.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:muta_app/locator.dart';
+
+import 'package:muta_app/router/coach_shell_route.dart';
+import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 
 class CoachUserProfileScreen extends StatelessWidget {
   static const name = 'coach-user-profile';
@@ -39,7 +36,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                 if (user == null) return SizedBox();
                 return InkWell(
                   onTap: () {
-                    context.pushNamed(CoachPersonalOverviewScreen.name);
+                    const CoachPersonalOverviewRoute().push(context);
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 25, vertical: 20),
@@ -120,7 +117,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                     icon: SvgPicture.asset('assets/svgs/account-setting.svg'),
                     title: 'Account Settings',
                     onTap: () {
-                      context.pushNamed(AccountSettingScreen.name);
+                      const AccountSettingRoute().push(context);
                     },
                   ),
                   Divider(color: Color(0xffEDEDED), height: 0),
@@ -128,7 +125,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                     icon: SvgPicture.asset('assets/svgs/padlock.svg'),
                     title: 'Security',
                     onTap: () {
-                      context.pushNamed(SecurityScreen.name);
+                      const SecurityRoute().push(context);
                     },
                   ),
                   Divider(color: Color(0xffEDEDED), height: 0),
@@ -136,7 +133,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                     icon: SvgPicture.asset('assets/svgs/support.svg'),
                     title: 'Support & Legal',
                     onTap: () {
-                      context.pushNamed(SupportScreen.name);
+                      const SupportRoute().push(context);
                     },
                   ),
                 ],
@@ -149,7 +146,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                 style: AppText.buttonText,
               ),
               onTap: () {
-                context.pushNamed(CoachVerificationScreen.name);
+                const CoachVerificationRoute().push(context);
               },
             ),
             Gap(45),

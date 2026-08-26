@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favortite_product_bloc_state.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
+import 'package:muta_app/router/coach_shell_route.dart';
 
 class FavoriteProductBadge extends StatelessWidget {
   const FavoriteProductBadge({super.key});
@@ -17,10 +18,10 @@ class FavoriteProductBadge extends StatelessWidget {
           onTap: () {
             switch (AppConfig.userType) {
               case .coach:
-                context.pushNamed(FavoriteProductScreen.coachName);
+                const CoachFavoriteProductRoute().push(context);
                 break;
               default:
-                context.pushNamed(FavoriteProductScreen.name);
+                const FavoriteProductRoute().push(context);
             }
           },
           child: Badge(

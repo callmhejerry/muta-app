@@ -1,14 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:marquee/marquee.dart';
 import 'package:muta_app/locator.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/greeting.dart';
-import '../../../notification/presentation/screen/notification_screen.dart';
 import '../../../user_profile/model/repository/user_repository.dart';
+
+import 'package:muta_app/router/router.dart';
 
 class CoachOverviewHeader extends StatelessWidget {
   const CoachOverviewHeader({super.key});
@@ -78,7 +78,7 @@ class CoachOverviewHeader extends StatelessWidget {
               Gap(20),
               InkWell(
                 onTap: () {
-                  context.pushNamed(NotificationScreen.name);
+                  const NotificationRoute().push(context);
                 },
                 child: Badge.count(
                   count: 10,

@@ -6,9 +6,10 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/app_exception.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_state.dart';
-import 'package:muta_app/features/onboarding/presentation/screens/getting_things_ready_screen.dart';
 import 'package:muta_app/features/onboarding/presentation/screens/profile_image_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+
+import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
 
 class OnboardingBloc extends Cubit<OnboardingBlocState> {
   final UserRepository userRepository;
@@ -236,7 +237,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
       validateGender(state.gender);
       validateName(state.name);
 
-      context.pushNamed(GettingThingsReadyScreen.name);
+      const GettingThingsReadyRoute().push(context);
       await Future.delayed(Duration(milliseconds: 100));
 
       final (firstName, lastName) = getFirstAndLastName();

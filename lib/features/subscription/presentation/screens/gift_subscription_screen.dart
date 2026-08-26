@@ -9,7 +9,8 @@ import 'package:muta_app/core/widgets/app_text_field.dart';
 
 import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
 
-import 'redeem_subscription_screen.dart';
+
+import 'package:muta_app/router/router.dart';
 
 class GiftSubscriptionScreen extends StatefulWidget {
   static const name = 'gift-subscription';
@@ -44,7 +45,7 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
         actions: [
           TextButton(
             onPressed: () {
-              context.pushNamed(RedeemSubscriptionScreen.name);
+              const RedeemSubscriptionRoute().push(context);
             },
             child: Text("Redeem"),
           ),

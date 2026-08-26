@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
-import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/forum/presentation/widgets/categories_popup_menu.dart';
 import 'package:muta_app/features/forum/presentation/widgets/filter_popup_menu.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_card.dart';
 import 'package:muta_app/features/forum/presentation/widgets/sort_popup_menu.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
 
 class ForumExploreScreen extends StatefulWidget {
   static const name = 'forum-explore';
@@ -170,7 +170,7 @@ class _ForumExploreScreenState extends State<ForumExploreScreen> {
                       itemBuilder: (context, index) {
                         return ForumCard(
                           onTap: () {
-                            context.pushNamed(ForumScreen.name);
+                            const ForumRoute().push(context);
                           },
                         );
                       },

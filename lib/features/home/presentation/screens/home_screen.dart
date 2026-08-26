@@ -7,7 +7,6 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/greeting.dart';
-import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
@@ -22,13 +21,15 @@ import 'package:muta_app/features/user_profile/presentation/screens/user_profile
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
-import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../widgets/coupon_balance_widget.dart';
+
+import 'package:muta_app/router/router.dart';
+import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 
 class HomeScreen extends StatefulWidget {
   static const name = 'home';
@@ -128,7 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Gap(20),
                       InkWell(
                         onTap: () {
-                          context.pushNamed(NotificationScreen.name);
+                          const NotificationRoute().push(context);
                         },
                         child:
                             BlocBuilder<
@@ -300,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     InkWell(
                                       onTap: () {
-                                        context.pushNamed(AnalysisScreen.name);
+                                        const AnalysisRoute().push(context);
                                       },
                                       child: Text(
                                         'Go to Analysis',

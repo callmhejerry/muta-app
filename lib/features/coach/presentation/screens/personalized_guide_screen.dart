@@ -14,9 +14,7 @@ import 'package:muta_app/features/coach/presentation/screens/view_recommeded_wor
 import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
 import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
-import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
 
 import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
 import '../../../workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
@@ -26,6 +24,8 @@ import '../../domain/entity/coach_guidance_entity.dart';
 import '../widgets/guidance_text_box.dart';
 import '../widgets/guidance_widget.dart';
 import '../widgets/plans_button.dart';
+
+import 'package:muta_app/router/router.dart';
 
 class PersonalizedGuideScreen extends StatefulWidget {
   final UserEntity user;
@@ -110,7 +110,7 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                         context.read<RecommendDietPlanBloc>().setUserId(
                           widget.user.id,
                         );
-                        context.pushNamed(ViewAllDietScreen.name);
+                        const ViewAllDietRoute().push(context);
                       } else if (AppConfig.userType == .user) {
                         context.pushNamed(
                           ViewRecommendedDietplanScreen.name,
@@ -130,7 +130,7 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                         context.read<RecommendWorkoutBloc>().setUserId(
                           widget.user.id,
                         );
-                        context.pushNamed(ViewWorkoutPlansScreen.name);
+                        const ViewWorkoutPlansRoute().push(context);
                       } else if (AppConfig.userType == .user) {
                         context.pushNamed(
                           ViewRecommededWorkoutPlan.name,

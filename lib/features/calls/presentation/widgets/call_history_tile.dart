@@ -3,14 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/utils/datetime_extention.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
-import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
+
+import 'package:muta_app/router/router.dart';
 
 class CallHistoryTile extends StatelessWidget {
   final CallHistoryEntity callHistoryEntity;
@@ -87,7 +86,7 @@ class CallHistoryTile extends StatelessWidget {
                       imageUrl: caller.imageUrl,
                     ),
                   );
-                  context.pushNamed(VoiceCallScreen.name);
+                  const VoiceCallRoute().push(context);
                 },
                 child: SvgPicture.asset('assets/svgs/call.svg'),
               ),
@@ -101,7 +100,7 @@ class CallHistoryTile extends StatelessWidget {
                       imageUrl: caller.imageUrl,
                     ),
                   );
-                  context.pushNamed(VideoCallScreen.name);
+                  const VideoCallRoute().push(context);
                 },
                 child: SvgPicture.asset('assets/svgs/video.svg'),
               ),

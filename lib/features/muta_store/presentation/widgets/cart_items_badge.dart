@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
+
+import 'package:muta_app/router/user_shell_route.dart';
+import 'package:muta_app/router/coach_shell_route.dart';
 
 class CartItemsBadge extends StatelessWidget {
   const CartItemsBadge({super.key});
@@ -17,10 +18,10 @@ class CartItemsBadge extends StatelessWidget {
           onTap: () {
             switch (AppConfig.userType) {
               case .coach:
-                context.pushNamed(CartScreen.coachName);
+                const CoachCartRoute().push(context);
                 break;
               default:
-                context.pushNamed(CartScreen.name);
+                const CartRoute().push(context);
             }
           },
           child: Badge(

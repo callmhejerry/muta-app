@@ -3,8 +3,9 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/authentication/presentation/screens/welcome_screen.dart';
 import 'package:muta_app/router/router.dart';
+
+import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 
 class AuthInterceptor extends Interceptor {
   final Dio dio;
@@ -120,7 +121,7 @@ class AuthInterceptor extends Interceptor {
       stackTrace: null,
     );
     authKeyManager.clearAuthKey(); // or only delete tokens
-    AppRouter.router.goNamed(WelcomeScreen.name);
+    const WelcomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
 
     // Optionally trigger logout
   }
