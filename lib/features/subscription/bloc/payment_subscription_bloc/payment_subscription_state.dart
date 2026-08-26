@@ -8,7 +8,6 @@ class PaymentSubscriptionState {
   final SubscriptionCategoryEntity? selectedSubcriptionEntity;
   final String? selectedCoachId;
   final PaymentInitializationResponse? paymentInitializationResponse;
-
   final StateStatus stateStatus;
 
   PaymentSubscriptionState({

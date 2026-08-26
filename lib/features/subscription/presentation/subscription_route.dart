@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
+
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
 import 'package:muta_app/features/subscription/presentation/screens/coupon_codes_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/gift_sent_screen.dart';
@@ -8,11 +9,13 @@ import 'package:muta_app/features/subscription/presentation/screens/manage_subsc
 import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
 import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/select_coach_screen.dart';
+import 'package:muta_app/features/subscription/presentation/screens/subscription_history_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/locator.dart';
 
 import '../bloc/select_coach_bloc/select_coach_bloc.dart';
 import '../bloc/select_coach_bloc/select_coach_bloc_event.dart';
+import 'screens/gift_received_screen.dart';
 import 'screens/manage_subcription_new_screen.dart';
 
 abstract class SubscriptionRoute {
@@ -83,6 +86,20 @@ abstract class SubscriptionRoute {
               return GiftSentScreen();
             },
           ),
+          GoRoute(
+            path: GiftReceivedScreen.path,
+            name: GiftReceivedScreen.name,
+            builder: (context, state) {
+              return GiftReceivedScreen();
+            },
+          ),
+          GoRoute(
+            path: SubscriptionHistoryScreen.path,
+            name: SubscriptionHistoryScreen.name,
+            builder: (context, state) {
+              return SubscriptionHistoryScreen();
+            },
+          ),
         ],
       ),
 
@@ -90,11 +107,12 @@ abstract class SubscriptionRoute {
         path: SelectCoachScreen.path,
         name: SelectCoachScreen.name,
         builder: (context, state) {
+          final String? couponCode = state.uri.queryParameters['couponCode'];
           return BlocProvider(
             create: (context) =>
                 SelectCoachBloc(subscriptionRepository: sl())
                   ..add(SelectCoachLoadInitialCoaches()),
-            child: SelectCoachScreen(),
+            child: SelectCoachScreen(couponCode: couponCode),
           );
         },
       ),

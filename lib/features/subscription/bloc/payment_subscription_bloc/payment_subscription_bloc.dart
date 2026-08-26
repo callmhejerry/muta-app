@@ -42,6 +42,18 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
     );
   }
 
+  Future<void> redeemSubscription(String couponCode) async {
+    if (state.stateStatus == .loading) return;
+    emit(state.copyWith(stateStatus: .loading));
+    try {
+      await subscriptionRepository.redeemSubscription(redeemCode: couponCode);
+      emit(state.copyWith(stateStatus: .success));
+    } catch (e, s) {
+      showErrorMessage(e.toString(), stackTrace: s, error: e);
+      emit(state.copyWith(stateStatus: .error));
+    }
+  }
+
   Future<void> subcribe({required BuildContext context}) async {
     if (state.selectedCoachId == null) return;
     if (state.selectedSubcriptionEntity == null) return;

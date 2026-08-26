@@ -11,6 +11,8 @@ import 'package:muta_app/features/subscription/presentation/screens/coupon_codes
 import 'package:muta_app/features/subscription/presentation/screens/gift_sent_screen.dart';
 
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
+import 'gift_received_screen.dart';
+import 'subscription_history_screen.dart';
 
 class ManageSubscriptionNewScreen extends StatefulWidget {
   const ManageSubscriptionNewScreen({super.key});
@@ -87,26 +89,32 @@ class _ManageSubscriptionNewScreenState
                         ],
                       ),
                     ),
-                    Container(
-                      padding: .all(24),
-                      decoration: boxDecoration(),
-                      child: Row(
-                        spacing: 10,
-                        children: [
-                          Icon(Icons.history),
-                          Expanded(
-                            child: Text(
-                              "Subscription History",
-                              style: AppText.bodyLarge.copyWith(
-                                color: Color(0xff4B5563),
+                    InkWell(
+                      borderRadius: .circular(10),
+                      onTap: () {
+                        context.pushNamed(SubscriptionHistoryScreen.name);
+                      },
+                      child: Container(
+                        padding: .all(24),
+                        decoration: boxDecoration(),
+                        child: Row(
+                          spacing: 10,
+                          children: [
+                            Icon(Icons.history),
+                            Expanded(
+                              child: Text(
+                                "Subscription History",
+                                style: AppText.bodyLarge.copyWith(
+                                  color: Color(0xff4B5563),
+                                ),
                               ),
                             ),
-                          ),
-                          Icon(
-                            Icons.keyboard_arrow_right_sharp,
-                            color: Color(0xff737373),
-                          ),
-                        ],
+                            Icon(
+                              Icons.keyboard_arrow_right_sharp,
+                              color: Color(0xff737373),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     InkWell(
@@ -189,39 +197,44 @@ class _ManageSubscriptionNewScreenState
                         ),
                       ),
                     ),
-                    Container(
-                      padding: .all(24),
-                      decoration: boxDecoration(),
-                      child: Row(
-                        spacing: 10,
-                        children: [
-                          SvgPicture.asset("assets/svgs/gifts.svg"),
-                          Expanded(
-                            child: Row(
-                              spacing: 10,
-                              children: [
-                                Text(
-                                  "Gifts Received",
-                                  style: AppText.bodyLarge.copyWith(
-                                    color: Color(0xff4B5563),
+                    InkWell(
+                      onTap: () {
+                        context.pushNamed(GiftReceivedScreen.name);
+                      },
+                      child: Container(
+                        padding: .all(24),
+                        decoration: boxDecoration(),
+                        child: Row(
+                          spacing: 10,
+                          children: [
+                            SvgPicture.asset("assets/svgs/gifts.svg"),
+                            Expanded(
+                              child: Row(
+                                spacing: 10,
+                                children: [
+                                  Text(
+                                    "Gifts Received",
+                                    style: AppText.bodyLarge.copyWith(
+                                      color: Color(0xff4B5563),
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  state
-                                      .subscriptionStatResponseModel!
-                                      .coupons
-                                      .giftReceivedCount
-                                      .toString(),
-                                  style: AppText.bodyLarge,
-                                ),
-                              ],
+                                  Text(
+                                    state
+                                        .subscriptionStatResponseModel!
+                                        .coupons
+                                        .giftReceivedCount
+                                        .toString(),
+                                    style: AppText.bodyLarge,
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          Icon(
-                            Icons.keyboard_arrow_right_sharp,
-                            color: Color(0xff737373),
-                          ),
-                        ],
+                            Icon(
+                              Icons.keyboard_arrow_right_sharp,
+                              color: Color(0xff737373),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],

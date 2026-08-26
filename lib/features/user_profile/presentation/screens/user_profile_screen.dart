@@ -16,7 +16,7 @@ import 'package:muta_app/features/home/presentation/widgets/coupon_balance_widge
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
-import 'package:muta_app/features/subscription/presentation/screens/premuim_notice_screen.dart';
+
 import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';

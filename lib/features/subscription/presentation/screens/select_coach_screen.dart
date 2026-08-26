@@ -22,7 +22,9 @@ class SelectCoachScreen extends StatefulWidget {
   static const name = 'select-coach-screen';
   static const path = '/select-coach-screen';
 
-  const SelectCoachScreen({super.key});
+  const SelectCoachScreen({super.key, required this.couponCode});
+
+  final String? couponCode;
 
   @override
   State<SelectCoachScreen> createState() => _SelectCoachScreenState();
@@ -122,13 +124,22 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
                                     if (shouldContinue != true) return;
                                     if (!context.mounted) return;
 
-                                    // todo: this only happens when the user is not redeeming
-                                    context
-                                        .read<PaymentSubscriptionBloc>()
-                                        .subcribe(context: context);
+                                    if (widget.couponCode != null) {
+                                      context
+                                          .read<PaymentSubscriptionBloc>()
+                                          .redeemSubscription(
+                                            widget.couponCode!,
+                                          );
+                                    } else {
+                                      context
+                                          .read<PaymentSubscriptionBloc>()
+                                          .subcribe(context: context);
+                                    }
                                   },
                                   child: Text(
-                                    "Continue",
+                                    widget.couponCode == null
+                                        ? "Continue"
+                                        : "Redeem and activate premium",
                                     style: AppText.buttonText,
                                   ),
                                 );

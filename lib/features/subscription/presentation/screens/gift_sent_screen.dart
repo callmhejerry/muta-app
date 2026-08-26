@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
+
+import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import '../../data/models/subscription_stat_response_model.dart';
 
 class GiftSentScreen extends StatelessWidget {
   static const name = "gift-sent-screen";
@@ -22,20 +29,64 @@ class GiftSentScreen extends StatelessWidget {
           icon: Icon(Icons.arrow_back),
         ),
       ),
-      body: ListView.separated(
-        padding: .all(20),
-        itemBuilder: (context, index) {
-          return GiftCard();
-        },
-        separatorBuilder: (context, index) => Gap(16),
-        itemCount: 10,
-      ),
+      body:
+          BlocSelector<
+            ManageSubcriptionBloc,
+            ManageSubscriptionBlocState,
+            SubscriptionStatResponseModel?
+          >(
+            selector: (state) {
+              return state.subscriptionStatResponseModel;
+            },
+            builder: (context, model) {
+              if (model == null || model.coupons.giftsSent.isEmpty) {
+                return const Center(child: Text("No gifts sent yet"));
+              }
+              return ListView.separated(
+                padding: .all(20),
+                itemBuilder: (context, index) {
+                  final gift = model.coupons.giftsSent[index];
+                  return GiftCard(
+                    couponCode: gift.code,
+                    giftedTo: "",
+                    giftedToEmail: gift.recipientEmail,
+                    giftedToPhone: gift.phoneNumber,
+                    expiresAt: gift.expiresAt,
+                    used: gift.used,
+                    date: DateFormat(
+                      "MMM dd, yyyy",
+                    ).format(DateTime.parse(gift.createdAt)),
+                  );
+                },
+                separatorBuilder: (context, index) => Gap(16),
+                itemCount: model.coupons.giftsSent.length,
+              );
+            },
+          ),
     );
   }
 }
 
 class GiftCard extends StatelessWidget {
-  const GiftCard({super.key});
+  final String giftedTo;
+  final String giftedToEmail;
+  final String giftedToPhone;
+  final String couponCode;
+  final String date;
+  final bool used;
+  final String expiresAt;
+
+  const GiftCard({
+    super.key,
+    required this.giftedTo,
+    required this.giftedToEmail,
+    required this.giftedToPhone,
+    required this.couponCode,
+    required this.date,
+
+    required this.used,
+    required this.expiresAt,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +104,7 @@ class GiftCard extends StatelessWidget {
             spacing: 10,
             crossAxisAlignment: .start,
             children: [
-              Text("Muta Premium - 1 Month", style: AppText.bodyLarge),
+              Text("Muta Premium", style: AppText.bodyLarge),
               Container(
                 padding: .symmetric(horizontal: 16, vertical: 3),
                 decoration: BoxDecoration(
@@ -85,14 +136,14 @@ class GiftCard extends StatelessWidget {
                   crossAxisAlignment: .end,
                   children: [
                     Text(
-                      "Serah James",
+                      giftedTo,
                       style: AppText.bodyBase.copyWith(
                         fontWeight: .bold,
                         color: Color(0xff4B5563),
                       ),
                     ),
                     Text(
-                      "sarahjames@gmail.com",
+                      giftedToEmail,
                       style: AppText.tinyText.copyWith(
                         color: Color(0xff4B5563),
                       ),
@@ -114,7 +165,7 @@ class GiftCard extends StatelessWidget {
                   mainAxisAlignment: .end,
                   children: [
                     Text(
-                      "FIT2930",
+                      couponCode,
                       style: AppText.bodyBase.copyWith(
                         color: Color(0xff4B5563),
                         fontWeight: .bold,
@@ -136,7 +187,7 @@ class GiftCard extends StatelessWidget {
               ),
               Expanded(
                 child: Text(
-                  "August 20, 2026",
+                  date,
                   textAlign: .right,
                   style: AppText.bodyBase.copyWith(
                     fontWeight: .bold,
@@ -156,33 +207,70 @@ class GiftCard extends StatelessWidget {
               ),
               Expanded(
                 child: Row(
-                  spacing: 6,
                   mainAxisAlignment: .end,
+                  spacing: 6,
                   children: [
                     Container(
-                      width: 16,
                       height: 16,
+                      width: 16,
                       decoration: BoxDecoration(
                         shape: .circle,
-                        border: .all(width: 4, color: Color(0xffFFCBCB)),
-                        color: AppColors.error,
+                        color: switch (getStatus(
+                          used,
+                          expiresAt,
+                        ).toLowerCase()) {
+                          "activated" => Color(0xff00C49A),
+                          "pending" => Color(0xffFFA726),
+                          "expired" => Color(0xffFF5252),
+                          _ => Color(0xffFF5252),
+                        },
+                        border: .all(
+                          color: switch (getStatus(
+                            used,
+                            expiresAt,
+                          ).toLowerCase()) {
+                            "activated" => Color(0xffB3EDE1),
+                            "pending" => Color(0xffFFE5BE),
+                            "expired" => Color(0xffFFCBCB),
+                            _ => Color(0xffB3EDE1),
+                          },
+                          width: 4,
+                        ),
                       ),
                     ),
                     Text(
-                      "Expired",
-
-                      style: AppText.bodyBase.copyWith(
-                        fontWeight: .bold,
-                        color: Color(0xff4B5563),
-                      ),
+                      getStatus(used, expiresAt),
+                      style: AppText.smallText.copyWith(fontWeight: .bold),
                     ),
                   ],
                 ),
               ),
             ],
           ),
+
+          if (getStatus(used, expiresAt).toLowerCase() == "pending")
+            AppSecondaryButton(
+              child: Text(
+                "Activate now",
+                style: AppText.buttonText.copyWith(
+                  color: AppColors.primaryColor,
+                ),
+              ),
+              onTap: () {},
+            ),
         ],
       ),
     );
+  }
+
+  String getStatus(bool used, String expiresAt) {
+    if (used) return "Activated";
+    final expiry = DateTime.parse(expiresAt);
+    if (expiry.isBefore(DateTime.now())) return "Expired";
+
+    if (expiry.isAfter(DateTime.now()) && !used) {
+      return "Pending";
+    }
+    return "Expired";
   }
 }
