@@ -1,6 +1,7 @@
 import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
 import 'package:muta_app/features/subscription/data/models/coupon_list_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
+import 'package:muta_app/features/subscription/data/models/subscription_stat_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/verify_gift_dto.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
@@ -13,9 +14,10 @@ abstract interface class ISubscriptionRepository {
   Future<PaymentInitializationResponse> giftUser({
     required SubscriptionCategoryEntity subscriptionCategory,
     required String giverEmail,
-    required String coachId,
+    required String recipientEmail,
+    required String recipientPhoneNumber,
+    required String recipientName,
     required String planId,
-    required String? recipientEmailOrPhoneNumber,
     required SubscriptionCategoryDurationType duration,
   });
 
@@ -37,4 +39,5 @@ abstract interface class ISubscriptionRepository {
 
   Future<CouponBalanceResponseDTO> getCouponBalance();
   Future<CouponListResponseModel> getCouponList();
+  Future<SubscriptionStatResponseModel> getSubscriptionStats();
 }

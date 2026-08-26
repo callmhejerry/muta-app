@@ -6,6 +6,7 @@ import 'package:muta_app/features/subscription/data/models/coach_response_model.
 import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
 import 'package:muta_app/features/subscription/data/models/subscription_response_model.dart';
+import 'package:muta_app/features/subscription/data/models/subscription_stat_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/verify_gift_dto.dart';
 
 import '../models/coupon_list_response_model.dart';
@@ -22,15 +23,17 @@ class SubscriptionDatasource with FormValidationMixin {
   }
 
   Future<PaymentInitializationResponse> subcribe({
-    required String coachId,
+    required String? coachId,
     required String email,
-    required String? recipientEmailOrPhoneNumber,
+    required String? recipientEmail,
+    required String? recipientPhoneNumber,
     bool isGift = false,
     required num amount,
     required String categoryId,
     required String planId,
     required String duration,
     required String paystackSubscribtionCode,
+    required String? recipientName,
   }) async {
     final data = {
       'email': email,
@@ -39,10 +42,11 @@ class SubscriptionDatasource with FormValidationMixin {
       'duration': duration,
       'isGift': isGift,
       'categoryId': categoryId,
-      'coachId': coachId,
-      'recipientEmail': ?isEmail(recipientEmailOrPhoneNumber),
-      'phoneNumber': ?isPhoneNumber(recipientEmailOrPhoneNumber),
+      'coachId': ?coachId,
+      'recipientEmail': ?recipientEmail,
+      'phoneNumber': ?recipientPhoneNumber,
       'paystackSubscriptionCode': paystackSubscribtionCode,
+      'recipientName': ?recipientName,
     };
     final response = await appClient.post(
       path: SubscriptionEndpoint.initializePayment,
@@ -125,5 +129,10 @@ class SubscriptionDatasource with FormValidationMixin {
       path: SubscriptionEndpoint.getCouponBalance,
     );
     return CouponBalanceResponseDTO.fromJson(response["data"]["message"]);
+  }
+
+  Future<SubscriptionStatResponseModel> getSubscriptionStat() async {
+    final response = await appClient.get(path: '/users/get-subscription-stats');
+    return SubscriptionStatResponseModel.fromJson(response['data']['message']);
   }
 }

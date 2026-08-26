@@ -19,8 +19,32 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
            cancelSubscriptionStatus: StateStatus.initial,
            error: null,
            errorMessage: null,
+           getSubscriptionStatsStatus: .initial,
+           subscriptionStatResponseModel: null,
+           subscriptionStatsErrorMessage: null,
          ),
        );
+
+  Future<void> getSubscriptionStats() async {
+    if (state.getSubscriptionStatsStatus == .loading) return;
+    try {
+      emit(state.copyWith(getSubscriptionStatsStatus: .loading));
+      final response = await subscriptionRepository.getSubscriptionStats();
+      emit(
+        state.copyWith(
+          getSubscriptionStatsStatus: .success,
+          subscriptionStatResponseModel: response,
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          getSubscriptionStatsStatus: .error,
+          subscriptionStatsErrorMessage: e.toString(),
+        ),
+      );
+    }
+  }
 
   Future<void> getSubscriptionStatus() async {
     if (state.stateStatus == StateStatus.loading) return;

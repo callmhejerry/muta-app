@@ -7,7 +7,6 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/greeting.dart';
-import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
 import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
@@ -28,6 +27,8 @@ import 'package:muta_app/features/user_profile/model/repository/user_repository.
 import 'package:muta_app/locator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../widgets/coupon_balance_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   static const name = 'home';
@@ -190,70 +191,11 @@ class _HomeScreenState extends State<HomeScreen> {
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20.0,
                             ),
-                            child: Container(
-                              padding: .symmetric(horizontal: 16, vertical: 12),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: .circular(12),
-                                border: .all(color: Color(0xffCCCCCC)),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: .start,
-                                children: [
-                                  Align(
-                                    alignment: .centerRight,
-                                    child: Row(
-                                      spacing: 3,
-                                      mainAxisSize: .min,
-                                      children: [
-                                        Icon(
-                                          Icons.repeat,
-                                          size: 12,
-                                          color: Color(0xff808080),
-                                        ),
-                                        Text(
-                                          "Refresh",
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: Color(0xff808080),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Column(
-                                    spacing: 2,
-                                    crossAxisAlignment: .start,
-                                    children: [
-                                      Row(
-                                        spacing: 8,
-                                        children: [
-                                          Text(
-                                            "Coupon Balance",
-                                            style: AppText.smallText.copyWith(
-                                              color: Color(0xff808080),
-                                            ),
-                                          ),
-                                          Icon(
-                                            Icons.visibility_outlined,
-                                            size: 16,
-                                            color: Color(0xff808080),
-                                          ),
-                                        ],
-                                      ),
-                                      Text(
-                                        state.couponBalance!.balance
-                                            .formatToNaira(),
-                                        style: AppText.h3.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 24,
-                                          color: Color(0xff1A1A1A),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
+                            child: CouponBalanceWidget(
+                              balance: state.couponBalance!.balance,
+                              onRefresh: () {
+                                bloc.loadHomeScreen();
+                              },
                             ),
                           ),
                           Gap(21),

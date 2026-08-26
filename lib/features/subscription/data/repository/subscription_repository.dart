@@ -3,6 +3,7 @@ import 'package:muta_app/features/subscription/data/datasource/subscription_data
 import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
 import 'package:muta_app/features/subscription/data/models/coupon_list_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/payment_initialization_response.dart';
+import 'package:muta_app/features/subscription/data/models/subscription_stat_response_model.dart';
 import 'package:muta_app/features/subscription/data/models/verify_gift_dto.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
@@ -37,15 +38,18 @@ class SubscriptionRepository implements ISubscriptionRepository {
   Future<PaymentInitializationResponse> giftUser({
     required SubscriptionCategoryEntity subscriptionCategory,
     required String giverEmail,
-    required String coachId,
-    required String? recipientEmailOrPhoneNumber,
+    required String recipientEmail,
+    required String recipientPhoneNumber,
+    required String recipientName,
     required String planId,
     required SubscriptionCategoryDurationType duration,
   }) async {
     final response = await subscriptionDatasource.subcribe(
-      coachId: coachId,
+      coachId: null,
       email: giverEmail,
-      recipientEmailOrPhoneNumber: recipientEmailOrPhoneNumber,
+      recipientEmail: recipientEmail,
+      recipientName: recipientName,
+      recipientPhoneNumber: recipientPhoneNumber,
       amount: subscriptionCategory.amount,
       categoryId: subscriptionCategory.id,
       planId: planId,
@@ -72,7 +76,9 @@ class SubscriptionRepository implements ISubscriptionRepository {
       amount: subscriptionCategory.amount,
       categoryId: subscriptionCategory.id,
       planId: planId,
-      recipientEmailOrPhoneNumber: null,
+      recipientEmail: null,
+      recipientName: null,
+      recipientPhoneNumber: null,
       isGift: false,
       paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
     );
@@ -120,5 +126,10 @@ class SubscriptionRepository implements ISubscriptionRepository {
   @override
   Future<CouponListResponseModel> getCouponList() async {
     return subscriptionDatasource.getCouponList();
+  }
+
+  @override
+  Future<SubscriptionStatResponseModel> getSubscriptionStats() {
+    return subscriptionDatasource.getSubscriptionStat();
   }
 }

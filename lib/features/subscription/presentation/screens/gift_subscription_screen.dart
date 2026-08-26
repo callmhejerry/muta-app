@@ -22,14 +22,14 @@ class GiftSubscriptionScreen extends StatefulWidget {
 
 class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
     with FormValidationMixin {
-  TextEditingController emailOrPhoneController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController firstNameController = TextEditingController();
   TextEditingController customMessageController = TextEditingController();
 
   @override
   void dispose() {
-    emailOrPhoneController.dispose();
+    emailController.dispose();
     customMessageController.dispose();
     phoneController.dispose();
     firstNameController.dispose();
@@ -70,16 +70,36 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
               ),
             ),
             Gap(50),
+            AppTextField(
+              title: Text(
+                "Recipient’s first name or nick name",
+                style: AppText.smallText,
+              ),
+              controller: firstNameController,
+              hintText: 'Enter email',
+              prefixIcon: Icon(Icons.person_outline, size: 14),
+            ),
+            Gap(20),
 
             AppTextField(
               title: Text(
-                "Recipient’s email or phone number",
+                "Recipient’s email address",
                 style: AppText.smallText,
               ),
-              controller: emailOrPhoneController,
-              hintText: 'Enter email or phone number',
+              controller: emailController,
+              hintText: 'Enter email',
               prefixIcon: SvgPicture.asset(
                 'assets/svgs/mail.svg',
+                fit: BoxFit.scaleDown,
+              ),
+            ),
+            Gap(20),
+            AppTextField(
+              title: Text("Recipient’s phone number", style: AppText.smallText),
+              controller: phoneController,
+              hintText: 'Enter phone number',
+              prefixIcon: SvgPicture.asset(
+                'assets/svgs/call.svg',
                 fit: BoxFit.scaleDown,
               ),
             ),
@@ -96,29 +116,29 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
             ),
             Gap(30),
             ListenableBuilder(
-              listenable: emailOrPhoneController,
+              listenable: Listenable.merge([emailController, phoneController]),
               builder: (context, _) {
                 return AppPrimaryButton(
                   isDisabled:
-                      validateEmail(emailOrPhoneController.text) != null &&
-                      validateNigerianPhoneNumber(
-                            emailOrPhoneController.text,
-                          ) !=
-                          null,
+                      validateEmail(emailController.text) != null &&
+                      validateNigerianPhoneNumber(phoneController.text) != null,
                   child: Text('Continue', style: AppText.buttonText),
                   onTap: () {
-                    if (emailOrPhoneController.text.trim().isEmpty) return;
-                    if (validateEmail(emailOrPhoneController.text) != null &&
-                        validateNigerianPhoneNumber(
-                              emailOrPhoneController.text,
-                            ) !=
+                    if (emailController.text.trim().isEmpty) return;
+                    if (validateEmail(emailController.text) != null &&
+                        validateNigerianPhoneNumber(emailController.text) !=
                             null) {
                       return;
                     }
 
                     context.pushNamed(
                       SelectPlanScreen.name,
-                      queryParameters: {'email': emailOrPhoneController.text},
+                      queryParameters: {
+                        'email': emailController.text,
+                        'isGift': "true",
+                        "recipientName": firstNameController.text,
+                        "phoneNumber": phoneController.text,
+                      },
                     );
                   },
                 );

@@ -20,7 +20,17 @@ class SelectPlanScreen extends StatefulWidget {
   static const path = 'select-plan';
 
   final String email;
-  const SelectPlanScreen({super.key, required this.email});
+  final String? phoneNumber;
+  final String? recipientName;
+  final bool isGift;
+
+  const SelectPlanScreen({
+    super.key,
+    required this.email,
+    required this.isGift,
+    required this.phoneNumber,
+    required this.recipientName,
+  });
 
   @override
   State<SelectPlanScreen> createState() => _SelectPlanScreenState();
@@ -126,10 +136,19 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                           AppPremiumButton(
                             child: Text('Continue', style: AppText.buttonText),
                             onTap: () {
-                              context.pushReplacementNamed(
-                                SelectCoachScreen.name,
-                                queryParameters: {'email': widget.email},
-                              );
+                              if (widget.isGift) {
+                                context.read<PaymentSubscriptionBloc>().gift(
+                                  context: context,
+                                  email: widget.email,
+                                  name: widget.recipientName!,
+                                  phoneNumber: widget.phoneNumber!,
+                                );
+                              } else {
+                                context.pushReplacementNamed(
+                                  SelectCoachScreen.name,
+                                  queryParameters: {'email': widget.email},
+                                );
+                              }
                             },
                           ),
                         ],

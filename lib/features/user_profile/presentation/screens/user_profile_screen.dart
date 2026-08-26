@@ -11,6 +11,8 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/analysis/presentation/screens/analysis_screen.dart';
+import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
+import 'package:muta_app/features/home/presentation/widgets/coupon_balance_widget.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 import 'package:muta_app/features/subscription/presentation/screens/manage_subscription_screen.dart';
@@ -26,7 +28,9 @@ import 'package:muta_app/features/user_profile/presentation/widget/logout_dialog
 import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:muta_app/locator.dart';
 
+import '../../../home/blocs/home_bloc/home_bloc_state.dart';
 import '../../../subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
+import '../../../subscription/data/models/coupon_balance_response_dto.dart';
 import '../../entites/user_entity.dart';
 
 class UserProfileScreen extends StatefulWidget {
@@ -59,6 +63,23 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
           child: Column(
             children: [
               Gap(20),
+              BlocSelector<HomeBloc, HomeBlocState, CouponBalanceResponseDTO?>(
+                selector: (state) {
+                  return state.couponBalance;
+                },
+                builder: (context, state) {
+                  if (state == null) {
+                    return SizedBox();
+                  }
+                  return CouponBalanceWidget(
+                    balance: state.balance,
+                    onRefresh: () {
+                      context.read<HomeBloc>().loadHomeScreen();
+                    },
+                  );
+                },
+              ),
+              Gap(18),
               StreamBuilder(
                 initialData: sl<UserRepository>().user,
                 stream: sl<UserRepository>().userStream,
@@ -309,8 +330,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                           style: AppText.buttonText,
                         ),
                         onTap: () {
-                          // context.pushNamed(ManageSubscriptionScreen.name);
-                          context.pushNamed(PremuimNoticeScreen.name);
+                          context.pushNamed(ManageSubscriptionScreen.name);
+                          // context.pushNamed(PremuimNoticeScreen.name);
                         },
                       );
                     },

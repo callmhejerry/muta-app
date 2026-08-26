@@ -92,7 +92,9 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
   }
 
   Future<void> gift({
-    required String? emailOrPhoneNumber,
+    required String email,
+    required String phoneNumber,
+    required String name,
     required BuildContext context,
   }) async {
     if (state.selectedCoachId == null) return;
@@ -108,9 +110,10 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
       final response = await subscriptionRepository.giftUser(
         duration: state.selectedSubcriptionEntity!.durationType,
         subscriptionCategory: state.selectedSubcriptionEntity!,
-        coachId: state.selectedCoachId!,
         giverEmail: giver,
-        recipientEmailOrPhoneNumber: emailOrPhoneNumber,
+        recipientEmail: email,
+        recipientName: name,
+        recipientPhoneNumber: phoneNumber,
         planId: state.selectedSubscriptionPlan!.id,
       );
 
@@ -121,7 +124,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
           _navigate(
             paystackReference: response.reference,
             isGift: true,
-            recipientEmail: emailOrPhoneNumber,
+            recipientEmail: email,
             context: context,
             authorizationUrl: response.authorizationUrl!,
           );

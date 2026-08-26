@@ -209,10 +209,20 @@ abstract class UserShellRoute {
             name: SelectPlanScreen.name,
             builder: (context, state) {
               final email = state.uri.queryParameters['email'];
+
+              final phoneNumber = state.uri.queryParameters['phoneNumber'];
+              final recipientName = state.uri.queryParameters['recipientName'];
+              final isGift = state.uri.queryParameters['isGift'] == "true";
+
               return BlocProvider(
                 create: (context) =>
                     GetSubscriptionBloc(subscriptionRepository: sl()),
-                child: SelectPlanScreen(email: email!),
+                child: SelectPlanScreen(
+                  email: email!,
+                  isGift: isGift,
+                  phoneNumber: phoneNumber,
+                  recipientName: recipientName,
+                ),
               );
             },
           ),
