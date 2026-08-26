@@ -11,8 +11,6 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../core/theme/app_colors.dart' show AppColors;
 
 class ViewRecommendedDietplanScreen extends StatelessWidget {
-  static const name = "view-recommended-dietplan";
-  static const path = "/view-recommended-dietplan";
 
   const ViewRecommendedDietplanScreen({
     super.key,

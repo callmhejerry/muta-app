@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -13,7 +12,6 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
-import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
 import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:provider/provider.dart';
@@ -214,10 +212,7 @@ class MissedCallsSection extends StatelessWidget {
                           final chat = chatState.privateChats.values.firstWhere(
                             (chat) => chat.receiver.id == caller.userId,
                           );
-                          context.pushNamed(
-                            ChatScreen.name,
-                            queryParameters: {'chatId': chat.chatId},
-                          );
+                          ChatRootRoute(chatId: chat.chatId).push(context);
                         } catch (e) {
                           context.read<CoachNavigationBloc>().onTap(
                             context: context,

@@ -22,8 +22,6 @@ import '../widgets/workout_plan_section.dart';
 import 'workout_search_screen_state.dart';
 
 class ViewWorkoutPlansScreen extends StatefulWidget {
-  static const name = "view-workout-plan-screen";
-  static const path = "/view-workout-plan";
   const ViewWorkoutPlansScreen({super.key});
 
   @override

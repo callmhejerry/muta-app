@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -14,17 +14,13 @@ import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
 import 'package:muta_app/features/muta_store/bloc/current_order_price_bloc/current_order_price_bloc.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/sort_products_popup_menu.dart';
 
 import '../../bloc/current_order_price_bloc/current_order_price_state.dart';
 
 class CartScreen extends StatefulWidget {
-  static const name = 'cart';
-  static const path = 'cart';
 
-  static const coachName = 'coach-cart';
   static const coachPath = 'coach/cart';
 
   const CartScreen({super.key});
@@ -68,23 +64,19 @@ class _CartScreenState extends State<CartScreen> {
                           listener: (context, currentOrderstate) {
                             if (currentOrderstate.currentOrderPrice != null &&
                                 currentOrderstate.stateStatus == .success) {
-                              context.pushNamed(
-                                switch (AppConfig.userType) {
-                                  .coach => SelectPaymentScreen.coachName,
-                                  _ => SelectPaymentScreen.name,
-                                },
-                                queryParameters: {
-                                  'deliveryFee': currentOrderstate
-                                      .currentOrderPrice!
-                                      .deliveryFee
-                                      .toString(),
-                                  'totalItems': state.totalItems.toString(),
-                                  'amount': currentOrderstate
-                                      .currentOrderPrice!
-                                      .totalAmount
-                                      .toString(),
-                                },
-                              );
+                              if (AppConfig.userType == UserType.coach) {
+                                CoachSelectPaymentRoute(
+                                  deliveryFee: currentOrderstate.currentOrderPrice!.deliveryFee,
+                                  totalItems: state.totalItems,
+                                  amount: currentOrderstate.currentOrderPrice!.totalAmount,
+                                ).push(context);
+                              } else {
+                                SelectPaymentRoute(
+                                  deliveryFee: currentOrderstate.currentOrderPrice!.deliveryFee,
+                                  totalItems: state.totalItems,
+                                  amount: currentOrderstate.currentOrderPrice!.totalAmount,
+                                ).push(context);
+                              }
                             }
                           },
                           builder: (context, currentPriceState) {

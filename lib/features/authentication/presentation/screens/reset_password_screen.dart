@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -12,11 +11,9 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/reset_password_bloc/reset_password_bloc_state.dart';
-import 'package:muta_app/features/authentication/presentation/screens/login_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
-  static const name = 'reset-password';
-  static const path = '/auth/reset-password/:email';
   final String email;
   const ResetPasswordScreen({super.key, required this.email});
 
@@ -200,9 +197,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                                                     style: AppText.buttonText,
                                                   ),
                                                   onTap: () {
-                                                    context.goNamed(
-                                                      LoginScreen.name,
-                                                    );
+                                                    const LoginRoute().go(context);
                                                   },
                                                 ),
                                               ],

@@ -12,12 +12,10 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
-import 'package:muta_app/features/authentication/presentation/screens/login_screen.dart';
 import 'package:pinput/pinput.dart';
+import 'package:muta_app/router/router.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
-  static const name = 'verify-email';
-  static const path = '/auth/verify-email';
   const VerifyEmailScreen({super.key, required this.email});
 
   final String email;
@@ -207,9 +205,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                                                     style: AppText.buttonText,
                                                   ),
                                                   onTap: () {
-                                                    context.goNamed(
-                                                      LoginScreen.name,
-                                                    );
+                                                    const LoginRoute().go(context);
                                                   },
                                                 ),
                                               ],

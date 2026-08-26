@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:marquee/marquee.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -17,8 +16,6 @@ import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc_state.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/user_profile_screen.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
@@ -29,11 +26,8 @@ import 'package:shimmer/shimmer.dart';
 import '../widgets/coupon_balance_widget.dart';
 
 import 'package:muta_app/router/router.dart';
-import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 
 class HomeScreen extends StatefulWidget {
-  static const name = 'home';
-  static const path = '/home';
   const HomeScreen({super.key});
 
   @override
@@ -71,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       InkWell(
                         onTap: () {
-                          context.pushNamed(UserProfileScreen.name);
+                          const AccountSettingRoute().push(context);
                         },
                         child: ClipOval(
                           child: Container(
@@ -260,10 +254,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           '${plan.daysCompleted} days completed (${plan.daysCompleted}/${plan.progress.length})',
 
                                       onTap: () {
-                                        context.pushNamed(
-                                          WorkoutDetailsScreen.name,
-                                          extra: plan.workoutPlanEntity,
-                                        );
+                                        WorkoutDetailsRoute($extra: plan.workoutPlanEntity).push(context);
                                       },
                                     );
                                   },

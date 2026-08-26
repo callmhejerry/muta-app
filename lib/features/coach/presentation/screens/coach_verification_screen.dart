@@ -14,8 +14,6 @@ import 'package:muta_app/features/user_profile/presentation/widget/upload_box_wi
 import 'package:muta_app/features/user_profile/presentation/widget/why_get_verified_bottom_sheet.dart';
 
 class CoachVerificationScreen extends StatefulWidget {
-  static const name = 'coach-verification-screen';
-  static const path = 'coach-verification-screen';
   const CoachVerificationScreen({super.key});
 
   @override

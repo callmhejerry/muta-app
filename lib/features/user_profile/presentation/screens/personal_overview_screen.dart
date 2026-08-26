@@ -17,8 +17,6 @@ import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/perso
 import 'package:muta_app/features/user_profile/presentation/widget/focus_goals_bottom_sheet.dart';
 
 class PersonalOverviewScreen extends StatefulWidget {
-  static const name = 'personal-overview';
-  static const path = 'personal-overview';
   const PersonalOverviewScreen({super.key});
 
   @override

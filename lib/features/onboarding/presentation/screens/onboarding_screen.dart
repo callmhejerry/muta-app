@@ -13,8 +13,6 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 
 class OnboardingScreen extends StatefulWidget {
-  static const name = 'onboarding';
-  static const path = '/onboarding';
   const OnboardingScreen({super.key});
 
   @override

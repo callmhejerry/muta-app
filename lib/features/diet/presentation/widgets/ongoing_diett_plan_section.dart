@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
-import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:shimmer/shimmer.dart';
 
 class OngoingDietPlanSecion extends StatelessWidget {
@@ -93,10 +92,7 @@ class OngoingDietPlanSecion extends StatelessWidget {
                                   '$completedDays days completed ($completedDays/$numberOfDays)',
                               title: dietPlanEntity.dietPlan.planTitle,
                               onTap: () {
-                                context.pushNamed(
-                                  DietDetailsScreen.name,
-                                  extra: dietPlanEntity.dietPlan,
-                                );
+                                DietDetailsRoute($extra: dietPlanEntity.dietPlan).push(context);
                               },
                             );
                           },

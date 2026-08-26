@@ -23,8 +23,6 @@ import '../widgets/sort_diet_popup_menu.dart';
 import 'diet_search_screen_state.dart';
 
 class ViewAllDietScreen extends StatefulWidget {
-  static const path = '/all-diet';
-  static const name = "view-all-diet-screen";
   const ViewAllDietScreen({super.key});
 
   @override

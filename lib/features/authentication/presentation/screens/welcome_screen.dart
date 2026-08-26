@@ -11,8 +11,6 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 
 class WelcomeScreen extends StatefulWidget {
-  static const name = 'welcome';
-  static const path = '/auth/welcome';
 
   const WelcomeScreen({super.key});
 

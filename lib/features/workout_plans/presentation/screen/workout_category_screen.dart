@@ -14,10 +14,9 @@ import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/worko
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc_state.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/sort_workout_plan_popup_menu.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
+import 'package:muta_app/router/router.dart';
 
 class WorkoutCategoryScreen extends StatefulWidget {
-  static const name = 'workout-category';
-  static const path = '/workout-category';
 
   final String categoryName;
   final String categoryId;
@@ -32,10 +31,7 @@ class WorkoutCategoryScreen extends StatefulWidget {
     required String categoryName,
     required String categoryId,
   }) {
-    context.pushNamed(
-      name,
-      queryParameters: {'categoryName': categoryName, 'categoryId': categoryId},
-    );
+    WorkoutCategoryRoute(categoryName: categoryName, categoryId: categoryId).push(context);
   }
 
   @override

@@ -14,8 +14,6 @@ import 'package:muta_app/features/notification/domain/entities/notification_enti
 import 'package:muta_app/features/notification/presentation/widgets/notification_card.dart';
 
 class NotificationScreen extends StatefulWidget {
-  static const name = 'notification_screen';
-  static const path = '/notification';
   const NotificationScreen({super.key});
 
   @override

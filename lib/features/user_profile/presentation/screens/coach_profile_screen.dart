@@ -14,8 +14,6 @@ import 'package:muta_app/router/coach_shell_route.dart';
 import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 
 class CoachUserProfileScreen extends StatelessWidget {
-  static const name = 'coach-user-profile';
-  static const path = '/coach-user-profile';
   const CoachUserProfileScreen({super.key});
 
   @override

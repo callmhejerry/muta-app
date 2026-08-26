@@ -11,10 +11,7 @@ import 'package:muta_app/features/muta_store/bloc/search_product_bloc/search_pro
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 
 class SearchProductScreen extends StatefulWidget {
-  static const name = "search-product-screen";
-  static const path = "search-product";
 
-  static const coachName = "coach-search-product-screen";
   static const coachPath = "coach/search-product";
 
   const SearchProductScreen({super.key});

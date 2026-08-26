@@ -4,10 +4,8 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
-import 'package:muta_app/features/authentication/presentation/screens/verify_email_screen.dart';
 import 'package:muta_app/router/router.dart';
 
-import 'package:muta_app/router/user_shell_route.dart';
 
 class CreateAccountBloc extends Cubit<CreateAccountState> {
   final AuthRepository authRepository;
@@ -37,10 +35,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         'We have sent you a verification email. Please check your inbox.',
         title: 'Account Created',
       );
-      AppRouter.router.pushNamed(
-        VerifyEmailScreen.name,
-        queryParameters: {'email': email},
-      );
+      VerifyEmailRoute(email: email).push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);

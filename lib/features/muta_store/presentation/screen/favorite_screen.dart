@@ -12,10 +12,7 @@ import 'package:muta_app/features/muta_store/presentation/widgets/sort_products_
 import 'package:shimmer/shimmer.dart';
 
 class FavoriteProductScreen extends StatefulWidget {
-  static const name = 'favorite-product';
-  static const path = 'favorite-product';
 
-  static const coachName = 'coach-favorite-product';
   static const coachPath = 'coach/favorite-product';
 
   const FavoriteProductScreen({super.key});

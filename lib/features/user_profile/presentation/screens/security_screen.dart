@@ -9,9 +9,6 @@ import 'package:muta_app/router/coach_shell_route.dart';
 import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 
 class SecurityScreen extends StatelessWidget {
-  static const name = 'security-screen';
-  static const path = 'security-screen';
-  static const coachName = 'coach-security-screen';
   static const coachPath = 'coach/security-screen';
   const SecurityScreen({super.key});
 

@@ -1,7 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/observability/sentry_init.dart';
 import 'package:muta_app/core/utils/app_config.dart';
@@ -21,9 +20,8 @@ Future<void> main() async {
 
   await SentryFlutter.init(
     (options) async {
-      WidgetsBinding widgetsBinding =
-          SentryWidgetsFlutterBinding.ensureInitialized();
-      FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+      SentryWidgetsFlutterBinding.ensureInitialized();
+
       HydratedBloc.storage = await HydratedStorage.build(
         storageDirectory: HydratedStorageDirectory(
           (await getTemporaryDirectory()).path,

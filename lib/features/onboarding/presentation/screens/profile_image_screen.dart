@@ -3,23 +3,18 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
-import 'package:muta_app/router/user_shell_route.dart';
-import 'package:muta_app/router/coach_shell_route.dart';
+import 'package:muta_app/router/router.dart';
 
 class ProfileImageScreen extends StatefulWidget {
-  static const name = 'profile-image';
-  static const path = '/profile-image';
 
   final String firstName;
   const ProfileImageScreen({super.key, required this.firstName});
@@ -175,9 +170,7 @@ class _ProfileImageScreenState extends State<ProfileImageScreen>
                                             UserType.user) {
                                           const HomeRoute().go(context);
                                         } else {
-                                          context.goNamed(
-                                            CoachOverviewScreen.name,
-                                          );
+                                          const CoachOverviewRoute().go(context);
                                         }
                                       },
                                       child: Text(

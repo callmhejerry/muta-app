@@ -29,8 +29,6 @@ import 'package:muta_app/features/subscription/presentation/subscription_route.d
 import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 
 class UserProfileScreen extends StatefulWidget {
-  static const name = 'user-profile';
-  static const path = '/user-profile';
   const UserProfileScreen({super.key});
 
   @override

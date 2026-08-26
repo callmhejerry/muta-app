@@ -9,10 +9,7 @@ import 'package:muta_app/features/muta_store/bloc/product_category_bloc/product_
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 
 class ProductCategoriesScreen extends StatefulWidget {
-  static const name = 'product-categories-screen';
-  static const path = 'product-categories';
 
-  static const coachName = 'coach-product-categories-screen';
   static const coachPath = 'coach/product-categories';
 
   final String categoryId;

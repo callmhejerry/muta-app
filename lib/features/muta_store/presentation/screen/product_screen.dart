@@ -21,8 +21,6 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../widgets/order_items_badge.dart';
 
 class ProductScreen extends StatefulWidget {
-  static const name = 'product';
-  static const path = '/product';
 
   final ProductEntity product;
   const ProductScreen({super.key, required this.product});

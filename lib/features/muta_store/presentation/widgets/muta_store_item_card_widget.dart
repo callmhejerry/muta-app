@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
@@ -12,9 +11,9 @@ import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite
 import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite_product_bloc_event.dart';
 import 'package:muta_app/features/muta_store/entities/cart_item_entity.dart';
 import 'package:muta_app/features/muta_store/entities/product_entity.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/product_screen.dart';
 
 import '../../bloc/cart_bloc/cart_bloc_state.dart';
+import 'package:muta_app/router/router.dart';
 
 class MutaStoreItemCardWidget extends StatefulWidget {
   final ProductEntity productEntity;
@@ -45,10 +44,7 @@ class _MutaStoreItemCardWidgetState extends State<MutaStoreItemCardWidget> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.pushNamed(
-          ProductScreen.name,
-          extra: widget.productEntity.toJson(),
-        );
+        ProductRoute($extra: widget.productEntity.toJson()).push(context);
       },
       child: Container(
         height: 304,

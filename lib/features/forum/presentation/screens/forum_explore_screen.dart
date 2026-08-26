@@ -13,8 +13,6 @@ import 'package:muta_app/features/forum/presentation/widgets/sort_popup_menu.dar
 import 'package:muta_app/router/user_shell_route.dart';
 
 class ForumExploreScreen extends StatefulWidget {
-  static const name = 'forum-explore';
-  static const path = '/forum-explore';
   const ForumExploreScreen({super.key});
 
   @override

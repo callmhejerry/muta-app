@@ -9,8 +9,6 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/router/user_shell_route.dart';
 
 class SubscriptionSuccessScreen extends StatefulWidget {
-  static const name = 'subscription-success-screen';
-  static const path = 'subscription-successs';
 
   const SubscriptionSuccessScreen({super.key});
 

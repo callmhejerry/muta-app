@@ -22,8 +22,6 @@ import 'package:muta_app/features/diet/presentation/widgets/ongoing_diett_plan_s
 import 'package:muta_app/features/diet/presentation/widgets/sort_diet_popup_menu.dart';
 
 class DietScreen extends StatefulWidget {
-  static const name = 'diet-screen';
-  static const path = '/diet-screen';
   const DietScreen({super.key});
 
   @override

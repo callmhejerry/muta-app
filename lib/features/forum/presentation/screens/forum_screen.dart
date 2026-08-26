@@ -22,10 +22,7 @@ import 'package:muta_app/router/router.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ForumScreen extends StatefulWidget {
-  static const coachName = 'coach-forum';
   static const coachPath = '/coach-forum';
-  static const name = 'forum';
-  static const path = '/forum';
   const ForumScreen({super.key});
 
   @override

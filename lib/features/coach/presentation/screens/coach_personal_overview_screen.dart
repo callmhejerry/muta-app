@@ -15,8 +15,6 @@ import 'package:muta_app/features/user_profile/presentation/screens/personal_ove
 import 'package:muta_app/features/user_profile/presentation/widget/specialty_bottom_sheet.dart';
 
 class CoachPersonalOverviewScreen extends StatefulWidget {
-  static const name = 'coach-personal-overview-screen';
-  static const path = 'coach-personal-overview';
   const CoachPersonalOverviewScreen({super.key});
 
   @override

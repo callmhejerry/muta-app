@@ -6,11 +6,9 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
-import 'package:muta_app/features/authentication/presentation/screens/verify_reset_password_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
-  static const name = 'forgot-password';
-  static const path = '/auth/forgot-password';
 
   const ForgotPasswordScreen({super.key, this.email = ''});
 
@@ -75,10 +73,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         if (_emailController.text.trim().isEmpty) {
                           return;
                         }
-                        context.pushReplacementNamed(
-                          VerifyResetPasswordScreen.name,
-                          pathParameters: {'email': _emailController.text},
-                        );
+                        VerifyResetPasswordRoute(email: _emailController.text).replace(context);
                       },
                       child: Text(
                         'Continue',

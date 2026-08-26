@@ -8,7 +8,6 @@ import 'package:muta_app/features/authentication/model/repository/auth_repositor
 import 'package:muta_app/router/router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
-import 'package:muta_app/router/user_shell_route.dart';
 
 class LoginBloc extends Cubit<LoginBlocState> {
   final AuthRepository authRepository;

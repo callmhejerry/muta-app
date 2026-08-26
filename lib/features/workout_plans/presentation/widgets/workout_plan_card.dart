@@ -3,14 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class WorkoutPlanCard extends StatelessWidget {
   final WorkoutPlanEntity workoutPlanEntity;
@@ -25,7 +24,7 @@ class WorkoutPlanCard extends StatelessWidget {
             workoutPlanEntity.id,
           );
         }
-        context.pushNamed(WorkoutDetailsScreen.name, extra: workoutPlanEntity);
+        WorkoutDetailsRoute($extra: workoutPlanEntity).push(context);
       },
       child: Container(
         width: 280,

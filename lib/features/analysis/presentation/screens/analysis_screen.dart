@@ -21,8 +21,6 @@ import 'package:muta_app/features/analysis/presentation/widgets/water_intake_inf
 import 'package:muta_app/features/analysis/presentation/widgets/weight_chart.dart';
 
 class AnalysisScreen extends StatefulWidget {
-  static const name = 'analysis';
-  static const path = '/analysis';
   const AnalysisScreen({super.key});
 
   @override

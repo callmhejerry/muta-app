@@ -13,8 +13,6 @@ import 'package:muta_app/features/subscription/presentation/widgets/redeem_succe
 import '../../bloc/redeem_subscription_bloc/redeem_subscription_state.dart';
 
 class RedeemSubscriptionScreen extends StatefulWidget {
-  static const name = "redeem-subscription";
-  static const path = '/redeem-code';
   const RedeemSubscriptionScreen({super.key});
 
   @override

@@ -15,14 +15,13 @@ import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_b
 import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc_state.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diett_meal_plan_widget.dart';
+import 'package:muta_app/router/router.dart';
 
 class DietDetailsScreen extends StatefulWidget {
-  static const name = 'diet-details';
-  static const path = '/diet-details';
   const DietDetailsScreen({super.key});
 
   static goTo(BuildContext context, {required DietPlanEntity dietPlan}) {
-    context.pushNamed(name, extra: dietPlan);
+    DietDetailsRoute($extra: dietPlan).push(context);
   }
 
   @override

@@ -10,8 +10,6 @@ import '../../data/models/subscription_stat_response_model.dart';
 import 'gift_sent_screen.dart';
 
 class GiftReceivedScreen extends StatelessWidget {
-  static const name = "gift-received-screen";
-  static const path = "gift-received";
   const GiftReceivedScreen({super.key});
 
   @override

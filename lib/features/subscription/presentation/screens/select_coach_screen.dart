@@ -19,8 +19,6 @@ import 'package:muta_app/features/subscription/presentation/screens/user_sharing
 import '../../bloc/select_coach_bloc/select_coach_bloc_state.dart';
 
 class SelectCoachScreen extends StatefulWidget {
-  static const name = 'select-coach-screen';
-  static const path = '/select-coach-screen';
 
   const SelectCoachScreen({super.key, required this.couponCode});
 

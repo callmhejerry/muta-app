@@ -16,8 +16,6 @@ import 'package:shimmer/shimmer.dart';
 import '../widgets/receiver_chat_message_box.dart';
 
 class ChatScreen extends StatefulWidget {
-  static const name = 'chat';
-  static const path = '/chat';
 
   final String chatId;
 

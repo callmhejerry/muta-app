@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
-import 'package:muta_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
 import 'package:provider/provider.dart';
 
-import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
+import 'package:muta_app/router/router.dart';
 
 class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
-  static const name = "subscription-payment-confirmed-screen";
-  static const path = "subscription-payment-confirmed";
   final String amount;
   final String duration;
   final bool isGift;
@@ -137,12 +133,7 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
                 onTap: () {
                   if (isGift) {
                     if (paystackReference != null) {
-                      context.pushNamed(
-                        ViewRedeemCodeScreen.name,
-                        queryParameters: {
-                          'paystackReferenceCode': paystackReference,
-                        },
-                      );
+                      ViewRedeemCodeRoute(paystackReferenceCode: paystackReference).push(context);
                       return;
                     }
                     context.read<UserBottomNavigationBloc>().onTap(

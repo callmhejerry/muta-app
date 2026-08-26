@@ -21,6 +21,7 @@ import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen
 import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
+import 'package:muta_app/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:muta_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
@@ -41,6 +42,13 @@ import 'package:muta_app/router/go_router_refresh_stream.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
 
+export 'user_shell_route.dart' hide $appRoutes;
+export 'coach_shell_route.dart' hide $appRoutes;
+export '../features/authentication/presentation/auth_routes.dart' hide $appRoutes;
+export '../features/onboarding/presentation/onboarding_routes.dart' hide $appRoutes;
+export '../features/user_profile/presentation/user_profile_routes.dart' hide $appRoutes;
+export '../features/subscription/presentation/subscription_route.dart' hide $appRoutes;
+
 part 'router.g.dart';
 
 abstract class AppRouter {
@@ -55,7 +63,7 @@ abstract class AppRouter {
     _isInitialized = true;
     router = GoRouter(
       navigatorKey: rootNavigatorKey,
-      initialLocation: '/home',
+      initialLocation: '/splash',
       debugLogDiagnostics: kDebugMode,
       refreshListenable: GoRouterRefreshStream(authBloc.stream),
       redirect: (context, state) {
@@ -78,6 +86,7 @@ abstract class AppRouter {
         );
       },
       routes: [
+        $splashRoute,
         $coachShellRouteData,
         $userShellRouteData,
         ...userProfileRoutes,
@@ -88,6 +97,14 @@ abstract class AppRouter {
       ],
     );
   }
+}
+
+@TypedGoRoute<SplashRoute>(path: '/splash')
+class SplashRoute extends GoRouteData with $SplashRoute {
+  const SplashRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SplashScreen();
 }
 
 @TypedGoRoute<RedeemSubscriptionRoute>(path: '/redeem-code')

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_state.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:shimmer/shimmer.dart';
 
 class OngoingWorkoutPlanSecion extends StatelessWidget {
@@ -92,10 +91,7 @@ class OngoingWorkoutPlanSecion extends StatelessWidget {
                                   '${workoutPlanEntity.daysCompleted} days completed (${workoutPlanEntity.daysCompleted}/${workoutPlanEntity.progress.length})',
                               title: workoutPlanEntity.workoutPlanEntity.title,
                               onTap: () {
-                                context.pushNamed(
-                                  WorkoutDetailsScreen.name,
-                                  extra: workoutPlanEntity.workoutPlanEntity,
-                                );
+                                WorkoutDetailsRoute($extra: workoutPlanEntity.workoutPlanEntity).push(context);
                               },
                             );
                           },

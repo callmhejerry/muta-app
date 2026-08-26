@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/paystack/paystack_webview.dart';
@@ -8,7 +7,6 @@ import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/pa
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
-import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';
@@ -174,18 +172,13 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
             authorizationUrl: authorizationUrl,
             onComplete: (value) {
               if (value) {
-                context.pushReplacementNamed(
-                  SubscriptionPaymentConfirmedScreen.name,
-                  queryParameters: {
-                    'paystackReference': paystackReference,
-                    'isGift': isGift.toString(),
-                    "recipientEmail": recipientEmail,
-                    'amount': (state.selectedSubcriptionEntity!.amount)
-                        .toString(),
-                    'duration':
-                        state.selectedSubcriptionEntity!.durationType.name,
-                  },
-                );
+                SubscriptionPaymentConfirmedRoute(
+                  paystackReference: paystackReference,
+                  isGift: isGift.toString(),
+                  recipientEmail: recipientEmail,
+                  amount: (state.selectedSubcriptionEntity!.amount).toString(),
+                  duration: state.selectedSubcriptionEntity!.durationType.name,
+                ).replace(context);
               }
             },
           );

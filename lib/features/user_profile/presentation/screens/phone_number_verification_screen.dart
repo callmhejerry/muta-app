@@ -12,11 +12,8 @@ import 'package:muta_app/features/user_profile/bloc/verify_phone_number_bloc/ver
 import 'package:pinput/pinput.dart';
 
 class PhoneNumberVerificationScreen extends StatefulWidget {
-  static const name = 'phone-number-verification-screen';
-  static const path = 'phone-number-verification';
 
   static const coachPath = "coach/phone-number-verification";
-  static const coachName = "coach-phone-number-verification-screen";
   const PhoneNumberVerificationScreen({super.key});
 
   @override

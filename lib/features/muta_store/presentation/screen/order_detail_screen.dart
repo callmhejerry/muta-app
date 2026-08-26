@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -7,7 +8,6 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cancel_order_dialog.dart';
 import 'package:provider/provider.dart';
 
@@ -225,18 +225,21 @@ class OrderDetailScreen extends StatelessWidget {
                 AppPrimaryButton(
                   child: Text("Make payment", style: AppText.buttonText),
                   onTap: () {
-                    context.pushNamed(
-                      switch (AppConfig.userType) {
-                        .coach => SelectPaymentScreen.coachName,
-                        _ => SelectPaymentScreen.name,
-                      },
-                      queryParameters: {
-                        'orderId': orderEntity.id,
-                        'deliveryFee': orderEntity.deliveryFee.toString(),
-                        'totalItems': orderEntity.quantity.toString(),
-                        'amount': orderEntity.totalAmount.toString(),
-                      },
-                    );
+                    if (AppConfig.userType == UserType.coach) {
+                      CoachSelectPaymentRoute(
+                        orderId: orderEntity.id,
+                        deliveryFee: orderEntity.deliveryFee,
+                        totalItems: orderEntity.quantity,
+                        amount: orderEntity.totalAmount,
+                      ).push(context);
+                    } else {
+                      SelectPaymentRoute(
+                        orderId: orderEntity.id,
+                        deliveryFee: orderEntity.deliveryFee,
+                        totalItems: orderEntity.quantity,
+                        amount: orderEntity.totalAmount,
+                      ).push(context);
+                    }
                   },
                 ),
                 Gap(22),

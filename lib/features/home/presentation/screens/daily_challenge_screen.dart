@@ -13,7 +13,6 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
 import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/features/home/presentation/widgets/challenge_task_widget.dart';
 import 'package:muta_app/features/home/presentation/widgets/completed_challenge_notice_dialog.dart';
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_big_card.dart';
@@ -21,10 +20,9 @@ import 'package:muta_app/features/home/presentation/widgets/exit_challenge_notic
 import 'package:muta_app/features/home/presentation/widgets/failed_challenge_notice_dialog.dart';
 
 import 'package:muta_app/router/user_shell_route.dart';
+import 'package:muta_app/router/router.dart';
 
 class DailyChallengeScreen extends StatefulWidget {
-  static const name = 'Daily-challenge-screen';
-  static const path = '/daily-challenge';
   const DailyChallengeScreen({super.key});
 
   @override
@@ -210,9 +208,7 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                                               challengeType:
                                                   ChallengeType.daily,
                                               onAccept: () {
-                                                context.goNamed(
-                                                  HomeScreen.name,
-                                                );
+                                                const HomeRoute().go(context);
                                               },
                                             ),
                                           );

@@ -6,10 +6,10 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/app_exception.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/onboarding/blocs/onboarding_bloc/onboarding_state.dart';
-import 'package:muta_app/features/onboarding/presentation/screens/profile_image_screen.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 
 import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
+import 'package:muta_app/router/router.dart';
 
 class OnboardingBloc extends Cubit<OnboardingBlocState> {
   final UserRepository userRepository;
@@ -270,10 +270,7 @@ class OnboardingBloc extends Cubit<OnboardingBlocState> {
       }
 
       if (context.mounted) {
-        context.goNamed(
-          ProfileImageScreen.name,
-          queryParameters: {"firstName": firstName},
-        );
+        ProfileImageRoute(firstName: firstName).go(context);
       }
     } catch (e, stackTrace) {
       if (context.mounted && context.canPop()) {

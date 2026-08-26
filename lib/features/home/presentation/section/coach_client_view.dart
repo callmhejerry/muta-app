@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -13,7 +12,7 @@ import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart'
 
 import '../../../../core/utils/get_bmi_pointer_position.dart';
 import '../../../chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
-import '../../../chats/presentation/screens/chat_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class CoachClientView extends StatelessWidget {
   const CoachClientView({super.key});
@@ -51,10 +50,7 @@ class CoachClientView extends StatelessWidget {
 
               return InkWell(
                 onTap: () {
-                  context.pushNamed(
-                    ChatScreen.name,
-                    queryParameters: {'chatId': chat.chatId},
-                  );
+                  ChatRootRoute(chatId: chat.chatId).push(context);
                 },
                 child: Container(
                   padding: .symmetric(horizontal: 20, vertical: 14),

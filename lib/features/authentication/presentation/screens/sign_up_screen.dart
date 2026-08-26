@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
@@ -15,11 +14,9 @@ import 'package:muta_app/core/widgets/apple_button.dart';
 import 'package:muta_app/core/widgets/google_button.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
-import 'package:muta_app/features/authentication/presentation/screens/login_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class SignUpScreen extends StatefulWidget {
-  static const name = 'sign-up';
-  static const path = '/auth/sign-up';
   const SignUpScreen({super.key});
 
   @override
@@ -272,7 +269,7 @@ class _SignUpScreenState extends State<SignUpScreen> with FormValidationMixin {
                             Text('Have an account already?'),
                             InkWell(
                               onTap: () {
-                                context.pushReplacementNamed(LoginScreen.name);
+                                const LoginRoute().replace(context);
                               },
                               child: Text(
                                 'Login',

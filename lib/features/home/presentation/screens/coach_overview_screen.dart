@@ -20,8 +20,6 @@ import '../section/coach_overview_header.dart';
 import '../widgets/coach_overview_tab_bar.dart';
 
 class CoachOverviewScreen extends StatefulWidget {
-  static const name = 'coach-overview';
-  static const path = '/coach-overview';
   const CoachOverviewScreen({super.key});
 
   @override

@@ -5,7 +5,6 @@ import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/router/router.dart';
 
-import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 
 class AuthInterceptor extends Interceptor {
   final Dio dio;

@@ -12,11 +12,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../customer_support/presentation/bloc/customer_support_bloc/customer_support_state.dart';
 
 class SupportScreen extends StatefulWidget {
-  static const name = 'support';
-  static const path = 'support';
 
   static const coachPath = 'coach/support';
-  static const coachName = 'coach-support';
   const SupportScreen({super.key});
 
   @override

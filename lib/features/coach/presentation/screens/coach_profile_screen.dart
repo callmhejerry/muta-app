@@ -7,8 +7,6 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 
 class CoachProfileScreen extends StatelessWidget {
-  static const name = 'coach-profile';
-  static const path = '/coach-profile';
 
   final VoidCallback? onSelect;
   final String fullname;

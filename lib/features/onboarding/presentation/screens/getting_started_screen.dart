@@ -12,8 +12,6 @@ import 'package:muta_app/features/onboarding/presentation/screens/fitness_info_p
 import 'package:muta_app/features/onboarding/presentation/screens/fitness_level_page.dart';
 
 class GettingStartedScreen extends StatefulWidget {
-  static const name = 'getting-started';
-  static const path = '/getting-started';
   const GettingStartedScreen({super.key});
 
   @override

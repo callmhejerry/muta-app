@@ -20,13 +20,9 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../locator.dart';
 
 import 'package:muta_app/router/router.dart';
-import 'package:muta_app/router/coach_shell_route.dart';
 
 class ChatListScreen extends StatefulWidget {
-  static const coachName = 'coach-chat-list';
   static const coachPath = '/coach-chat-list';
-  static const name = 'chat-list';
-  static const path = '/chat-list';
 
   final bool showBackArrow;
 

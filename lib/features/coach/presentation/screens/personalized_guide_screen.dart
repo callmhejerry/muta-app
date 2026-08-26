@@ -3,15 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_event.dart';
-import 'package:muta_app/features/coach/presentation/screens/view_recommeded_workout_plan.dart';
-import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
 import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
@@ -112,17 +109,12 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                         );
                         const ViewAllDietRoute().push(context);
                       } else if (AppConfig.userType == .user) {
-                        context.pushNamed(
-                          ViewRecommendedDietplanScreen.name,
-                          queryParameters: {
-                            "coachId": widget.user.id,
-                            "coachName":
-                                "${widget.user.firstName} ${widget.user.lastName}",
-                            "coachImage": widget.user.image?.imageUrl,
-                            "isVerified": widget.user.isCoachVerified
-                                .toString(),
-                          },
-                        );
+                        ViewRecommendedDietplanRoute(
+                          coachId: widget.user.id,
+                          coachName: "${widget.user.firstName} ${widget.user.lastName}",
+                          coachImage: widget.user.image?.imageUrl,
+                          isVerified: widget.user.isCoachVerified,
+                        ).push(context);
                       }
                     },
                     onTapWorkoutPlans: () {
@@ -132,17 +124,12 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                         );
                         const ViewWorkoutPlansRoute().push(context);
                       } else if (AppConfig.userType == .user) {
-                        context.pushNamed(
-                          ViewRecommededWorkoutPlan.name,
-                          queryParameters: {
-                            "coachId": widget.user.id,
-                            "coachName":
-                                "${widget.user.firstName} ${widget.user.lastName}",
-                            "coachImage": widget.user.image?.imageUrl,
-                            "isVerified": widget.user.isCoachVerified
-                                .toString(),
-                          },
-                        );
+                        ViewRecommededWorkoutPlanRoute(
+                          coachId: widget.user.id,
+                          coachName: "${widget.user.firstName} ${widget.user.lastName}",
+                          coachImage: widget.user.image?.imageUrl,
+                          isVerified: widget.user.isCoachVerified,
+                        ).push(context);
                       }
                     },
                   ),

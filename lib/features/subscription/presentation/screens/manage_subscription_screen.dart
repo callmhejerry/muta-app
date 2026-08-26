@@ -15,8 +15,6 @@ import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 import '../widgets/subscription_plan_card_widget.dart';
 
 class ManageSubscriptionScreen extends StatelessWidget {
-  static const name = 'manage-subscription-screen';
-  static const path = 'manage-subscription';
   const ManageSubscriptionScreen({super.key});
 
   @override

@@ -11,8 +11,6 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 
 class VoiceCallScreen extends StatelessWidget {
-  static const name = 'voice-call';
-  static const path = '/voice-call';
   const VoiceCallScreen({super.key});
 
   @override

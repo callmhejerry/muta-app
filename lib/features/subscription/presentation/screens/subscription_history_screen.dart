@@ -11,8 +11,6 @@ import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 
 class SubscriptionHistoryScreen extends StatelessWidget {
-  static const name = 'subscription-history';
-  static const path = 'subscription-history';
   const SubscriptionHistoryScreen({super.key});
 
   @override

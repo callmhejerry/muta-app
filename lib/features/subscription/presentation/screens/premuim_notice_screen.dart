@@ -13,11 +13,9 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_state.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
-import 'package:muta_app/features/subscription/presentation/screens/muta_features_screens.dart';
+import 'package:muta_app/router/router.dart';
 
 class PremuimNoticeScreen extends StatefulWidget {
-  static const name = 'premuim-notice';
-  static const path = '/premuim-notice';
   const PremuimNoticeScreen({super.key});
 
   @override
@@ -235,10 +233,7 @@ class SubscriptionView extends StatelessWidget {
                 style: AppText.buttonText,
               ),
               onTap: () {
-                context.pushReplacementNamed(
-                  MutaFeaturesScreens.name,
-                  extra: subscriptionPlanEntity.toJson(),
-                );
+                MutaFeaturesRoute($extra: subscriptionPlanEntity.toJson()).replace(context);
               },
             ),
           ),

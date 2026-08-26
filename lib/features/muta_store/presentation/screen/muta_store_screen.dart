@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -18,20 +18,15 @@ import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc_state.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/cart_items_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/favorite_product_badge.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/muta_store_item_card_widget.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/order_items_badge.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'package:muta_app/router/user_shell_route.dart';
 
 class MutaStoreScreen extends StatefulWidget {
-  static const name = 'muta-store';
-  static const path = '/muta-store';
   static const coachPath = '/coach/muta-store';
-  static const coachName = 'coach-muta-store';
 
   const MutaStoreScreen({super.key});
 
@@ -156,16 +151,17 @@ class _MutaStoreScreenState extends State<MutaStoreScreen> {
                         final category = state.categories[index];
                         return InkWell(
                           onTap: () {
-                            context.pushNamed(
-                              switch (AppConfig.userType) {
-                                .coach => ProductCategoriesScreen.coachName,
-                                _ => ProductCategoriesScreen.name,
-                              },
-                              queryParameters: {
-                                'categoryId': category.id,
-                                'categoryName': category.title,
-                              },
-                            );
+                            if (AppConfig.userType == UserType.coach) {
+                              CoachProductCategoriesRoute(
+                                categoryId: category.id,
+                                categoryName: category.title,
+                              ).push(context);
+                            } else {
+                              ProductCategoriesRoute(
+                                categoryId: category.id,
+                                categoryName: category.title,
+                              ).push(context);
+                            }
                           },
                           child: Container(
                             height: 39,

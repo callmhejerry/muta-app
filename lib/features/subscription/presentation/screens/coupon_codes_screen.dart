@@ -10,8 +10,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 
 class CouponCodesScreen extends StatelessWidget {
-  static const name = "coupon-code-screen";
-  static const path = "coupon-code";
 
   const CouponCodesScreen({super.key});
 

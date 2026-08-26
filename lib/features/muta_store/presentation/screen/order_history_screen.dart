@@ -15,10 +15,7 @@ import 'package:muta_app/features/muta_store/presentation/widgets/order_item_car
 import 'package:muta_app/features/muta_store/presentation/widgets/sort_products_popup_menu.dart';
 
 class OrderHistoryScreen extends StatefulWidget {
-  static const name = 'order-history';
-  static const path = 'order-history';
 
-  static const coachName = 'coach-order-history';
   static const coachPath = 'coach/order-history';
 
   const OrderHistoryScreen({super.key});

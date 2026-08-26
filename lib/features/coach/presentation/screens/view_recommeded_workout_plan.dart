@@ -11,8 +11,6 @@ import '../../../../core/theme/app_colors.dart' show AppColors;
 import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workoutplan_bloc_state.dart';
 
 class ViewRecommededWorkoutPlan extends StatelessWidget {
-  static const name = "view-recommended-workoutplan";
-  static const path = "/view-recommended-workoutplan";
 
   const ViewRecommededWorkoutPlan({
     super.key,

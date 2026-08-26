@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
@@ -14,12 +13,9 @@ import 'package:muta_app/core/widgets/apple_button.dart';
 import 'package:muta_app/core/widgets/google_button.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc_state.dart';
-import 'package:muta_app/features/authentication/presentation/screens/forgot_password_screen.dart';
-import 'package:muta_app/features/authentication/presentation/screens/sign_up_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class LoginScreen extends StatefulWidget {
-  static const name = 'login';
-  static const path = '/auth/login';
   const LoginScreen({super.key});
 
   @override
@@ -139,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           InkWell(
                             onTap: () {
-                              context.pushNamed(ForgotPasswordScreen.name);
+                              ForgotPasswordRoute().push(context);
                             },
                             child: Text(
                               'Forgot password?',
@@ -220,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text("Don't have an account already?"),
                           InkWell(
                             onTap: () {
-                              context.pushReplacementNamed(SignUpScreen.name);
+                              const SignUpRoute().replace(context);
                             },
                             child: Text(
                               'Signup',

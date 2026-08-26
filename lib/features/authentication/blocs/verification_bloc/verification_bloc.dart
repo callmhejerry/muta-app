@@ -5,7 +5,6 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
 import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
-import 'package:muta_app/features/authentication/presentation/screens/reset_password_screen.dart';
 import 'package:muta_app/router/router.dart';
 
 class VerificationBloc extends Cubit<VerificationState> {
@@ -63,10 +62,7 @@ class VerificationBloc extends Cubit<VerificationState> {
       if (onSuccess != null) {
         onSuccess();
       }
-      AppRouter.router.pushNamed(
-        ResetPasswordScreen.name,
-        pathParameters: {'email': email},
-      );
+      ResetPasswordRoute(email: email).push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
       emit(state.copyWith(status: StateStatus.success));
     } catch (e, stackTrace) {
       if (e is AppException) {

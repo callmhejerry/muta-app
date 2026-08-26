@@ -14,8 +14,6 @@ import '../../../home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_b
 import '../../bloc/view_gift_code_bloc/view_gift_code_bloc_state.dart';
 
 class ViewRedeemCodeScreen extends StatefulWidget {
-  static const name = 'view-redeem-code-screen';
-  static const path = '/view-redeem-code-screen';
 
   final String paystackReferenceCode;
 

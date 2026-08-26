@@ -13,8 +13,8 @@ import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/cart_bloc/cart_bloc_event.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc_state.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
 import 'package:muta_app/features/paystack/paystack_webview.dart';
+import 'package:muta_app/router/router.dart';
 
 const Map<String, List<String>> _nigeriaStatesAndCities = {
   'Abia': ['Aba', 'Umuahia', 'Ohafia', 'Arochukwu', 'Bende'],
@@ -57,9 +57,6 @@ const Map<String, List<String>> _nigeriaStatesAndCities = {
 };
 
 class SelectPaymentScreen extends StatefulWidget {
-  static const name = 'select-payment';
-  static const path = 'select-payment';
-  static const coachName = 'coach-select-payment';
   static const coachPath = 'coach/select-payment';
 
   final int totalItems;
@@ -162,20 +159,10 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                   onComplete: (isSuccess) {
                     switch (AppConfig.userType) {
                       case .coach:
-                        context.pushReplacementNamed(
-                          PaymentConfirmedScreen.coachName,
-                          queryParameters: {
-                            'amount': (widget.amount + 1000).toString(),
-                          },
-                        );
+                        CoachPaymentConfirmedRoute(amount: (widget.amount + 1000).toString()).replace(context);
                         break;
                       default:
-                        context.pushReplacementNamed(
-                          PaymentConfirmedScreen.name,
-                          queryParameters: {
-                            'amount': (widget.amount + 1000).toString(),
-                          },
-                        );
+                        PaymentConfirmedRoute(amount: (widget.amount + 1000).toString()).replace(context);
                     }
                   },
                 );

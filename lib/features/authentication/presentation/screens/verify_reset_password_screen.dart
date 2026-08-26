@@ -4,19 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_bloc.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
-import 'package:muta_app/features/authentication/presentation/screens/forgot_password_screen.dart';
 import 'package:pinput/pinput.dart';
+import 'package:muta_app/router/router.dart';
 
 class VerifyResetPasswordScreen extends StatefulWidget {
-  static const name = 'verify-reset-password';
-  static const path = '/auth/verify-reset-password/:email';
 
   final String email;
   const VerifyResetPasswordScreen({
@@ -109,10 +106,7 @@ class _VerifyResetPasswordScreenState extends State<VerifyResetPasswordScreen> {
                         SizedBox(width: 7),
                         InkWell(
                           onTap: () {
-                            context.pushReplacementNamed(
-                              ForgotPasswordScreen.name,
-                              queryParameters: {'email': widget.email},
-                            );
+                            ForgotPasswordRoute(email: widget.email).replace(context);
                           },
                           child: Text(
                             'Change',

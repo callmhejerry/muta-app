@@ -26,8 +26,6 @@ import '../../bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
     show RecommendWorkoutBloc;
 
 class WorkoutDetailsScreen extends StatefulWidget {
-  static const name = 'workout-details';
-  static const path = '/workout-details';
   const WorkoutDetailsScreen({super.key});
 
   @override

@@ -1,11 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
-import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class ChatListTile extends StatelessWidget {
   final ChatListTileEntity chat;
@@ -18,10 +17,7 @@ class ChatListTile extends StatelessWidget {
       builder: (context, child) {
         return InkWell(
           onTap: () {
-            context.pushNamed(
-              ChatScreen.name,
-              queryParameters: {'chatId': chat.chatId},
-            );
+            ChatRootRoute(chatId: chat.chatId).push(context);
           },
           child: Container(
             color: chat.unreadMessageCount != null ? Color(0xffEFF6FF) : null,

@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 
-import 'package:muta_app/features/subscription/presentation/screens/select_plan_screen.dart';
 
 
 import 'package:muta_app/router/router.dart';
 
 class GiftSubscriptionScreen extends StatefulWidget {
-  static const name = 'gift-subscription';
-  static const path = '/gift-subcription';
   const GiftSubscriptionScreen({super.key});
 
   @override
@@ -132,15 +128,7 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
                       return;
                     }
 
-                    context.pushNamed(
-                      SelectPlanScreen.name,
-                      queryParameters: {
-                        'email': emailController.text,
-                        'isGift': "true",
-                        "recipientName": firstNameController.text,
-                        "phoneNumber": phoneController.text,
-                      },
-                    );
+                    SelectPlanRoute(email: emailController.text, isGift: true, recipientName: firstNameController.text, phoneNumber: phoneController.text).push(context);
                   },
                 );
               },

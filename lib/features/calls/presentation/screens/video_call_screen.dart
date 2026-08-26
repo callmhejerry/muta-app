@@ -13,8 +13,6 @@ import 'package:muta_app/features/calls/presentation/screens/video_call_answered
 import 'package:muta_app/features/calls/presentation/widgets/calls_control_widget.dart';
 
 class VideoCallScreen extends StatelessWidget {
-  static const name = 'video-call';
-  static const path = '/video-call';
   const VideoCallScreen({super.key});
 
   @override

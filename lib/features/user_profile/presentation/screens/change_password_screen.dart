@@ -10,9 +10,6 @@ import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_
 import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_state.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
-  static const name = 'change-password';
-  static const path = 'change-password';
-  static const coachName = 'coach-change-password';
   static const coachPath = 'coach/change-password';
 
   const ChangePasswordScreen({super.key});

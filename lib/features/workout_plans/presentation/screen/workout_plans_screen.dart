@@ -23,8 +23,6 @@ import 'package:muta_app/features/workout_plans/presentation/widgets/workout_pla
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_section.dart';
 
 class WorkoutPlansScreen extends StatefulWidget {
-  static const name = 'workout-plan';
-  static const path = '/workout-plan';
   const WorkoutPlansScreen({super.key});
 
   @override

@@ -14,10 +14,9 @@ import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_blo
 import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc_state.dart';
 import 'package:muta_app/features/diet/presentation/widgets/sort_diet_popup_menu.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
+import 'package:muta_app/router/router.dart';
 
 class DietCategoryScreen extends StatefulWidget {
-  static const name = 'diet-category';
-  static const path = '/diet-category';
 
   final String categoryName;
   final String categoryId;
@@ -32,10 +31,7 @@ class DietCategoryScreen extends StatefulWidget {
     required String categoryName,
     required String categoryId,
   }) {
-    context.pushNamed(
-      name,
-      queryParameters: {'categoryName': categoryName, 'categoryId': categoryId},
-    );
+    WorkoutCategoryRoute(categoryName: categoryName, categoryId: categoryId).push(context);
   }
 
   @override

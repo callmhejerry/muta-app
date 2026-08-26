@@ -10,9 +10,6 @@ import 'package:muta_app/features/user_profile/bloc/notification_reminder_bloc/n
 import '../../bloc/notification_reminder_bloc/notification_reminder_bloc_state.dart';
 
 class NotificationSettingScreeen extends StatelessWidget {
-  static const name = 'notfication-setting-screen';
-  static const path = "notfication-setting";
-  static const coachName = "coach-notification-setting-screen";
   static const coachPath = "coach/notification-setting";
 
   const NotificationSettingScreeen({super.key});

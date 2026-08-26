@@ -6,8 +6,6 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 
 class GettingThingsReadyScreen extends StatefulWidget {
-  static const name = 'getting-things-ready';
-  static const path = '/getting-things-ready';
   const GettingThingsReadyScreen({super.key});
 
   @override

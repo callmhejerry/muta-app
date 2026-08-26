@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/get_subscription_bloc/get_subscription_state.dart';
@@ -13,11 +12,9 @@ import '../../../../core/widgets/app_button.dart';
 import '../../bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 import '../../entities/subscription_category_entity.dart';
 import '../widgets/subscription_plan_card_widget.dart';
-import 'select_coach_screen.dart';
+import 'package:muta_app/router/router.dart';
 
 class SelectPlanScreen extends StatefulWidget {
-  static const name = 'select-plan-screen';
-  static const path = 'select-plan';
 
   final String email;
   final String? phoneNumber;
@@ -144,10 +141,7 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                                   phoneNumber: widget.phoneNumber!,
                                 );
                               } else {
-                                context.pushReplacementNamed(
-                                  SelectCoachScreen.name,
-                                  queryParameters: {'email': widget.email},
-                                );
+                                const SelectCoachRoute().push(context);
                               }
                             },
                           ),
