@@ -10,7 +10,7 @@ import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc
 import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc_state.dart';
 import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bloc.dart';
 import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bloc_state.dart';
-import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/widgets/call_history_tile.dart';
 import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';

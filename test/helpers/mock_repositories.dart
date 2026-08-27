@@ -9,7 +9,7 @@ import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
-import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_guidance_repository.dart';

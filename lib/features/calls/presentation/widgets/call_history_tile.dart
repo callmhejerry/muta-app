@@ -5,9 +5,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/utils/datetime_extention.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc.dart';
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_history_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 
 import 'package:muta_app/router/router.dart';
 

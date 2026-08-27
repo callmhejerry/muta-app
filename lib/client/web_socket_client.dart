@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/foundation.dart';
 
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_update.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_update.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 enum WebsocketConnectionState {

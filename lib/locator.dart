@@ -25,7 +25,7 @@ import 'package:muta_app/features/authentication/domain/usecases/send_verificati
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
-import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 import 'package:muta_app/features/chats/data/chat_datasource.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
 import 'package:muta_app/features/coach/data/datasources/coach_dashboard_datasource.dart';

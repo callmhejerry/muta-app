@@ -2,7 +2,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc_state.dart';
-import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 
 class CallHistoryBloc extends Cubit<CallHistoryBlocState> with HydratedMixin {
   final ICallRepository callRepository;

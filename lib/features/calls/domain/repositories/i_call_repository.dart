@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:muta_app/core/utils/timeof_day_extension.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
-import 'package:muta_app/features/calls/data/dto/agora_token_response_dto.dart';
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_update.dart';
-import 'package:muta_app/features/calls/domain/entity/scheduled_call_entity.dart';
+import 'package:muta_app/features/calls/data/models/agora_token_response_dto.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_history_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_update.dart';
+import 'package:muta_app/features/calls/domain/entities/scheduled_call_entity.dart';
 import 'package:muta_app/router/router.dart';
 
 abstract interface class ICallRepository {

@@ -1,0 +1,15 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'agora_token_response_dto.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AgoraTokenResponseDto _$AgoraTokenResponseDtoFromJson(
+  Map<String, dynamic> json,
+) => AgoraTokenResponseDto(
+  token: json['uid'] as String,
+  channelName: json['channelName'] as String,
+  agoraUid: (json['agoraUid'] as num).toInt(),
+);

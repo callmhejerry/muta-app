@@ -1,6 +1,6 @@
 import 'package:muta_app/core/enums/state_status.dart';
 
-import '../../domain/entity/scheduled_call_entity.dart';
+import '../../domain/entities/scheduled_call_entity.dart';
 
 class ScheduleCallBlocState {
   final StateStatus stateStatus;

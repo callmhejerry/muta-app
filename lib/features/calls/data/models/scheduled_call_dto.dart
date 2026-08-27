@@ -1,36 +1,33 @@
+import 'package:json_annotation/json_annotation.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/scheduled_call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/scheduled_call_entity.dart';
 
+part 'scheduled_call_dto.g.dart';
+
+@JsonSerializable(createToJson: false)
 class ScheduledCallDto {
   final String callDate;
   final String startTime;
   final String endTime;
   final String? description;
-  final ScheduleCallResponseDto callResponseDto;
+  @JsonKey(name: 'call')
+  final ScheduleCallResponseDto callDetails;
 
   ScheduledCallDto({
     required this.callDate,
-    required this.description,
-    required this.endTime,
     required this.startTime,
-    required this.callResponseDto,
+    required this.endTime,
+    this.description,
+    required this.callDetails,
   });
 
-  factory ScheduledCallDto.fromJson(Map<String, dynamic> json) {
-    return ScheduledCallDto(
-      callDate: json['callDate'],
-      description: json['description'],
-      endTime: json['endTime'],
-      startTime: json['startTime'],
-      callResponseDto: ScheduleCallResponseDto.fromJson(json['call']),
-    );
-  }
+  factory ScheduledCallDto.fromJson(Map<String, dynamic> json) => _$ScheduledCallDtoFromJson(json);
 
   static List<ScheduledCallDto> fromlist(List calls) {
-    return calls.map((call) => ScheduledCallDto.fromJson(call)).toList();
+    return calls.map((call) => ScheduledCallDto.fromJson(call as Map<String, dynamic>)).toList();
   }
 
   ScheduledCallEntity toEntity() {
@@ -39,16 +36,12 @@ class ScheduledCallDto {
       description: description ?? '',
       endTime: endTime,
       startTime: startTime,
-      call: callResponseDto.toCallEntity(),
+      callDetails: callDetails.toCallEntity(),
     );
   }
 
-  /// Returns a DateTime combining [callDate] and [startTime] (e.g. "10:00am")
   static DateTime getScheduledDateTime(String callDate, String startTime) {
-    // Parse the date
     final date = DateTime.parse(callDate);
-
-    // Normalize: "10:00am" or "10:00AM" → extract parts
     final normalized = startTime.toLowerCase().trim();
     final isPm = normalized.endsWith('pm');
     final timePart = normalized.replaceAll('am', '').replaceAll('pm', '');
@@ -58,95 +51,102 @@ class ScheduledCallDto {
     final int minute = int.parse(parts[1]);
 
     if (isPm && hour != 12) hour += 12;
-    if (!isPm && hour == 12) hour = 0; // midnight edge case
+    if (!isPm && hour == 12) hour = 0;
 
     return DateTime(date.year, date.month, date.day, hour, minute);
   }
 
-  /// Convenience getter using this instance's fields
   DateTime get scheduledDateTime => getScheduledDateTime(callDate, startTime);
 }
 
+@JsonSerializable(createToJson: false)
 class ScheduleCallUserResponse {
+  @JsonKey(name: '_id')
   final String id;
-  final String? image;
+  final dynamic image;
   final String firstName;
   final String? lastName;
 
   ScheduleCallUserResponse({
-    required this.firstName,
     required this.id,
-    required this.image,
-    required this.lastName,
+    this.image,
+    required this.firstName,
+    this.lastName,
   });
 
   factory ScheduleCallUserResponse.fromJson(Map<String, dynamic> json) {
     return ScheduleCallUserResponse(
-      firstName: json['firstName'],
-      id: json['_id'] ?? json['userId'],
-      image: json['image']['imageUrl'],
+      id: json['_id'] ?? json['userId'] ?? '',
+      firstName: json['firstName'] as String? ?? '',
+      image: json['image'],
       lastName: json['lastName'],
     );
   }
 
   CallUserEntity toCallUser() {
+    String? imageUrl;
+    if (image is Map && (image as Map).containsKey('imageUrl')) {
+      imageUrl = (image as Map)['imageUrl'];
+    } else if (image is String) {
+      imageUrl = image;
+    }
     return CallUserEntity(
       userId: id,
       userName: '$firstName ${lastName ?? ''}',
-      imageUrl: image,
+      imageUrl: imageUrl,
     );
   }
 }
 
+@JsonSerializable(createToJson: false)
 class ScheduleCallResponseDto {
+  @JsonKey(name: '_id')
   final String id;
-  final ScheduleCallUserResponse caller;
-  final ScheduleCallUserResponse receiver;
+  final dynamic caller;
+  final dynamic receiver;
   final String status;
-  final CallType callType;
-
+  final String callType;
   final String channelId;
 
   ScheduleCallResponseDto({
-    required this.callType,
-    required this.caller,
     required this.id,
+    required this.caller,
     required this.receiver,
     required this.status,
+    required this.callType,
     required this.channelId,
   });
 
   factory ScheduleCallResponseDto.fromJson(Map<String, dynamic> json) {
     return ScheduleCallResponseDto(
-      channelId: json['channelId'],
-      callType: CallType.values.byName(json['callType']),
-      caller: ScheduleCallUserResponse.fromJson(
-        json['callerId'] ?? json['caller'],
-      ),
-      id: json['_id'] ?? json['callId'],
-      receiver: ScheduleCallUserResponse.fromJson(
-        json['receiverId'] ?? json['receiver'],
-      ),
-      status: json['status'] ?? json['callStatus'],
+      id: json['_id'] ?? json['callId'] ?? '',
+      caller: json['callerId'] ?? json['caller'],
+      receiver: json['receiverId'] ?? json['receiver'],
+      status: json['status'] ?? json['callStatus'] ?? '',
+      callType: json['callType'] ?? 'audio',
+      channelId: json['channelId'] ?? '',
     );
   }
 
   CallEntity toCallEntity() {
+    final callerResp = ScheduleCallUserResponse.fromJson(caller as Map<String, dynamic>);
+    final receiverResp = ScheduleCallUserResponse.fromJson(receiver as Map<String, dynamic>);
+    
     return CallEntity(
       channelId: channelId,
       token: null,
       callId: id,
       callInitiator: switch (AppConfig.userType) {
-        .coach => receiver.toCallUser(),
-        .user => caller.toCallUser(),
+        UserType.coach => receiverResp.toCallUser(),
+        UserType.user => callerResp.toCallUser(),
       },
       agoraUid: null,
       callRecipient: switch (AppConfig.userType) {
-        .coach => caller.toCallUser(),
-        .user => receiver.toCallUser(),
+        UserType.coach => callerResp.toCallUser(),
+        UserType.user => receiverResp.toCallUser(),
       },
-      callType: callType,
-      callStatus: .scheduled,
+      callType: CallType.values.byName(callType),
+      callStatus: CallStatus.scheduled,
     );
   }
 }

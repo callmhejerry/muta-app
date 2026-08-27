@@ -2,12 +2,12 @@ import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_endpoint.dart';
-import 'package:muta_app/features/calls/data/dto/agora_token_response_dto.dart';
-import 'package:muta_app/features/calls/data/dto/call_history_dto.dart';
-import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
-import 'package:muta_app/features/calls/data/dto/scheduled_call_dto.dart';
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_update.dart';
+import 'package:muta_app/features/calls/data/models/agora_token_response_dto.dart';
+import 'package:muta_app/features/calls/data/models/call_history_dto.dart';
+import 'package:muta_app/features/calls/data/models/call_response_dto.dart';
+import 'package:muta_app/features/calls/data/models/scheduled_call_dto.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_update.dart';
 
 class CallDatasource {
   final AppClient appClient;

@@ -1,5 +1,5 @@
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_history_entity.dart';
 import 'package:muta_app/features/coach/domain/entities/today_activity_entity.dart';
 import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
 

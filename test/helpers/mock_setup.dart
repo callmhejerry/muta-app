@@ -16,7 +16,7 @@ import 'package:muta_app/features/authentication/domain/repositories/auth_reposi
 import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
-import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';

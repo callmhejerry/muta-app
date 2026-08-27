@@ -1,5 +1,5 @@
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_history_entity.dart';
 
 class CallHistoryBlocState {
   final List<CallHistoryEntity>? callHistories;

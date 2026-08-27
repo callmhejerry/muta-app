@@ -4,8 +4,8 @@ import 'package:flutter_callkit_incoming/entities/entities.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/data/datasource/call_local_storage.dart';
-import 'package:muta_app/features/calls/data/dto/call_response_dto.dart';
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
+import 'package:muta_app/features/calls/data/models/call_response_dto.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
 
 class CallNotificationService {
   static String? currentCallUUID;

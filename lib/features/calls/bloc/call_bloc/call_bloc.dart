@@ -6,10 +6,10 @@ import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart'
     show CallBlocState, CallState, CallType;
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_update.dart';
-import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
-import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_update.dart';
+import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
+import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';

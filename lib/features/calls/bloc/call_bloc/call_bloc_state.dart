@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
-import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
+import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 
 class CallBlocState {
   final Widget? remoteVideoWidget;

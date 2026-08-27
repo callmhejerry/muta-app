@@ -8,7 +8,7 @@ import 'package:muta_app/features/authentication/domain/usecases/get_user_auth_u
 import 'package:muta_app/features/authentication/domain/usecases/logout_usecase.dart';
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
-import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_guidance_repository.dart';
