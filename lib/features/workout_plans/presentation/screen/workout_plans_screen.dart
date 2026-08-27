@@ -14,7 +14,7 @@ import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_search_screen_state.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/ongoing_workout_plan_section.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/sort_workout_plan_popup_menu.dart';

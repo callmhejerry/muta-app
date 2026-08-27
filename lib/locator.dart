@@ -72,8 +72,8 @@ import 'package:muta_app/features/user_profile/data/datasources/user_local_datas
 import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
-import 'package:muta_app/features/workout_plans/data/repository/workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/data/repositories/workout_plan_repository.dart';
 import 'package:muta_app/features/shared/service/file_picker_service.dart';
 import 'package:muta_app/router/router.dart';
 

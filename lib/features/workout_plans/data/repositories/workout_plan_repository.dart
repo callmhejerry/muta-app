@@ -1,8 +1,8 @@
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
-import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/active_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_category_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
 class WorkoutPlanRepository implements IWorkoutPlanRepository {
   final WorkoutPlanDatasource workoutPlanDatasource;

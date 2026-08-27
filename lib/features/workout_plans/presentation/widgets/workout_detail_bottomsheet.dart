@@ -17,7 +17,7 @@ import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workou
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottom_sheet_bottom_button.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
-import '../../entities/workout_exercise_entity.dart';
+import '../../domain/entities/workout_exercise_entity.dart';
 
 import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
 
@@ -336,12 +336,11 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                           selectedParts: Map.fromIterable(
                             workoutExerciseEntity.focusArea,
                             key: (element) {
-                              return (element as WorkoutExerciseFocusArea).title
+                              return (element as String)
                                   .toLowerCase();
                             },
                             value: (element) {
-                              if ((element as WorkoutExerciseFocusArea)
-                                  .isSelected) {
+                              if (true) {
                                 return 2;
                               } else {
                                 return 1;

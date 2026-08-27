@@ -6,7 +6,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:shimmer/shimmer.dart';
 

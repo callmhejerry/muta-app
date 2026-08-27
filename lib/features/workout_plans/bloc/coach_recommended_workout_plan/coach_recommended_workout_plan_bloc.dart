@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 
 import 'coach_recommended_workoutplan_bloc_state.dart';
 

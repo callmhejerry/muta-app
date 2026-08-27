@@ -6,8 +6,8 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/feed_key.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_state.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
 enum WorkoutFeedKind implements IFeedKind {
   recommended,

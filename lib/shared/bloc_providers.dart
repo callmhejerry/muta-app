@@ -35,7 +35,7 @@ import 'package:muta_app/features/user_profile/bloc/notification_reminder_bloc/n
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_screen_bloc/workout_screen_bloc.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:provider/single_child_widget.dart';
 

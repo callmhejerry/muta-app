@@ -8,7 +8,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 import 'package:muta_app/router/router.dart';
 
 class WorkoutPlanCard extends StatelessWidget {
@@ -80,7 +80,7 @@ class WorkoutPlanCard extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        workoutPlanEntity.category.title,
+                        workoutPlanEntity.category.name,
                         style: TextStyle(
                           fontSize: 11,
                           color: Colors.white,

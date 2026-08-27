@@ -2,9 +2,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:muta_app/core/utils/feed_key.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
-import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/active_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_category_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
 abstract class ViewMode extends Equatable {
   const ViewMode();

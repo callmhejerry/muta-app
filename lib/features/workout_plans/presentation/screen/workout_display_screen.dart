@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
-import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/daily_workout_plan_entity.dart';
 
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_progress_session_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_session_initial_screen.dart';

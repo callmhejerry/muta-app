@@ -5,8 +5,8 @@ import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
 import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/active_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
 import '../../../subscription/data/models/coupon_balance_response_dto.dart';
 

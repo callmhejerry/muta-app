@@ -1,3 +1,4 @@
+import 'package:muta_app/features/workout_plans/domain/entities/daily_workout_plan_entity.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,7 @@ import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workou
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc_state.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_display_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottomsheet.dart';
 import 'package:muta_app/locator.dart';
@@ -303,9 +304,14 @@ class _WorkoutDetailsScreenState extends State<WorkoutDetailsScreen> {
                                         padding: EdgeInsets.symmetric(
                                           horizontal: 8,
                                         ),
-                                        child: ListenableBuilder(
-                                          listenable: currentDayWorkout,
-                                          builder: (context, _) {
+                                        child: BlocSelector<WorkoutDetailsBloc, WorkoutDetailsBlocState, DailyWorkoutPlanEntity>(
+                                          selector: (state) {
+                                              return state.workoutPlanEntity.dailyWorkoutPlan.firstWhere(
+                                                (d) => d.id == currentDayWorkout.id,
+                                                orElse: () => currentDayWorkout,
+                                              );
+                                          },
+                                          builder: (context, currentDayWorkout) {
                                             return Column(
                                               spacing: 4,
                                               mainAxisAlignment:

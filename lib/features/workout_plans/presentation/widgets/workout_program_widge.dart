@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_exercise_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_exercise_entity.dart';
 
 class WorkoutProgramWidget extends StatelessWidget {
   final WorkoutExerciseEntity workoutExerciseEntity;

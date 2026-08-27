@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/home/blocs/recommended_workout_plans_bloc/recommended_workout_plan_bloc_state.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 
 class RecommendedWorkoutPlansBloc
     extends Cubit<RecommendedWorkoutPlanBlocState> {

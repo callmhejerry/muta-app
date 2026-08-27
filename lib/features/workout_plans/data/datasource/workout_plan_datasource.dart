@@ -1,8 +1,8 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_endpoint.dart';
-import 'package:muta_app/features/workout_plans/data/dto/active_workout_plan_response_dto.dart';
-import 'package:muta_app/features/workout_plans/data/dto/workout_category_response_dto.dart';
-import 'package:muta_app/features/workout_plans/data/dto/workoutplan_response_dto.dart';
+import 'package:muta_app/features/workout_plans/data/models/active_workout_plan_response_dto.dart';
+import 'package:muta_app/features/workout_plans/data/models/workout_category_response_dto.dart';
+import 'package:muta_app/features/workout_plans/data/models/workoutplan_response_dto.dart';
 
 class WorkoutPlanDatasource {
   final AppClient appClient;
@@ -12,14 +12,14 @@ class WorkoutPlanDatasource {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.popularWorkoutPlans,
     );
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return WorkoutplanResponseDto.toList(response['data']['message']);
   }
 
   Future<List<WorkoutplanResponseDto>> getCompletedWorkoutPlans() async {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.completedWorkoutPlans,
     );
-    return WorkoutplanResponseDto.toist(response['data']['plans']);
+    return WorkoutplanResponseDto.toList(response['data']['plans']);
   }
 
   Future<List<WorkoutplanResponseDto>> getAllWorkoutplans({
@@ -29,7 +29,7 @@ class WorkoutPlanDatasource {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.getAllWorkoutPlan,
     );
-    return WorkoutplanResponseDto.toist(
+    return WorkoutplanResponseDto.toList(
       response['data']['data']['workoutPlans'],
     );
   }
@@ -62,7 +62,7 @@ class WorkoutPlanDatasource {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.getRecommendedWorkoutPlans,
     );
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return WorkoutplanResponseDto.toList(response['data']['message']);
   }
 
   Future<List<ActiveWorkoutPlanResponseDto>> getActiveWorkoutPlans({
@@ -131,7 +131,7 @@ class WorkoutPlanDatasource {
       queryParameters: {'title': name},
     );
 
-    return WorkoutplanResponseDto.toist(response['data']['message']);
+    return WorkoutplanResponseDto.toList(response['data']['message']);
   }
 
   Future<List<WorkoutplanResponseDto>> getWorkoutPlanByCategory({
@@ -142,7 +142,7 @@ class WorkoutPlanDatasource {
       queryParameters: {'id': categoryId},
     );
 
-    return WorkoutplanResponseDto.toist(
+    return WorkoutplanResponseDto.toList(
       response['data']['data']['workoutplan'],
     );
   }

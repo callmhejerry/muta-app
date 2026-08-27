@@ -53,7 +53,7 @@ class WorkoutPlansCategoriesSection extends StatelessWidget {
                   onTap: () {
                     WorkoutCategoryScreen.goTo(
                       context,
-                      categoryName: category.title,
+                      categoryName: category.name,
                       categoryId: category.id,
                     );
                   },
@@ -67,7 +67,7 @@ class WorkoutPlansCategoriesSection extends StatelessWidget {
                     alignment: Alignment.center,
                     padding: EdgeInsets.symmetric(vertical: 11),
                     child: FittedBox(
-                      child: Text(category.title, style: AppText.tinyText),
+                      child: Text(category.name, style: AppText.tinyText),
                     ),
                   ),
                 );

@@ -14,7 +14,7 @@ import '../../../../core/utils/search_input_decoration.dart';
 import '../../../../core/widgets/custom_popup_menu.dart';
 import '../../bloc/workout_screen_bloc/workout_screen_bloc.dart';
 import '../../bloc/workout_screen_bloc/workout_screen_state.dart';
-import '../../entities/workout_plan_entity.dart';
+import '../../domain/entities/workout_plan_entity.dart';
 import '../widgets/sort_workout_plan_popup_menu.dart';
 import '../widgets/workout_category_popup.dart';
 import '../widgets/workout_plan_categories_section.dart';

@@ -3,8 +3,8 @@ import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc_state.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
 class WorkoutCategoryBloc extends Cubit<WorkoutCategoryBlocState> {
   final IWorkoutPlanRepository workoutRepository;

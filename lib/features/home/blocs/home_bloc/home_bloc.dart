@@ -8,7 +8,7 @@ import 'package:muta_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
 import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 
 import '../../../../core/utils/app_logger.dart';
 

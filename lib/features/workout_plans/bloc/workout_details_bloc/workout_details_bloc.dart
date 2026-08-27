@@ -6,9 +6,9 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:muta_app/features/muta_store/presentation/widgets/thank_you_for_rating_bottom_sheet.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
-import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/daily_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
 import 'workout_details_bloc_state.dart';
 
@@ -171,7 +171,18 @@ class WorkoutDetailsBloc extends Cubit<WorkoutDetailsBlocState> {
     var shouldShowRateWorkoutDialog = true;
     for (var dw in state.workoutPlanDays) {
       if (dw.id == dayWorkout.id) {
-        dw.markAllExercisesAsCompleted();
+        
+final updatedExercises = dw.exercises.map((e) => e.copyWith(isCompleted: true)).toList();
+final updatedDw = dw.copyWith(exercises: updatedExercises);
+// Replace in state...
+  final currentList = state.workoutPlanEntity.dailyWorkoutPlan.toList();
+  final index = currentList.indexWhere((element) => element.id == dw.id);
+  if (index != -1) {
+    currentList[index] = updatedDw;
+    final updatedWorkoutPlan = state.workoutPlanEntity.copyWith(dailyWorkoutPlan: currentList);
+    emit(state.copyWith(workoutPlanEntity: updatedWorkoutPlan));
+  }
+
       }
       shouldShowRateWorkoutDialog =
           shouldShowRateWorkoutDialog && dw.isCompleted;

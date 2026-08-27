@@ -1,6 +1,6 @@
-import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_category_entity.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/active_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_category_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
 abstract interface class IWorkoutPlanRepository {
   Future<List<WorkoutPlanEntity>> getAllWorkoutPlans({

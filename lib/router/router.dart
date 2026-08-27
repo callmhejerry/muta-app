@@ -29,7 +29,7 @@ import 'package:muta_app/features/subscription/presentation/screens/view_redeem_
 import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
 import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
 import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';

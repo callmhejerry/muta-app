@@ -28,7 +28,7 @@ import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 import 'mock_repositories.dart';
 
 final testSl = GetIt.instance;

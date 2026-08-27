@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 
 import 'recommend_workout_bloc_state.dart';
 

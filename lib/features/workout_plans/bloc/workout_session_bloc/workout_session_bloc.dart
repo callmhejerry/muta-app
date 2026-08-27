@@ -3,8 +3,8 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
-import 'package:muta_app/features/workout_plans/entities/daily_workout_plan_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/daily_workout_plan_entity.dart';
 
 class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
   final IWorkoutPlanRepository workoutPlanRepository;
@@ -93,13 +93,17 @@ class WorkoutSessionBloc extends Cubit<WorkoutSessionState> {
         );
         emit(state.copyWith(stateStatus: StateStatus.initial));
 
-        state.workoutPlanEntity.markAllExercisesAsCompleted();
+        final updatedExercises = state.workoutPlanEntity.exercises
+            .map((ex) => ex.copyWith(isCompleted: true))
+            .toList();
+        final updatedPlan = state.workoutPlanEntity.copyWith(exercises: updatedExercises);
+
         showSuccessMessage("Successfully completed your daily workout");
         emit(
           WorkoutSessionCompletedState(
             currentIndex: state.currentIndex,
             instructionType: state.instructionType,
-            workoutPlanEntity: state.workoutPlanEntity,
+            workoutPlanEntity: updatedPlan,
           ),
         );
       } catch (e, stackTrace) {

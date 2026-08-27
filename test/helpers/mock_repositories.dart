@@ -25,7 +25,7 @@ import 'package:muta_app/features/muta_store/data/respository/product_repository
 import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
-import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 
 class MockAuthRepository extends Mock implements IAuthRepository {}
 class MockCartRepository extends Mock implements CartRepository {}

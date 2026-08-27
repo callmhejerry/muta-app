@@ -9,7 +9,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
-import 'package:muta_app/features/workout_plans/entities/workout_exercise_entity.dart';
+import 'package:muta_app/features/workout_plans/domain/entities/workout_exercise_entity.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_detail_bottomsheet.dart';
 import 'package:muta_app/features/workout_plans/utils/workout_rest_count_down_controller';
 
