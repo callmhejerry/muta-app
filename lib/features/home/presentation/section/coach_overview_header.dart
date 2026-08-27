@@ -6,7 +6,7 @@ import 'package:muta_app/locator.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/greeting.dart';
-import '../../../user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 
 import 'package:muta_app/router/router.dart';
 
@@ -18,8 +18,8 @@ class CoachOverviewHeader extends StatelessWidget {
     return Container(
       padding: EdgeInsets.only(top: 15.63, bottom: 15.63, left: 20, right: 20),
       child: StreamBuilder(
-        initialData: sl<UserRepository>().user,
-        stream: sl<UserRepository>().userStream,
+        initialData: sl<IUserRepository>().user,
+        stream: sl<IUserRepository>().userStream,
         builder: (context, asyncSnapshot) {
           final user = asyncSnapshot.data;
 

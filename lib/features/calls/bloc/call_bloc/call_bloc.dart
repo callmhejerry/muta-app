@@ -10,7 +10,7 @@ import 'package:muta_app/features/calls/domain/entity/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_update.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';
 
@@ -137,7 +137,7 @@ class CallBloc extends Cubit<CallBlocState> {
 
       if (!await checkPermission()) return;
 
-      final currentUser = sl.get<UserRepository>().user;
+      final currentUser = sl.get<IUserRepository>().user;
       if (currentUser == null) throw "Could not find current user";
 
       await setUpAgora(call: call);
@@ -165,7 +165,7 @@ class CallBloc extends Cubit<CallBlocState> {
       );
       if (!await checkPermission()) return;
 
-      final currentUser = sl.get<UserRepository>().user;
+      final currentUser = sl.get<IUserRepository>().user;
       if (currentUser == null) throw "Could not find current user";
 
       final call = await callRepository.makeVoiceCall(
@@ -208,7 +208,7 @@ class CallBloc extends Cubit<CallBlocState> {
       );
       if (!await checkPermission()) return;
 
-      final currentUser = sl.get<UserRepository>().user;
+      final currentUser = sl.get<IUserRepository>().user;
       if (currentUser == null) throw "Could not find current user";
 
       final call = await callRepository.makeVideoCall(

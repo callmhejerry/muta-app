@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/core/enums/fitness_level.dart';
 import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
-import 'package:muta_app/features/user_profile/model/datasource/user_endpoint.dart';
-import 'package:muta_app/features/user_profile/model/dto/log_weight_response_dto.dart';
-import 'package:muta_app/features/user_profile/model/dto/user_response_dto.dart';
+import 'package:muta_app/features/user_profile/data/datasources/user_endpoint.dart';
+import 'package:muta_app/features/user_profile/data/models/log_weight_response_dto.dart';
+import 'package:muta_app/features/user_profile/data/models/user_response_dto.dart';
 
 class UserDatasource {
   final AppClient appClient;

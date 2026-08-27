@@ -6,14 +6,14 @@ import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
 import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
-import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
@@ -87,7 +87,7 @@ void setupDefaultMocks() {
   ).thenAnswer((_) => Stream.value((AuthState.authenticated, 'token')));
   when(() => authRepo.loadAuthKey()).thenAnswer((_) async => 'token');
 
-  final userRepo = testSl<UserRepository>();
+  final userRepo = testSl<IUserRepository>();
   when(() => userRepo.userStream).thenAnswer((_) => Stream.empty());
   final sampleUser = UserEntity.fromJson({
     'id': '1',
@@ -100,6 +100,7 @@ void setupDefaultMocks() {
     'isRegistrationComplete': true,
     'userType': 'user',
     'profileEntity': {
+      'runtimeType': 'userProfile',
       'age': '25',
       'fitnessGoal': ['Lose weight'],
       'fitnessLevel': 'beginner',

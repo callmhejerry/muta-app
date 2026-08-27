@@ -11,7 +11,7 @@ import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_event.dart';
 import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
-import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
 
 import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
 import '../../../workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart'

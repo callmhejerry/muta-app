@@ -11,7 +11,7 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
-import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_profile_entity.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc_state.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/focus_goals_bottom_sheet.dart';

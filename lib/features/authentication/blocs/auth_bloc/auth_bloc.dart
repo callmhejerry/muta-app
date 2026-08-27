@@ -11,7 +11,7 @@ import 'package:muta_app/features/authentication/domain/usecases/get_user_auth_u
 import 'package:muta_app/features/authentication/domain/usecases/logout_usecase.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 class AuthBloc extends Cubit<AuthBlocState> {
@@ -33,7 +33,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
       if (authState.$1 == AuthState.authenticated) {
         sl.get<PushNotificationService>().initialize();
         if (authState.$2 != null) {
-          final user = sl.get<UserRepository>().user;
+          final user = sl.get<IUserRepository>().user;
           if (user != null) {
             sl<WebSocketClient>().connect(
               token: authState.$2!,

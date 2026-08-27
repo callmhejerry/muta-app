@@ -8,8 +8,8 @@ import 'package:muta_app/features/forum/data/models/like_response_model.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
 import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
 import 'package:muta_app/features/forum/entity/grouped_messages.dart';
-import 'package:muta_app/features/user_profile/entites/user_entity.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 class ForumBloc extends Bloc<ForumEvent, ForumState> {
@@ -34,7 +34,7 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
     on<ForumMessageReceived>(_onMessageReceived);
     on<ForumMessageUpdated>(_onMessageUpdated);
     on<ForumResendMessage>(_onResendMessage);
-    user = sl.get<UserRepository>().user!;
+    user = sl.get<IUserRepository>().user!;
   }
 
   Future<void> _onResendMessage(

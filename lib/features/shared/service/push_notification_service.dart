@@ -15,7 +15,7 @@ import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/chats/data/models/chat_message_response_dto.dart';
 import 'package:muta_app/features/forum/data/models/forum_message_model.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 @pragma('vm:entry-point')
@@ -109,7 +109,7 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
 
 class PushNotificationService {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
-  final UserRepository userRepository;
+  final IUserRepository userRepository;
 
   PushNotificationService({required this.userRepository});
 

@@ -15,7 +15,7 @@ import 'package:muta_app/features/user_profile/presentation/screens/personal_ove
 import 'package:muta_app/features/user_profile/presentation/screens/phone_number_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/security_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 part 'user_profile_routes.g.dart';
@@ -80,7 +80,7 @@ class PhoneNumberVerificationRoute extends GoRouteData with $PhoneNumberVerifica
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => VerifyPhoneNumberBloc(userRepository: sl<UserRepository>()),
+      create: (context) => VerifyPhoneNumberBloc(userRepository: sl<IUserRepository>()),
       child: PhoneNumberVerificationScreen(),
     );
   }

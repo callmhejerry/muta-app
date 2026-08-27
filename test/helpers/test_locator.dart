@@ -27,7 +27,7 @@ import 'package:muta_app/features/shared/service/push_notification_service.dart'
 import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'mock_repositories.dart';
 
@@ -54,7 +54,7 @@ void setupTestLocator() {
   testSl.registerLazySingleton<IWorkoutPlanRepository>(() => MockIWorkoutPlanRepository());
   testSl.registerLazySingleton<OrdersRepository>(() => MockOrdersRepository());
   testSl.registerLazySingleton<ProductRepository>(() => MockProductRepository());
-  testSl.registerLazySingleton<UserRepository>(() => MockUserRepository());
+  testSl.registerLazySingleton<IUserRepository>(() => MockUserRepository());
   testSl.registerLazySingleton<ChallengeRepository>(() => MockChallengeRepository());
   testSl.registerLazySingleton<HealthNuggetRepository>(() => MockHealthNuggetRepository());
   testSl.registerLazySingleton<IAnalysisrepository>(() => MockIAnalysisrepository());

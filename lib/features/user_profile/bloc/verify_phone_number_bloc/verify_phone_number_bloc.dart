@@ -1,12 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 
 import 'verifiy_phone_number_state.dart';
 
 class VerifyPhoneNumberBloc extends Cubit<VerifiyPhoneNumberBlocState> {
-  final UserRepository userRepository;
+  final IUserRepository userRepository;
 
   VerifyPhoneNumberBloc({required this.userRepository})
     : super(

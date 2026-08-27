@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
-import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
 
 class ChatListTileEntity extends ChangeNotifier {
   final String chatId;

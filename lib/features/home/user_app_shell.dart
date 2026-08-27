@@ -116,8 +116,8 @@ class _UserAppShellState extends State<UserAppShell> {
                 ),
                 // BottomNavigationBarItem(
                 //   activeIcon: StreamBuilder(
-                //     initialData: sl<UserRepository>().user,
-                //     stream: sl<UserRepository>().userStream,
+                //     initialData: sl<IUserRepository>().user,
+                //     stream: sl<IUserRepository>().userStream,
                 //     builder: (context, snapshot) {
                 //       final image = snapshot.data?.image?.imageUrl;
 
@@ -141,8 +141,8 @@ class _UserAppShellState extends State<UserAppShell> {
                 //     },
                 //   ),
                 //   icon: StreamBuilder(
-                //     initialData: sl<UserRepository>().user,
-                //     stream: sl<UserRepository>().userStream,
+                //     initialData: sl<IUserRepository>().user,
+                //     stream: sl<IUserRepository>().userStream,
                 //     builder: (context, snapshot) {
                 //       final image = snapshot.data?.image?.imageUrl;
 

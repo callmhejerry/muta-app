@@ -1,3 +1,4 @@
+import 'package:muta_app/features/user_profile/data/repositories/user_repository_impl.dart';
 import 'package:get_it/get_it.dart';
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/client/web_socket_client.dart';
@@ -21,7 +22,6 @@ import 'package:muta_app/features/authentication/domain/usecases/reset_password_
 import 'package:muta_app/features/authentication/domain/usecases/verify_reset_password_usecase.dart';
 import 'package:muta_app/features/authentication/domain/usecases/delete_account_usecase.dart';
 import 'package:muta_app/features/authentication/domain/usecases/send_verification_email_usecase.dart';
-import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
@@ -65,9 +65,9 @@ import 'package:muta_app/features/subscription/data/datasource/subscription_data
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/subscription_repository.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
-import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
-import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/data/datasources/user_datasource.dart';
+import 'package:muta_app/features/user_profile/data/datasources/user_local_datasource.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
@@ -187,8 +187,8 @@ void registerRepositories() {
   sl.registerLazySingleton(() => DeleteAccountUseCase(sl()));
   sl.registerLazySingleton(() => SendVerificationEmailUseCase(sl()));
 
-  sl.registerLazySingleton<UserRepository>(
-    () => UserRepository(
+  sl.registerLazySingleton<IUserRepository>(
+    () => UserRepositoryImpl(
       userDatasource: sl(),
       userLocalDatasource: sl(),
       fileUploadDatasource: sl(),

@@ -3,27 +3,32 @@ import 'dart:async';
 import 'package:muta_app/core/enums/fitness_level.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
-import 'package:muta_app/features/user_profile/entites/user_entity.dart';
-import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
-import 'package:muta_app/features/user_profile/model/datasource/user_local_datasource.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/features/user_profile/data/datasources/user_datasource.dart';
+import 'package:muta_app/features/user_profile/data/datasources/user_local_datasource.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 
-class UserRepository {
+class UserRepositoryImpl implements IUserRepository {
   final UserDatasource userDatasource;
   final FileUploadDatasource fileUploadDatasource;
   final UserLocalDatasource userLocalDatasource;
 
-  UserRepository({
+  UserRepositoryImpl({
     required this.userDatasource,
     required this.userLocalDatasource,
     required this.fileUploadDatasource,
   });
 
+  @override
   UserEntity? user;
 
   StreamController<UserEntity> userStreamController =
       StreamController.broadcast();
+      
+  @override
   Stream<UserEntity> get userStream => userStreamController.stream;
 
+  @override
   Future<void> updateProfileImage({required String imageUrl}) async {
     final (image, publicId) = await fileUploadDatasource.uploadSingleImage(
       imageUrl: imageUrl,
@@ -32,12 +37,13 @@ class UserRepository {
       imageUrl: image,
       publicId: publicId,
     );
-    final updatedUser = user?.copyWith(imageUrl: image);
+    final updatedUser = user?.copyWith(image: ImageEntity(imageUrl: image, publicId: publicId));
     if (updatedUser != null) {
       saveUser(updatedUser);
     }
   }
 
+  @override
   Future<void> sendPhoneNumberVerificationCode({
     required String phoneNumber,
   }) async {
@@ -46,6 +52,7 @@ class UserRepository {
     );
   }
 
+  @override
   Future<void> updatePhoneNumber({
     required String phoneNumber,
     required String otp,
@@ -57,6 +64,7 @@ class UserRepository {
     await saveUser(updatedUser);
   }
 
+  @override
   Future<UserEntity> getAccount({bool forceRefresh = false}) async {
     if (user != null && !forceRefresh) {
       return user!;
@@ -79,6 +87,7 @@ class UserRepository {
     return user!;
   }
 
+  @override
   Future<dynamic> updateCoachProfile({
     String? firstName,
     String? lasName,
@@ -99,6 +108,7 @@ class UserRepository {
     await saveUser(user);
   }
 
+  @override
   Future<dynamic> updateUserProfile({
     String? firstName,
     String? lasName,
@@ -122,6 +132,7 @@ class UserRepository {
     await saveUser(user);
   }
 
+  @override
   Future<UserEntity> completeCoachOnboarding({
     required String firstName,
     required String lastName,
@@ -142,6 +153,7 @@ class UserRepository {
     return await saveUser(userDto.toUserEntity());
   }
 
+  @override
   Future<UserEntity> completeOnboarding({
     required int? age,
     required String name,
@@ -166,6 +178,7 @@ class UserRepository {
     return await saveUser(userDto.toUserEntity());
   }
 
+  @override
   Future<UserEntity> saveUser(UserEntity user) async {
     await userLocalDatasource.saveUser(user);
     await AppConfig.setUserType(user.userType);
@@ -174,10 +187,12 @@ class UserRepository {
     return user;
   }
 
+  @override
   Future<dynamic> updateDeviceToken({required String deviceToken}) async {
     return await userDatasource.updateDeviceToken(deviceToken: deviceToken);
   }
 
+  @override
   Future<dynamic> changePassword({
     required String oldPassword,
     required String newPassword,
@@ -188,6 +203,7 @@ class UserRepository {
     );
   }
 
+  @override
   Future<void> deleteAccount() async {
     await userDatasource.deleteUser();
   }

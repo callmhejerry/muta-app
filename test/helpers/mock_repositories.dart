@@ -24,8 +24,7 @@ import 'package:muta_app/features/muta_store/data/respository/orders_repository.
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
 import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
-import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 
 class MockAuthRepository extends Mock implements IAuthRepository {}
@@ -45,7 +44,7 @@ class MockISubscriptionRepository extends Mock implements ISubscriptionRepositor
 class MockIWorkoutPlanRepository extends Mock implements IWorkoutPlanRepository {}
 class MockOrdersRepository extends Mock implements OrdersRepository {}
 class MockProductRepository extends Mock implements ProductRepository {}
-class MockUserRepository extends Mock implements UserRepository {}
+class MockUserRepository extends Mock implements IUserRepository {}
 class MockIAnalysisrepository extends Mock implements IAnalysisrepository {}
 class MockPushNotificationService extends Mock implements PushNotificationService {}
 class MockCallNotificationService extends Mock implements CallNotificationService {}

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 import '../widget/logout_dialog.dart';
@@ -26,8 +26,8 @@ class AccountSettingScreen extends StatelessWidget {
             border: Border.all(color: Color(0xffEDEDED)),
           ),
           child: StreamBuilder(
-            initialData: sl<UserRepository>().user,
-            stream: sl<UserRepository>().userStream,
+            initialData: sl<IUserRepository>().user,
+            stream: sl<IUserRepository>().userStream,
             builder: (context, asyncSnapshot) {
               final user = asyncSnapshot.data;
               return Column(

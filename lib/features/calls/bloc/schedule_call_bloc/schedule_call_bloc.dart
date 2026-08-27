@@ -6,7 +6,7 @@ import 'package:muta_app/core/utils/timeof_day_extension.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 import 'schedule_call_bloc_state.dart';
@@ -32,7 +32,7 @@ class ScheduleCallBloc extends Cubit<ScheduleCallBlocState> {
     required BuildContext context,
     String? description,
   }) async {
-    final user = sl.get<UserRepository>().user;
+    final user = sl.get<IUserRepository>().user;
     if (user == null) return;
     if (state.stateStatus == .loading) return;
     try {

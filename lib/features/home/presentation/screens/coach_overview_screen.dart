@@ -9,8 +9,8 @@ import 'package:muta_app/features/coach/bloc/coach_overview_bloc/coach_overview_
 import 'package:muta_app/features/coach/bloc/coach_performance_bloc/coach_performance_bloc.dart';
 import 'package:muta_app/features/home/presentation/section/coach_client_view.dart';
 import 'package:muta_app/features/home/presentation/widgets/health_nugget_card.dart';
-import 'package:muta_app/features/user_profile/entites/user_entity.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -52,7 +52,7 @@ class _CoachOverviewScreenState extends State<CoachOverviewScreen> {
     if (coachPerformanceBloc.state.stateStatus == .initial) {
       coachPerformanceBloc.getPerformance();
     }
-    user = sl<UserRepository>().user;
+    user = sl<IUserRepository>().user;
   }
 
   @override

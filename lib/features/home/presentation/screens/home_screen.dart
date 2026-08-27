@@ -18,7 +18,7 @@ import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc_state.dart';
 import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/quick_stat_card.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
@@ -57,15 +57,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 right: 20,
               ),
               child: StreamBuilder(
-                initialData: sl<UserRepository>().user,
-                stream: sl<UserRepository>().userStream,
+                initialData: sl<IUserRepository>().user,
+                stream: sl<IUserRepository>().userStream,
                 builder: (context, asyncSnapshot) {
                   final user = asyncSnapshot.data;
                   return Row(
                     children: [
                       InkWell(
                         onTap: () {
-                          const AccountSettingRoute().push(context);
+                          const UserProfileRoute().push(context);
                         },
                         child: ClipOval(
                           child: Container(
@@ -254,7 +254,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                           '${plan.daysCompleted} days completed (${plan.daysCompleted}/${plan.progress.length})',
 
                                       onTap: () {
-                                        WorkoutDetailsRoute($extra: plan.workoutPlanEntity).push(context);
+                                        WorkoutDetailsRoute(
+                                          $extra: plan.workoutPlanEntity,
+                                        ).push(context);
                                       },
                                     );
                                   },

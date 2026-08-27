@@ -6,8 +6,8 @@ import 'package:muta_app/features/analysis/data/model/weight_trend_response_mode
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/analysis/entities/sleep_log_entity.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
-import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
-import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_profile_entity.dart';
+import 'package:muta_app/features/user_profile/data/datasources/user_datasource.dart';
 
 import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
 

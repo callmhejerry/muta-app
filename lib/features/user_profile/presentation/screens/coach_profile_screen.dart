@@ -5,7 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/logout_dialog.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:muta_app/locator.dart';
@@ -26,8 +26,8 @@ class CoachUserProfileScreen extends StatelessWidget {
           children: [
             Gap(20),
             StreamBuilder(
-              initialData: sl<UserRepository>().user,
-              stream: sl<UserRepository>().userStream,
+              initialData: sl<IUserRepository>().user,
+              stream: sl<IUserRepository>().userStream,
               builder: (context, asyncSnapshot) {
                 final user = asyncSnapshot.data;
 

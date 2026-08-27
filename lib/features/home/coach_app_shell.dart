@@ -11,7 +11,7 @@ import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_
 import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/notification_reminder_bloc/notification_reminder_bloc.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 import '../chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_state.dart';
@@ -175,8 +175,8 @@ class _CoachAppShellState extends State<CoachAppShell> {
                 ),
                 BottomNavigationBarItem(
                   activeIcon: StreamBuilder(
-                    initialData: sl<UserRepository>().user,
-                    stream: sl<UserRepository>().userStream,
+                    initialData: sl<IUserRepository>().user,
+                    stream: sl<IUserRepository>().userStream,
                     builder: (context, snapshot) {
                       final image = snapshot.data?.image?.imageUrl;
 
@@ -200,8 +200,8 @@ class _CoachAppShellState extends State<CoachAppShell> {
                     },
                   ),
                   icon: StreamBuilder(
-                    initialData: sl<UserRepository>().user,
-                    stream: sl<UserRepository>().userStream,
+                    initialData: sl<IUserRepository>().user,
+                    stream: sl<IUserRepository>().userStream,
                     builder: (context, snapshot) {
                       final image = snapshot.data?.image?.imageUrl;
 

@@ -1,7 +1,7 @@
 import 'package:muta_app/features/notification/data/datasource/notification_datasource.dart';
 import 'package:muta_app/features/notification/domain/entities/notification_entity.dart';
 import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
-import 'package:muta_app/features/user_profile/model/datasource/user_datasource.dart';
+import 'package:muta_app/features/user_profile/data/datasources/user_datasource.dart';
 
 class NotificationRepository implements INotificationRepository {
   final NotificationDatasource notificationDatasource;

@@ -8,7 +8,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_state.dart';
-import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_profile_entity.dart';
 
 import '../../../../core/utils/get_bmi_pointer_position.dart';
 import '../../../chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';

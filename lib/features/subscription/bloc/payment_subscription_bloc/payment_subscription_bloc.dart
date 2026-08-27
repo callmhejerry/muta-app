@@ -7,7 +7,7 @@ import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/pa
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/entities/subscription_category_entity.dart';
 import 'package:muta_app/features/subscription/entities/subscription_plan_entity.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';
 
@@ -60,7 +60,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
 
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      final email = sl.get<UserRepository>().user!.email;
+      final email = sl.get<IUserRepository>().user!.email;
 
       final response = await subscriptionRepository.subscribe(
         duration: state.selectedSubcriptionEntity!.durationType,
@@ -115,7 +115,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
 
-      final giver = sl.get<UserRepository>().user!.email;
+      final giver = sl.get<IUserRepository>().user!.email;
 
       final response = await subscriptionRepository.giftUser(
         duration: state.selectedSubcriptionEntity!.durationType,

@@ -14,8 +14,8 @@ import 'package:muta_app/features/home/presentation/widgets/coupon_balance_widge
 import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 
-import 'package:muta_app/features/user_profile/entites/user_profile_entity.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_profile_entity.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/logout_dialog.dart';
 import 'package:muta_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:muta_app/locator.dart';
@@ -23,7 +23,7 @@ import 'package:muta_app/locator.dart';
 import '../../../home/blocs/home_bloc/home_bloc_state.dart';
 import '../../../subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 import '../../../subscription/data/models/coupon_balance_response_dto.dart';
-import '../../entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
 
 import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
 import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
@@ -74,8 +74,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               ),
               Gap(18),
               StreamBuilder(
-                initialData: sl<UserRepository>().user,
-                stream: sl<UserRepository>().userStream,
+                initialData: sl<IUserRepository>().user,
+                stream: sl<IUserRepository>().userStream,
                 builder: (context, asyncSnapshot) {
                   final user = asyncSnapshot.data;
 
@@ -247,8 +247,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                     ),
                     Divider(color: Color(0xffEDEDED), height: 0),
                     StreamBuilder(
-                      initialData: sl<UserRepository>().user,
-                      stream: sl<UserRepository>().userStream,
+                      initialData: sl<IUserRepository>().user,
+                      stream: sl<IUserRepository>().userStream,
                       builder: (context, asyncSnapshot) {
                         if (asyncSnapshot.data == null) {
                           return SizedBox();

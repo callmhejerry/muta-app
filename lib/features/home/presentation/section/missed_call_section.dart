@@ -13,7 +13,7 @@ import 'package:muta_app/features/calls/domain/entity/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entity/call_user_entity.dart';
 import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
 import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
-import 'package:muta_app/features/user_profile/entites/user_entity.dart';
+import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 

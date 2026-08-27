@@ -2,7 +2,7 @@ import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/router/router.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 
@@ -14,7 +14,7 @@ String? redirectLogic({
   switch (authBlocState.authState) {
     case AuthState.authenticated:
       try {
-        final userRepository = sl.get<UserRepository>();
+        final userRepository = sl.get<IUserRepository>();
         final user = userRepository.user;
 
         if (user == null) {

@@ -50,7 +50,7 @@ $Res call({
 });
 
 
-
+$UserResponseDtoCopyWith<$Res> get user;
 
 }
 /// @nodoc
@@ -70,7 +70,16 @@ as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non
 as UserResponseDto,
   ));
 }
-
+/// Create a copy of LoginResponseDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserResponseDtoCopyWith<$Res> get user {
+  
+  return $UserResponseDtoCopyWith<$Res>(_self.user, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}
 }
 
 
@@ -248,7 +257,7 @@ $Res call({
 });
 
 
-
+@override $UserResponseDtoCopyWith<$Res> get user;
 
 }
 /// @nodoc
@@ -269,7 +278,16 @@ as UserResponseDto,
   ));
 }
 
-
+/// Create a copy of LoginResponseDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserResponseDtoCopyWith<$Res> get user {
+  
+  return $UserResponseDtoCopyWith<$Res>(_self.user, (value) {
+    return _then(_self.copyWith(user: value));
+  });
+}
 }
 
 // dart format on

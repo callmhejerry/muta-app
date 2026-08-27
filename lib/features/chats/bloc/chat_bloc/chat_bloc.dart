@@ -8,8 +8,8 @@
 // import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
 // import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
 // import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
-// import 'package:muta_app/features/user_profile/entites/user_entity.dart';
-// import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+// import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
+// import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 // import 'package:muta_app/locator.dart';
 
 // class ChatBloc extends Bloc<ChatBlocEvent, ChatBlocState> {
@@ -34,7 +34,7 @@
 //     on<ChatBlocEventReceiveMessage>(_handleIncomingMessages);
 
 //     registerListeners();
-//     currentUser = sl.get<UserRepository>().user!;
+//     currentUser = sl.get<IUserRepository>().user!;
 //   }
 
 //   Future<void> _loadNewMessage(

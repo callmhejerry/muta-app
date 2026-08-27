@@ -6,11 +6,11 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/analysis/bloc/log_weight_and_height_bloc.dart/log_weight_and_height_state.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
-import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 
 class LogWeightAndHeightBloc extends Cubit<LogWeightAndHeightState> {
   final IAnalysisrepository analysisRepository;
-  final UserRepository userRepository;
+  final IUserRepository userRepository;
 
   LogWeightAndHeightBloc({
     required this.analysisRepository,
