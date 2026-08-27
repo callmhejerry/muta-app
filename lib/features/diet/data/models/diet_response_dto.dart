@@ -1,66 +1,32 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/core/utils/parse_time.dart';
 import 'package:muta_app/features/diet/data/models/diet_category_response_dto.dart';
-import 'package:muta_app/features/diet/domain/entities/daily_meal_breakdown_entity.dart';
+
 import 'package:muta_app/features/diet/domain/entities/diet_category_entity.dart';
 import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/daily_meal_breakdown_entity.dart';
 
+part 'diet_response_dto.freezed.dart';
 part 'diet_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class DietResponseDto {
-  final ImageDto? image;
-  @JsonKey(defaultValue: '')
-  final String status;
-  final String? recommended;
-  @JsonKey(name: '_id', defaultValue: '')
-  final String id;
-  @JsonKey(defaultValue: '')
-  final String title;
-  @JsonKey(defaultValue: '')
-  final String description;
-  @JsonKey(fromJson: _categoryFromJson)
-  final DietCategoryResponseDto category;
-  @JsonKey(defaultValue: 0)
-  final int calories;
-  @JsonKey(defaultValue: [])
-  final List<String> tags;
-  @JsonKey(defaultValue: 0)
-  final int duration;
-  @JsonKey(defaultValue: [])
-  final List<DailyMealBreakdownDto> dailyMealBreakdown;
-  @JsonKey(defaultValue: '')
-  final String createdAt;
-  @JsonKey(defaultValue: '')
-  final String updatedAt;
-  @JsonKey(defaultValue: 0)
-  final dynamic totalRatings;
-  @JsonKey(name: 'usersOnDietCount', defaultValue: 0)
-  final dynamic totalUsers;
-  @JsonKey(defaultValue: 0)
-  final dynamic averageRating;
-  @JsonKey(name: '__v', defaultValue: 0)
-  final int v;
+@Freezed(toJson: false)
+abstract class DietResponseDto with _$DietResponseDto {
+  const DietResponseDto._();
 
-  DietResponseDto({
-    required this.image,
-    required this.status,
-    required this.recommended,
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.category,
-    required this.calories,
-    required this.tags,
-    required this.duration,
-    required this.dailyMealBreakdown,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.averageRating,
-    required this.totalRatings,
-    required this.totalUsers,
-    required this.v,
-  });
+  const factory DietResponseDto({
+    @JsonKey(name: '_id', defaultValue: '') required String id,
+    @JsonKey(defaultValue: '') required String title,
+    @JsonKey(defaultValue: '') required String description,
+    required ImageDto? image,
+    @JsonKey(defaultValue: 0) required int calories,
+    @JsonKey(name: 'durationInDays', defaultValue: 0) required int duration,
+    @JsonKey(fromJson: DietResponseDto._categoryFromJson) required DietCategoryResponseDto category,
+    @JsonKey(name: 'tags', defaultValue: []) required List<String> tags,
+    @JsonKey(name: 'dietRounds', defaultValue: []) required List<DailyMealBreakdownDto> dailyMealBreakdown,
+    @JsonKey(name: 'totalRatings', defaultValue: 0) required dynamic totalRatings,
+    @JsonKey(name: 'numberOfUsers', defaultValue: 0) required dynamic totalUsers,
+    @JsonKey(name: '__v') dynamic v,
+  }) = _DietResponseDto;
 
   static DietCategoryResponseDto _categoryFromJson(dynamic json) {
     if (json is String) {
@@ -68,19 +34,21 @@ class DietResponseDto {
     } else if (json is Map<String, dynamic>) {
       return DietCategoryResponseDto.fromJson(json);
     }
-    return DietCategoryResponseDto(id: '', title: '');
+    return const DietCategoryResponseDto(id: '', title: '');
   }
 
-  factory DietResponseDto.fromJson(Map<String, dynamic> json) {
+  factory DietResponseDto.fromJson(Map<String, dynamic> json) => _$DietResponseDtoFromJson(json);
+  
+  static DietResponseDto fromCustomJson(Map<String, dynamic> json) {
     final diet = json['dietId'];
     if (diet != null && diet is Map<String, dynamic>) {
-      return _$DietResponseDtoFromJson(diet);
+      return DietResponseDto.fromCustomJson(diet);
     }
-    return _$DietResponseDtoFromJson(json);
+    return DietResponseDto.fromCustomJson(json);
   }
 
   static List<DietResponseDto> toList(List diets) {
-    return diets.map((diet) => DietResponseDto.fromJson(diet as Map<String, dynamic>)).toList();
+    return diets.map((diet) => DietResponseDto.fromCustomJson(diet as Map<String, dynamic>)).toList();
   }
 
   DietPlanEntity toDietEntity() {
@@ -103,76 +71,47 @@ class DietResponseDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class ImageDto {
-  @JsonKey(defaultValue: '')
-  final String imageUrl;
-  @JsonKey(defaultValue: '')
-  final String publicId;
+@Freezed(toJson: false)
+abstract class ImageDto with _$ImageDto {
+  const ImageDto._();
 
-  ImageDto({required this.imageUrl, required this.publicId});
+  const factory ImageDto({
+    @JsonKey(defaultValue: '') required String imageUrl,
+    @JsonKey(defaultValue: '') required String publicId,
+  }) = _ImageDto;
 
   factory ImageDto.fromJson(Map<String, dynamic> json) => _$ImageDtoFromJson(json);
 }
 
-@JsonSerializable(createToJson: false)
-class MealPlanResponseDto {
-  @JsonKey(defaultValue: '')
-  final String mealTitle;
-  @JsonKey(defaultValue: '')
-  final String mealType;
-  @JsonKey(defaultValue: '')
-  final String status;
-  @JsonKey(name: 'carbs', defaultValue: 0)
-  final int crabs;
-  @JsonKey(defaultValue: 0)
-  final int protein;
-  @JsonKey(defaultValue: 0)
-  final int fats;
-  @JsonKey(defaultValue: 0)
-  final int calories;
-  @JsonKey(defaultValue: '')
-  final String recommendedTime;
-  @JsonKey(defaultValue: '')
-  final String missedBy;
-  @JsonKey(name: '_id', defaultValue: '')
-  final String id;
+@Freezed(toJson: false)
+abstract class MealPlanResponseDto with _$MealPlanResponseDto {
+  const MealPlanResponseDto._();
 
-  MealPlanResponseDto({
-    required this.mealTitle,
-    required this.mealType,
-    required this.status,
-    required this.crabs,
-    required this.protein,
-    required this.fats,
-    required this.calories,
-    required this.recommendedTime,
-    required this.missedBy,
-    required this.id,
-  });
+  const factory MealPlanResponseDto({
+    @JsonKey(defaultValue: '') required String mealTitle,
+    @JsonKey(defaultValue: '') required String mealType,
+    @JsonKey(defaultValue: '') required String status,
+    @JsonKey(name: 'carbs', defaultValue: 0) required int crabs,
+    @JsonKey(defaultValue: 0) required int protein,
+    @JsonKey(defaultValue: 0) required int fats,
+    @JsonKey(defaultValue: 0) required int calories,
+    @JsonKey(defaultValue: '') required String recommendedTime,
+    @JsonKey(defaultValue: '') required String missedBy,
+    @JsonKey(name: '_id', defaultValue: '') required String id,
+  }) = _MealPlanResponseDto;
 
-  factory MealPlanResponseDto.fromJson(Map<String, dynamic> json) {
-    // Custom mapping for crabs fallback
-    final dto = _$MealPlanResponseDtoFromJson(json);
+  factory MealPlanResponseDto.fromJson(Map<String, dynamic> json) => _$MealPlanResponseDtoFromJson(json);
+
+  static MealPlanResponseDto fromCustomJson(Map<String, dynamic> json) {
+    final dto = MealPlanResponseDto.fromCustomJson(json);
     if (dto.crabs == 0 && json['crabs'] != null) {
-      return MealPlanResponseDto(
-        mealTitle: dto.mealTitle,
-        mealType: dto.mealType,
-        status: dto.status,
-        crabs: (json['crabs'] as num).toInt(),
-        protein: dto.protein,
-        fats: dto.fats,
-        calories: dto.calories,
-        recommendedTime: dto.recommendedTime,
-        missedBy: dto.missedBy,
-        id: dto.id,
-      );
+      return dto.copyWith(crabs: (json['crabs'] as num).toInt());
     }
     return dto;
   }
 
   static List<MealPlanResponseDto> fromList(List meals) {
-    return meals.map((meal) => MealPlanResponseDto.fromJson(meal as Map<String, dynamic>)).toList();
+    return meals.map((meal) => MealPlanResponseDto.fromCustomJson(meal as Map<String, dynamic>)).toList();
   }
 
   MealEntity toMealEntity() {
@@ -198,26 +137,16 @@ class MealPlanResponseDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class DailyMealBreakdownDto {
-  @JsonKey(name: '_id', defaultValue: '')
-  final String id;
-  @JsonKey(defaultValue: '')
-  final String dayLabel;
-  @JsonKey(name: 'dayDate')
-  final DateTime? date;
-  @JsonKey(defaultValue: [])
-  final List<MealPlanResponseDto> meals;
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  final int index;
+@Freezed(toJson: false)
+abstract class DailyMealBreakdownDto with _$DailyMealBreakdownDto {
+  const DailyMealBreakdownDto._();
 
-  DailyMealBreakdownDto({
-    required this.id,
-    required this.dayLabel,
-    this.index = 0,
-    required this.meals,
-    required this.date,
-  });
+  const factory DailyMealBreakdownDto({
+    @JsonKey(name: '_id', defaultValue: '') required String id,
+    @JsonKey(defaultValue: '') required String dayLabel,
+    @JsonKey(name: 'dayDate') DateTime? date,
+    @JsonKey(defaultValue: []) required List<MealPlanResponseDto> meals,
+  }) = _DailyMealBreakdownDto;
 
   factory DailyMealBreakdownDto.fromJson(Map<String, dynamic> json) => _$DailyMealBreakdownDtoFromJson(json);
 

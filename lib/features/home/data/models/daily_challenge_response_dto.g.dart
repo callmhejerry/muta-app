@@ -6,9 +6,9 @@ part of 'daily_challenge_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-DailyChallengeResponseDto _$DailyChallengeResponseDtoFromJson(
+_DailyChallengeResponseDto _$DailyChallengeResponseDtoFromJson(
   Map<String, dynamic> json,
-) => DailyChallengeResponseDto(
+) => _DailyChallengeResponseDto(
   dailyChallenge: json['dailyChallenge'] == null
       ? null
       : DailyChallengeDto.fromJson(
@@ -18,8 +18,8 @@ DailyChallengeResponseDto _$DailyChallengeResponseDtoFromJson(
   weeklyStreak: (json['weeklyStreak'] as num).toInt(),
 );
 
-DailyChallengeDto _$DailyChallengeDtoFromJson(Map<String, dynamic> json) =>
-    DailyChallengeDto(
+_DailyChallengeDto _$DailyChallengeDtoFromJson(Map<String, dynamic> json) =>
+    _DailyChallengeDto(
       status: json['status'] as String,
       id: json['_id'] as String,
       title: json['title'] as String,
@@ -37,7 +37,7 @@ DailyChallengeDto _$DailyChallengeDtoFromJson(Map<String, dynamic> json) =>
       v: (json['__v'] as num).toInt(),
     );
 
-TaskDto _$TaskDtoFromJson(Map<String, dynamic> json) => TaskDto(
+_TaskDto _$TaskDtoFromJson(Map<String, dynamic> json) => _TaskDto(
   buttonLabel: json['buttonLabel'] as String,
   title: json['title'] as String,
   status: json['status'] as String,

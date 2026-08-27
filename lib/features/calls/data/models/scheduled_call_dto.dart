@@ -1,28 +1,24 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 import 'package:muta_app/features/calls/domain/entities/scheduled_call_entity.dart';
 
+part 'scheduled_call_dto.freezed.dart';
 part 'scheduled_call_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class ScheduledCallDto {
-  final String callDate;
-  final String startTime;
-  final String endTime;
-  final String? description;
-  @JsonKey(name: 'call')
-  final ScheduleCallResponseDto callDetails;
+@Freezed(toJson: false)
+abstract class ScheduledCallDto with _$ScheduledCallDto {
+  const ScheduledCallDto._();
 
-  ScheduledCallDto({
-    required this.callDate,
-    required this.startTime,
-    required this.endTime,
-    this.description,
-    required this.callDetails,
-  });
+  const factory ScheduledCallDto({
+    required String callDate,
+    required String startTime,
+    required String endTime,
+    String? description,
+    @JsonKey(name: 'call') required ScheduleCallResponseDto callDetails,
+  }) = _ScheduledCallDto;
 
   factory ScheduledCallDto.fromJson(Map<String, dynamic> json) => _$ScheduledCallDtoFromJson(json);
 
@@ -59,20 +55,16 @@ class ScheduledCallDto {
   DateTime get scheduledDateTime => getScheduledDateTime(callDate, startTime);
 }
 
-@JsonSerializable(createToJson: false)
-class ScheduleCallUserResponse {
-  @JsonKey(name: '_id')
-  final String id;
-  final dynamic image;
-  final String firstName;
-  final String? lastName;
+@Freezed(toJson: false)
+abstract class ScheduleCallUserResponse with _$ScheduleCallUserResponse {
+  const ScheduleCallUserResponse._();
 
-  ScheduleCallUserResponse({
-    required this.id,
-    this.image,
-    required this.firstName,
-    this.lastName,
-  });
+  const factory ScheduleCallUserResponse({
+    @JsonKey(name: '_id') required String id,
+    dynamic image,
+    @JsonKey(defaultValue: '') required String firstName,
+    String? lastName,
+  }) = _ScheduleCallUserResponse;
 
   factory ScheduleCallUserResponse.fromJson(Map<String, dynamic> json) {
     return ScheduleCallUserResponse(
@@ -92,30 +84,24 @@ class ScheduleCallUserResponse {
     }
     return CallUserEntity(
       userId: id,
-      userName: '$firstName ${lastName ?? ''}',
+      userName: '$firstName ${lastName ?? ''}'.trim(),
       imageUrl: imageUrl,
     );
   }
 }
 
-@JsonSerializable(createToJson: false)
-class ScheduleCallResponseDto {
-  @JsonKey(name: '_id')
-  final String id;
-  final dynamic caller;
-  final dynamic receiver;
-  final String status;
-  final String callType;
-  final String channelId;
+@Freezed(toJson: false)
+abstract class ScheduleCallResponseDto with _$ScheduleCallResponseDto {
+  const ScheduleCallResponseDto._();
 
-  ScheduleCallResponseDto({
-    required this.id,
-    required this.caller,
-    required this.receiver,
-    required this.status,
-    required this.callType,
-    required this.channelId,
-  });
+  const factory ScheduleCallResponseDto({
+    @JsonKey(name: '_id') required String id,
+    required dynamic caller,
+    required dynamic receiver,
+    required String status,
+    required String callType,
+    required String channelId,
+  }) = _ScheduleCallResponseDto;
 
   factory ScheduleCallResponseDto.fromJson(Map<String, dynamic> json) {
     return ScheduleCallResponseDto(

@@ -24,7 +24,7 @@ class DietRemoteDatasource {
 
   Future<DietResponseDto> getDiet() async {
     final response = await appClient.get(path: DietEndpoint.getDiet);
-    return DietResponseDto.fromJson(response['data']['message']);
+    return DietResponseDto.fromCustomJson(response['data']['message']);
   }
 
   Future<List<DietResponseDto>> getRecommendedDiets({
@@ -84,7 +84,7 @@ class DietRemoteDatasource {
       data: data,
     );
 
-    return ActiveDietResponseDto.fromJson(response['data']['diet']);
+    return ActiveDietResponseDto.fromCustomJson(response['data']['diet']);
   }
 
   Future<dynamic> resetDietPlan({required String dietPlanId}) async {
@@ -154,7 +154,7 @@ class DietRemoteDatasource {
       path: DietEndpoint.getDietMealPlans(dietId),
     );
 
-    return ActiveDietResponseDto.fromJson(response['data']['message']);
+    return ActiveDietResponseDto.fromCustomJson(response['data']['message']);
   }
 
   Future<dynamic> markMealAsEaten({

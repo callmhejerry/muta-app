@@ -6,9 +6,9 @@ part of 'workout_category_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-WorkoutCategoryResponseDto _$WorkoutCategoryResponseDtoFromJson(
+_WorkoutCategoryResponseDto _$WorkoutCategoryResponseDtoFromJson(
   Map<String, dynamic> json,
-) => WorkoutCategoryResponseDto(
+) => _WorkoutCategoryResponseDto(
   id: json['_id'] as String,
   title: json['title'] as String,
 );

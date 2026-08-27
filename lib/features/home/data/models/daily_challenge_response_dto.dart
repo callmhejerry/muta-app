@@ -1,22 +1,23 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
 import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 
+part 'daily_challenge_response_dto.freezed.dart';
 part 'daily_challenge_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class DailyChallengeResponseDto {
-  final DailyChallengeDto? dailyChallenge;
-  final int dailyStreak;
-  final int weeklyStreak;
+@Freezed(toJson: false)
+abstract class DailyChallengeResponseDto with _$DailyChallengeResponseDto {
+  const DailyChallengeResponseDto._();
 
-  DailyChallengeResponseDto({
-    required this.dailyChallenge,
-    required this.dailyStreak,
-    required this.weeklyStreak,
-  });
+  const factory DailyChallengeResponseDto({
+    DailyChallengeDto? dailyChallenge,
+    required int dailyStreak,
+    required int weeklyStreak,
+  }) = _DailyChallengeResponseDto;
 
-  factory DailyChallengeResponseDto.fromJson(Map<String, dynamic> json) {
+  factory DailyChallengeResponseDto.fromJson(Map<String, dynamic> json) => _$DailyChallengeResponseDtoFromJson(json);
+
+  static DailyChallengeResponseDto fromCustomJson(Map<String, dynamic> json) {
     dynamic dailyChallenge = json['dailyChallenge'];
     if (dailyChallenge is Map<String, dynamic> && dailyChallenge.isEmpty) {
       dailyChallenge = null;
@@ -57,57 +58,39 @@ class DailyChallengeResponseDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class DailyChallengeDto {
-  final String status;
-  @JsonKey(name: '_id')
-  final String id;
-  final String title;
-  final String goal;
-  final int duration;
-  final String durationUnit;
-  final String type;
-  final String difficulty;
-  final List<TaskDto> tasks;
-  final String startDate;
-  final String createdAt;
-  final String updatedAt;
-  @JsonKey(name: '__v')
-  final int v;
+@Freezed(toJson: false)
+abstract class DailyChallengeDto with _$DailyChallengeDto {
+  const DailyChallengeDto._();
 
-  DailyChallengeDto({
-    required this.status,
-    required this.id,
-    required this.title,
-    required this.goal,
-    required this.duration,
-    required this.durationUnit,
-    required this.type,
-    required this.difficulty,
-    required this.tasks,
-    required this.startDate,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.v,
-  });
+  const factory DailyChallengeDto({
+    required String status,
+    @JsonKey(name: '_id') required String id,
+    required String title,
+    required String goal,
+    required int duration,
+    required String durationUnit,
+    required String type,
+    required String difficulty,
+    required List<TaskDto> tasks,
+    required String startDate,
+    required String createdAt,
+    required String updatedAt,
+    @JsonKey(name: '__v') required int v,
+  }) = _DailyChallengeDto;
 
   factory DailyChallengeDto.fromJson(Map<String, dynamic> json) => _$DailyChallengeDtoFromJson(json);
 }
 
-@JsonSerializable(createToJson: false)
-class TaskDto {
-  final String buttonLabel;
-  final String title;
-  final String status;
-  @JsonKey(name: '_id')
-  final String id;
+@Freezed(toJson: false)
+abstract class TaskDto with _$TaskDto {
+  const TaskDto._();
 
-  TaskDto({
-    required this.buttonLabel,
-    required this.title,
-    required this.status,
-    required this.id,
-  });
+  const factory TaskDto({
+    required String buttonLabel,
+    required String title,
+    required String status,
+    @JsonKey(name: '_id') required String id,
+  }) = _TaskDto;
 
   factory TaskDto.fromJson(Map<String, dynamic> json) => _$TaskDtoFromJson(json);
 }

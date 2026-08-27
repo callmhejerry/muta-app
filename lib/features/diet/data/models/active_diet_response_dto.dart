@@ -1,54 +1,39 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/diet/data/models/diet_response_dto.dart';
 import 'package:muta_app/features/diet/domain/entities/active_diet_plan_entity.dart';
 
+part 'active_diet_response_dto.freezed.dart';
 part 'active_diet_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class ActiveDietResponseDto {
-  @JsonKey(name: '_id')
-  final String id;
-  @JsonKey(defaultValue: 0)
-  final int progress;
-  @JsonKey(defaultValue: '')
-  final String status;
-  @JsonKey(name: 'dailyMealBreakdown', defaultValue: [])
-  final List<DailyMealBreakdownDto> dailyMealBreakdownDto;
-  @JsonKey(name: 'dietId')
-  final DietResponseDto dietPlanEntity;
-  final DateTime startDate;
-  final DateTime endDate;
-  @JsonKey(defaultValue: 0)
-  final int daysCompleted;
-  @JsonKey(name: 'usersOnDietCount', defaultValue: 0)
-  final int totalUsers;
-  @JsonKey(name: 'numberOfRatings', defaultValue: 0)
-  final int totalRating;
+@Freezed(toJson: false)
+abstract class ActiveDietResponseDto with _$ActiveDietResponseDto {
+  const ActiveDietResponseDto._();
 
-  ActiveDietResponseDto({
-    required this.dailyMealBreakdownDto,
-    required this.endDate,
-    required this.id,
-    required this.progress,
-    required this.startDate,
-    required this.status,
-    required this.daysCompleted,
-    required this.totalRating,
-    required this.totalUsers,
-    required this.dietPlanEntity,
-  });
+  const factory ActiveDietResponseDto({
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(defaultValue: 0) required int progress,
+    @JsonKey(defaultValue: '') required String status,
+    @JsonKey(name: 'dailyMealBreakdown', defaultValue: []) required List<DailyMealBreakdownDto> dailyMealBreakdownDto,
+    @JsonKey(name: 'dietId') required DietResponseDto dietPlanEntity,
+    required DateTime startDate,
+    required DateTime endDate,
+    @JsonKey(defaultValue: 0) required int daysCompleted,
+    @JsonKey(name: 'usersOnDietCount', defaultValue: 0) required int totalUsers,
+    @JsonKey(name: 'numberOfRatings', defaultValue: 0) required int totalRating,
+  }) = _ActiveDietResponseDto;
 
-  factory ActiveDietResponseDto.fromJson(Map<String, dynamic> json) {
-    // Handling start/end date parsing via factory since json_serializable might throw format exceptions on bad data if not custom
+  factory ActiveDietResponseDto.fromJson(Map<String, dynamic> json) => _$ActiveDietResponseDtoFromJson(json);
+
+  static ActiveDietResponseDto fromCustomJson(Map<String, dynamic> json) {
     try {
-      return _$ActiveDietResponseDtoFromJson(json);
+      return ActiveDietResponseDto.fromCustomJson(json);
     } catch (e) {
       throw "Format Exception: unable to format start date or end date: $e";
     }
   }
 
   static List<ActiveDietResponseDto> fromList(List diets) {
-    return diets.map((d) => ActiveDietResponseDto.fromJson(d as Map<String, dynamic>)).toList();
+    return diets.map((d) => ActiveDietResponseDto.fromCustomJson(d as Map<String, dynamic>)).toList();
   }
 
   ActiveDietPlanEntity toEntity() {

@@ -1,16 +1,17 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/diet/domain/entities/diet_category_entity.dart';
 
+part 'diet_category_response_dto.freezed.dart';
 part 'diet_category_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class DietCategoryResponseDto {
-  @JsonKey(name: '_id', defaultValue: '')
-  final String id;
-  @JsonKey(defaultValue: '')
-  final String title;
+@Freezed(toJson: false)
+abstract class DietCategoryResponseDto with _$DietCategoryResponseDto {
+  const DietCategoryResponseDto._();
 
-  DietCategoryResponseDto({required this.id, required this.title});
+  const factory DietCategoryResponseDto({
+    @JsonKey(name: '_id', defaultValue: '') required String id,
+    @JsonKey(defaultValue: '') required String title,
+  }) = _DietCategoryResponseDto;
 
   factory DietCategoryResponseDto.fromJson(Map<String, dynamic> json) => _$DietCategoryResponseDtoFromJson(json);
 

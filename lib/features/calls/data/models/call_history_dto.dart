@@ -1,43 +1,30 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entities/call_history_entity.dart';
 import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 
+part 'call_history_dto.freezed.dart';
 part 'call_history_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class CallHistoryDto {
-  @JsonKey(name: '_id', defaultValue: '')
-  final String id;
-  @JsonKey(name: 'callId', defaultValue: '')
-  final String callId;
-  @JsonKey(name: 'channelId', defaultValue: '')
-  final String channelId;
-  final String callStatus;
-  final CallUserDto caller;
-  final CallUserDto receiver;
-  final String? createdAt;
-  final String? updatedAt;
-  final String? startTime;
-  final String? endTime;
-  final String callType;
-  final bool hasRead;
+@Freezed(toJson: false)
+abstract class CallHistoryDto with _$CallHistoryDto {
+  const CallHistoryDto._();
 
-  CallHistoryDto({
-    required this.id,
-    required this.callId,
-    required this.channelId,
-    required this.callStatus,
-    required this.caller,
-    required this.receiver,
-    this.createdAt,
-    this.updatedAt,
-    this.startTime,
-    this.endTime,
-    required this.callType,
-    required this.hasRead,
-  });
+  const factory CallHistoryDto({
+    @JsonKey(name: '_id', defaultValue: '') required String id,
+    @JsonKey(name: 'callId', defaultValue: '') required String callId,
+    @JsonKey(name: 'channelId', defaultValue: '') required String channelId,
+    required String callStatus,
+    required CallUserDto caller,
+    required CallUserDto receiver,
+    String? createdAt,
+    String? updatedAt,
+    String? startTime,
+    String? endTime,
+    required String callType,
+    required bool hasRead,
+  }) = _CallHistoryDto;
 
   factory CallHistoryDto.fromJson(Map<String, dynamic> json) => _$CallHistoryDtoFromJson(json);
 
@@ -60,22 +47,16 @@ class CallHistoryDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class CallUserDto {
-  @JsonKey(name: '_id')
-  final String id;
-  @JsonKey(defaultValue: '')
-  final String firstName;
-  @JsonKey(defaultValue: '')
-  final String lastName;
-  final String? imageUrl;
+@Freezed(toJson: false)
+abstract class CallUserDto with _$CallUserDto {
+  const CallUserDto._();
 
-  CallUserDto({
-    required this.id,
-    required this.firstName,
-    required this.lastName,
-    this.imageUrl,
-  });
+  const factory CallUserDto({
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(defaultValue: '') required String firstName,
+    @JsonKey(defaultValue: '') required String lastName,
+    String? imageUrl,
+  }) = _CallUserDto;
 
   factory CallUserDto.fromJson(Map<String, dynamic> json) {
     return CallUserDto(

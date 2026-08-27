@@ -27,7 +27,7 @@ class ChallengeRemoteDatasource {
     if (weeklyChallenge is Map<String, dynamic> && weeklyChallenge.isEmpty) {
       return null;
     }
-    return WeeklyChallengeResponseDto.fromJson(weeklyChallenge);
+    return WeeklyChallengeResponseDto.fromCustomJson(weeklyChallenge);
   }
 
   Future<DailyChallengeResponseDto?> getDailyChallenge() async {
@@ -40,14 +40,14 @@ class ChallengeRemoteDatasource {
     if (dailyChallenge is Map<String, dynamic> && dailyChallenge.isEmpty) {
       return null;
     }
-    return DailyChallengeResponseDto.fromJson(dailyChallenge);
+    return DailyChallengeResponseDto.fromCustomJson(dailyChallenge);
   }
 
   Future<ChallengeResultDto> getChallengeInfo({required String id}) async {
     final response = await appClient.get(
       path: ChallengeEndpoint.getChallengeInfo(id),
     );
-    return ChallengeResultDto.fromJson(response['data']['message']);
+    return ChallengeResultDto.fromCustomJson(response['data']['message']);
   }
 
   Future<bool> markChallengeTaskAsComplete({

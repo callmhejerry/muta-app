@@ -6,9 +6,9 @@ part of 'active_workout_plan_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ActiveWorkoutPlanResponseDto _$ActiveWorkoutPlanResponseDtoFromJson(
+_ActiveWorkoutPlanResponseDto _$ActiveWorkoutPlanResponseDtoFromJson(
   Map<String, dynamic> json,
-) => ActiveWorkoutPlanResponseDto(
+) => _ActiveWorkoutPlanResponseDto(
   id: json['_id'] as String,
   status: json['status'] as String,
   daysCompleted: (json['daysCompleted'] as num?)?.toInt() ?? 0,

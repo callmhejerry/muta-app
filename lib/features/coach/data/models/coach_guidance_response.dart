@@ -1,23 +1,19 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'coach_guidance_response.freezed.dart';
 part 'coach_guidance_response.g.dart';
 
-@JsonSerializable(createToJson: false)
-class CoachGuidanceResponse {
-  @JsonKey(name: '_id')
-  final String id;
-  final String text;
-  final String createdAt;
-  final String updatedAt;
-  final String status;
+@Freezed(toJson: false)
+abstract class CoachGuidanceResponse with _$CoachGuidanceResponse {
+  const CoachGuidanceResponse._();
 
-  CoachGuidanceResponse({
-    required this.id,
-    required this.text,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.status,
-  });
+  const factory CoachGuidanceResponse({
+    @JsonKey(name: '_id') required String id,
+    required String text,
+    required String createdAt,
+    required String updatedAt,
+    required String status,
+  }) = _CoachGuidanceResponse;
 
   factory CoachGuidanceResponse.fromJson(Map<String, dynamic> json) => _$CoachGuidanceResponseFromJson(json);
 

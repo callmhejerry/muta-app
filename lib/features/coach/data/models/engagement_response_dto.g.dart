@@ -6,9 +6,9 @@ part of 'engagement_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-EngagementResponseDto _$EngagementResponseDtoFromJson(
+_EngagementResponseDto _$EngagementResponseDtoFromJson(
   Map<String, dynamic> json,
-) => EngagementResponseDto(
+) => _EngagementResponseDto(
   engagementsCountCalls: (json['engagementsCountCalls'] as num).toInt(),
   engagementsCountChats: (json['engagementsCountChats'] as num).toInt(),
   unreadCount: (json['unreadCount'] as num).toInt(),

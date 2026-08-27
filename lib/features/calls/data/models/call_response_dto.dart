@@ -1,35 +1,26 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 import 'dart:convert';
 
-part 'call_response_dto.g.dart';
+part 'call_response_dto.freezed.dart';
 
-@JsonSerializable(createToJson: false)
-class CallResponseDto {
-  final String? token;
-  @JsonKey(name: '_id')
-  final String callId;
-  final String channelId;
-  final dynamic agoraUid;
-  final dynamic caller;
-  final dynamic receiver;
-  final String callType;
-  final String callStatus;
-  final String? jwtToken;
+@Freezed(toJson: false)
+abstract class CallResponseDto with _$CallResponseDto {
+  const CallResponseDto._();
 
-  CallResponseDto({
-    this.token,
-    required this.callId,
-    this.agoraUid,
-    required this.channelId,
-    required this.caller,
-    required this.receiver,
-    this.jwtToken,
-    required this.callType,
-    required this.callStatus,
-  });
+  const factory CallResponseDto({
+    String? token,
+    @JsonKey(name: '_id') required String callId,
+    required String channelId,
+    dynamic agoraUid,
+    required dynamic caller,
+    required dynamic receiver,
+    required String callType,
+    required String callStatus,
+    String? jwtToken,
+  }) = _CallResponseDto;
 
   factory CallResponseDto.fromJson(Map<String, dynamic> json) {
     String cId = json['callId'] ?? json['_id'] ?? '';
@@ -96,18 +87,15 @@ class CallResponseDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class CallParticipantDto {
-  final String userId;
-  @JsonKey(name: 'firstName')
-  final String name;
-  final dynamic image;
+@Freezed(toJson: false)
+abstract class CallParticipantDto with _$CallParticipantDto {
+  const CallParticipantDto._();
 
-  CallParticipantDto({
-    required this.userId,
-    required this.name,
-    this.image,
-  });
+  const factory CallParticipantDto({
+    required String userId,
+    @JsonKey(name: 'firstName') required String name,
+    dynamic image,
+  }) = _CallParticipantDto;
 
   factory CallParticipantDto.fromJson(Map<String, dynamic> json) {
     return CallParticipantDto(

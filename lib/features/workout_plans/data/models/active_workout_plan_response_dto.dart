@@ -1,44 +1,24 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/workout_plans/data/models/workoutplan_response_dto.dart';
 import 'package:muta_app/features/workout_plans/domain/entities/active_workout_plan_entity.dart';
 
+part 'active_workout_plan_response_dto.freezed.dart';
 part 'active_workout_plan_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class ActiveWorkoutPlanResponseDto {
-  @JsonKey(name: '_id')
-  final String id;
-  
-  final String status;
-  
-  @JsonKey(defaultValue: 0)
-  final int daysCompleted;
-  
-  @JsonKey(name: 'planRounds')
-  final List<WorkoutPlanProgramDto> dailyWorkoutProgress;
-  
-  @JsonKey(name: 'workoutPlanId')
-  final WorkoutplanResponseDto workoutPlan;
-  
-  @JsonKey(fromJson: _parseDate)
-  final DateTime createdAt;
-  
-  @JsonKey(fromJson: _parseDate)
-  final DateTime updatedAt;
-  
-  @JsonKey(name: 'startDate', fromJson: _parseLocal)
-  final DateTime startAt;
+@Freezed(toJson: false)
+abstract class ActiveWorkoutPlanResponseDto with _$ActiveWorkoutPlanResponseDto {
+  const ActiveWorkoutPlanResponseDto._();
 
-  ActiveWorkoutPlanResponseDto({
-    required this.id,
-    required this.status,
-    required this.daysCompleted,
-    required this.dailyWorkoutProgress,
-    required this.workoutPlan,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.startAt,
-  });
+  const factory ActiveWorkoutPlanResponseDto({
+    @JsonKey(name: '_id') required String id,
+    required String status,
+    @JsonKey(defaultValue: 0) required int daysCompleted,
+    @JsonKey(name: 'planRounds') required List<WorkoutPlanProgramDto> dailyWorkoutProgress,
+    @JsonKey(name: 'workoutPlanId') required WorkoutplanResponseDto workoutPlan,
+    @JsonKey(fromJson: ActiveWorkoutPlanResponseDto._parseDate) required DateTime createdAt,
+    @JsonKey(fromJson: ActiveWorkoutPlanResponseDto._parseDate) required DateTime updatedAt,
+    @JsonKey(name: 'startDate', fromJson: ActiveWorkoutPlanResponseDto._parseLocal) required DateTime startAt,
+  }) = _ActiveWorkoutPlanResponseDto;
 
   static DateTime _parseDate(String? dateStr) => dateStr != null ? (DateTime.tryParse(dateStr) ?? DateTime.now()) : DateTime.now();
   static DateTime _parseLocal(String dateStr) => DateTime.parse(dateStr).toLocal();
@@ -65,7 +45,7 @@ class ActiveWorkoutPlanResponseDto {
   static List<ActiveWorkoutPlanResponseDto> toList(List workoutPlans) {
     return workoutPlans
         .map(
-          (workoutPlan) => ActiveWorkoutPlanResponseDto.fromJson(workoutPlan),
+          (workoutPlan) => ActiveWorkoutPlanResponseDto.fromJson(workoutPlan as Map<String, dynamic>),
         )
         .toList();
   }

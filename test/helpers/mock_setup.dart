@@ -88,6 +88,7 @@ void setupDefaultMocks() {
     () => authRepo.onStateChanged,
   ).thenAnswer((_) => Stream.value((AuthState.authenticated, 'token')));
   when(() => authRepo.loadAuthKey()).thenAnswer((_) async => 'token');
+  when(() => authRepo.getUser()).thenAnswer((_) async => '1');
 
   final userRepo = testSl<IUserRepository>();
   when(() => userRepo.userStream).thenAnswer((_) => Stream.empty());
@@ -136,6 +137,7 @@ void setupDefaultMocks() {
   when(() => callRepo.getAllScheduledCalls()).thenAnswer((_) async => []);
 
   final webSocketClient = testSl<WebSocketClient>();
+  when(() => webSocketClient.isConnected).thenReturn(true);
   when(
     () => webSocketClient.websocketConnectionStateStream,
   ).thenAnswer((_) => Stream.empty());

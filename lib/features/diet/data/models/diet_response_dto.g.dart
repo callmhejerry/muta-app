@@ -6,45 +6,40 @@ part of 'diet_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-DietResponseDto _$DietResponseDtoFromJson(Map<String, dynamic> json) =>
-    DietResponseDto(
-      image: json['image'] == null
-          ? null
-          : ImageDto.fromJson(json['image'] as Map<String, dynamic>),
-      status: json['status'] as String? ?? '',
-      recommended: json['recommended'] as String?,
+_DietResponseDto _$DietResponseDtoFromJson(Map<String, dynamic> json) =>
+    _DietResponseDto(
       id: json['_id'] as String? ?? '',
       title: json['title'] as String? ?? '',
       description: json['description'] as String? ?? '',
-      category: DietResponseDto._categoryFromJson(json['category']),
+      image: json['image'] == null
+          ? null
+          : ImageDto.fromJson(json['image'] as Map<String, dynamic>),
       calories: (json['calories'] as num?)?.toInt() ?? 0,
+      duration: (json['durationInDays'] as num?)?.toInt() ?? 0,
+      category: DietResponseDto._categoryFromJson(json['category']),
       tags:
           (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
           [],
-      duration: (json['duration'] as num?)?.toInt() ?? 0,
       dailyMealBreakdown:
-          (json['dailyMealBreakdown'] as List<dynamic>?)
+          (json['dietRounds'] as List<dynamic>?)
               ?.map(
                 (e) =>
                     DailyMealBreakdownDto.fromJson(e as Map<String, dynamic>),
               )
               .toList() ??
           [],
-      createdAt: json['createdAt'] as String? ?? '',
-      updatedAt: json['updatedAt'] as String? ?? '',
-      averageRating: json['averageRating'] ?? 0,
       totalRatings: json['totalRatings'] ?? 0,
-      totalUsers: json['usersOnDietCount'] ?? 0,
-      v: (json['__v'] as num?)?.toInt() ?? 0,
+      totalUsers: json['numberOfUsers'] ?? 0,
+      v: json['__v'],
     );
 
-ImageDto _$ImageDtoFromJson(Map<String, dynamic> json) => ImageDto(
+_ImageDto _$ImageDtoFromJson(Map<String, dynamic> json) => _ImageDto(
   imageUrl: json['imageUrl'] as String? ?? '',
   publicId: json['publicId'] as String? ?? '',
 );
 
-MealPlanResponseDto _$MealPlanResponseDtoFromJson(Map<String, dynamic> json) =>
-    MealPlanResponseDto(
+_MealPlanResponseDto _$MealPlanResponseDtoFromJson(Map<String, dynamic> json) =>
+    _MealPlanResponseDto(
       mealTitle: json['mealTitle'] as String? ?? '',
       mealType: json['mealType'] as String? ?? '',
       status: json['status'] as String? ?? '',
@@ -57,17 +52,17 @@ MealPlanResponseDto _$MealPlanResponseDtoFromJson(Map<String, dynamic> json) =>
       id: json['_id'] as String? ?? '',
     );
 
-DailyMealBreakdownDto _$DailyMealBreakdownDtoFromJson(
+_DailyMealBreakdownDto _$DailyMealBreakdownDtoFromJson(
   Map<String, dynamic> json,
-) => DailyMealBreakdownDto(
+) => _DailyMealBreakdownDto(
   id: json['_id'] as String? ?? '',
   dayLabel: json['dayLabel'] as String? ?? '',
+  date: json['dayDate'] == null
+      ? null
+      : DateTime.parse(json['dayDate'] as String),
   meals:
       (json['meals'] as List<dynamic>?)
           ?.map((e) => MealPlanResponseDto.fromJson(e as Map<String, dynamic>))
           .toList() ??
       [],
-  date: json['dayDate'] == null
-      ? null
-      : DateTime.parse(json['dayDate'] as String),
 );

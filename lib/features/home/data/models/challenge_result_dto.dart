@@ -1,26 +1,25 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/home/data/models/daily_challenge_response_dto.dart';
 
+part 'challenge_result_dto.freezed.dart';
 part 'challenge_result_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class ChallengeResultDto {
-  final String status;
-  final int streak;
-  final int weeklyStreak;
-  final int dailyStreak;
-  final List<TaskDto> tasks;
+@Freezed(toJson: false)
+abstract class ChallengeResultDto with _$ChallengeResultDto {
+  const ChallengeResultDto._();
 
-  ChallengeResultDto({
-    required this.status,
-    required this.streak,
-    required this.tasks,
-    required this.dailyStreak,
-    required this.weeklyStreak,
-  });
+  const factory ChallengeResultDto({
+    required String status,
+    required int streak,
+    required int dailyStreak,
+    required int weeklyStreak,
+    required List<TaskDto> tasks,
+  }) = _ChallengeResultDto;
 
-  factory ChallengeResultDto.fromJson(Map<String, dynamic> json) {
-    final challenge = json['challengeAction'];
+  factory ChallengeResultDto.fromJson(Map<String, dynamic> json) => _$ChallengeResultDtoFromJson(json);
+
+  static ChallengeResultDto fromCustomJson(Map<String, dynamic> json) {
+    final challenge = json['challenge'];
     return ChallengeResultDto(
       status: challenge['status'],
       streak: challenge['streak'],

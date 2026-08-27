@@ -8,7 +8,7 @@ class HealthNuggetRemoteDatasource {
 
   Future<HealthNuggetDto> getHealthNugget() async {
     final response = await appClient.get(path: '/users/daily-nugget');
-    return HealthNuggetDto.fromJson(response['data']['message']);
+    return HealthNuggetDto.fromCustomJson(response['data']['message']);
   }
 
   Future<void> likeAndUnlikeHealthNugget({required String id}) async {

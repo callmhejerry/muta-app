@@ -6,8 +6,8 @@ part of 'health_nugget_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-HealthNuggetDto _$HealthNuggetDtoFromJson(Map<String, dynamic> json) =>
-    HealthNuggetDto(
+_HealthNuggetDto _$HealthNuggetDtoFromJson(Map<String, dynamic> json) =>
+    _HealthNuggetDto(
       createdAt: json['createdAt'] as String,
       downloads: (json['downloads'] as num).toInt(),
       id: json['id'] as String,

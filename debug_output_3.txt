@@ -1,5 +1,0 @@
-00:00 +0: loading /Users/mac/development/mobile-app/muta-app/test/debug_flow_test.dart
-00:00 +0: Debug routing path
-Current path: /home
-HomeScreen FOUND
-00:01 +1: All tests passed!

@@ -1,19 +1,15 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'agora_token_response_dto.freezed.dart';
 part 'agora_token_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class AgoraTokenResponseDto {
-  @JsonKey(name: 'uid')
-  final String token;
-  final String channelName;
-  final int agoraUid;
-
-  AgoraTokenResponseDto({
-    required this.token,
-    required this.channelName,
-    required this.agoraUid,
-  });
+@Freezed(toJson: false)
+abstract class AgoraTokenResponseDto with _$AgoraTokenResponseDto {
+  const factory AgoraTokenResponseDto({
+    @JsonKey(name: 'uid') required String token,
+    required String channelName,
+    required int agoraUid,
+  }) = _AgoraTokenResponseDto;
 
   factory AgoraTokenResponseDto.fromJson(Map<String, dynamic> json) => _$AgoraTokenResponseDtoFromJson(json);
 }

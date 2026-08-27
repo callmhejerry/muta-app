@@ -1,31 +1,27 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
 
+part 'health_nugget_dto.freezed.dart';
 part 'health_nugget_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class HealthNuggetDto {
-  final int downloads;
-  final String id;
-  final String title;
-  final int shares;
-  final int likes;
-  final bool hasLiked;
-  final String createdAt;
-  final String updatedAt;
+@Freezed(toJson: false)
+abstract class HealthNuggetDto with _$HealthNuggetDto {
+  const HealthNuggetDto._();
 
-  HealthNuggetDto({
-    required this.createdAt,
-    required this.downloads,
-    required this.id,
-    required this.likes,
-    required this.shares,
-    required this.title,
-    required this.hasLiked,
-    required this.updatedAt,
-  });
+  const factory HealthNuggetDto({
+    required String createdAt,
+    required int downloads,
+    required String id,
+    required int likes,
+    required int shares,
+    required String title,
+    required bool hasLiked,
+    required String updatedAt,
+  }) = _HealthNuggetDto;
 
-  factory HealthNuggetDto.fromJson(Map<String, dynamic> json) {
+  factory HealthNuggetDto.fromJson(Map<String, dynamic> json) => _$HealthNuggetDtoFromJson(json);
+
+  static HealthNuggetDto fromCustomJson(Map<String, dynamic> json) {
     return HealthNuggetDto(
       createdAt: json['nugget']['createdAt'],
       downloads: json['nugget']['downloads'],

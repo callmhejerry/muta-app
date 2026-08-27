@@ -50,6 +50,7 @@ void main() {
         () => authRepo.onStateChanged,
       ).thenAnswer((_) => Stream.value((AuthState.unauthenticated, null)));
       when(() => authRepo.loadAuthKey()).thenAnswer((_) async => null);
+      when(() => authRepo.getUser()).thenAnswer((_) async => null);
 
       await tester.pumpWidget(createTestApp());
       await tester.pumpAndSettle(const Duration(seconds: 3));
@@ -72,6 +73,7 @@ void main() {
         (_) => Stream.value((AuthState.authenticated, 'valid_token')),
       );
       when(() => authRepo.loadAuthKey()).thenAnswer((_) async => 'valid_token');
+      when(() => authRepo.getUser()).thenAnswer((_) async => '1');
 
       AppConfig.userType = UserType.user;
 
@@ -93,9 +95,8 @@ void main() {
       when(() => authRepo.onStateChanged).thenAnswer(
         (_) => Stream.value((AuthState.authenticated, 'valid_coach_token')),
       );
-      when(
-        () => authRepo.loadAuthKey(),
-      ).thenAnswer((_) async => 'valid_coach_token');
+      when(() => authRepo.loadAuthKey()).thenAnswer((_) async => 'valid_coach_token');
+      when(() => authRepo.getUser()).thenAnswer((_) async => '2');
 
       AppConfig.userType = UserType.coach;
 
@@ -110,10 +111,12 @@ void main() {
         'isVerified': true,
         'isRegistrationComplete': true,
         'userType': 'coach',
-        'profileEntity': {
+                'profileEntity': {
           'runtimeType': 'coachProfile',
-          'specialties': ['Weightlifting'],
-          'yearsOfExperience': 5,
+          'gender': 'male',
+          'yearsOfExperience': '5',
+          'location': 'New York',
+          'specialty': ['Weightlifting'],
         },
       });
       when(() => userRepo.user).thenReturn(coachUser);

@@ -31,7 +31,7 @@ void main() {
   testWidgets('End-to-End critical flows: Login to Dashboard to Diet', (WidgetTester tester) async {
     await tester.pumpWidget(createTestApp());
     // Wait for the app to load and handle auth state
-    await tester.pumpAndSettle(const Duration(seconds: 3));
+    await tester.pump(const Duration(seconds: 3));
 
     // Wait, MutaApp will redirect to Dashboard automatically since Auth is mocked to true.
     expect(find.text('Diet'), findsWidgets); // Found in bottom nav bar

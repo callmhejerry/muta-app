@@ -6,9 +6,9 @@ part of 'coach_guidance_response.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-CoachGuidanceResponse _$CoachGuidanceResponseFromJson(
+_CoachGuidanceResponse _$CoachGuidanceResponseFromJson(
   Map<String, dynamic> json,
-) => CoachGuidanceResponse(
+) => _CoachGuidanceResponse(
   id: json['_id'] as String,
   text: json['text'] as String,
   createdAt: json['createdAt'] as String,

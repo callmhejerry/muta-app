@@ -6,9 +6,9 @@ part of 'agora_token_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-AgoraTokenResponseDto _$AgoraTokenResponseDtoFromJson(
+_AgoraTokenResponseDto _$AgoraTokenResponseDtoFromJson(
   Map<String, dynamic> json,
-) => AgoraTokenResponseDto(
+) => _AgoraTokenResponseDto(
   token: json['uid'] as String,
   channelName: json['channelName'] as String,
   agoraUid: (json['agoraUid'] as num).toInt(),

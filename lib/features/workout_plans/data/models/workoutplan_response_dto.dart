@@ -1,57 +1,30 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/workout_plans/domain/entities/daily_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/domain/entities/workout_category_entity.dart';
 import 'package:muta_app/features/workout_plans/domain/entities/workout_exercise_entity.dart';
 import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
+part 'workoutplan_response_dto.freezed.dart';
 part 'workoutplan_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class WorkoutplanResponseDto {
-  @JsonKey(name: '_id', readValue: _readId)
-  final String id;
-  
-  final String title;
-  final String description;
-  final String? level;
-  
-  @JsonKey(name: 'durationInDays', readValue: _readDuration)
-  final int duration;
-  
-  @JsonKey(readValue: _readImage)
-  final String? image;
-  
-  @JsonKey(name: 'roundsCount', defaultValue: 0)
-  final int roundsCount;
-  
-  @JsonKey(name: 'totalRatings', defaultValue: 0)
-  final int totalRatings;
-  
-  @JsonKey(name: 'numberOfUsers', readValue: _readUsers)
-  final int totalUsers;
-  
-  @JsonKey(name: 'calories', defaultValue: 0)
-  final int calories;
-  
-  final String status;
-  
-  @JsonKey(name: 'planRounds')
-  final List<WorkoutPlanProgramDto> planRounds;
-  
-  WorkoutplanResponseDto({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.level,
-    required this.duration,
-    required this.image,
-    required this.roundsCount,
-    required this.totalRatings,
-    required this.totalUsers,
-    required this.calories,
-    required this.status,
-    required this.planRounds,
-  });
+@Freezed(toJson: false)
+abstract class WorkoutplanResponseDto with _$WorkoutplanResponseDto {
+  const WorkoutplanResponseDto._();
+
+  const factory WorkoutplanResponseDto({
+    @JsonKey(name: '_id', readValue: WorkoutplanResponseDto._readId) required String id,
+    required String title,
+    required String description,
+    required String? level,
+    @JsonKey(name: 'durationInDays', readValue: WorkoutplanResponseDto._readDuration) required int duration,
+    @JsonKey(readValue: WorkoutplanResponseDto._readImage) required String? image,
+    @JsonKey(name: 'roundsCount', defaultValue: 0) required int roundsCount,
+    @JsonKey(name: 'totalRatings', defaultValue: 0) required int totalRatings,
+    @JsonKey(name: 'numberOfUsers', readValue: WorkoutplanResponseDto._readUsers) required int totalUsers,
+    @JsonKey(name: 'calories', defaultValue: 0) required int calories,
+    required String status,
+    @JsonKey(name: 'planRounds') required List<WorkoutPlanProgramDto> planRounds,
+  }) = _WorkoutplanResponseDto;
 
   static dynamic _readId(Map json, String key) => json['_id'] ?? json['workoutPlanId'] ?? '';
   static dynamic _readDuration(Map json, String key) => json['durationInDays'] ?? json['duration'] ?? 0;
@@ -61,7 +34,7 @@ class WorkoutplanResponseDto {
   factory WorkoutplanResponseDto.fromJson(Map<String, dynamic> json) => _$WorkoutplanResponseDtoFromJson(json);
 
   static List<WorkoutplanResponseDto> toList(List workouts) {
-    return workouts.map((w) => WorkoutplanResponseDto.fromJson(w)).toList();
+    return workouts.map((w) => WorkoutplanResponseDto.fromJson(w as Map<String, dynamic>)).toList();
   }
 
   WorkoutPlanEntity toWorkoutPlanEntity() {
@@ -89,31 +62,22 @@ class WorkoutplanResponseDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class WorkoutPlanProgramDto {
-  @JsonKey(name: '_id')
-  final String id;
-  
-  @JsonKey(name: 'rounds')
-  final List<WorkoutExerciseDto> workoutExercise;
-  
-  final String? dayLabel;
-  
-  @JsonKey(name: 'dayDate')
-  final String? dateLabel;
+@Freezed(toJson: false)
+abstract class WorkoutPlanProgramDto with _$WorkoutPlanProgramDto {
+  const WorkoutPlanProgramDto._();
 
-  WorkoutPlanProgramDto({
-    required this.id,
-    required this.workoutExercise,
-    required this.dateLabel,
-    required this.dayLabel,
-  });
+  const factory WorkoutPlanProgramDto({
+    @JsonKey(name: '_id') required String id,
+    @JsonKey(name: 'rounds') required List<WorkoutExerciseDto> workoutExercise,
+    required String? dayLabel,
+    @JsonKey(name: 'dayDate') required String? dateLabel,
+  }) = _WorkoutPlanProgramDto;
 
   factory WorkoutPlanProgramDto.fromJson(Map<String, dynamic> json) => _$WorkoutPlanProgramDtoFromJson(json);
 
   static List<WorkoutPlanProgramDto> toList(List workoutPrograms) {
     return workoutPrograms
-        .map((p) => WorkoutPlanProgramDto.fromJson(p))
+        .map((p) => WorkoutPlanProgramDto.fromJson(p as Map<String, dynamic>))
         .toList();
   }
 
@@ -131,59 +95,34 @@ class WorkoutPlanProgramDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class WorkoutExerciseDto {
-  @JsonKey(name: '_id')
-  final String id;
-  
-  final String title;
-  final int? duration;
-  final int? set;
-  final String? animation;
-  final String? youtubeLink;
-  final String workoutExerciseType;
-  final int? reps;
-  final int? restBetweenSet;
-  final String instruction;
-  
-  @JsonKey(defaultValue: [])
-  final List<String> commonMistakesToAvoid;
-  
-  @JsonKey(defaultValue: [])
-  final List<String> breathingTips;
-  
-  @JsonKey(defaultValue: [])
-  final List<Map<String, dynamic>> focusArea;
-  
-  final String? status;
-  
-  @JsonKey(readValue: _readImage)
-  final String? image;
+@Freezed(toJson: false)
+abstract class WorkoutExerciseDto with _$WorkoutExerciseDto {
+  const WorkoutExerciseDto._();
 
-  WorkoutExerciseDto({
-    required this.id,
-    required this.title,
-    required this.duration,
-    required this.set,
-    required this.animation,
-    required this.youtubeLink,
-    required this.workoutExerciseType,
-    required this.reps,
-    required this.restBetweenSet,
-    required this.instruction,
-    required this.commonMistakesToAvoid,
-    required this.breathingTips,
-    required this.focusArea,
-    required this.status,
-    required this.image,
-  });
-  
+  const factory WorkoutExerciseDto({
+    @JsonKey(name: '_id') required String id,
+    required String title,
+    required int? duration,
+    required int? set,
+    required String? animation,
+    required String? youtubeLink,
+    required String workoutExerciseType,
+    required int? reps,
+    required int? restBetweenSet,
+    required String instruction,
+    @JsonKey(defaultValue: []) required List<String> commonMistakesToAvoid,
+    @JsonKey(defaultValue: []) required List<String> breathingTips,
+    @JsonKey(defaultValue: []) required List<Map<String, dynamic>> focusArea,
+    required String? status,
+    @JsonKey(readValue: WorkoutExerciseDto._readImage) required String? image,
+  }) = _WorkoutExerciseDto;
+
   static dynamic _readImage(Map json, String key) => json['image'] != null ? json['image']['imageUrl'] : null;
 
   factory WorkoutExerciseDto.fromJson(Map<String, dynamic> json) => _$WorkoutExerciseDtoFromJson(json);
 
   static List<WorkoutExerciseDto> toList(List workouts) {
-    return workouts.map((w) => WorkoutExerciseDto.fromJson(w)).toList();
+    return workouts.map((w) => WorkoutExerciseDto.fromJson(w as Map<String, dynamic>)).toList();
   }
 
   WorkoutExerciseEntity toWorkoutExerciseEntity() {

@@ -6,9 +6,9 @@ part of 'workoutplan_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-WorkoutplanResponseDto _$WorkoutplanResponseDtoFromJson(
+_WorkoutplanResponseDto _$WorkoutplanResponseDtoFromJson(
   Map<String, dynamic> json,
-) => WorkoutplanResponseDto(
+) => _WorkoutplanResponseDto(
   id: WorkoutplanResponseDto._readId(json, '_id') as String,
   title: json['title'] as String,
   description: json['description'] as String,
@@ -28,19 +28,19 @@ WorkoutplanResponseDto _$WorkoutplanResponseDtoFromJson(
       .toList(),
 );
 
-WorkoutPlanProgramDto _$WorkoutPlanProgramDtoFromJson(
+_WorkoutPlanProgramDto _$WorkoutPlanProgramDtoFromJson(
   Map<String, dynamic> json,
-) => WorkoutPlanProgramDto(
+) => _WorkoutPlanProgramDto(
   id: json['_id'] as String,
   workoutExercise: (json['rounds'] as List<dynamic>)
       .map((e) => WorkoutExerciseDto.fromJson(e as Map<String, dynamic>))
       .toList(),
-  dateLabel: json['dayDate'] as String?,
   dayLabel: json['dayLabel'] as String?,
+  dateLabel: json['dayDate'] as String?,
 );
 
-WorkoutExerciseDto _$WorkoutExerciseDtoFromJson(Map<String, dynamic> json) =>
-    WorkoutExerciseDto(
+_WorkoutExerciseDto _$WorkoutExerciseDtoFromJson(Map<String, dynamic> json) =>
+    _WorkoutExerciseDto(
       id: json['_id'] as String,
       title: json['title'] as String,
       duration: (json['duration'] as num?)?.toInt(),

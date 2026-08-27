@@ -6,8 +6,8 @@ part of 'call_history_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-CallHistoryDto _$CallHistoryDtoFromJson(Map<String, dynamic> json) =>
-    CallHistoryDto(
+_CallHistoryDto _$CallHistoryDtoFromJson(Map<String, dynamic> json) =>
+    _CallHistoryDto(
       id: json['_id'] as String? ?? '',
       callId: json['callId'] as String? ?? '',
       channelId: json['channelId'] as String? ?? '',

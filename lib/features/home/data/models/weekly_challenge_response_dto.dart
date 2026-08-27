@@ -1,24 +1,25 @@
-import 'package:json_annotation/json_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
 import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/features/home/data/models/daily_challenge_response_dto.dart';
 
+part 'weekly_challenge_response_dto.freezed.dart';
 part 'weekly_challenge_response_dto.g.dart';
 
-@JsonSerializable(createToJson: false)
-class WeeklyChallengeResponseDto {
-  final WeeklyChallengeDto? weeklyChallenge;
-  final int dailyStreak;
-  final int weeklyStreak;
+@Freezed(toJson: false)
+abstract class WeeklyChallengeResponseDto with _$WeeklyChallengeResponseDto {
+  const WeeklyChallengeResponseDto._();
 
-  WeeklyChallengeResponseDto({
-    required this.weeklyChallenge,
-    required this.dailyStreak,
-    required this.weeklyStreak,
-  });
+  const factory WeeklyChallengeResponseDto({
+    WeeklyChallengeDto? weeklyChallenge,
+    required int dailyStreak,
+    required int weeklyStreak,
+  }) = _WeeklyChallengeResponseDto;
 
-  factory WeeklyChallengeResponseDto.fromJson(Map<String, dynamic> json) {
+  factory WeeklyChallengeResponseDto.fromJson(Map<String, dynamic> json) => _$WeeklyChallengeResponseDtoFromJson(json);
+
+  static WeeklyChallengeResponseDto fromCustomJson(Map<String, dynamic> json) {
     dynamic weeklyChallenge = json['weeklyChallenge'];
     if (weeklyChallenge is Map<String, dynamic> && weeklyChallenge.isEmpty) {
       weeklyChallenge = null;
@@ -63,43 +64,27 @@ class WeeklyChallengeResponseDto {
   }
 }
 
-@JsonSerializable(createToJson: false)
-class WeeklyChallengeDto {
-  final String status;
-  @JsonKey(name: '_id')
-  final String id;
-  final String title;
-  final String goal;
-  final int duration;
-  final String durationUnit;
-  final String type;
-  final String difficulty;
-  final List<TaskDto> tasks;
-  final String startDate;
-  final String createdAt;
-  final String updatedAt;
-  final String endDate;
-  final int weeklyCount;
-  @JsonKey(name: '__v')
-  final int v;
+@Freezed(toJson: false)
+abstract class WeeklyChallengeDto with _$WeeklyChallengeDto {
+  const WeeklyChallengeDto._();
 
-  WeeklyChallengeDto({
-    required this.status,
-    required this.id,
-    required this.title,
-    required this.goal,
-    required this.duration,
-    required this.durationUnit,
-    required this.type,
-    required this.difficulty,
-    required this.tasks,
-    required this.startDate,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.endDate,
-    required this.weeklyCount,
-    required this.v,
-  });
+  const factory WeeklyChallengeDto({
+    required String status,
+    @JsonKey(name: '_id') required String id,
+    required String title,
+    required String goal,
+    required int duration,
+    required String durationUnit,
+    required String type,
+    required String difficulty,
+    required List<TaskDto> tasks,
+    required String startDate,
+    required String createdAt,
+    required String updatedAt,
+    required String endDate,
+    required int weeklyCount,
+    @JsonKey(name: '__v') required int v,
+  }) = _WeeklyChallengeDto;
 
   factory WeeklyChallengeDto.fromJson(Map<String, dynamic> json) => _$WeeklyChallengeDtoFromJson(json);
 }
