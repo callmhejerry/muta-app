@@ -1,7 +1,7 @@
 import 'package:muta_app/features/coach/data/datasources/coach_dashboard_datasource.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_performance_entity.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_stats.dart';
-import 'package:muta_app/features/coach/domain/entity/today_activity_entity.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_performance_entity.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_stats.dart';
+import 'package:muta_app/features/coach/domain/entities/today_activity_entity.dart';
 
 abstract class ICoachDashboardRepository {
   Future<TodaysActivityEntity> getTodaysActivity();

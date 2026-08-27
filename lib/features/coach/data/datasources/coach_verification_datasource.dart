@@ -1,5 +1,5 @@
 import 'package:muta_app/client/app_client.dart';
-import 'package:muta_app/features/coach/domain/repo/coach_verification.dart';
+import 'package:muta_app/features/coach/domain/repositories/coach_verification.dart';
 
 class CoachVerificationDatasource {
   final AppClient appClient;

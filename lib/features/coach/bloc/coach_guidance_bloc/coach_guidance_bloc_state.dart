@@ -1,6 +1,6 @@
 import 'package:muta_app/core/enums/state_status.dart';
 
-import '../../domain/entity/coach_guidance_entity.dart';
+import '../../domain/entities/coach_guidance_entity.dart';
 
 class CoachGuidanceBlocState {
   final List<CoachGuidanceEntity>? guidances;

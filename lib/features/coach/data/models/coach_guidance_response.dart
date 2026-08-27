@@ -1,4 +1,10 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'coach_guidance_response.g.dart';
+
+@JsonSerializable(createToJson: false)
 class CoachGuidanceResponse {
+  @JsonKey(name: '_id')
   final String id;
   final String text;
   final String createdAt;
@@ -6,24 +12,16 @@ class CoachGuidanceResponse {
   final String status;
 
   CoachGuidanceResponse({
-    required this.createdAt,
     required this.id,
-    required this.status,
     required this.text,
+    required this.createdAt,
     required this.updatedAt,
+    required this.status,
   });
 
-  factory CoachGuidanceResponse.fromJson(Map<String, dynamic> json) {
-    return CoachGuidanceResponse(
-      createdAt: json['createdAt'],
-      id: json['_id'],
-      status: json['status'],
-      text: json['text'],
-      updatedAt: json['updatedAt'],
-    );
-  }
+  factory CoachGuidanceResponse.fromJson(Map<String, dynamic> json) => _$CoachGuidanceResponseFromJson(json);
 
   static List<CoachGuidanceResponse> fromList(List guidance) {
-    return guidance.map((g) => CoachGuidanceResponse.fromJson(g)).toList();
+    return guidance.map((g) => CoachGuidanceResponse.fromJson(g as Map<String, dynamic>)).toList();
   }
 }

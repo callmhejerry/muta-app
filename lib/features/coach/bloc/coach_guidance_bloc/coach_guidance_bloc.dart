@@ -2,10 +2,10 @@ import 'package:bloc/bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_event.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_guidance_entity.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_guidance_entity.dart';
 
 import '../../../../core/utils/app_logger.dart';
-import '../../domain/repo/coach_guidance_repository.dart';
+import '../../domain/repositories/coach_guidance_repository.dart';
 import 'coach_guidance_bloc_state.dart';
 
 class CoachGuidanceBloc
@@ -30,22 +30,48 @@ class CoachGuidanceBloc
     on<SendCoachGuidanceEvent>(createGuidance);
     on<ResendCoachGuidanceEvent>(resendGuidance);
   }
+  
+  void _updateGuidanceInState(CoachGuidanceEntity updatedGuidance, Emitter<CoachGuidanceBlocState> emit) {
+    if (state.guidances == null) return;
+    final updatedList = state.guidances!.map((g) {
+      if (g.id == updatedGuidance.id || g.previousAction == updatedGuidance.id) {
+        return updatedGuidance;
+      }
+      return g;
+    }).toList();
+    emit(state.copyWith(guidances: updatedList));
+  }
 
   void resendGuidance(
     ResendCoachGuidanceEvent event,
     Emitter<CoachGuidanceBlocState> emit,
   ) async {
-    final guidance = event.guidance;
-    guidance.updateStatus(.sending, null);
+    final guidanceId = event.guidance.id;
+    final updatedGuidance = event.guidance.copyWith(status: CoachGuidanceStatus.sending, previousAction: null);
+    _updateGuidanceInState(updatedGuidance, emit);
+    
     try {
       final newGuidance = await coachGuidanceRepository.createCoachGuidance(
-        message: guidance.text,
+        message: updatedGuidance.text,
         userId: event.userId,
       );
-      newGuidance.updateStatus(.sent, null);
-      guidance.updateDateId(newGuidance.id);
+      
+      final sentGuidance = updatedGuidance.copyWith(
+         status: CoachGuidanceStatus.sent,
+         id: newGuidance.id,
+      );
+      
+      if (state.guidances != null) {
+          final updatedList = state.guidances!.map((g) {
+            if (g.id == guidanceId) {
+              return sentGuidance;
+            }
+            return g;
+          }).toList();
+          emit(state.copyWith(guidances: updatedList));
+      }
     } catch (e, s) {
-      guidance.updateStatus(.failed, 'create');
+      _updateGuidanceInState(updatedGuidance.copyWith(status: CoachGuidanceStatus.failed, previousAction: 'create'), emit);
       showErrorMessage(e.toString(), stackTrace: s, error: e);
     }
   }
@@ -82,19 +108,22 @@ class CoachGuidanceBloc
     UpdateCoachGuidanceEvent event,
     Emitter<CoachGuidanceBlocState> emit,
   ) async {
-    final guidance = event.guidance;
-
-    guidance.updateText(event.message, DateTime.now());
-    guidance.updateStatus(.sending, null);
+    final updatedGuidance = event.guidance.copyWith(
+      text: event.message,
+      createdAt: DateTime.now(),
+      status: CoachGuidanceStatus.sending,
+      previousAction: null,
+    );
+    _updateGuidanceInState(updatedGuidance, emit);
 
     try {
       await coachGuidanceRepository.updateCoachGuidance(
-        coachGuidanceId: guidance.id,
+        coachGuidanceId: updatedGuidance.id,
         message: event.message,
       );
-      guidance.updateStatus(.sent, null);
+      _updateGuidanceInState(updatedGuidance.copyWith(status: CoachGuidanceStatus.sent), emit);
     } catch (e, s) {
-      guidance.updateStatus(.failed, "update");
+      _updateGuidanceInState(updatedGuidance.copyWith(status: CoachGuidanceStatus.failed, previousAction: 'update'), emit);
       showErrorMessage(e.toString(), stackTrace: s, error: e);
     }
   }
@@ -120,16 +149,17 @@ class CoachGuidanceBloc
     MarkCoachGuidanceAsDoneEvent event,
     Emitter<CoachGuidanceBlocState> emit,
   ) async {
-    final guidance = event.coachGuidanceEntity;
-    final previousStatus = guidance.status;
-    guidance.updateStatus(.sending, null);
+    final previousStatus = event.coachGuidanceEntity.status;
+    final updatedGuidance = event.coachGuidanceEntity.copyWith(status: CoachGuidanceStatus.sending, previousAction: null);
+    _updateGuidanceInState(updatedGuidance, emit);
+    
     try {
       await coachGuidanceRepository.markCoachGuidanceAsDone(
         coachGuidanceId: event.coachGuidanceEntity.id,
       );
-      guidance.updateStatus(.done, null);
+      _updateGuidanceInState(updatedGuidance.copyWith(status: CoachGuidanceStatus.done), emit);
     } catch (e, s) {
-      guidance.updateStatus(previousStatus, "markAsDone");
+      _updateGuidanceInState(updatedGuidance.copyWith(status: previousStatus, previousAction: 'markAsDone'), emit);
       showErrorMessage(e.toString(), stackTrace: s, error: e);
     }
   }
@@ -138,29 +168,37 @@ class CoachGuidanceBloc
     SendCoachGuidanceEvent event,
     Emitter<CoachGuidanceBlocState> emit,
   ) async {
-    final guidance = CoachGuidanceEntity(
+    final tempId = 'temp-id-${DateTime.now().millisecondsSinceEpoch}';
+    final tempGuidance = CoachGuidanceEntity(
       createdAt: DateTime.now(),
-      id: 'temp-id-${DateTime.now().millisecondsSinceEpoch}',
-      status: .sending,
+      id: tempId,
+      status: CoachGuidanceStatus.sending,
       text: event.message,
     );
 
     final guidances = [
-      guidance,
+      tempGuidance,
       if (state.guidances != null) ...state.guidances!,
     ];
-    try {
-      emit(state.copyWith(guidances: guidances));
+    emit(state.copyWith(guidances: guidances));
 
-      final guidance = await coachGuidanceRepository.createCoachGuidance(
+    try {
+      final newGuidance = await coachGuidanceRepository.createCoachGuidance(
         message: event.message,
         userId: event.userId,
       );
-
-      guidance.updateStatus(.sent, null);
-      guidance.updateDateId(guidance.id);
+      
+      if (state.guidances != null) {
+          final updatedList = state.guidances!.map((g) {
+            if (g.id == tempId) {
+               return newGuidance.copyWith(status: CoachGuidanceStatus.sent);
+            }
+            return g;
+          }).toList();
+          emit(state.copyWith(guidances: updatedList));
+      }
     } catch (e, s) {
-      guidance.updateStatus(.failed, "create");
+      _updateGuidanceInState(tempGuidance.copyWith(status: CoachGuidanceStatus.failed, previousAction: 'create'), emit);
       showErrorMessage(e.toString(), stackTrace: s, error: e);
     }
   }

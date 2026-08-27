@@ -1,8 +1,8 @@
 
 import 'package:bloc/bloc.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_stats.dart';
-import 'package:muta_app/features/coach/domain/repo/coach_dashboard_repo.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_stats.dart';
+import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo.dart';
 
 import 'coach_stats_bloc_event.dart';
 import 'coach_stats_bloc_state.dart';

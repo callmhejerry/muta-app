@@ -11,9 +11,9 @@ import 'package:muta_app/features/analysis/data/repository/i_analysis_repository
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
-import 'package:muta_app/features/coach/domain/repo/coach_dashboard_repo.dart';
-import 'package:muta_app/features/coach/domain/repo/coach_guidance_repository.dart';
-import 'package:muta_app/features/coach/domain/repo/coach_verification.dart';
+import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo.dart';
+import 'package:muta_app/features/coach/domain/repositories/coach_guidance_repository.dart';
+import 'package:muta_app/features/coach/domain/repositories/coach_verification.dart';
 import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
 import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';

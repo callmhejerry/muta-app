@@ -1,4 +1,4 @@
-import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_entity.dart';
 import 'package:muta_app/features/subscription/data/datasource/subscription_datasource.dart';
 import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
 import 'package:muta_app/features/subscription/data/models/coupon_list_response_model.dart';

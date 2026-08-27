@@ -1,5 +1,5 @@
 import 'package:muta_app/features/coach/data/datasources/coach_guidance_datasource.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_guidance_entity.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_guidance_entity.dart';
 
 abstract interface class CoachGuidanceRepository {
   Future<CoachGuidanceEntity> createCoachGuidance({

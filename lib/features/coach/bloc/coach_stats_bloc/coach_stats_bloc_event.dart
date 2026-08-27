@@ -1,4 +1,4 @@
-import 'package:muta_app/features/coach/domain/entity/coach_stats.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_stats.dart';
 
 sealed class CoachStatsBlocEvent {}
 

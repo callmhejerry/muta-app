@@ -1,5 +1,5 @@
 import 'package:muta_app/core/utils/load_wrappers.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_stats.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_stats.dart';
 
 class CoachStatsBlocState {
   final Map<StatsDay, Loadable<CoachStats>> stats;

@@ -8,7 +8,7 @@ import 'package:muta_app/features/coach/bloc/coach_stats_bloc/coach_stats_bloc_s
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../coach/bloc/coach_stats_bloc/coach_stats_bloc_event.dart';
-import '../../../coach/domain/entity/coach_stats.dart';
+import '../../../coach/domain/entities/coach_stats.dart';
 import '../widgets/stats_card.dart';
 
 class CoachStatsSection extends StatefulWidget {

@@ -5,7 +5,7 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
+import 'package:muta_app/features/coach/domain/entities/coach_entity.dart';
 
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/widgets/coach_card.dart';

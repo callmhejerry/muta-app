@@ -5,7 +5,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 
-import '../../domain/entity/coach_guidance_entity.dart';
+import '../../domain/entities/coach_guidance_entity.dart';
 
 class GuidanceWidget extends StatelessWidget {
   final CoachGuidanceEntity guidanceEntity;
@@ -23,48 +23,43 @@ class GuidanceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: guidanceEntity,
-      builder: (context, child) {
-        return Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: const Color(0xffE7F2FE),
-            borderRadius: BorderRadius.circular(7),
-            border: Border.all(color: Color(0xffD1D5DB)),
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xffE7F2FE),
+        borderRadius: BorderRadius.circular(7),
+        border: Border.all(color: Color(0xffD1D5DB)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            guidanceEntity.text,
+            style: AppText.bodyBase.copyWith(color: AppColors.neutrals),
           ),
-          child: Column(
-            crossAxisAlignment: .start,
+          const Divider(height: 28),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                guidanceEntity.text,
-                style: AppText.bodyBase.copyWith(color: AppColors.neutrals),
+                DateFormat(
+                  'h:mm a | E, MMM d',
+                ).format(guidanceEntity.createdAt),
               ),
-              const Divider(height: 28),
-              Row(
-                mainAxisAlignment: .spaceBetween,
-                children: [
-                  Text(
-                    DateFormat(
-                      'h:mm a | E, MMM d',
-                    ).format(guidanceEntity.createdAt),
-                  ),
 
-                  _buildStatusWidget(),
-                ],
-              ),
+              _buildStatusWidget(),
             ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 
   Widget _buildStatusWidget() {
     switch (guidanceEntity.status) {
-      case .sending:
+      case CoachGuidanceStatus.sending:
         return SpinKitFadingCircle(color: AppColors.primaryColor, size: 20);
-      case .failed:
+      case CoachGuidanceStatus.failed:
         return GestureDetector(
           onTap: onRetry,
           child: Row(
@@ -74,26 +69,26 @@ class GuidanceWidget extends StatelessWidget {
             ],
           ),
         );
-      case .sent:
+      case CoachGuidanceStatus.sent:
         return InkWell(
           onTap: AppConfig.userType == UserType.coach ? onEdit : markAsDone,
           child: Row(
             spacing: 4,
             children: [
               Text(
-                AppConfig.userType == .coach ? "Edit" : "Done",
+                AppConfig.userType == UserType.coach ? "Edit" : "Done",
                 style: AppText.bodyBase.copyWith(color: AppColors.primaryColor),
               ),
               Icon(
-                AppConfig.userType == .coach ? Icons.edit : Icons.check,
+                AppConfig.userType == UserType.coach ? Icons.edit : Icons.check,
                 size: 14,
                 color: AppColors.primaryColor,
               ),
             ],
           ),
         );
-      case .pending:
-        if (AppConfig.userType == .user) {
+      case CoachGuidanceStatus.pending:
+        if (AppConfig.userType == UserType.user) {
           return InkWell(
             onTap: markAsDone,
             child: Row(

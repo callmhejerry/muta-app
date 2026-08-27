@@ -3,7 +3,7 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
-import 'package:muta_app/features/coach/domain/repo/coach_dashboard_repo.dart';
+import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo.dart';
 import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
 
 import 'coach_overview_bloc_state.dart';

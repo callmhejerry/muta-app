@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:muta_app/features/coach/domain/repo/coach_dashboard_repo.dart';
+import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo.dart';
 
 import 'coach_performance_bloc_state.dart';
 

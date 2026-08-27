@@ -17,7 +17,7 @@ import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recomme
 import '../../../workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
     show RecommendWorkoutBloc;
 import '../../bloc/coach_guidance_bloc/coach_guidance_bloc_state.dart';
-import '../../domain/entity/coach_guidance_entity.dart';
+import '../../domain/entities/coach_guidance_entity.dart';
 import '../widgets/guidance_text_box.dart';
 import '../widgets/guidance_widget.dart';
 import '../widgets/plans_button.dart';

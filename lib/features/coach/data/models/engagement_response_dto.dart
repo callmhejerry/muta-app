@@ -1,5 +1,9 @@
-import 'package:muta_app/features/coach/domain/entity/today_activity_entity.dart';
+import 'package:json_annotation/json_annotation.dart';
+import 'package:muta_app/features/coach/domain/entities/today_activity_entity.dart';
 
+part 'engagement_response_dto.g.dart';
+
+@JsonSerializable(createToJson: false)
 class EngagementResponseDto {
   final int engagementsCountCalls;
   final int engagementsCountChats;
@@ -8,19 +12,12 @@ class EngagementResponseDto {
 
   EngagementResponseDto({
     required this.engagementsCountCalls,
-    required this.totalNewChats,
     required this.engagementsCountChats,
     required this.unreadCount,
+    required this.totalNewChats,
   });
 
-  factory EngagementResponseDto.fromJson(Map<String, dynamic> json) {
-    return EngagementResponseDto(
-      engagementsCountCalls: json['engagementsCountCalls'],
-      totalNewChats: json['totalNewChats'],
-      unreadCount: json['unreadCount'],
-      engagementsCountChats: json['engagementsCountChats'],
-    );
-  }
+  factory EngagementResponseDto.fromJson(Map<String, dynamic> json) => _$EngagementResponseDtoFromJson(json);
 
   TodaysActivityEntity toTodaysActivity() {
     return TodaysActivityEntity(

@@ -8,7 +8,7 @@
 // import 'package:muta_app/core/widgets/app_button.dart';
 // import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 // import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
-// import 'package:muta_app/features/coach/domain/entity/coach_entity.dart';
+// import 'package:muta_app/features/coach/domain/entities/coach_entity.dart';
 // import 'package:muta_app/features/coach/presentation/widgets/coach_card.dart';
 // import 'package:muta_app/features/coach/presentation/widgets/coach_fliter_popup_menu.dart';
 

@@ -1,4 +1,4 @@
-import '../../domain/entity/coach_guidance_entity.dart';
+import '../../domain/entities/coach_guidance_entity.dart';
 
 sealed class CoachGuidanceBlocEvent {}
 
