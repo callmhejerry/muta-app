@@ -1,5 +1,5 @@
 import 'package:muta_app/client/app_client.dart';
-import 'package:muta_app/features/home/data/dto/health_nugget_dto.dart';
+import 'package:muta_app/features/home/data/models/health_nugget_dto.dart';
 
 class HealthNuggetRemoteDatasource {
   final AppClient appClient;

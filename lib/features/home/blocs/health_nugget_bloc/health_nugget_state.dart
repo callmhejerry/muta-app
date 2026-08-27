@@ -1,5 +1,5 @@
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
+import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
 
 class HealthNuggetBlocState {
   final StateStatus stateStatus;

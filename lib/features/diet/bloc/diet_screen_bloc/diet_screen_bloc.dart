@@ -6,8 +6,8 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/feed_key.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 
 enum DietFeedKind implements IFeedKind {
   all,

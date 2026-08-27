@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
-import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/daily_meal_breakdown_entity.dart';
 import 'package:muta_app/features/diet/presentation/widgets/meal_plan_widget.dart';
 
 class DayMealPlanWidget extends StatefulWidget {

@@ -1,8 +1,8 @@
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
 
 class WeeklyChallengeBlocState {
   final WeeklyChallengeEntity? weeklyChallengeEntity;

@@ -13,7 +13,7 @@ import 'package:muta_app/features/coach/bloc/coach_stats_bloc/coach_stats_bloc.d
 import 'package:muta_app/features/customer_support/presentation/bloc/customer_support_bloc/customer_support_bloc.dart';
 import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/features/forum/bloc/forum_bloc/forum_bloc.dart';
 import 'package:muta_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';

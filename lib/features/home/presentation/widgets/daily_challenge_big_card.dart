@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/datetime_extention.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 
 class DailyChallengeBigCard extends StatelessWidget {
   final DailyChallengeEntity dailyChallengeEntity;

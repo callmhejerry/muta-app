@@ -13,7 +13,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc_state.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 import 'package:muta_app/features/home/presentation/widgets/challenge_task_widget.dart';
 import 'package:muta_app/features/home/presentation/widgets/completed_challenge_notice_dialog.dart';
 import 'package:muta_app/features/home/presentation/widgets/exit_challenge_notice_dialog.dart';

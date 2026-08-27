@@ -1,15 +1,15 @@
 import 'package:mocktail/mocktail.dart';
 import 'package:muta_app/core/enums/auth_state.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
-import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
 import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
-import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
-import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
@@ -23,13 +23,13 @@ import 'package:muta_app/features/user_profile/data/notfication_reminder/notific
 import 'test_locator.dart';
 
 void setupDefaultMocks() {
-  final healthRepo = testSl<HealthNuggetRepository>();
+  final healthRepo = testSl<IHealthNuggetRepository>();
   when(
     () => healthRepo.getHealthNugget(),
   ).thenAnswer((_) async => HealthNuggetEntity.sample);
   when(() => healthRepo.healthNuggetStream).thenAnswer((_) => Stream.empty());
 
-  final challengeRepo = testSl<ChallengeRepository>();
+  final challengeRepo = testSl<IChallengeRepository>();
   when(
     () => challengeRepo.getDailyChallengeEntity(),
   ).thenAnswer((_) async => DailyChallengeEntity.sample);

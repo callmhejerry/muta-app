@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalChallengeDatasource {

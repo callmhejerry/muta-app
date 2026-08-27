@@ -5,7 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
 
 import 'package:muta_app/router/router.dart';
 

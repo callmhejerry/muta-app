@@ -14,10 +14,10 @@ import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo
 import 'package:muta_app/features/coach/domain/repositories/coach_guidance_repository.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_verification.dart';
 import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
-import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
-import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
@@ -43,7 +43,7 @@ void setupTestLocator() {
   testSl.registerLazySingleton<CoachGuidanceRepository>(() => MockCoachGuidanceRepository());
   testSl.registerLazySingleton<CustomerSupportRepository>(() => MockCustomerSupportRepository());
   testSl.registerLazySingleton<ForumRepository>(() => MockForumRepository());
-  testSl.registerLazySingleton<HealthNuggetRepository>(() => MockHealthNuggetRepository());
+  testSl.registerLazySingleton<IHealthNuggetRepository>(() => MockIHealthNuggetRepository());
   testSl.registerLazySingleton<ICallRepository>(() => MockICallRepository());
   testSl.registerLazySingleton<IChatRepository>(() => MockIChatRepository());
   testSl.registerLazySingleton<ICoachDashboardRepository>(() => MockICoachDashboardRepository());
@@ -55,8 +55,8 @@ void setupTestLocator() {
   testSl.registerLazySingleton<OrdersRepository>(() => MockOrdersRepository());
   testSl.registerLazySingleton<ProductRepository>(() => MockProductRepository());
   testSl.registerLazySingleton<IUserRepository>(() => MockUserRepository());
-  testSl.registerLazySingleton<ChallengeRepository>(() => MockChallengeRepository());
-  testSl.registerLazySingleton<HealthNuggetRepository>(() => MockHealthNuggetRepository());
+  testSl.registerLazySingleton<IChallengeRepository>(() => MockIChallengeRepository());
+  testSl.registerLazySingleton<IHealthNuggetRepository>(() => MockIHealthNuggetRepository());
   testSl.registerLazySingleton<IAnalysisrepository>(() => MockIAnalysisrepository());
   testSl.registerLazySingleton<PushNotificationService>(() => MockPushNotificationService());
   testSl.registerLazySingleton<CallNotificationService>(() => MockCallNotificationService());

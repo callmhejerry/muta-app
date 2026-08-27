@@ -6,9 +6,9 @@ import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/stop_plan_dialog.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
 
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
-import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
+import 'package:muta_app/features/diet/domain/entities/daily_meal_breakdown_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/shared/service/notification_service.dart';
 
 class DietPlanBloc extends Cubit<DietPlanBlocState> {
@@ -42,20 +42,14 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         dietPlanId: dietPlanId,
       );
 
-      final meals = List<DailyMealBreakdownEntity>.generate(
-        mealPlans.dailyMealBreakdownDto.length,
-        (index) {
-          return mealPlans.dailyMealBreakdownDto[index]
-              .toDailyMealBreakdownEntity(dayNumber: index + 1);
-        },
-      );
+      final meals = mealPlans.mealPlans;
 
       await scheduleNotificationReminderForDietPlan(
         meals,
         state.dietPlanEntity.planTitle,
       );
 
-      final hasDietPlanEnded = DateTime.now().isAfter(mealPlans.endDate);
+      final hasDietPlanEnded = DateTime.now().isAfter(mealPlans.endTime);
 
       emit(
         DietPlanBlocWithMealPlanState(
@@ -66,8 +60,8 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
               ? DietPlanStatus.completed
               : convertfromSeverStatus(mealPlans.status),
           currentWeekIndex: getWeekNumberWithinPlan(
-            mealPlans.startDate,
-            mealPlans.endDate,
+            mealPlans.startTime,
+            mealPlans.endTime,
             DateTime.now(),
           ),
         ),
@@ -136,20 +130,46 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
     return [WeeklyBreakDown(mealPlans: meals, weekNumber: 1)];
   }
 
+  List<WeeklyBreakDown> _updateMealStatus(
+    List<WeeklyBreakDown> mealPlans,
+    String mealId,
+    MealPlanStatus newStatus,
+  ) {
+    return mealPlans.map((week) {
+      final updatedDays = week.mealPlans.map((day) {
+        final updatedMeals = day.meals.map((meal) {
+          if (meal.id == mealId) {
+            return meal.copyWith(status: newStatus);
+          }
+          return meal;
+        }).toList();
+        return day.copyWith(meals: updatedMeals);
+      }).toList();
+      return week.copyWith(mealPlans: updatedDays);
+    }).toList();
+  }
+
   Future<void> markMealPlanAsEaten({required MealEntity mealPlan}) async {
     if (state is DietPlanBlocWithMealPlanState) {
+      final loadedState = state as DietPlanBlocWithMealPlanState;
       try {
-        // if (mealPlan.status != MealPlanStatus.initial) return;
-
-        mealPlan.updateStatus(MealPlanStatus.loading);
+        // Set loading
+        final loadingMeals = _updateMealStatus(loadedState.mealPlans, mealPlan.id, MealPlanStatus.loading);
+        emit(loadedState.copyWith(mealPlans: loadingMeals));
+        
         await dietRepository.markMealPlanAsEaten(
           mealPlanId: mealPlan.id,
           dietPlanId: state.dietPlanEntity.id,
         );
-        mealPlan.updateStatus(MealPlanStatus.eaten);
+        
+        // Set eaten
+        final eatenMeals = _updateMealStatus(loadingMeals, mealPlan.id, MealPlanStatus.eaten);
+        emit(loadedState.copyWith(mealPlans: eatenMeals));
       } catch (e, stackTrace) {
         showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
-        mealPlan.updateStatus(MealPlanStatus.initial);
+        // Revert to initial
+        final revertedMeals = _updateMealStatus((state as DietPlanBlocWithMealPlanState).mealPlans, mealPlan.id, MealPlanStatus.initial);
+        emit((state as DietPlanBlocWithMealPlanState).copyWith(mealPlans: revertedMeals));
       }
     }
   }
@@ -244,13 +264,7 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
         dietPlanId: state.dietPlanEntity.id,
       );
 
-      final meals = List<DailyMealBreakdownEntity>.generate(
-        mealPlans.dailyMealBreakdownDto.length,
-        (index) {
-          return mealPlans.dailyMealBreakdownDto[index]
-              .toDailyMealBreakdownEntity(dayNumber: index + 1);
-        },
-      );
+      final meals = mealPlans.mealPlans;
 
       await scheduleNotificationReminderForDietPlan(
         meals,
@@ -264,8 +278,8 @@ class DietPlanBloc extends Cubit<DietPlanBlocState> {
           mealPlans: convertWeeklyMealBreakdown(meals),
           status: convertfromSeverStatus(mealPlans.status),
           currentWeekIndex: getWeekNumberWithinPlan(
-            mealPlans.startDate,
-            mealPlans.endDate,
+            mealPlans.startTime,
+            mealPlans.endTime,
             DateTime.now(),
           ),
         ),

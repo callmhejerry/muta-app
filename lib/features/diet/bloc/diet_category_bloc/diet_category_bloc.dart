@@ -3,8 +3,8 @@ import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc_state.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 
 class DietCategoryBloc extends Cubit<DietCategoryBlocState> {
   final IDietRepository dietRepository;

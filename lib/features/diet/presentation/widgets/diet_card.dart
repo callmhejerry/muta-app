@@ -6,7 +6,7 @@ import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 
 import '../../../../core/utils/app_config.dart';

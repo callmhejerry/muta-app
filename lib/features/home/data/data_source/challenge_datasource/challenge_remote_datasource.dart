@@ -1,8 +1,8 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/home/data/data_source/challenge_datasource/challenge_endpoint.dart';
-import 'package:muta_app/features/home/data/dto/challenge_result_dto.dart';
-import 'package:muta_app/features/home/data/dto/daily_challenge_response_dto.dart';
-import 'package:muta_app/features/home/data/dto/weekly_challenge_response_dto.dart';
+import 'package:muta_app/features/home/data/models/challenge_result_dto.dart';
+import 'package:muta_app/features/home/data/models/daily_challenge_response_dto.dart';
+import 'package:muta_app/features/home/data/models/weekly_challenge_response_dto.dart';
 
 class ChallengeRemoteDatasource {
   final AppClient appClient;

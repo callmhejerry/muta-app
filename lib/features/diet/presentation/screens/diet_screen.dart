@@ -13,7 +13,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/custom_popup_menu.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_search_screen_state.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_categories_section.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_category_pop_up.dart';

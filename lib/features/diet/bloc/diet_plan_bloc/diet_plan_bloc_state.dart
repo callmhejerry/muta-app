@@ -1,5 +1,5 @@
-import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/daily_meal_breakdown_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 
 enum DietPlanStatus { notStarted, started, completed }
 
@@ -8,6 +8,16 @@ class WeeklyBreakDown {
   final int weekNumber;
 
   WeeklyBreakDown({required this.mealPlans, required this.weekNumber});
+
+  WeeklyBreakDown copyWith({
+    List<DailyMealBreakdownEntity>? mealPlans,
+    int? weekNumber,
+  }) {
+    return WeeklyBreakDown(
+      mealPlans: mealPlans ?? this.mealPlans,
+      weekNumber: weekNumber ?? this.weekNumber,
+    );
+  }
 }
 
 sealed class DietPlanBlocState {

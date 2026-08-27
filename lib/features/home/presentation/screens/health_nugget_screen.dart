@@ -13,7 +13,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_bloc.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
-import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
+import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:saver_gallery/saver_gallery.dart';
 import 'package:share_plus/share_plus.dart';
@@ -166,6 +166,7 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<HealthNuggetBloc, HealthNuggetBlocState>(
+      buildWhen: (prev, current) => prev.healthNuggetEntity?.id != current.healthNuggetEntity?.id,
       builder: (context, state) {
         final healthNugget = state.healthNuggetEntity!;
         return Scaffold(
@@ -265,10 +266,10 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
                         child: Column(
                           spacing: 2.4,
                           children: [
-                            ValueListenableBuilder(
-                              valueListenable: healthNugget.hasLiked,
-                              builder: (context, value, child) {
-                                if (value) {
+                            BlocSelector<HealthNuggetBloc, HealthNuggetBlocState, bool>(
+                              selector: (state) => state.healthNuggetEntity?.hasLiked ?? false,
+                              builder: (context, hasLiked) {
+                                if (hasLiked) {
                                   return Icon(
                                     Icons.favorite,
                                     color: Colors.white,
@@ -279,11 +280,16 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
                                 );
                               },
                             ),
-                            Text(
-                              healthNugget.likes.formatNumber(),
-                              style: AppText.tinyText.copyWith(
-                                color: Colors.white,
-                              ),
+                            BlocSelector<HealthNuggetBloc, HealthNuggetBlocState, int>(
+                              selector: (state) => state.healthNuggetEntity?.likes ?? 0,
+                              builder: (context, likes) {
+                                return Text(
+                                  likes.formatNumber(),
+                                  style: AppText.tinyText.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),
@@ -302,11 +308,16 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
                           spacing: 2.4,
                           children: [
                             SvgPicture.asset('assets/svgs/download.svg'),
-                            Text(
-                              healthNugget.downloads.formatNumber(),
-                              style: AppText.tinyText.copyWith(
-                                color: Colors.white,
-                              ),
+                            BlocSelector<HealthNuggetBloc, HealthNuggetBlocState, int>(
+                              selector: (state) => state.healthNuggetEntity?.downloads ?? 0,
+                              builder: (context, downloads) {
+                                return Text(
+                                  downloads.formatNumber(),
+                                  style: AppText.tinyText.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),
@@ -322,11 +333,16 @@ class _HealthNuggetScreenState extends State<HealthNuggetScreen> {
                           spacing: 2.4,
                           children: [
                             SvgPicture.asset('assets/svgs/share.svg'),
-                            Text(
-                              healthNugget.shares.formatNumber(),
-                              style: AppText.tinyText.copyWith(
-                                color: Colors.white,
-                              ),
+                            BlocSelector<HealthNuggetBloc, HealthNuggetBlocState, int>(
+                              selector: (state) => state.healthNuggetEntity?.shares ?? 0,
+                              builder: (context, shares) {
+                                return Text(
+                                  shares.formatNumber(),
+                                  style: AppText.tinyText.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                );
+                              },
                             ),
                           ],
                         ),

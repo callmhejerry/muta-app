@@ -37,15 +37,17 @@ import 'package:muta_app/features/coach/domain/repositories/coach_verification.d
 import 'package:muta_app/features/customer_support/data/customer_support_data_source.dart';
 import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
-import 'package:muta_app/features/diet/data/repository/diet_repository.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/diet/data/repositories/diet_repository.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/features/forum/data/datasource/forum_datasource.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
 import 'package:muta_app/features/home/data/data_source/challenge_datasource/challenge_remote_datasource.dart';
 import 'package:muta_app/features/home/data/data_source/challenge_datasource/local_challenge_datasource.dart';
 import 'package:muta_app/features/home/data/data_source/health_nugget_datasource/health_remote_datasource.dart';
-import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
-import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
+import 'package:muta_app/features/home/data/repositories/challenge_repository.dart';
+import 'package:muta_app/features/home/data/repositories/health_nugget_repository.dart';
 import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasource.dart';
 import 'package:muta_app/features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
 import 'package:muta_app/features/muta_store/data/datasource/orders/order_datasource.dart';
@@ -195,14 +197,14 @@ void registerRepositories() {
     ),
   );
 
-  sl.registerLazySingleton(
+  sl.registerLazySingleton<IChallengeRepository>(
     () => ChallengeRepository(
       localChallengeDatasource: sl(),
       remoteChallengeDatasource: sl(),
     ),
   );
 
-  sl.registerLazySingleton<HealthNuggetRepository>(
+  sl.registerLazySingleton<IHealthNuggetRepository>(
     () => HealthNuggetRepository(healthNuggetRemoteDatasource: sl()),
   );
 

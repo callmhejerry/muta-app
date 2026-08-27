@@ -1,5 +1,5 @@
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 
 enum ChallengeStatus {
   started,

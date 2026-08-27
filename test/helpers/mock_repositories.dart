@@ -15,10 +15,10 @@ import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo
 import 'package:muta_app/features/coach/domain/repositories/coach_guidance_repository.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_verification.dart';
 import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
-import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
-import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
@@ -29,11 +29,11 @@ import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_r
 
 class MockAuthRepository extends Mock implements IAuthRepository {}
 class MockCartRepository extends Mock implements CartRepository {}
-class MockChallengeRepository extends Mock implements ChallengeRepository {}
+class MockIChallengeRepository extends Mock implements IChallengeRepository {}
 class MockCoachGuidanceRepository extends Mock implements CoachGuidanceRepository {}
 class MockCustomerSupportRepository extends Mock implements CustomerSupportRepository {}
 class MockForumRepository extends Mock implements ForumRepository {}
-class MockHealthNuggetRepository extends Mock implements HealthNuggetRepository {}
+class MockIHealthNuggetRepository extends Mock implements IHealthNuggetRepository {}
 class MockICallRepository extends Mock implements ICallRepository {}
 class MockIChatRepository extends Mock implements IChatRepository {}
 class MockICoachDashboardRepository extends Mock implements ICoachDashboardRepository {}

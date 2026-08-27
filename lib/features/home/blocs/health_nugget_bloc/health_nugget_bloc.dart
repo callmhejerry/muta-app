@@ -4,11 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/home/blocs/health_nugget_bloc/health_nugget_state.dart';
-import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
-import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
+import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
+import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
 
 class HealthNuggetBloc extends Cubit<HealthNuggetBlocState> {
-  final HealthNuggetRepository healthNuggetRepository;
+  final IHealthNuggetRepository healthNuggetRepository;
 
   late final StreamSubscription<HealthNuggetEntity>
   _healthNuggetStreamSubscription;
@@ -100,23 +100,25 @@ class HealthNuggetBloc extends Cubit<HealthNuggetBlocState> {
 
   Future<void> likeAndUnlike({required String id}) async {
     if (state.healthNuggetEntity == null) return;
-    final hasLiked = state.healthNuggetEntity!.hasLiked.value;
+    final hasLiked = state.healthNuggetEntity!.hasLiked;
     final likes = state.healthNuggetEntity!.likes;
-    state.healthNuggetEntity!.hasLiked.value = !hasLiked;
     emit(
       state.copyWith(
         healthNuggetEntity: state.healthNuggetEntity?.copyWith(
           likes: hasLiked ? likes - 1 : likes + 1,
+          hasLiked: !hasLiked,
         ),
       ),
     );
     try {
       await healthNuggetRepository.likeAndUnlikeHealthNugget(id: id);
     } catch (e, stackTrace) {
-      state.healthNuggetEntity!.hasLiked.value = hasLiked;
       emit(
         state.copyWith(
-          healthNuggetEntity: state.healthNuggetEntity?.copyWith(likes: likes),
+          healthNuggetEntity: state.healthNuggetEntity?.copyWith(
+            likes: likes,
+            hasLiked: hasLiked,
+          ),
         ),
       );
       showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);

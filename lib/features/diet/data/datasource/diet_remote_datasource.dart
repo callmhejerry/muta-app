@@ -1,9 +1,9 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/features/diet/data/datasource/diet_endpoint.dart';
-import 'package:muta_app/features/diet/data/dto/active_diet_response_dto.dart';
-import 'package:muta_app/features/diet/data/dto/diet_response_dto.dart';
+import 'package:muta_app/features/diet/data/models/active_diet_response_dto.dart';
+import 'package:muta_app/features/diet/data/models/diet_response_dto.dart';
 
-import '../dto/diet_category_response_dto.dart';
+import '../models/diet_category_response_dto.dart';
 
 class DietRemoteDatasource {
   final AppClient appClient;

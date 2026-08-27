@@ -1,5 +1,5 @@
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 
 class DietCategoryBlocState {
   final StateStatus status;

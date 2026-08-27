@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
 
 import 'recommend_diet_bloc_state.dart';
 

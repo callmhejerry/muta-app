@@ -6,8 +6,8 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc_state.dart';
-import 'package:muta_app/features/diet/entities/daily_meal_breakdown_entity.dart';
-import 'package:provider/provider.dart';
+import 'package:muta_app/features/diet/domain/entities/daily_meal_breakdown_entity.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MealPlanWidget extends StatelessWidget {
   final MealEntity meal;
@@ -27,9 +27,21 @@ class MealPlanWidget extends StatelessWidget {
         final maxWidth = MediaQuery.sizeOf(context).width;
         final width = maxWidth - 40;
 
-        return ListenableBuilder(
-          listenable: meal,
-          builder: (context, _) {
+        return BlocSelector<DietPlanBloc, DietPlanBlocState, MealEntity>(
+          selector: (state) {
+            if (state is DietPlanBlocWithMealPlanState) {
+              for (final week in state.mealPlans) {
+                for (final d in week.mealPlans) {
+                  for (final m in d.meals) {
+                    if (m.id == meal.id) return m;
+                  }
+                }
+              }
+            }
+            return meal;
+          },
+          
+          builder: (context, meal) {
             return Opacity(
               opacity: day == null
                   ? 1

@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_category_pop_up.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_plan_section.dart';
 

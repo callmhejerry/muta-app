@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
 
 class WeeklyChallengeBigCard extends StatelessWidget {
   final WeeklyChallengeEntity weeklyChallengeEntity;

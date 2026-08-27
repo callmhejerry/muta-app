@@ -1,10 +1,10 @@
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
 import 'package:muta_app/features/analysis/entities/sleep_log_entity.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/entities/health_nugget_entity.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
+import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/active_workout_plan_entity.dart';
 import 'package:muta_app/features/workout_plans/entities/workout_plan_entity.dart';
 

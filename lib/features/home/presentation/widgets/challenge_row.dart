@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/features/home/presentation/widgets/daily_challenge_card.dart';
 import 'package:muta_app/features/home/presentation/widgets/weekly_challenge_card.dart';
 

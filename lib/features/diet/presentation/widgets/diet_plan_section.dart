@@ -6,7 +6,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:shimmer/shimmer.dart';
 

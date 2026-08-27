@@ -6,12 +6,26 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
 import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc_state.dart';
-import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
+import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
 
-import 'package:muta_app/features/home/entities/daily_challenge.dart';
+import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
 
 class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
-  final ChallengeRepository challengeRepository;
+  void _updateTaskStatus(String taskId, ChallengeTaskEntityStatus newStatus) {
+    if (state.tasks == null) return;
+    final updatedTasks = state.tasks!.map((task) {
+      if (task.id == taskId) {
+        return task.copyWith(status: newStatus);
+      }
+      return task;
+    }).toList();
+    emit(state.copyWith(
+      tasks: updatedTasks,
+      weeklyChallengeEntity: state.weeklyChallengeEntity?.copyWith(tasks: updatedTasks),
+    ));
+  }
+
+  final IChallengeRepository challengeRepository;
   WeeklyChallengeBloc({required this.challengeRepository})
     : super(
         WeeklyChallengeBlocState(
@@ -91,10 +105,12 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
   void endChallege() {
     if (state.tasks == null) return;
     if (state.challengeStatus == ChallengeStatus.started) {
-      for (var task in state.tasks!) {
-        task.changeStatus(ChallengeTaskEntityStatus.notDone);
-      }
-      emit(state.copyWith(challengeStatus: ChallengeStatus.ended));
+      final updatedTasks = state.tasks!.map((task) => task.copyWith(status: ChallengeTaskEntityStatus.notDone)).toList();
+      emit(state.copyWith(
+        tasks: updatedTasks,
+        weeklyChallengeEntity: state.weeklyChallengeEntity?.copyWith(tasks: updatedTasks),
+        challengeStatus: ChallengeStatus.ended,
+      ));
     }
   }
 
@@ -131,13 +147,12 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
   }) async {
     if (task.status == ChallengeTaskEntityStatus.loading) return;
     try {
-      task.changeStatus(ChallengeTaskEntityStatus.loading);
-      emit(state);
+      _updateTaskStatus(task.id, ChallengeTaskEntityStatus.loading);
       final taskId = task.id;
       final challengeId = state.weeklyChallengeEntity?.id;
 
       if (challengeId == null) {
-        task.changeStatus(ChallengeTaskEntityStatus.none);
+        _updateTaskStatus(task.id, ChallengeTaskEntityStatus.none);
         return;
       }
 
@@ -146,13 +161,11 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
         challengeId: challengeId,
       );
 
-      task.changeStatus(ChallengeTaskEntityStatus.done);
-      emit(state);
+      _updateTaskStatus(task.id, ChallengeTaskEntityStatus.done);
       checkIfAllTaskIsCompleted(onCompleted);
     } catch (e, stackTrace) {
       showErrorMessage(e.toString(), error: e, stackTrace: stackTrace);
-      task.changeStatus(ChallengeTaskEntityStatus.none);
-      emit(state);
+      _updateTaskStatus(task.id, ChallengeTaskEntityStatus.none);
     }
   }
 

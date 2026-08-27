@@ -14,7 +14,7 @@ import 'package:muta_app/features/coach/presentation/screens/view_recommeded_wor
 import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
 import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
 import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
-import 'package:muta_app/features/diet/entities/diet_plan_entity.dart';
+import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
 import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen.dart';
