@@ -20,6 +20,8 @@ import 'package:muta_app/features/calls/domain/repositories/i_call_repository.da
 import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
 import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
+import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
+import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
 import 'test_locator.dart';
 
 void setupDefaultMocks() {
@@ -129,6 +131,9 @@ void setupDefaultMocks() {
 
   final callRepo = testSl<ICallRepository>();
   when(() => callRepo.onCallUpdate).thenAnswer((_) => Stream.empty());
+  when(() => callRepo.getCallHistory()).thenAnswer((_) async => []);
+  when(() => callRepo.getMissedCalls(callType: any(named: 'callType'))).thenAnswer((_) async => []);
+  when(() => callRepo.getAllScheduledCalls()).thenAnswer((_) async => []);
 
   final webSocketClient = testSl<WebSocketClient>();
   when(
@@ -158,8 +163,18 @@ void setupDefaultMocks() {
   when(
     () => notificationReminderDs.getSoundNotificationSetting(),
   ).thenAnswer((_) async => true);
+  when(
+    () => notificationReminderDs.hasSetInitialNotificationSetting(),
+  ).thenAnswer((_) async => true);
 
   final forumRepo = testSl<ForumRepository>();
   when(() => forumRepo.likeMessageStream).thenAnswer((_) => Stream.empty());
   when(() => forumRepo.messageUpdatesStream).thenAnswer((_) => Stream.empty());
+
+  final orderRepo = testSl<OrdersRepository>();
+  when(() => orderRepo.getOrders()).thenAnswer((_) async => []);
+
+  final productRepo = testSl<ProductRepository>();
+  when(() => productRepo.getAllProducts(limit: any(named: 'limit'), page: any(named: 'page'))).thenAnswer((_) async => []);
+  when(() => productRepo.getProductCategories()).thenAnswer((_) async => []);
 }

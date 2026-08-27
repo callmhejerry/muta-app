@@ -1,3 +1,4 @@
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,7 +51,9 @@ class CoachClientView extends StatelessWidget {
 
               return InkWell(
                 onTap: () {
-                  ChatRootRoute(chatId: chat.chatId).push(context);
+                  (AppConfig.userType == UserType.user
+                      ? UserChatRoute(chatId: chat.chatId).push(context)
+                      : CoachChatRoute(chatId: chat.chatId).push(context));
                 },
                 child: Container(
                   padding: .symmetric(horizontal: 20, vertical: 14),

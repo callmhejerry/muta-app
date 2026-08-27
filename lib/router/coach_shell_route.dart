@@ -1,3 +1,9 @@
+import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
+import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
@@ -8,10 +14,8 @@ import 'package:muta_app/features/muta_store/presentation/screen/search_product_
 
 import '../features/home/coach_app_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:muta_app/shared/bloc_providers.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc.dart';
-import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
-import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/coach/bloc/coach_verification_bloc/coach_verification_bloc.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
@@ -22,6 +26,7 @@ import 'package:muta_app/features/user_profile/bloc/verify_phone_number_bloc/ver
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_personal_overview_screen.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_verification_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/notification_setting_screeen.dart';
@@ -46,6 +51,12 @@ final GlobalKey<NavigatorState> coachShellNavigatorKey = GlobalKey<NavigatorStat
 @TypedShellRoute<CoachShellRouteData>(
   routes: [
     TypedGoRoute<CoachOverviewRoute>(path: '/coach-overview'),
+
+    TypedGoRoute<CoachCoachProfileRoute>(path: '/coach-profile'),
+    TypedGoRoute<CoachChatRoute>(path: '/chat'),
+    TypedGoRoute<CoachVoiceCallRoute>(path: '/voice-call'),
+    TypedGoRoute<CoachVideoCallRoute>(path: '/video-call'),
+
     TypedGoRoute<CoachChatListRoute>(path: '/coach-chat-list'),
     TypedGoRoute<CoachCallHistoryRoute>(path: '/coach-call-history'),
     TypedGoRoute<CoachForumRoute>(path: '/coach-forum'),
@@ -89,7 +100,13 @@ class CoachShellRouteData extends ShellRouteData {
   static final GlobalKey<NavigatorState> $navigatorKey = coachShellNavigatorKey;
   @override
   Widget builder(BuildContext context, GoRouterState state, Widget navigator) {
-    return CoachAppShell(child: navigator);
+    return MultiBlocProvider(
+      providers: [
+        ...sharedBlocProviders,
+        ...coachBlocProviders,
+      ],
+      child: CoachAppShell(child: navigator),
+    );
   }
 }
 
@@ -97,12 +114,6 @@ class CoachOverviewRoute extends GoRouteData with $CoachOverviewRoute {
   const CoachOverviewRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) => CoachOverviewScreen();
-}
-
-class CoachChatListRoute extends GoRouteData with $CoachChatListRoute {
-  const CoachChatListRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) => ChatListScreen(showBackArrow: false);
 }
 
 class CoachCallHistoryRoute extends GoRouteData with $CoachCallHistoryRoute {
@@ -219,7 +230,7 @@ class CoachSelectPaymentRoute extends GoRouteData with $CoachSelectPaymentRoute 
 class CoachUserProfileRoute extends GoRouteData with $CoachUserProfileRoute {
   const CoachUserProfileRoute();
   @override
-  Widget build(BuildContext context, GoRouterState state) => CoachUserProfileScreen();
+  Widget build(BuildContext context, GoRouterState state) => const CoachUserProfileScreen();
 }
 
 class CoachPersonalOverviewRoute extends GoRouteData with $CoachPersonalOverviewRoute {
@@ -295,4 +306,52 @@ class CoachVerificationRoute extends GoRouteData with $CoachVerificationRoute {
       child: const CoachVerificationScreen(),
     );
   }
+}
+
+
+class CoachCoachProfileRoute extends GoRouteData with $CoachCoachProfileRoute {
+  const CoachCoachProfileRoute({required this.$extra});
+  final Map<String, dynamic>? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    final data = $extra!;
+    return CoachProfileScreen(
+      fullname: data['fullName'],
+      gender: data['gender'],
+      image: data['image'],
+      isVerified: data['isVerified'],
+      location: data['location'],
+      specialties: data['specialties'],
+      yearsOfExperience: data['yearsOfExperience'],
+    );
+  }
+}
+
+class CoachChatRoute extends GoRouteData with $CoachChatRoute {
+  const CoachChatRoute({required this.chatId});
+  final String chatId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ChatScreen(chatId: chatId);
+}
+
+class CoachVoiceCallRoute extends GoRouteData with $CoachVoiceCallRoute {
+  const CoachVoiceCallRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => VoiceCallScreen();
+}
+
+class CoachVideoCallRoute extends GoRouteData with $CoachVideoCallRoute {
+  const CoachVideoCallRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => VideoCallScreen();
+}
+
+
+
+class CoachChatListRoute extends GoRouteData with $CoachChatListRoute {
+  const CoachChatListRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => ChatListScreen();
 }

@@ -1,3 +1,4 @@
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -86,7 +87,9 @@ class CallHistoryTile extends StatelessWidget {
                       imageUrl: caller.imageUrl,
                     ),
                   );
-                  const VoiceCallRoute().push(context);
+                  (AppConfig.userType == UserType.user
+                      ? const UserVoiceCallRoute().push(context)
+                      : const CoachVoiceCallRoute().push(context));
                 },
                 child: SvgPicture.asset('assets/svgs/call.svg'),
               ),
@@ -100,7 +103,9 @@ class CallHistoryTile extends StatelessWidget {
                       imageUrl: caller.imageUrl,
                     ),
                   );
-                  const VideoCallRoute().push(context);
+                  (AppConfig.userType == UserType.user
+                      ? const UserVideoCallRoute().push(context)
+                      : const CoachVideoCallRoute().push(context));
                 },
                 child: SvgPicture.asset('assets/svgs/video.svg'),
               ),

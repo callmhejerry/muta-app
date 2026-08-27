@@ -1,3 +1,4 @@
+import 'package:muta_app/core/utils/app_config.dart';
 import 'dart:async';
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -130,9 +131,21 @@ class CallBloc extends Cubit<CallBlocState> {
       );
 
       if (call.callType == CallType.audio) {
-        const VoiceCallRoute().push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
+        (AppConfig.userType == UserType.user
+            ? const UserVoiceCallRoute().push(
+                AppRouter.router.routerDelegate.navigatorKey.currentContext!,
+              )
+            : const CoachVoiceCallRoute().push(
+                AppRouter.router.routerDelegate.navigatorKey.currentContext!,
+              ));
       } else {
-        const VideoCallRoute().push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
+        (AppConfig.userType == UserType.user
+            ? const UserVideoCallRoute().push(
+                AppRouter.router.routerDelegate.navigatorKey.currentContext!,
+              )
+            : const CoachVideoCallRoute().push(
+                AppRouter.router.routerDelegate.navigatorKey.currentContext!,
+              ));
       }
 
       if (!await checkPermission()) return;

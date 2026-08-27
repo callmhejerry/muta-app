@@ -20,6 +20,9 @@ class MainActivity: FlutterFragmentActivity(){
                 CallkitEventCallback.CallEvent.DECLINE -> {
                     // Do something with decline
                 }
+                else -> {
+                    // Handle other cases
+                }
             }
         }
     }

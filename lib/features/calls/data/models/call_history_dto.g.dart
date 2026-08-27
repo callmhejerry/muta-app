@@ -21,10 +21,3 @@ CallHistoryDto _$CallHistoryDtoFromJson(Map<String, dynamic> json) =>
       callType: json['callType'] as String,
       hasRead: json['hasRead'] as bool,
     );
-
-CallUserDto _$CallUserDtoFromJson(Map<String, dynamic> json) => CallUserDto(
-  id: json['_id'] as String,
-  firstName: json['firstName'] as String? ?? '',
-  lastName: json['lastName'] as String? ?? '',
-  imageUrl: json['imageUrl'] as String?,
-);

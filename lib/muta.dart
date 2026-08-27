@@ -11,7 +11,6 @@ import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challe
 import 'package:muta_app/locator.dart';
 
 import 'package:muta_app/router/router.dart';
-import 'package:muta_app/shared/bloc_providers.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:toastification/toastification.dart';
 
@@ -67,19 +66,13 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final authBloc = context.watch<AuthBloc>();
-    final authToken = authBloc.state.token ?? '';
-    return MultiBlocProvider(
-      key: ValueKey(authToken),
-      providers: blocProviders,
-      child: ToastificationWrapper(
-        config: ToastificationConfig(),
-        child: MaterialApp.router(
-          routerConfig: AppRouter.router,
-          theme: AppTheme.defaultTheme,
-          title: 'MutaFit',
-          debugShowCheckedModeBanner: false,
-        ),
+    return ToastificationWrapper(
+      config: ToastificationConfig(),
+      child: MaterialApp.router(
+        routerConfig: AppRouter.router,
+        theme: AppTheme.defaultTheme,
+        title: 'MutaFit',
+        debugShowCheckedModeBanner: false,
       ),
     );
   }

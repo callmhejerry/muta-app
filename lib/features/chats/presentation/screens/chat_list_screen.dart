@@ -107,7 +107,9 @@ class _ChatListScreenState extends State<ChatListScreen> {
                 const CoachCallHistoryRoute().push(context);
                 return;
               }
-              const CallHistoryRootRoute().push(context);
+              (AppConfig.userType == UserType.user
+                  ? const UserCallHistoryRoute().push(context)
+                  : const CoachCallHistoryRoute().push(context));
             },
             icon: SvgPicture.asset('assets/svgs/call.svg'),
           ),

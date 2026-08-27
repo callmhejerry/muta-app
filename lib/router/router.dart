@@ -3,13 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
-import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc.dart';
-import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
-import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
-import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
-import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
-import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/view_recommeded_workout_plan.dart';
 import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
 import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
@@ -26,7 +19,7 @@ import 'package:muta_app/features/subscription/bloc/redeem_subscription_bloc/red
 import 'package:muta_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart';
+import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart' as user_profile_routes;
 import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
 import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
@@ -40,7 +33,7 @@ import 'package:muta_app/router/user_shell_route.dart';
 import 'package:muta_app/router/redirect.dart';
 import 'package:muta_app/router/go_router_refresh_stream.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
-import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
+import 'package:muta_app/features/subscription/presentation/subscription_route.dart' as subscription_routes;
 
 export 'user_shell_route.dart' hide $appRoutes;
 export 'coach_shell_route.dart' hide $appRoutes;
@@ -55,8 +48,12 @@ abstract class AppRouter {
   static GlobalKey<NavigatorState> rootNavigatorKey =
       GlobalKey<NavigatorState>();
 
-  static late final GoRouter router;
+  static late GoRouter router;
   static bool _isInitialized = false;
+
+  static void resetForTest() {
+    _isInitialized = false;
+  }
 
   static void setupRouter(AuthBloc authBloc) {
     if (_isInitialized) return;
@@ -89,11 +86,10 @@ abstract class AppRouter {
         $splashRoute,
         $coachShellRouteData,
         $userShellRouteData,
-        ...userProfileRoutes,
-        ...subscriptionRoutes,
+        ...user_profile_routes.$appRoutes,
+        ...subscription_routes.$appRoutes,
         ...authRoutes,
         ...onboardingRoutes,
-        ...$appRoutes,
       ],
     );
   }
@@ -299,64 +295,3 @@ class NotificationRoute extends GoRouteData with $NotificationRoute {
       const NotificationScreen();
 }
 
-@TypedGoRoute<CoachProfileRootRoute>(path: '/coach-profile')
-class CoachProfileRootRoute extends GoRouteData with $CoachProfileRootRoute {
-  const CoachProfileRootRoute({required this.$extra});
-  final Map<String, dynamic>? $extra;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    final data = $extra!;
-    return CoachProfileScreen(
-      fullname: data['fullName'],
-      gender: data['gender'],
-      image: data['image'],
-      isVerified: data['isVerified'],
-      location: data['location'],
-      specialties: data['specialties'],
-      yearsOfExperience: data['yearsOfExperience'],
-    );
-  }
-}
-
-@TypedGoRoute<ChatListRootRoute>(path: '/chat-list')
-class ChatListRootRoute extends GoRouteData with $ChatListRootRoute {
-  const ChatListRootRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) => ChatListScreen();
-}
-
-@TypedGoRoute<ChatRootRoute>(path: '/chat')
-class ChatRootRoute extends GoRouteData with $ChatRootRoute {
-  const ChatRootRoute({required this.chatId});
-  final String chatId;
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      ChatScreen(chatId: chatId);
-}
-
-@TypedGoRoute<VoiceCallRoute>(path: '/voice-call')
-class VoiceCallRoute extends GoRouteData with $VoiceCallRoute {
-  const VoiceCallRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) => VoiceCallScreen();
-}
-
-@TypedGoRoute<VideoCallRoute>(path: '/video-call')
-class VideoCallRoute extends GoRouteData with $VideoCallRoute {
-  const VideoCallRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) => VideoCallScreen();
-}
-
-@TypedGoRoute<CallHistoryRootRoute>(path: '/call-history')
-class CallHistoryRootRoute extends GoRouteData with $CallHistoryRootRoute {
-  const CallHistoryRootRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => CallHistoryBloc(callRepository: sl()),
-      child: CallHistoryScreen(),
-    );
-  }
-}

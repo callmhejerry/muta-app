@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -63,6 +64,7 @@ class NotificationService {
   }
 
   static void onAppOpen() async {
+    if (Platform.environment.containsKey('FLUTTER_TEST')) return;
     final NotificationAppLaunchDetails? notificationAppLaunchDetails =
         await _notificationsPlugin.getNotificationAppLaunchDetails();
     if (notificationAppLaunchDetails?.didNotificationLaunchApp ?? false) {
@@ -98,7 +100,9 @@ class NotificationService {
     final context = AppRouter.rootNavigatorKey.currentContext;
     if (context == null) return;
     if (AppConfig.userType == .user) {
-      const CallHistoryRootRoute().push(context);
+      (AppConfig.userType == UserType.user
+          ? const UserCallHistoryRoute().push(context)
+          : const CoachCallHistoryRoute().push(context));
     } else {
       context.read<CoachNavigationBloc>().onTap(context: context, index: 2);
     }

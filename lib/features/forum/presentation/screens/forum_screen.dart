@@ -139,7 +139,9 @@ class _ForumScreenState extends State<ForumScreen> {
                 if (state.activeSubscriptionPlanEntity != null) {
                   return InkWell(
                     onTap: () {
-                      const ChatListRootRoute().push(context);
+                      (AppConfig.userType == UserType.user
+                          ? const UserChatListRoute().push(context)
+                          : const CoachChatListRoute().push(context));
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(

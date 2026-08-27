@@ -1,3 +1,4 @@
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -84,7 +85,9 @@ class MissedCallsSection extends StatelessWidget {
               ),
               InkWell(
                 onTap: () {
-                  const CallHistoryRootRoute().push(context);
+                  (AppConfig.userType == UserType.user
+                      ? const UserCallHistoryRoute().push(context)
+                      : const CoachCallHistoryRoute().push(context));
                 },
                 child: Text(
                   "Go to Calls",
@@ -165,7 +168,9 @@ class MissedCallsSection extends StatelessWidget {
                               imageUrl: caller.imageUrl,
                             ),
                           );
-                          const VoiceCallRoute().push(context);
+                          (AppConfig.userType == UserType.user
+                              ? const UserVoiceCallRoute().push(context)
+                              : const CoachVoiceCallRoute().push(context));
                         } else {
                           callBloc.makeVideoCall(
                             callRecipient: CallUserEntity(
@@ -174,7 +179,9 @@ class MissedCallsSection extends StatelessWidget {
                               imageUrl: caller.imageUrl,
                             ),
                           );
-                          const VideoCallRoute().push(context);
+                          (AppConfig.userType == UserType.user
+                              ? const UserVideoCallRoute().push(context)
+                              : const CoachVideoCallRoute().push(context));
                         }
                       },
                       child: Row(
@@ -212,7 +219,11 @@ class MissedCallsSection extends StatelessWidget {
                           final chat = chatState.privateChats.values.firstWhere(
                             (chat) => chat.receiver.id == caller.userId,
                           );
-                          ChatRootRoute(chatId: chat.chatId).push(context);
+                          (AppConfig.userType == UserType.user
+                              ? UserChatRoute(chatId: chat.chatId).push(context)
+                              : CoachChatRoute(
+                                  chatId: chat.chatId,
+                                ).push(context));
                         } catch (e) {
                           context.read<CoachNavigationBloc>().onTap(
                             context: context,

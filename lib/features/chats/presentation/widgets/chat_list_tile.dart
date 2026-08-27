@@ -1,3 +1,4 @@
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -17,7 +18,9 @@ class ChatListTile extends StatelessWidget {
       builder: (context, child) {
         return InkWell(
           onTap: () {
-            ChatRootRoute(chatId: chat.chatId).push(context);
+            (AppConfig.userType == UserType.user
+                ? UserChatRoute(chatId: chat.chatId).push(context)
+                : CoachChatRoute(chatId: chat.chatId).push(context));
           },
           child: Container(
             color: chat.unreadMessageCount != null ? Color(0xffEFF6FF) : null,

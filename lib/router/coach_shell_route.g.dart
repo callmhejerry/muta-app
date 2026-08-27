@@ -18,6 +18,26 @@ RouteBase get $coachShellRouteData => ShellRouteData.$route(
       factory: $CoachOverviewRoute._fromState,
     ),
     GoRouteData.$route(
+      path: '/coach-profile',
+      hasOverriddenOnExit: false,
+      factory: $CoachCoachProfileRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: '/chat',
+      hasOverriddenOnExit: false,
+      factory: $CoachChatRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: '/voice-call',
+      hasOverriddenOnExit: false,
+      factory: $CoachVoiceCallRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: '/video-call',
+      hasOverriddenOnExit: false,
+      factory: $CoachVideoCallRoute._fromState,
+    ),
+    GoRouteData.$route(
       path: '/coach-chat-list',
       hasOverriddenOnExit: false,
       factory: $CoachChatListRoute._fromState,
@@ -139,6 +159,97 @@ mixin $CoachOverviewRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/coach-overview');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachCoachProfileRoute on GoRouteData {
+  static CoachCoachProfileRoute _fromState(GoRouterState state) =>
+      CoachCoachProfileRoute($extra: state.extra as Map<String, dynamic>?);
+
+  CoachCoachProfileRoute get _self => this as CoachCoachProfileRoute;
+
+  @override
+  String get location => GoRouteData.$location('/coach-profile');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+mixin $CoachChatRoute on GoRouteData {
+  static CoachChatRoute _fromState(GoRouterState state) =>
+      CoachChatRoute(chatId: state.uri.queryParameters['chat-id']!);
+
+  CoachChatRoute get _self => this as CoachChatRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/chat', queryParams: {'chat-id': _self.chatId});
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachVoiceCallRoute on GoRouteData {
+  static CoachVoiceCallRoute _fromState(GoRouterState state) =>
+      const CoachVoiceCallRoute();
+
+  @override
+  String get location => GoRouteData.$location('/voice-call');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachVideoCallRoute on GoRouteData {
+  static CoachVideoCallRoute _fromState(GoRouterState state) =>
+      const CoachVideoCallRoute();
+
+  @override
+  String get location => GoRouteData.$location('/video-call');
 
   @override
   void go(BuildContext context) => context.go(location);

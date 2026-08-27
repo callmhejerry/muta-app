@@ -1,3 +1,11 @@
+
+import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
+import 'package:muta_app/features/chats/presentation/screens/chat_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/voice_call_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/video_call_screen.dart';
+import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
+import 'package:muta_app/features/calls/bloc/call_history_bloc/call_history_bloc.dart';
+import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -26,6 +34,9 @@ import 'package:muta_app/features/muta_store/presentation/screen/select_payment_
 import '../features/muta_store/entities/product_entity.dart';
 import '../features/muta_store/presentation/screen/product_screen.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:muta_app/shared/bloc_providers.dart';
+
 part 'user_shell_route.g.dart';
 
 final GlobalKey<NavigatorState> userShellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'userShell');
@@ -34,6 +45,13 @@ final GlobalKey<NavigatorState> userShellNavigatorKey = GlobalKey<NavigatorState
   routes: [
     TypedGoRoute<HomeRoute>(path: '/home'),
     TypedGoRoute<DietRoute>(path: '/diet-screen'),
+    TypedGoRoute<UserCoachProfileRoute>(path: '/coach-profile'),
+    TypedGoRoute<UserChatListRoute>(path: '/chat-list'),
+    TypedGoRoute<UserChatRoute>(path: '/chat'),
+    TypedGoRoute<UserVoiceCallRoute>(path: '/voice-call'),
+    TypedGoRoute<UserVideoCallRoute>(path: '/video-call'),
+    TypedGoRoute<UserCallHistoryRoute>(path: '/call-history'),
+
     TypedGoRoute<WorkoutPlansRoute>(path: '/workout-plan'),
     TypedGoRoute<ForumRoute>(path: '/forum'),
     TypedGoRoute<MutaStoreRoute>(
@@ -63,7 +81,13 @@ class UserShellRouteData extends ShellRouteData {
   
   @override
   Widget builder(BuildContext context, GoRouterState state, Widget navigator) {
-    return UserAppShell(child: navigator);
+    return MultiBlocProvider(
+      providers: [
+        ...sharedBlocProviders,
+        ...userBlocProviders,
+      ],
+      child: UserAppShell(child: navigator),
+    );
   }
 }
 
@@ -225,6 +249,63 @@ class SelectPlanRoute extends GoRouteData with $SelectPlanRoute {
         phoneNumber: phoneNumber,
         recipientName: recipientName,
       ),
+    );
+  }
+}
+
+
+class UserCoachProfileRoute extends GoRouteData with $UserCoachProfileRoute {
+  const UserCoachProfileRoute({required this.$extra});
+  final Map<String, dynamic>? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    final data = $extra!;
+    return CoachProfileScreen(
+      fullname: data['fullName'],
+      gender: data['gender'],
+      image: data['image'],
+      isVerified: data['isVerified'],
+      location: data['location'],
+      specialties: data['specialties'],
+      yearsOfExperience: data['yearsOfExperience'],
+    );
+  }
+}
+
+class UserChatListRoute extends GoRouteData with $UserChatListRoute {
+  const UserChatListRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => ChatListScreen();
+}
+
+class UserChatRoute extends GoRouteData with $UserChatRoute {
+  const UserChatRoute({required this.chatId});
+  final String chatId;
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ChatScreen(chatId: chatId);
+}
+
+class UserVoiceCallRoute extends GoRouteData with $UserVoiceCallRoute {
+  const UserVoiceCallRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => VoiceCallScreen();
+}
+
+class UserVideoCallRoute extends GoRouteData with $UserVideoCallRoute {
+  const UserVideoCallRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) => VideoCallScreen();
+}
+
+class UserCallHistoryRoute extends GoRouteData with $UserCallHistoryRoute {
+  const UserCallHistoryRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => CallHistoryBloc(callRepository: sl()),
+      child: CallHistoryScreen(),
     );
   }
 }

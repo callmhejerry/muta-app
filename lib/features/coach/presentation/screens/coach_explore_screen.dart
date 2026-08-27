@@ -44,7 +44,7 @@
 //         actions: [
 //           InkWell(
 //             onTap: () {
-//               const ChatListRootRoute().push(context);
+//               (AppConfig.userType == UserType.user ? const UserChatListRoute().push(context) : const CoachChatListRoute().push(context));
 //             },
 //             child: Padding(
 //               padding: EdgeInsets.all(4),

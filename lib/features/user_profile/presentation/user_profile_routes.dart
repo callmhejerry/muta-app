@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../analysis/presentation/screens/analysis_screen.dart';
@@ -17,30 +18,9 @@ import 'package:muta_app/features/user_profile/presentation/screens/security_scr
 import 'package:muta_app/features/user_profile/presentation/screens/support_screen.dart';
 import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
-
 part 'user_profile_routes.g.dart';
 
-@TypedGoRoute<UserProfileRoute>(
-  path: '/user-profile',
-  routes: <TypedGoRoute<GoRouteData>>[
-    TypedGoRoute<PersonalOverviewRoute>(path: 'personal-overview'),
-    TypedGoRoute<AccountSettingRoute>(
-      path: 'account-setting',
-      routes: <TypedGoRoute<GoRouteData>>[
-         TypedGoRoute<PhoneNumberVerificationRoute>(path: 'phone-number-verification'),
-      ],
-    ),
-    TypedGoRoute<AnalysisRoute>(path: 'analysis-screen'),
-    TypedGoRoute<SupportRoute>(path: 'support'),
-    TypedGoRoute<NotificationSettingRoute>(path: 'notfication-setting'),
-    TypedGoRoute<SecurityRoute>(
-      path: 'security-screen',
-      routes: <TypedGoRoute<GoRouteData>>[
-        TypedGoRoute<ChangePasswordRoute>(path: 'change-password'),
-      ],
-    ),
-  ]
-)
+@TypedGoRoute<UserProfileRoute>(path: '/user-profile')
 class UserProfileRoute extends GoRouteData with $UserProfileRoute {
   const UserProfileRoute();
 
@@ -50,6 +30,7 @@ class UserProfileRoute extends GoRouteData with $UserProfileRoute {
   }
 }
 
+@TypedGoRoute<PersonalOverviewRoute>(path: '/personal-overview')
 class PersonalOverviewRoute extends GoRouteData with $PersonalOverviewRoute {
   const PersonalOverviewRoute();
 
@@ -65,6 +46,7 @@ class PersonalOverviewRoute extends GoRouteData with $PersonalOverviewRoute {
   }
 }
 
+@TypedGoRoute<AccountSettingRoute>(path: '/account-setting')
 class AccountSettingRoute extends GoRouteData with $AccountSettingRoute {
   const AccountSettingRoute();
 
@@ -74,18 +56,22 @@ class AccountSettingRoute extends GoRouteData with $AccountSettingRoute {
   }
 }
 
-class PhoneNumberVerificationRoute extends GoRouteData with $PhoneNumberVerificationRoute {
+@TypedGoRoute<PhoneNumberVerificationRoute>(path: '/phone-number-verification')
+class PhoneNumberVerificationRoute extends GoRouteData
+    with $PhoneNumberVerificationRoute {
   const PhoneNumberVerificationRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => VerifyPhoneNumberBloc(userRepository: sl<IUserRepository>()),
+      create: (context) =>
+          VerifyPhoneNumberBloc(userRepository: sl<IUserRepository>()),
       child: PhoneNumberVerificationScreen(),
     );
   }
 }
 
+@TypedGoRoute<AnalysisRoute>(path: '/analysis')
 class AnalysisRoute extends GoRouteData with $AnalysisRoute {
   const AnalysisRoute();
 
@@ -95,6 +81,7 @@ class AnalysisRoute extends GoRouteData with $AnalysisRoute {
   }
 }
 
+@TypedGoRoute<SupportRoute>(path: '/support')
 class SupportRoute extends GoRouteData with $SupportRoute {
   const SupportRoute();
 
@@ -104,7 +91,9 @@ class SupportRoute extends GoRouteData with $SupportRoute {
   }
 }
 
-class NotificationSettingRoute extends GoRouteData with $NotificationSettingRoute {
+@TypedGoRoute<NotificationSettingRoute>(path: '/notification-setting')
+class NotificationSettingRoute extends GoRouteData
+    with $NotificationSettingRoute {
   const NotificationSettingRoute();
 
   @override
@@ -113,6 +102,7 @@ class NotificationSettingRoute extends GoRouteData with $NotificationSettingRout
   }
 }
 
+@TypedGoRoute<SecurityRoute>(path: '/security')
 class SecurityRoute extends GoRouteData with $SecurityRoute {
   const SecurityRoute();
 
@@ -122,6 +112,7 @@ class SecurityRoute extends GoRouteData with $SecurityRoute {
   }
 }
 
+@TypedGoRoute<ChangePasswordRoute>(path: '/change-password')
 class ChangePasswordRoute extends GoRouteData with $ChangePasswordRoute {
   const ChangePasswordRoute();
 
@@ -133,4 +124,3 @@ class ChangePasswordRoute extends GoRouteData with $ChangePasswordRoute {
     );
   }
 }
-List<RouteBase> get userProfileRoutes => $appRoutes;

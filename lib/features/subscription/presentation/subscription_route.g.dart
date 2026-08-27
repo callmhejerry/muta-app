@@ -6,56 +6,22 @@ part of 'subscription_route.dart';
 // GoRouterGenerator
 // **************************************************************************
 
-List<RouteBase> get $appRoutes => [$premuimNoticeRoute];
+List<RouteBase> get $appRoutes => [
+  $premuimNoticeRoute,
+  $mutaFeaturesRoute,
+  $subscriptionPaymentConfirmedRoute,
+  $manageSubscriptionRoute,
+  $couponCodesRoute,
+  $giftSentRoute,
+  $giftReceivedRoute,
+  $subscriptionHistoryRoute,
+  $selectCoachRoute,
+];
 
 RouteBase get $premuimNoticeRoute => GoRouteData.$route(
   path: '/premuim-notice',
   hasOverriddenOnExit: false,
   factory: $PremuimNoticeRoute._fromState,
-  routes: [
-    GoRouteData.$route(
-      path: 'muta-features',
-      hasOverriddenOnExit: false,
-      factory: $MutaFeaturesRoute._fromState,
-    ),
-    GoRouteData.$route(
-      path: 'subscription-payment-confirmed',
-      hasOverriddenOnExit: false,
-      factory: $SubscriptionPaymentConfirmedRoute._fromState,
-    ),
-    GoRouteData.$route(
-      path: 'manage-subscription',
-      hasOverriddenOnExit: false,
-      factory: $ManageSubscriptionRoute._fromState,
-      routes: [
-        GoRouteData.$route(
-          path: 'coupon-code',
-          hasOverriddenOnExit: false,
-          factory: $CouponCodesRoute._fromState,
-        ),
-        GoRouteData.$route(
-          path: 'gift-sent',
-          hasOverriddenOnExit: false,
-          factory: $GiftSentRoute._fromState,
-        ),
-        GoRouteData.$route(
-          path: 'gift-received',
-          hasOverriddenOnExit: false,
-          factory: $GiftReceivedRoute._fromState,
-        ),
-        GoRouteData.$route(
-          path: 'subscription-history',
-          hasOverriddenOnExit: false,
-          factory: $SubscriptionHistoryRoute._fromState,
-        ),
-      ],
-    ),
-    GoRouteData.$route(
-      path: 'select-coach-screen',
-      hasOverriddenOnExit: false,
-      factory: $SelectCoachRoute._fromState,
-    ),
-  ],
 );
 
 mixin $PremuimNoticeRoute on GoRouteData {
@@ -79,6 +45,12 @@ mixin $PremuimNoticeRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+RouteBase get $mutaFeaturesRoute => GoRouteData.$route(
+  path: '/muta-features',
+  hasOverriddenOnExit: false,
+  factory: $MutaFeaturesRoute._fromState,
+);
+
 mixin $MutaFeaturesRoute on GoRouteData {
   static MutaFeaturesRoute _fromState(GoRouterState state) =>
       MutaFeaturesRoute($extra: state.extra as Map<String, dynamic>?);
@@ -86,7 +58,7 @@ mixin $MutaFeaturesRoute on GoRouteData {
   MutaFeaturesRoute get _self => this as MutaFeaturesRoute;
 
   @override
-  String get location => GoRouteData.$location('/premuim-notice/muta-features');
+  String get location => GoRouteData.$location('/muta-features');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);
@@ -104,6 +76,12 @@ mixin $MutaFeaturesRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
+RouteBase get $subscriptionPaymentConfirmedRoute => GoRouteData.$route(
+  path: '/subscription-payment-confirmed',
+  hasOverriddenOnExit: false,
+  factory: $SubscriptionPaymentConfirmedRoute._fromState,
+);
+
 mixin $SubscriptionPaymentConfirmedRoute on GoRouteData {
   static SubscriptionPaymentConfirmedRoute _fromState(GoRouterState state) =>
       SubscriptionPaymentConfirmedRoute(
@@ -119,7 +97,7 @@ mixin $SubscriptionPaymentConfirmedRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location(
-    '/premuim-notice/subscription-payment-confirmed',
+    '/subscription-payment-confirmed',
     queryParams: {
       'amount': _self.amount,
       'duration': _self.duration,
@@ -144,13 +122,18 @@ mixin $SubscriptionPaymentConfirmedRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+RouteBase get $manageSubscriptionRoute => GoRouteData.$route(
+  path: '/manage-subscription',
+  hasOverriddenOnExit: false,
+  factory: $ManageSubscriptionRoute._fromState,
+);
+
 mixin $ManageSubscriptionRoute on GoRouteData {
   static ManageSubscriptionRoute _fromState(GoRouterState state) =>
       const ManageSubscriptionRoute();
 
   @override
-  String get location =>
-      GoRouteData.$location('/premuim-notice/manage-subscription');
+  String get location => GoRouteData.$location('/manage-subscription');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -165,14 +148,19 @@ mixin $ManageSubscriptionRoute on GoRouteData {
   @override
   void replace(BuildContext context) => context.replace(location);
 }
+
+RouteBase get $couponCodesRoute => GoRouteData.$route(
+  path: '/coupon-codes',
+  hasOverriddenOnExit: false,
+  factory: $CouponCodesRoute._fromState,
+);
 
 mixin $CouponCodesRoute on GoRouteData {
   static CouponCodesRoute _fromState(GoRouterState state) =>
       const CouponCodesRoute();
 
   @override
-  String get location =>
-      GoRouteData.$location('/premuim-notice/manage-subscription/coupon-code');
+  String get location => GoRouteData.$location('/coupon-codes');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -187,13 +175,18 @@ mixin $CouponCodesRoute on GoRouteData {
   @override
   void replace(BuildContext context) => context.replace(location);
 }
+
+RouteBase get $giftSentRoute => GoRouteData.$route(
+  path: '/gift-sent',
+  hasOverriddenOnExit: false,
+  factory: $GiftSentRoute._fromState,
+);
 
 mixin $GiftSentRoute on GoRouteData {
   static GiftSentRoute _fromState(GoRouterState state) => const GiftSentRoute();
 
   @override
-  String get location =>
-      GoRouteData.$location('/premuim-notice/manage-subscription/gift-sent');
+  String get location => GoRouteData.$location('/gift-sent');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -208,15 +201,19 @@ mixin $GiftSentRoute on GoRouteData {
   @override
   void replace(BuildContext context) => context.replace(location);
 }
+
+RouteBase get $giftReceivedRoute => GoRouteData.$route(
+  path: '/gift-received',
+  hasOverriddenOnExit: false,
+  factory: $GiftReceivedRoute._fromState,
+);
 
 mixin $GiftReceivedRoute on GoRouteData {
   static GiftReceivedRoute _fromState(GoRouterState state) =>
       const GiftReceivedRoute();
 
   @override
-  String get location => GoRouteData.$location(
-    '/premuim-notice/manage-subscription/gift-received',
-  );
+  String get location => GoRouteData.$location('/gift-received');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -231,15 +228,19 @@ mixin $GiftReceivedRoute on GoRouteData {
   @override
   void replace(BuildContext context) => context.replace(location);
 }
+
+RouteBase get $subscriptionHistoryRoute => GoRouteData.$route(
+  path: '/subscription-history',
+  hasOverriddenOnExit: false,
+  factory: $SubscriptionHistoryRoute._fromState,
+);
 
 mixin $SubscriptionHistoryRoute on GoRouteData {
   static SubscriptionHistoryRoute _fromState(GoRouterState state) =>
       const SubscriptionHistoryRoute();
 
   @override
-  String get location => GoRouteData.$location(
-    '/premuim-notice/manage-subscription/subscription-history',
-  );
+  String get location => GoRouteData.$location('/subscription-history');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -254,6 +255,12 @@ mixin $SubscriptionHistoryRoute on GoRouteData {
   @override
   void replace(BuildContext context) => context.replace(location);
 }
+
+RouteBase get $selectCoachRoute => GoRouteData.$route(
+  path: '/select-coach',
+  hasOverriddenOnExit: false,
+  factory: $SelectCoachRoute._fromState,
+);
 
 mixin $SelectCoachRoute on GoRouteData {
   static SelectCoachRoute _fromState(GoRouterState state) =>
@@ -263,7 +270,7 @@ mixin $SelectCoachRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location(
-    '/premuim-notice/select-coach-screen',
+    '/select-coach',
     queryParams: {
       if (_self.couponCode != null) 'coupon-code': _self.couponCode,
     },

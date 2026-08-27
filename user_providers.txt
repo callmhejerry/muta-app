@@ -1,0 +1,2450 @@
+BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachPerformanceBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachStatsBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ManageSubcriptionBloc(
+        subscriptionRepository: sl(),
+        userRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachPerformanceBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachStatsBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ManageSubcriptionBloc(
+        subscriptionRepository: sl(),
+        userRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CustomerSupportBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietPlanBloc(dietPlanRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachPerformanceBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachStatsBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ManageSubcriptionBloc(
+        subscriptionRepository: sl(),
+        userRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CustomerSupportBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietPlanBloc(dietPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendWorkoutBloc(workoutPlanRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachPerformanceBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachStatsBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ManageSubcriptionBloc(
+        subscriptionRepository: sl(),
+        userRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CustomerSupportBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietPlanBloc(dietPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendWorkoutBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachRecommendedDietPlanBloc(dietPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachRecommendedWorkoutPlanBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return NotificationReminderBloc(
+        notificationReminderLocalDatasource:
+            sl<NotificationReminderLocalDatasource>(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+        BlocProvider(
+    create: (context) {
+      return HomeBloc(
+        healthNuggetRepository: sl(),
+        challengeRepository: sl(),
+        dietRepository: sl(),
+        workoutPlanRepository: sl(),
+        analysisrepository: sl(),
+        subscriptionRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    lazy: false,
+    create: (context) {
+      return HealthNuggetBloc(healthNuggetRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeeklyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return DailyChallengeBloc(challengeRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendDietBloc(dietRepository: sl<IDietRepository>());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return RecommendedWorkoutPlansBloc(
+        workoutRepository: sl<IWorkoutPlanRepository>(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return UserBottomNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachNavigationBloc();
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return MutaStoreBloc(productRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return OrderBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CartBloc(cartRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return DietScreenBloc(dietRepository: sl());
+    },
+  ),
+
+  BlocProvider(
+    create: (context) {
+      return WorkoutScreenBloc(workoutPlanRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ForumBloc(repository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return AnalysisScreenBloc(analysisrepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return WeightTrendBloc(analysisRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return NotificationBloc(
+        notificationRepository: sl(),
+        loaderService: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) => PaymentSubscriptionBloc(subscriptionRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) => FavoriteProductBloc(productRepository: sl()),
+  ),
+  BlocProvider(create: (context) => ChatListBloc(chatRepository: sl())),
+  BlocProvider(
+    lazy: false,
+    create: (context) => CallBloc(agoraService: sl(), callRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        ForumSyncBloc(forumRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        PrivateChatSyncBloc(chatRepository: sl(), webSocketClient: sl()),
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachOverviewBloc(
+        coachDashboardRepository: sl(),
+        healthNuggetRepository: sl(),
+        callRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachPerformanceBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CoachStatsBloc(coachDashboardRepository: sl());
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return ManageSubcriptionBloc(
+        subscriptionRepository: sl(),
+        userRepository: sl(),
+      );
+    },
+  ),
+  BlocProvider(
+    create: (context) {
+      return CustomerSupportBloc(repository: sl());
+    },
+  )

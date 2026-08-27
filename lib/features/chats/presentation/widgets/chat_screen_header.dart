@@ -184,7 +184,9 @@ class _ChatScreenHeaderState extends State<ChatScreenHeader> {
                       imageUrl: widget.user.image?.imageUrl,
                     ),
                   );
-                  const VoiceCallRoute().push(context);
+                  (AppConfig.userType == UserType.user
+                      ? const UserVoiceCallRoute().push(context)
+                      : const CoachVoiceCallRoute().push(context));
                 },
                 child: SvgPicture.asset('assets/svgs/call.svg'),
               ),
@@ -199,7 +201,9 @@ class _ChatScreenHeaderState extends State<ChatScreenHeader> {
                       imageUrl: widget.user.image?.imageUrl,
                     ),
                   );
-                  const VideoCallRoute().push(context);
+                  (AppConfig.userType == UserType.user
+                      ? const UserVideoCallRoute().push(context)
+                      : const CoachVideoCallRoute().push(context));
                 },
                 child: SvgPicture.asset('assets/svgs/video.svg'),
               ),

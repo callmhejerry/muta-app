@@ -17,26 +17,9 @@ import '../bloc/select_coach_bloc/select_coach_bloc.dart';
 import '../bloc/select_coach_bloc/select_coach_bloc_event.dart';
 import 'screens/gift_received_screen.dart';
 import 'screens/manage_subcription_new_screen.dart';
-
 part 'subscription_route.g.dart';
 
-@TypedGoRoute<PremuimNoticeRoute>(
-  path: '/premuim-notice',
-  routes: <TypedGoRoute<GoRouteData>>[
-    TypedGoRoute<MutaFeaturesRoute>(path: 'muta-features'),
-    TypedGoRoute<SubscriptionPaymentConfirmedRoute>(path: 'subscription-payment-confirmed'),
-    TypedGoRoute<ManageSubscriptionRoute>(
-      path: 'manage-subscription',
-      routes: <TypedGoRoute<GoRouteData>>[
-        TypedGoRoute<CouponCodesRoute>(path: 'coupon-code'),
-        TypedGoRoute<GiftSentRoute>(path: 'gift-sent'),
-        TypedGoRoute<GiftReceivedRoute>(path: 'gift-received'),
-        TypedGoRoute<SubscriptionHistoryRoute>(path: 'subscription-history'),
-      ]
-    ),
-    TypedGoRoute<SelectCoachRoute>(path: 'select-coach-screen'),
-  ]
-)
+@TypedGoRoute<PremuimNoticeRoute>(path: '/premuim-notice')
 class PremuimNoticeRoute extends GoRouteData with $PremuimNoticeRoute {
   const PremuimNoticeRoute();
 
@@ -45,7 +28,8 @@ class PremuimNoticeRoute extends GoRouteData with $PremuimNoticeRoute {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) => GetSubscriptionBloc(subscriptionRepository: sl()),
+          create: (context) =>
+              GetSubscriptionBloc(subscriptionRepository: sl()),
         ),
       ],
       child: PremuimNoticeScreen(),
@@ -53,6 +37,7 @@ class PremuimNoticeRoute extends GoRouteData with $PremuimNoticeRoute {
   }
 }
 
+@TypedGoRoute<MutaFeaturesRoute>(path: '/muta-features')
 class MutaFeaturesRoute extends GoRouteData with $MutaFeaturesRoute {
   const MutaFeaturesRoute({required this.$extra});
   final Map<String, dynamic>? $extra;
@@ -65,15 +50,17 @@ class MutaFeaturesRoute extends GoRouteData with $MutaFeaturesRoute {
   }
 }
 
-class SubscriptionPaymentConfirmedRoute extends GoRouteData with $SubscriptionPaymentConfirmedRoute {
+@TypedGoRoute<SubscriptionPaymentConfirmedRoute>(path: '/subscription-payment-confirmed')
+class SubscriptionPaymentConfirmedRoute extends GoRouteData
+    with $SubscriptionPaymentConfirmedRoute {
   const SubscriptionPaymentConfirmedRoute({
-    required this.amount, 
-    required this.duration, 
-    this.isGift, 
-    this.paystackReference, 
-    this.recipientEmail
+    required this.amount,
+    required this.duration,
+    this.isGift,
+    this.paystackReference,
+    this.recipientEmail,
   });
-  
+
   final String amount;
   final String duration;
   final String? isGift;
@@ -92,7 +79,9 @@ class SubscriptionPaymentConfirmedRoute extends GoRouteData with $SubscriptionPa
   }
 }
 
-class ManageSubscriptionRoute extends GoRouteData with $ManageSubscriptionRoute {
+@TypedGoRoute<ManageSubscriptionRoute>(path: '/manage-subscription')
+class ManageSubscriptionRoute extends GoRouteData
+    with $ManageSubscriptionRoute {
   const ManageSubscriptionRoute();
 
   @override
@@ -101,6 +90,7 @@ class ManageSubscriptionRoute extends GoRouteData with $ManageSubscriptionRoute 
   }
 }
 
+@TypedGoRoute<CouponCodesRoute>(path: '/coupon-codes')
 class CouponCodesRoute extends GoRouteData with $CouponCodesRoute {
   const CouponCodesRoute();
 
@@ -110,6 +100,7 @@ class CouponCodesRoute extends GoRouteData with $CouponCodesRoute {
   }
 }
 
+@TypedGoRoute<GiftSentRoute>(path: '/gift-sent')
 class GiftSentRoute extends GoRouteData with $GiftSentRoute {
   const GiftSentRoute();
 
@@ -119,6 +110,7 @@ class GiftSentRoute extends GoRouteData with $GiftSentRoute {
   }
 }
 
+@TypedGoRoute<GiftReceivedRoute>(path: '/gift-received')
 class GiftReceivedRoute extends GoRouteData with $GiftReceivedRoute {
   const GiftReceivedRoute();
 
@@ -128,7 +120,9 @@ class GiftReceivedRoute extends GoRouteData with $GiftReceivedRoute {
   }
 }
 
-class SubscriptionHistoryRoute extends GoRouteData with $SubscriptionHistoryRoute {
+@TypedGoRoute<SubscriptionHistoryRoute>(path: '/subscription-history')
+class SubscriptionHistoryRoute extends GoRouteData
+    with $SubscriptionHistoryRoute {
   const SubscriptionHistoryRoute();
 
   @override
@@ -137,6 +131,7 @@ class SubscriptionHistoryRoute extends GoRouteData with $SubscriptionHistoryRout
   }
 }
 
+@TypedGoRoute<SelectCoachRoute>(path: '/select-coach')
 class SelectCoachRoute extends GoRouteData with $SelectCoachRoute {
   const SelectCoachRoute({this.couponCode});
   final String? couponCode;
@@ -144,9 +139,10 @@ class SelectCoachRoute extends GoRouteData with $SelectCoachRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => SelectCoachBloc(subscriptionRepository: sl())..add(SelectCoachLoadInitialCoaches()),
+      create: (context) =>
+          SelectCoachBloc(subscriptionRepository: sl())
+            ..add(SelectCoachLoadInitialCoaches()),
       child: SelectCoachScreen(couponCode: couponCode),
     );
   }
 }
-List<RouteBase> get subscriptionRoutes => $appRoutes;
