@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/authentication/domain/usecases/logout_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/delete_account_usecase.dart';
 import 'package:muta_app/locator.dart';
 
 class LogoutDialog extends StatelessWidget {
@@ -55,7 +56,7 @@ class LogoutDialog extends StatelessWidget {
               Expanded(
                 child: InkWell(
                   onTap: () {
-                    sl<AuthRepository>().logout();
+                    sl<LogoutUseCase>().call();
                   },
                   child: Container(
                     height: 40,
@@ -138,7 +139,7 @@ class DeleteAccountDialog extends StatelessWidget {
               Expanded(
                 child: InkWell(
                   onTap: () {
-                    sl<AuthRepository>().deleteAccount();
+                    sl<DeleteAccountUseCase>().call();
                   },
                   child: Container(
                     height: 40,

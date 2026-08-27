@@ -3,15 +3,24 @@ import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/login_bloc/login_bloc_state.dart';
-import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/authentication/domain/usecases/login_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_apple_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_google_usecase.dart';
 
 import 'package:muta_app/router/router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 
 class LoginBloc extends Cubit<LoginBlocState> {
-  final AuthRepository authRepository;
-  LoginBloc({required this.authRepository}) : super(LoginBlocState());
+  final LoginUseCase loginUseCase;
+  final SignInWithAppleUseCase signInWithAppleUseCase;
+  final SignInWithGoogleUseCase signInWithGoogleUseCase;
+
+  LoginBloc({
+    required this.loginUseCase,
+    required this.signInWithAppleUseCase,
+    required this.signInWithGoogleUseCase,
+  }) : super(const LoginBlocState());
 
   Future<void> loginWithEmailAndPassword({
     required String email,
@@ -31,7 +40,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
           method: 'registerWithEmailAndPassword',
         ),
       );
-      await authRepository.loginWithEmailAndPassord(
+      await loginUseCase(
         email: email,
         password: password,
       );
@@ -55,7 +64,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
           method: 'registerWithApple',
         ),
       );
-      await authRepository.signInWithApple();
+      await signInWithAppleUseCase();
       const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {
@@ -77,7 +86,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
           method: 'registerWithGoogle',
         ),
       );
-      await authRepository.signInWithGoogle();
+      await signInWithGoogleUseCase();
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);

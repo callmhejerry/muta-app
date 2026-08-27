@@ -1,17 +1,12 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 
-class VerificationState {
-  final StateStatus status;
-  final String? errorMessage;
+part 'verification_state.freezed.dart';
 
-  const VerificationState({
-    this.status = StateStatus.initial,
-    this.errorMessage,
-  });
-  VerificationState copyWith({StateStatus? status, String? errorMessage}) {
-    return VerificationState(
-      status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
-    );
-  }
+@freezed
+abstract class VerificationState with _$VerificationState {
+  const factory VerificationState({
+    @Default(StateStatus.initial) StateStatus status,
+    String? errorMessage,
+  }) = _VerificationState;
 }

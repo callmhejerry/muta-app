@@ -3,14 +3,22 @@ import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/create_account_bloc/create_account_state.dart';
-import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/authentication/domain/usecases/register_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_apple_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_google_usecase.dart';
 import 'package:muta_app/router/router.dart';
 
 
 class CreateAccountBloc extends Cubit<CreateAccountState> {
-  final AuthRepository authRepository;
-  CreateAccountBloc({required this.authRepository})
-    : super(CreateAccountState());
+  final RegisterUseCase registerUseCase;
+  final SignInWithAppleUseCase signInWithAppleUseCase;
+  final SignInWithGoogleUseCase signInWithGoogleUseCase;
+
+  CreateAccountBloc({
+    required this.registerUseCase,
+    required this.signInWithAppleUseCase,
+    required this.signInWithGoogleUseCase,
+  }) : super(const CreateAccountState());
 
   Future<void> registerWithEmailAndPassword({
     required String email,
@@ -26,7 +34,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
           method: 'registerWithEmailAndPassword',
         ),
       );
-      await authRepository.registerWithEmailAndPassword(
+      await registerUseCase(
         email: email,
         phoneNumber: phoneNumber,
         password: password,
@@ -56,7 +64,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
           method: 'registerWithApple',
         ),
       );
-      await authRepository.signInWithApple();
+      await signInWithAppleUseCase();
       const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {
@@ -78,7 +86,7 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
           method: 'registerWithGoogle',
         ),
       );
-      await authRepository.signInWithGoogle();
+      await signInWithGoogleUseCase();
       const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {

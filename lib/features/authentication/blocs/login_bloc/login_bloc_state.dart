@@ -1,25 +1,13 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 
-class LoginBlocState {
-  final StateStatus status;
-  final String? errorMessage;
-  final String? method;
+part 'login_bloc_state.freezed.dart';
 
-  const LoginBlocState({
-    this.status = StateStatus.initial,
-    this.errorMessage,
-    this.method,
-  });
-
-  LoginBlocState copyWith({
-    StateStatus? status,
+@freezed
+abstract class LoginBlocState with _$LoginBlocState {
+  const factory LoginBlocState({
+    @Default(StateStatus.initial) StateStatus status,
     String? errorMessage,
     String? method,
-  }) {
-    return LoginBlocState(
-      status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
-      method: method ?? this.method,
-    );
-  }
+  }) = _LoginBlocState;
 }

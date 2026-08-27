@@ -10,49 +10,49 @@ List<RouteBase> get $appRoutes => [$userProfileRoute];
 
 RouteBase get $userProfileRoute => GoRouteData.$route(
   path: '/user-profile',
-  
+  hasOverriddenOnExit: false,
   factory: $UserProfileRoute._fromState,
   routes: [
     GoRouteData.$route(
       path: 'personal-overview',
-      
+      hasOverriddenOnExit: false,
       factory: $PersonalOverviewRoute._fromState,
     ),
     GoRouteData.$route(
       path: 'account-setting',
-      
+      hasOverriddenOnExit: false,
       factory: $AccountSettingRoute._fromState,
       routes: [
         GoRouteData.$route(
           path: 'phone-number-verification',
-          
+          hasOverriddenOnExit: false,
           factory: $PhoneNumberVerificationRoute._fromState,
         ),
       ],
     ),
     GoRouteData.$route(
       path: 'analysis-screen',
-      
+      hasOverriddenOnExit: false,
       factory: $AnalysisRoute._fromState,
     ),
     GoRouteData.$route(
       path: 'support',
-      
+      hasOverriddenOnExit: false,
       factory: $SupportRoute._fromState,
     ),
     GoRouteData.$route(
       path: 'notfication-setting',
-      
+      hasOverriddenOnExit: false,
       factory: $NotificationSettingRoute._fromState,
     ),
     GoRouteData.$route(
       path: 'security-screen',
-      
+      hasOverriddenOnExit: false,
       factory: $SecurityRoute._fromState,
       routes: [
         GoRouteData.$route(
           path: 'change-password',
-          
+          hasOverriddenOnExit: false,
           factory: $ChangePasswordRoute._fromState,
         ),
       ],

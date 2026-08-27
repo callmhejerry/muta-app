@@ -5,8 +5,23 @@ import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/features/analysis/data/datasource/analysis_datasource.dart';
 import 'package:muta_app/features/analysis/data/repository/analysis_repository.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
-import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
-import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/authentication/data/datasources/auth_datasource.dart';
+import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:muta_app/features/authentication/data/repositories/auth_repository_impl.dart';
+import 'package:muta_app/features/authentication/domain/usecases/login_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/register_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/verify_otp_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/logout_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/get_auth_stream_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/get_user_auth_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_apple_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_google_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/send_password_reset_email_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/reset_password_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/verify_reset_password_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/delete_account_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/send_verification_email_usecase.dart';
+import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/calls/data/datasource/call_datasource.dart';
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
@@ -149,13 +164,28 @@ void registerDataSources() {
 }
 
 void registerRepositories() {
-  sl.registerLazySingleton<AuthRepository>(
-    () => AuthRepository(
+  sl.registerLazySingleton<IAuthRepository>(
+    () => AuthRepositoryImpl(
       authDatasource: sl(),
       authKeyManager: sl(),
       userRepository: sl(),
     ),
   );
+  
+  // Auth UseCases
+  sl.registerLazySingleton(() => LoginUseCase(sl()));
+  sl.registerLazySingleton(() => GetAuthStreamUseCase(sl()));
+  sl.registerLazySingleton(() => GetUserAuthUseCase(sl()));
+  sl.registerLazySingleton(() => RegisterUseCase(sl()));
+  sl.registerLazySingleton(() => VerifyOtpUseCase(sl()));
+  sl.registerLazySingleton(() => LogoutUseCase(sl()));
+  sl.registerLazySingleton(() => SignInWithAppleUseCase(sl()));
+  sl.registerLazySingleton(() => SignInWithGoogleUseCase(sl()));
+  sl.registerLazySingleton(() => SendPasswordResetEmailUseCase(sl()));
+  sl.registerLazySingleton(() => ResetPasswordUseCase(sl()));
+  sl.registerLazySingleton(() => VerifyResetPasswordUseCase(sl()));
+  sl.registerLazySingleton(() => DeleteAccountUseCase(sl()));
+  sl.registerLazySingleton(() => SendVerificationEmailUseCase(sl()));
 
   sl.registerLazySingleton<UserRepository>(
     () => UserRepository(

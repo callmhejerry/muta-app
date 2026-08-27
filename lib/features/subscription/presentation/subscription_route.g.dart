@@ -10,49 +10,49 @@ List<RouteBase> get $appRoutes => [$premuimNoticeRoute];
 
 RouteBase get $premuimNoticeRoute => GoRouteData.$route(
   path: '/premuim-notice',
-  
+  hasOverriddenOnExit: false,
   factory: $PremuimNoticeRoute._fromState,
   routes: [
     GoRouteData.$route(
       path: 'muta-features',
-      
+      hasOverriddenOnExit: false,
       factory: $MutaFeaturesRoute._fromState,
     ),
     GoRouteData.$route(
       path: 'subscription-payment-confirmed',
-      
+      hasOverriddenOnExit: false,
       factory: $SubscriptionPaymentConfirmedRoute._fromState,
     ),
     GoRouteData.$route(
       path: 'manage-subscription',
-      
+      hasOverriddenOnExit: false,
       factory: $ManageSubscriptionRoute._fromState,
       routes: [
         GoRouteData.$route(
           path: 'coupon-code',
-          
+          hasOverriddenOnExit: false,
           factory: $CouponCodesRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'gift-sent',
-          
+          hasOverriddenOnExit: false,
           factory: $GiftSentRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'gift-received',
-          
+          hasOverriddenOnExit: false,
           factory: $GiftReceivedRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'subscription-history',
-          
+          hasOverriddenOnExit: false,
           factory: $SubscriptionHistoryRoute._fromState,
         ),
       ],
     ),
     GoRouteData.$route(
       path: 'select-coach-screen',
-      
+      hasOverriddenOnExit: false,
       factory: $SelectCoachRoute._fromState,
     ),
   ],

@@ -14,79 +14,79 @@ RouteBase get $userShellRouteData => ShellRouteData.$route(
   routes: [
     GoRouteData.$route(
       path: '/home',
-      
+      hasOverriddenOnExit: false,
       factory: $HomeRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/diet-screen',
-      
+      hasOverriddenOnExit: false,
       factory: $DietRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/workout-plan',
-      
+      hasOverriddenOnExit: false,
       factory: $WorkoutPlansRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/forum',
-      
+      hasOverriddenOnExit: false,
       factory: $ForumRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/muta-store',
-      
+      hasOverriddenOnExit: false,
       factory: $MutaStoreRoute._fromState,
       routes: [
         GoRouteData.$route(
           path: 'search-product',
-          
+          hasOverriddenOnExit: false,
           factory: $SearchProductRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'product-screen',
-          
+          hasOverriddenOnExit: false,
           factory: $ProductRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'product-categories',
-          
+          hasOverriddenOnExit: false,
           factory: $ProductCategoriesRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'favorite-product',
-          
+          hasOverriddenOnExit: false,
           factory: $FavoriteProductRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'cart',
-          
+          hasOverriddenOnExit: false,
           factory: $CartRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'order-history',
-          
+          hasOverriddenOnExit: false,
           factory: $OrderHistoryRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'payment-confirmed',
-          
+          hasOverriddenOnExit: false,
           factory: $PaymentConfirmedRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'select-payment',
-          
+          hasOverriddenOnExit: false,
           factory: $SelectPaymentRoute._fromState,
         ),
       ],
     ),
     GoRouteData.$route(
       path: '/gift-subcription',
-      
+      hasOverriddenOnExit: false,
       factory: $GiftSubscriptionRoute._fromState,
       routes: [
         GoRouteData.$route(
           path: 'select-plan',
-          
+          hasOverriddenOnExit: false,
           factory: $SelectPlanRoute._fromState,
         ),
       ],

@@ -1,7 +1,7 @@
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/authentication/model/datasource/auth_endpoint.dart';
-import 'package:muta_app/features/authentication/model/dto/login_response_dto.dart';
+import 'package:muta_app/features/authentication/data/datasources/auth_endpoint.dart';
+import 'package:muta_app/features/authentication/data/models/login_response_dto.dart';
 
 class AuthDatasource {
   final AppClient appClient;

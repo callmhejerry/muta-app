@@ -14,113 +14,113 @@ RouteBase get $coachShellRouteData => ShellRouteData.$route(
   routes: [
     GoRouteData.$route(
       path: '/coach-overview',
-      
+      hasOverriddenOnExit: false,
       factory: $CoachOverviewRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/coach-chat-list',
-      
+      hasOverriddenOnExit: false,
       factory: $CoachChatListRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/coach-call-history',
-      
+      hasOverriddenOnExit: false,
       factory: $CoachCallHistoryRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/coach-forum',
-      
+      hasOverriddenOnExit: false,
       factory: $CoachForumRoute._fromState,
     ),
     GoRouteData.$route(
       path: '/coach-muta-store',
-      
+      hasOverriddenOnExit: false,
       factory: $CoachMutaStoreRoute._fromState,
       routes: [
         GoRouteData.$route(
           path: 'search-product',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachSearchProductRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'product-categories',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachProductCategoriesRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'favorite-product',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachFavoriteProductRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'cart',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachCartRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'order-history',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachOrderHistoryRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'payment-confirmed',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachPaymentConfirmedRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'select-payment',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachSelectPaymentRoute._fromState,
         ),
       ],
     ),
     GoRouteData.$route(
       path: '/coach-user-profile',
-      
+      hasOverriddenOnExit: false,
       factory: $CoachUserProfileRoute._fromState,
       routes: [
         GoRouteData.$route(
           path: 'coach-personal-overview',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachPersonalOverviewRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'account-setting',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachAccountSettingRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: 'phone-number-verification',
-              
+              hasOverriddenOnExit: false,
               factory: $CoachPhoneNumberVerificationRoute._fromState,
             ),
           ],
         ),
         GoRouteData.$route(
           path: 'support',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachSupportRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'notification-setting',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachNotificationSettingRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'security',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachSecurityRoute._fromState,
           routes: [
             GoRouteData.$route(
               path: 'change-password',
-              
+              hasOverriddenOnExit: false,
               factory: $CoachChangePasswordRoute._fromState,
             ),
           ],
         ),
         GoRouteData.$route(
           path: 'coach-verification-screen',
-          
+          hasOverriddenOnExit: false,
           factory: $CoachVerificationRoute._fromState,
         ),
       ],

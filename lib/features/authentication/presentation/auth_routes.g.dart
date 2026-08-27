@@ -18,7 +18,7 @@ List<RouteBase> get $appRoutes => [
 
 RouteBase get $welcomeRoute => GoRouteData.$route(
   path: '/auth/welcome',
-  
+  hasOverriddenOnExit: false,
   factory: $WelcomeRoute._fromState,
 );
 
@@ -44,7 +44,7 @@ mixin $WelcomeRoute on GoRouteData {
 
 RouteBase get $signUpRoute => GoRouteData.$route(
   path: '/auth/sign-up',
-  
+  hasOverriddenOnExit: false,
   factory: $SignUpRoute._fromState,
 );
 
@@ -70,7 +70,7 @@ mixin $SignUpRoute on GoRouteData {
 
 RouteBase get $loginRoute => GoRouteData.$route(
   path: '/auth/login',
-  
+  hasOverriddenOnExit: false,
   factory: $LoginRoute._fromState,
 );
 
@@ -96,7 +96,7 @@ mixin $LoginRoute on GoRouteData {
 
 RouteBase get $forgotPasswordRoute => GoRouteData.$route(
   path: '/auth/forgot-password',
-  
+  hasOverriddenOnExit: false,
   factory: $ForgotPasswordRoute._fromState,
 );
 
@@ -128,7 +128,7 @@ mixin $ForgotPasswordRoute on GoRouteData {
 
 RouteBase get $verifyResetPasswordRoute => GoRouteData.$route(
   path: '/auth/verify-reset-password/:email',
-  
+  hasOverriddenOnExit: false,
   factory: $VerifyResetPasswordRoute._fromState,
 );
 
@@ -159,7 +159,7 @@ mixin $VerifyResetPasswordRoute on GoRouteData {
 
 RouteBase get $resetPasswordRoute => GoRouteData.$route(
   path: '/auth/reset-password/:email',
-  
+  hasOverriddenOnExit: false,
   factory: $ResetPasswordRoute._fromState,
 );
 
@@ -190,7 +190,7 @@ mixin $ResetPasswordRoute on GoRouteData {
 
 RouteBase get $verifyEmailRoute => GoRouteData.$route(
   path: '/auth/verify-email',
-  
+  hasOverriddenOnExit: false,
   factory: $VerifyEmailRoute._fromState,
 );
 

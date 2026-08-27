@@ -1,25 +1,13 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 
-class CreateAccountState {
-  final StateStatus status;
-  final String? errorMessage;
-  final String? method;
+part 'create_account_state.freezed.dart';
 
-  const CreateAccountState({
-    this.status = StateStatus.initial,
-    this.errorMessage,
-    this.method,
-  });
-
-  CreateAccountState copyWith({
-    StateStatus? status,
+@freezed
+abstract class CreateAccountState with _$CreateAccountState {
+  const factory CreateAccountState({
+    @Default(StateStatus.initial) StateStatus status,
     String? errorMessage,
     String? method,
-  }) {
-    return CreateAccountState(
-      status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
-      method: method ?? this.method,
-    );
-  }
+  }) = _CreateAccountState;
 }

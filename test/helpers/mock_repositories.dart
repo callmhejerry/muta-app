@@ -1,0 +1,57 @@
+import 'package:mocktail/mocktail.dart';
+import 'package:muta_app/features/shared/service/push_notification_service.dart';
+import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
+import 'package:muta_app/core/utils/auth_key_manager.dart';
+import 'package:muta_app/features/shared/service/remote_config_service.dart';
+import 'package:muta_app/features/shared/service/loader_service.dart';
+import 'package:muta_app/features/calls/data/service/agora_service.dart';
+import 'package:muta_app/client/web_socket_client.dart';
+import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
+import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
+import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:muta_app/features/calls/domain/repo/i_call_repository.dart';
+import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
+import 'package:muta_app/features/coach/domain/repo/coach_dashboard_repo.dart';
+import 'package:muta_app/features/coach/domain/repo/coach_guidance_repository.dart';
+import 'package:muta_app/features/coach/domain/repo/coach_verification.dart';
+import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
+import 'package:muta_app/features/diet/data/repository/i_diet_repository.dart';
+import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
+import 'package:muta_app/features/home/data/repository/challenge_repository.dart';
+import 'package:muta_app/features/home/data/repository/health_nugget_repository.dart';
+import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
+import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
+import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
+import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
+import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
+import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
+import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:muta_app/features/workout_plans/data/repository/i_workout_plan_repository.dart';
+
+class MockAuthRepository extends Mock implements IAuthRepository {}
+class MockCartRepository extends Mock implements CartRepository {}
+class MockChallengeRepository extends Mock implements ChallengeRepository {}
+class MockCoachGuidanceRepository extends Mock implements CoachGuidanceRepository {}
+class MockCustomerSupportRepository extends Mock implements CustomerSupportRepository {}
+class MockForumRepository extends Mock implements ForumRepository {}
+class MockHealthNuggetRepository extends Mock implements HealthNuggetRepository {}
+class MockICallRepository extends Mock implements ICallRepository {}
+class MockIChatRepository extends Mock implements IChatRepository {}
+class MockICoachDashboardRepository extends Mock implements ICoachDashboardRepository {}
+class MockICoachVerificationRepo extends Mock implements ICoachVerificationRepo {}
+class MockIDietRepository extends Mock implements IDietRepository {}
+class MockINotificationRepository extends Mock implements INotificationRepository {}
+class MockISubscriptionRepository extends Mock implements ISubscriptionRepository {}
+class MockIWorkoutPlanRepository extends Mock implements IWorkoutPlanRepository {}
+class MockOrdersRepository extends Mock implements OrdersRepository {}
+class MockProductRepository extends Mock implements ProductRepository {}
+class MockUserRepository extends Mock implements UserRepository {}
+class MockIAnalysisrepository extends Mock implements IAnalysisrepository {}
+class MockPushNotificationService extends Mock implements PushNotificationService {}
+class MockCallNotificationService extends Mock implements CallNotificationService {}
+class MockAuthKeyManager extends Mock implements AuthKeyManager {}
+class MockRemoteConfigService extends Mock implements RemoteConfigService {}
+class MockLoaderService extends Mock implements LoaderService {}
+class MockAgoraService extends Mock implements AgoraService {}
+class MockWebSocketClient extends Mock implements WebSocketClient {}
+class MockNotificationReminderLocalDatasource extends Mock implements NotificationReminderLocalDatasource {}

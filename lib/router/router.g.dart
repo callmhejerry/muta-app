@@ -31,7 +31,7 @@ List<RouteBase> get $appRoutes => [
 
 RouteBase get $splashRoute => GoRouteData.$route(
   path: '/splash',
-  
+  hasOverriddenOnExit: false,
   factory: $SplashRoute._fromState,
 );
 
@@ -57,7 +57,7 @@ mixin $SplashRoute on GoRouteData {
 
 RouteBase get $redeemSubscriptionRoute => GoRouteData.$route(
   path: '/redeem-code',
-  
+  hasOverriddenOnExit: false,
   factory: $RedeemSubscriptionRoute._fromState,
 );
 
@@ -84,7 +84,7 @@ mixin $RedeemSubscriptionRoute on GoRouteData {
 
 RouteBase get $viewRedeemCodeRoute => GoRouteData.$route(
   path: '/view-redeem-code-screen',
-  
+  hasOverriddenOnExit: false,
   factory: $ViewRedeemCodeRoute._fromState,
 );
 
@@ -122,7 +122,7 @@ mixin $ViewRedeemCodeRoute on GoRouteData {
 
 RouteBase get $viewWorkoutPlansRoute => GoRouteData.$route(
   path: '/view-workout-plan',
-  
+  hasOverriddenOnExit: false,
   factory: $ViewWorkoutPlansRoute._fromState,
 );
 
@@ -149,7 +149,7 @@ mixin $ViewWorkoutPlansRoute on GoRouteData {
 
 RouteBase get $viewAllDietRoute => GoRouteData.$route(
   path: '/all-diet',
-  
+  hasOverriddenOnExit: false,
   factory: $ViewAllDietRoute._fromState,
 );
 
@@ -176,7 +176,7 @@ mixin $ViewAllDietRoute on GoRouteData {
 
 RouteBase get $viewRecommendedDietplanRoute => GoRouteData.$route(
   path: '/view-recommended-dietplan',
-  
+  hasOverriddenOnExit: false,
   factory: $ViewRecommendedDietplanRoute._fromState,
 );
 
@@ -230,7 +230,7 @@ bool _$boolConverter(String value) {
 
 RouteBase get $viewRecommededWorkoutPlanRoute => GoRouteData.$route(
   path: '/view-recommended-workoutplan',
-  
+  hasOverriddenOnExit: false,
   factory: $ViewRecommededWorkoutPlanRoute._fromState,
 );
 
@@ -273,7 +273,7 @@ mixin $ViewRecommededWorkoutPlanRoute on GoRouteData {
 
 RouteBase get $workoutCategoryRoute => GoRouteData.$route(
   path: '/workout-category',
-  
+  hasOverriddenOnExit: false,
   factory: $WorkoutCategoryRoute._fromState,
 );
 
@@ -311,7 +311,7 @@ mixin $WorkoutCategoryRoute on GoRouteData {
 
 RouteBase get $dietCategoryRoute => GoRouteData.$route(
   path: '/diet-category',
-  
+  hasOverriddenOnExit: false,
   factory: $DietCategoryRoute._fromState,
 );
 
@@ -348,7 +348,7 @@ mixin $DietCategoryRoute on GoRouteData {
 
 RouteBase get $workoutDetailsRoute => GoRouteData.$route(
   path: '/workout-details',
-  
+  hasOverriddenOnExit: false,
   factory: $WorkoutDetailsRoute._fromState,
 );
 
@@ -379,7 +379,7 @@ mixin $WorkoutDetailsRoute on GoRouteData {
 
 RouteBase get $dietDetailsRoute => GoRouteData.$route(
   path: '/diet-details',
-  
+  hasOverriddenOnExit: false,
   factory: $DietDetailsRoute._fromState,
 );
 
@@ -410,7 +410,7 @@ mixin $DietDetailsRoute on GoRouteData {
 
 RouteBase get $dailyChallengeRoute => GoRouteData.$route(
   path: '/daily-challenge',
-  
+  hasOverriddenOnExit: false,
   factory: $DailyChallengeRoute._fromState,
 );
 
@@ -437,7 +437,7 @@ mixin $DailyChallengeRoute on GoRouteData {
 
 RouteBase get $weeklyChallengeRoute => GoRouteData.$route(
   path: '/weekly-challenge',
-  
+  hasOverriddenOnExit: false,
   factory: $WeeklyChallengeRoute._fromState,
 );
 
@@ -464,7 +464,7 @@ mixin $WeeklyChallengeRoute on GoRouteData {
 
 RouteBase get $notificationRoute => GoRouteData.$route(
   path: '/notification',
-  
+  hasOverriddenOnExit: false,
   factory: $NotificationRoute._fromState,
 );
 
@@ -491,7 +491,7 @@ mixin $NotificationRoute on GoRouteData {
 
 RouteBase get $coachProfileRootRoute => GoRouteData.$route(
   path: '/coach-profile',
-  
+  hasOverriddenOnExit: false,
   factory: $CoachProfileRootRoute._fromState,
 );
 
@@ -522,7 +522,7 @@ mixin $CoachProfileRootRoute on GoRouteData {
 
 RouteBase get $chatListRootRoute => GoRouteData.$route(
   path: '/chat-list',
-  
+  hasOverriddenOnExit: false,
   factory: $ChatListRootRoute._fromState,
 );
 
@@ -549,7 +549,7 @@ mixin $ChatListRootRoute on GoRouteData {
 
 RouteBase get $chatRootRoute => GoRouteData.$route(
   path: '/chat',
-  
+  hasOverriddenOnExit: false,
   factory: $ChatRootRoute._fromState,
 );
 
@@ -579,7 +579,7 @@ mixin $ChatRootRoute on GoRouteData {
 
 RouteBase get $voiceCallRoute => GoRouteData.$route(
   path: '/voice-call',
-  
+  hasOverriddenOnExit: false,
   factory: $VoiceCallRoute._fromState,
 );
 
@@ -606,7 +606,7 @@ mixin $VoiceCallRoute on GoRouteData {
 
 RouteBase get $videoCallRoute => GoRouteData.$route(
   path: '/video-call',
-  
+  hasOverriddenOnExit: false,
   factory: $VideoCallRoute._fromState,
 );
 
@@ -633,7 +633,7 @@ mixin $VideoCallRoute on GoRouteData {
 
 RouteBase get $callHistoryRootRoute => GoRouteData.$route(
   path: '/call-history',
-  
+  hasOverriddenOnExit: false,
   factory: $CallHistoryRootRoute._fromState,
 );
 

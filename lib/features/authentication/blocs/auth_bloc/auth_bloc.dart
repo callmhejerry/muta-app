@@ -6,20 +6,28 @@ import 'package:muta_app/client/web_socket_client.dart' show WebSocketClient;
 import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
-import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/authentication/domain/usecases/get_auth_stream_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/get_user_auth_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/logout_usecase.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 class AuthBloc extends Cubit<AuthBlocState> {
-  final AuthRepository authRepository;
+  final GetAuthStreamUseCase getAuthStreamUseCase;
+  final GetUserAuthUseCase getUserAuthUseCase;
+  final LogoutUseCase logoutUseCase;
 
   late StreamSubscription _authStreamSubscription;
 
-  AuthBloc({required this.authRepository})
-    : super(AuthBlocState(authState: AuthState.unknown, token: null)) {
-    _authStreamSubscription = authRepository.onStateChanged.listen((authState) {
+  AuthBloc({
+    required this.getAuthStreamUseCase,
+    required this.getUserAuthUseCase,
+    required this.logoutUseCase,
+  })
+    : super(const AuthBlocState(authState: AuthState.unknown, token: null)) {
+    _authStreamSubscription = getAuthStreamUseCase().listen((authState) {
       emit(state.copyWith(authState: authState.$1, token: authState.$2));
 
       if (authState.$1 == AuthState.authenticated) {
@@ -39,13 +47,14 @@ class AuthBloc extends Cubit<AuthBlocState> {
     });
     
     if (!OnboardingViewModel.isFirstTimeUser) {
-      authRepository.getUser();
+      getUserAuthUseCase();
     } else {
       emit(state.copyWith(authState: AuthState.unauthenticated, token: null));
     }
   }
 
   void logout() {
+    logoutUseCase();
     emit(state.copyWith(authState: AuthState.unauthenticated, token: null));
   }
 

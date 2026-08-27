@@ -15,7 +15,7 @@ List<RouteBase> get $appRoutes => [
 
 RouteBase get $gettingThingsReadyRoute => GoRouteData.$route(
   path: '/getting-things-ready',
-  
+  hasOverriddenOnExit: false,
   factory: $GettingThingsReadyRoute._fromState,
 );
 
@@ -42,7 +42,7 @@ mixin $GettingThingsReadyRoute on GoRouteData {
 
 RouteBase get $gettingStartedRoute => GoRouteData.$route(
   path: '/getting-started',
-  
+  hasOverriddenOnExit: false,
   factory: $GettingStartedRoute._fromState,
 );
 
@@ -69,7 +69,7 @@ mixin $GettingStartedRoute on GoRouteData {
 
 RouteBase get $onboardingRoute => GoRouteData.$route(
   path: '/onboarding',
-  
+  hasOverriddenOnExit: false,
   factory: $OnboardingRoute._fromState,
 );
 
@@ -96,7 +96,7 @@ mixin $OnboardingRoute on GoRouteData {
 
 RouteBase get $profileImageRoute => GoRouteData.$route(
   path: '/profile-image',
-  
+  hasOverriddenOnExit: false,
   factory: $ProfileImageRoute._fromState,
 );
 

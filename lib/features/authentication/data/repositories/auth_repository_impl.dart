@@ -7,13 +7,14 @@ import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
-import 'package:muta_app/features/authentication/model/datasource/auth_datasource.dart';
+import 'package:muta_app/features/authentication/data/datasources/auth_datasource.dart';
+import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
 import 'package:muta_app/features/user_profile/entites/user_entity.dart';
 import 'package:muta_app/features/user_profile/model/repository/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
-class AuthRepository {
+class AuthRepositoryImpl implements IAuthRepository {
   final GoogleSignIn googleSignIn = GoogleSignIn(
     scopes: ['email'],
     clientId:
@@ -26,20 +27,23 @@ class AuthRepository {
   final AuthKeyManager authKeyManager;
   final UserRepository userRepository;
 
-  AuthRepository({
+  AuthRepositoryImpl({
     required this.authDatasource,
     required this.authKeyManager,
     required this.userRepository,
   });
 
+  @override
   Future<String?> loadAuthKey() async {
     return await authKeyManager.loadAuthKey();
   }
 
+  @override
   Future<String?> loadRefreshKey() async {
     return await authKeyManager.loadAuthKey();
   }
 
+  @override
   Future<void> setAuthKey(String authKey) async {
     return await authKeyManager.setAuthKey(authKey);
   }
@@ -47,11 +51,13 @@ class AuthRepository {
   final StreamController<(AuthState, String?)> _authStateController =
       StreamController.broadcast();
 
+  @override
   Stream<(AuthState, String?)> get onStateChanged =>
       _authStateController.stream;
 
   final Logger _log = Logger();
 
+  @override
   Future<String?> getUser() async {
     try {
       final authToken = await authKeyManager.loadAuthKey();
@@ -69,6 +75,7 @@ class AuthRepository {
     }
   }
 
+  @override
   Future<dynamic> signInWithApple() async {
     final credentials = await SignInWithApple.getAppleIDCredential(
       scopes: [AppleIDAuthorizationScopes.email],
@@ -78,6 +85,7 @@ class AuthRepository {
     _log.i("User Identifier ${credentials.userIdentifier}");
   }
 
+  @override
   Future<dynamic> signInWithGoogle() async {
     final googleAccount = await googleSignIn.signIn();
     if (googleAccount != null) {
@@ -132,7 +140,8 @@ class AuthRepository {
   //   _log.i("User Identifier ${credentials.userIdentifier}");
   // }
 
-  Future<dynamic> loginWithEmailAndPassord({
+  @override
+  Future<void> loginWithEmailAndPassword({
     required String email,
     required String password,
   }) async {
@@ -148,7 +157,8 @@ class AuthRepository {
     _authStateController.add((AuthState.authenticated, token));
   }
 
-  Future<dynamic> registerWithEmailAndPassword({
+  @override
+  Future<void> registerWithEmailAndPassword({
     required String email,
     required String password,
     required String phoneNumber,
@@ -161,7 +171,8 @@ class AuthRepository {
     );
   }
 
-  Future<dynamic> verifyOtp({
+  @override
+  Future<void> verifyOtp({
     required String email,
     required String otp,
   }) async {
@@ -172,28 +183,33 @@ class AuthRepository {
     // _authStateController.add((AuthState.authenticated, token));
   }
 
-  Future<dynamic> sendPasswordResetEmail({required String email}) async {
+  @override
+  Future<void> sendPasswordResetEmail({required String email}) async {
     await authDatasource.sendPasswordResetEmail(email: email);
   }
 
-  Future<dynamic> resetPassword({
+  @override
+  Future<void> resetPassword({
     required String email,
     required String password,
   }) async {
     await authDatasource.resetPassword(email: email, password: password);
   }
 
-  Future<dynamic> verifyResetPassword({
+  @override
+  Future<void> verifyResetPassword({
     required String email,
     required String otp,
   }) async {
     await authDatasource.verifyPasswordOtp(email: email, otp: otp);
   }
 
-  Future<dynamic> sendVerificationEmail({required String email}) async {
+  @override
+  Future<void> sendVerificationEmail({required String email}) async {
     await authDatasource.sendAccountVerificationEmail(email: email);
   }
 
+  @override
   Future<void> logout() async {
     try {
       // await authDatasource.logout();
@@ -206,6 +222,7 @@ class AuthRepository {
     }
   }
 
+  @override
   Future<void> deleteAccount() async {
     try {
       await userRepository.deleteAccount();

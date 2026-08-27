@@ -4,13 +4,24 @@ import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/authentication/blocs/verification_bloc/verification_state.dart';
-import 'package:muta_app/features/authentication/model/repository/auth_repository.dart';
+import 'package:muta_app/features/authentication/domain/usecases/send_password_reset_email_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/send_verification_email_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/verify_otp_usecase.dart';
+import 'package:muta_app/features/authentication/domain/usecases/verify_reset_password_usecase.dart';
 import 'package:muta_app/router/router.dart';
 
 class VerificationBloc extends Cubit<VerificationState> {
-  final AuthRepository authRepository;
-  VerificationBloc({required this.authRepository})
-    : super(const VerificationState());
+  final VerifyOtpUseCase verifyOtpUseCase;
+  final SendVerificationEmailUseCase sendVerificationEmailUseCase;
+  final SendPasswordResetEmailUseCase sendPasswordResetEmailUseCase;
+  final VerifyResetPasswordUseCase verifyResetPasswordUseCase;
+
+  VerificationBloc({
+    required this.verifyOtpUseCase,
+    required this.sendVerificationEmailUseCase,
+    required this.sendPasswordResetEmailUseCase,
+    required this.verifyResetPasswordUseCase,
+  }) : super(const VerificationState());
 
   Future<void> verifyEmail({
     required String email,
@@ -21,7 +32,7 @@ class VerificationBloc extends Cubit<VerificationState> {
 
     try {
       emit(state.copyWith(status: StateStatus.loading));
-      await authRepository.verifyOtp(email: email, otp: otp);
+      await verifyOtpUseCase(email: email, otp: otp);
       if (onSuccess != null) {
         onSuccess();
       }
@@ -39,13 +50,13 @@ class VerificationBloc extends Cubit<VerificationState> {
 
   Future<void> resendVerificationEmail({required String email}) async {
     try {
-      await authRepository.sendVerificationEmail(email: email);
+      await sendVerificationEmailUseCase(email: email);
     } catch (_) {}
   }
 
   Future<void> resendPasswordResetEmail({required String email}) async {
     try {
-      await authRepository.sendPasswordResetEmail(email: email);
+      await sendPasswordResetEmailUseCase(email: email);
     } catch (_) {}
   }
 
@@ -58,7 +69,7 @@ class VerificationBloc extends Cubit<VerificationState> {
 
     try {
       emit(state.copyWith(status: StateStatus.loading));
-      await authRepository.verifyResetPassword(email: email, otp: otp);
+      await verifyResetPasswordUseCase(email: email, otp: otp);
       if (onSuccess != null) {
         onSuccess();
       }

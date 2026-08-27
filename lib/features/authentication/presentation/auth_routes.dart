@@ -34,7 +34,11 @@ class SignUpRoute extends GoRouteData with $SignUpRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => CreateAccountBloc(authRepository: sl()),
+      create: (context) => CreateAccountBloc(
+        registerUseCase: sl(),
+        signInWithAppleUseCase: sl(),
+        signInWithGoogleUseCase: sl(),
+      ),
       child: SignUpScreen(),
     );
   }
@@ -47,7 +51,11 @@ class LoginRoute extends GoRouteData with $LoginRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => LoginBloc(authRepository: sl()),
+      create: (context) => LoginBloc(
+        loginUseCase: sl(),
+        signInWithAppleUseCase: sl(),
+        signInWithGoogleUseCase: sl(),
+      ),
       child: LoginScreen(),
     );
   }
@@ -74,7 +82,12 @@ class VerifyResetPasswordRoute extends GoRouteData with $VerifyResetPasswordRout
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => VerificationBloc(authRepository: sl()),
+      create: (context) => VerificationBloc(
+        verifyOtpUseCase: sl(),
+        sendVerificationEmailUseCase: sl(),
+        sendPasswordResetEmailUseCase: sl(),
+        verifyResetPasswordUseCase: sl(),
+      ),
       child: VerifyResetPasswordScreen(email: email),
     );
   }
@@ -89,7 +102,7 @@ class ResetPasswordRoute extends GoRouteData with $ResetPasswordRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => ResetPasswordBloc(authRepository: sl()),
+      create: (context) => ResetPasswordBloc(resetPasswordUseCase: sl()),
       child: ResetPasswordScreen(email: email),
     );
   }
@@ -104,7 +117,12 @@ class VerifyEmailRoute extends GoRouteData with $VerifyEmailRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => VerificationBloc(authRepository: sl()),
+      create: (context) => VerificationBloc(
+        verifyOtpUseCase: sl(),
+        sendVerificationEmailUseCase: sl(),
+        sendPasswordResetEmailUseCase: sl(),
+        verifyResetPasswordUseCase: sl(),
+      ),
       child: VerifyEmailScreen(email: email ?? ''),
     );
   }

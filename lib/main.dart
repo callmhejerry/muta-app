@@ -46,7 +46,11 @@ Future<void> main() async {
         child: BlocProvider(
           lazy: false,
           create: (context) {
-            return AuthBloc(authRepository: sl());
+            return AuthBloc(
+              getAuthStreamUseCase: sl(),
+              getUserAuthUseCase: sl(),
+              logoutUseCase: sl(),
+            );
           },
           child: MutaApp(startupTransaction: transaction as ISentrySpan?),
         ),

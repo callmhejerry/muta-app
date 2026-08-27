@@ -1,18 +1,12 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 
-class ResetPasswordBlocState {
-  final StateStatus status;
-  final String? errorMessage;
+part 'reset_password_bloc_state.freezed.dart';
 
-  ResetPasswordBlocState({
-    this.status = StateStatus.initial,
-    this.errorMessage,
-  });
-
-  ResetPasswordBlocState copyWith({StateStatus? status, String? errorMessage}) {
-    return ResetPasswordBlocState(
-      errorMessage: errorMessage ?? this.errorMessage,
-      status: status ?? this.status,
-    );
-  }
+@freezed
+abstract class ResetPasswordBlocState with _$ResetPasswordBlocState {
+  const factory ResetPasswordBlocState({
+    @Default(StateStatus.initial) StateStatus status,
+    String? errorMessage,
+  }) = _ResetPasswordBlocState;
 }
