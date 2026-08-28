@@ -40,7 +40,9 @@ void main() {
     AppConfig.userType = UserType.user;
 
     await tester.pumpWidget(createTestApp());
-    for(int i = 0; i < 10; i++) await tester.pump(const Duration(milliseconds: 500));
+    for(int i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
     
     // Check current router location
     final router = AppRouter.router;

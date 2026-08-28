@@ -34,7 +34,6 @@ import 'package:muta_app/features/muta_store/presentation/screen/select_payment_
 import '../features/muta_store/entities/product_entity.dart';
 import '../features/muta_store/presentation/screen/product_screen.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/shared/bloc_providers.dart';
 
 part 'user_shell_route.g.dart';

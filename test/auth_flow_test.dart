@@ -50,7 +50,9 @@ void main() {
       when(() => authRepo.getUser()).thenAnswer((_) async => null);
 
       await tester.pumpWidget(createTestApp());
-      for(int i = 0; i < 10; i++) await tester.pump(const Duration(milliseconds: 500));
+      for(int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 500));
+      }
 
       expect(find.byType(WelcomeScreen), findsWidgets);
     });
@@ -64,7 +66,9 @@ void main() {
       AppConfig.userType = UserType.user;
 
       await tester.pumpWidget(createTestApp());
-      for(int i = 0; i < 10; i++) await tester.pump(const Duration(milliseconds: 500));
+      for(int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 500));
+      }
 
       expect(find.byType(HomeScreen), findsWidgets);
     });
@@ -100,7 +104,9 @@ void main() {
       when(() => userRepo.getAccount(forceRefresh: any(named: 'forceRefresh'))).thenAnswer((_) async => coachUser);
 
       await tester.pumpWidget(createTestApp());
-      for(int i = 0; i < 10; i++) await tester.pump(const Duration(milliseconds: 500));
+      for(int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 500));
+      }
 
       expect(find.byType(CoachOverviewScreen), findsWidgets);
     });

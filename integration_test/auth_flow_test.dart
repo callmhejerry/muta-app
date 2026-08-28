@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:integration_test/integration_test.dart';
+import 'package:muta_app/router/router.dart';
 import 'package:muta_app/muta.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,6 +34,8 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       setupTestLocator();
       setupDefaultMocks();
+      AppRouter.resetForTest();
+      AppConfig.userType = UserType.user; // Reset state
       OnboardingViewModel.isFirstTimeUser =
           false; // Bypass onboarding for standard tests
     });
@@ -53,16 +55,18 @@ void main() {
       when(() => authRepo.getUser()).thenAnswer((_) async => null);
 
       await tester.pumpWidget(createTestApp());
-      await tester.pumpAndSettle(const Duration(seconds: 3));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
 
       expect(
-        find.text('Login'),
+        find.text('Continue as a User'),
         findsWidgets,
-      ); // Likely exists on Welcome Route
+      );
       expect(
-        find.text('Sign Up'),
+        find.text('Continue as a Coach'),
         findsWidgets,
-      ); // Likely exists on Welcome Route
+      );
     });
 
     testWidgets('Authenticated standard user is redirected to User Home', (
@@ -78,14 +82,14 @@ void main() {
       AppConfig.userType = UserType.user;
 
       await tester.pumpWidget(createTestApp());
-      await tester.pumpAndSettle(const Duration(seconds: 3));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
 
       // Standard user should see the Diet tab in bottom nav
       expect(find.text('Diet'), findsWidgets);
-      // Wait, is "Home" tab labelled "Home"?
-      // We will look for some specific elements in Home Route.
-      // E.g. bottom nav items: Home, Diet, Workout, Profile
-      expect(find.byIcon(Icons.home), findsWidgets);
+      // Bottom nav items: Home, Diet, Plans, Forum, Store, Gift Fit
+      expect(find.text('Home'), findsWidgets);
     });
 
     testWidgets('Authenticated coach is redirected to Coach Overview', (
@@ -125,10 +129,12 @@ void main() {
       ).thenAnswer((_) async => coachUser);
 
       await tester.pumpWidget(createTestApp());
-      await tester.pumpAndSettle(const Duration(seconds: 3));
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
 
-      // Coach should see Overview, Chats, Calls
-      expect(find.text('Overview'), findsWidgets);
+      // Coach should see Clients tab
+      expect(find.text('Clients'), findsWidgets);
     });
   });
 }
