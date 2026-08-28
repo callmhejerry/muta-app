@@ -22,17 +22,16 @@ class DietPlanSection extends StatelessWidget {
         final key = browse.currentKey;
         final cache = browse.feeds[key] ?? const PagingCache<DietPlanEntity>();
 
-        if (cache.status == StateStatus.loading) {
-          return SliverFillRemaining(
-            hasScrollBody: true,
-            child: Shimmer.fromColors(
-              baseColor: Colors.grey[300]!,
-              highlightColor: Colors.grey[100]!,
-              child: ListView.separated(
-                itemCount: 4,
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                itemBuilder: (context, index) {
-                  return Container(
+        if (cache.status == StateStatus.loading && cache.items.isEmpty) {
+          return SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            sliver: SliverList.separated(
+              itemCount: 4,
+              itemBuilder: (context, index) {
+                return Shimmer.fromColors(
+                  baseColor: Colors.grey[300]!,
+                  highlightColor: Colors.grey[100]!,
+                  child: Container(
                     width: 280,
                     clipBehavior: Clip.antiAlias,
                     height: 151,
@@ -40,19 +39,17 @@ class DietPlanSection extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(7),
                     ),
-                  );
-                },
-                separatorBuilder: (context, index) => Gap(20),
-              ),
+                  ),
+                );
+              },
+              separatorBuilder: (context, index) => Gap(20),
             ),
           );
         }
-        if (cache.status == StateStatus.error) {
-          return SliverFillRemaining(
-            hasScrollBody: false,
-
+        if (cache.status == StateStatus.error && cache.items.isEmpty) {
+          return SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 50),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -76,9 +73,11 @@ class DietPlanSection extends StatelessWidget {
         }
 
         if (cache.items.isEmpty) {
-          return SliverFillRemaining(
-            hasScrollBody: false,
-            child: Center(child: Text('No Result found')),
+          return SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 50),
+              child: Center(child: Text('No Result found')),
+            ),
           );
         }
 

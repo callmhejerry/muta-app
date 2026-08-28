@@ -336,11 +336,12 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                           selectedParts: Map.fromIterable(
                             workoutExerciseEntity.focusArea,
                             key: (element) {
-                              return (element as String)
+                              return (element as WorkoutExerciseFocusArea).title
                                   .toLowerCase();
                             },
                             value: (element) {
-                              if (true) {
+                              if ((element as WorkoutExerciseFocusArea)
+                                  .isSelected) {
                                 return 2;
                               } else {
                                 return 1;

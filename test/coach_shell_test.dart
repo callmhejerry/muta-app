@@ -135,8 +135,9 @@ void main() {
 
       // Tap Store tab (index 4)
       await tester.tap(find.text('Store').last);
-      for (int i = 0; i < 10; i++) {}
-      await tester.pump(const Duration(milliseconds: 500));
+      for (int i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 500));
+      }
       expect(find.byType(MutaStoreScreen), findsWidgets);
 
       // Tap Profile tab (index 5)

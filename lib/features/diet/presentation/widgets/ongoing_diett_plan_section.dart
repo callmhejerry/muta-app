@@ -27,7 +27,6 @@ class OngoingDietPlanSecion extends StatelessWidget {
                   baseColor: Colors.grey[300]!,
                   highlightColor: Colors.grey[100]!,
                   child: Column(
-                    spacing: 10,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
@@ -38,6 +37,7 @@ class OngoingDietPlanSecion extends StatelessWidget {
                           borderRadius: BorderRadius.circular(7),
                         ),
                       ),
+                      const SizedBox(height: 10),
                       Container(
                         height: 106,
                         width: MediaQuery.sizeOf(context).width - 40,
@@ -46,7 +46,7 @@ class OngoingDietPlanSecion extends StatelessWidget {
                           borderRadius: BorderRadius.circular(7),
                         ),
                       ),
-                      Gap(20),
+                      const SizedBox(height: 20),
                     ],
                   ),
                 ),
@@ -84,15 +84,21 @@ class OngoingDietPlanSecion extends StatelessWidget {
                                 dietPlanEntity.mealPlans.length;
                             final completedDays = dietPlanEntity.daysCompleted;
 
+                            final progressValue = numberOfDays == 0
+                                ? 0.0
+                                : (completedDays / numberOfDays);
+
                             return CurrentPlanCard(
-                              progress: (completedDays / numberOfDays),
+                              progress: progressValue,
                               image: dietPlanEntity.dietPlan.image,
 
                               subTitle:
                                   '$completedDays days completed ($completedDays/$numberOfDays)',
                               title: dietPlanEntity.dietPlan.planTitle,
                               onTap: () {
-                                DietDetailsRoute($extra: dietPlanEntity.dietPlan).push(context);
+                                DietDetailsRoute(
+                                  $extra: dietPlanEntity.dietPlan,
+                                ).push(context);
                               },
                             );
                           },

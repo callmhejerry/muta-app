@@ -285,11 +285,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      'Quick Stats (Last 7 days)',
-                                      style: AppText.smallText.copyWith(
-                                        fontWeight: FontWeight.w600,
-                                        color: AppColors.brandBlack,
+                                    Expanded(
+                                      child: Text(
+                                        'Quick Stats (Last 7 days)',
+                                        style: AppText.smallText.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.brandBlack,
+                                        ),
                                       ),
                                     ),
                                     InkWell(
