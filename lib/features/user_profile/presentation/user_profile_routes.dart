@@ -9,6 +9,8 @@ import 'package:muta_app/features/shared/service/image_service.dart';
 import 'package:muta_app/features/user_profile/bloc/change_password_bloc/change_password_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
 import 'package:muta_app/features/user_profile/bloc/verify_phone_number_bloc/verify_phone_number_bloc.dart';
+import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import 'package:muta_app/features/home/blocs/home_bloc/home_bloc.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/account_setting_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/change_password_screen.dart';
 import 'package:muta_app/features/user_profile/presentation/screens/notification_setting_screeen.dart';
@@ -26,7 +28,27 @@ class UserProfileRoute extends GoRouteData with $UserProfileRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const UserProfileScreen();
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => ManageSubcriptionBloc(
+            subscriptionRepository: sl(),
+            userRepository: sl(),
+          ),
+        ),
+        BlocProvider(
+          create: (context) => HomeBloc(
+            healthNuggetRepository: sl(),
+            challengeRepository: sl(),
+            dietRepository: sl(),
+            workoutPlanRepository: sl(),
+            analysisrepository: sl(),
+            subscriptionRepository: sl(),
+          ),
+        ),
+      ],
+      child: const UserProfileScreen(),
+    );
   }
 }
 

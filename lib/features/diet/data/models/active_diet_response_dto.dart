@@ -13,7 +13,8 @@ abstract class ActiveDietResponseDto with _$ActiveDietResponseDto {
     @JsonKey(name: '_id') required String id,
     @JsonKey(defaultValue: 0) required int progress,
     @JsonKey(defaultValue: '') required String status,
-    @JsonKey(name: 'dailyMealBreakdown', defaultValue: []) required List<DailyMealBreakdownDto> dailyMealBreakdownDto,
+    @JsonKey(name: 'dailyMealBreakdown', defaultValue: [])
+    required List<DailyMealBreakdownDto> dailyMealBreakdownDto,
     @JsonKey(name: 'dietId') required DietResponseDto dietPlanEntity,
     required DateTime startDate,
     required DateTime endDate,
@@ -22,18 +23,24 @@ abstract class ActiveDietResponseDto with _$ActiveDietResponseDto {
     @JsonKey(name: 'numberOfRatings', defaultValue: 0) required int totalRating,
   }) = _ActiveDietResponseDto;
 
-  factory ActiveDietResponseDto.fromJson(Map<String, dynamic> json) => _$ActiveDietResponseDtoFromJson(json);
+  factory ActiveDietResponseDto.fromJson(Map<String, dynamic> json) =>
+      _$ActiveDietResponseDtoFromJson(json);
 
   static ActiveDietResponseDto fromCustomJson(Map<String, dynamic> json) {
     try {
-      return ActiveDietResponseDto.fromCustomJson(json);
+      return ActiveDietResponseDto.fromJson(json);
     } catch (e) {
       throw "Format Exception: unable to format start date or end date: $e";
     }
   }
 
   static List<ActiveDietResponseDto> fromList(List diets) {
-    return diets.map((d) => ActiveDietResponseDto.fromCustomJson(d as Map<String, dynamic>)).toList();
+    return diets
+        .map(
+          (d) =>
+              ActiveDietResponseDto.fromCustomJson(d as Map<String, dynamic>),
+        )
+        .toList();
   }
 
   ActiveDietPlanEntity toEntity() {
@@ -45,8 +52,8 @@ abstract class ActiveDietResponseDto with _$ActiveDietResponseDto {
         return dmb.toDailyMealBreakdownEntity(dayNumber: index + 1);
       }),
       status: status,
-      endTime: endDate,
-      startTime: startDate,
+      endTime: endDate.toLocal(),
+      startTime: startDate.toLocal(),
       totalRating: totalRating,
       totalUsers: totalUsers,
     );
