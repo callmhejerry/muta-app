@@ -5,11 +5,11 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/customer_support/presentation/bloc/customer_support_bloc/customer_support_bloc.dart';
+import 'package:muta_app/shared_features/customer_support/presentation/bloc/customer_support_bloc/customer_support_bloc.dart';
 import 'package:muta_app/user_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../../features/customer_support/presentation/bloc/customer_support_bloc/customer_support_state.dart';
+import '../../../../../shared_features/customer_support/presentation/bloc/customer_support_bloc/customer_support_state.dart';
 
 class SupportScreen extends StatefulWidget {
   static const coachPath = 'coach/support';

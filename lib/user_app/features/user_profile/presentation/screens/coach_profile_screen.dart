@@ -10,9 +10,7 @@ import 'package:muta_app/user_app/features/user_profile/presentation/widget/logo
 import 'package:muta_app/user_app/features/user_profile/presentation/widget/profile_tile_widget.dart';
 import 'package:muta_app/locator.dart';
 
-import 'package:muta_app/router/coach_shell_route.dart';
-
-import '../user_profile_route/user_profile_route.dart';
+import '../../../../../coach_app/profile/presentation/routes/coach_profile_routes.dart';
 
 class CoachUserProfileScreen extends StatelessWidget {
   const CoachUserProfileScreen({super.key});
@@ -116,7 +114,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                     icon: SvgPicture.asset('assets/svgs/account-setting.svg'),
                     title: 'Account Settings',
                     onTap: () {
-                      const AccountSettingRoute().push(context);
+                      const CoachAccountSettingRoute().push(context);
                     },
                   ),
                   Divider(color: Color(0xffEDEDED), height: 0),
@@ -124,7 +122,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                     icon: SvgPicture.asset('assets/svgs/padlock.svg'),
                     title: 'Security',
                     onTap: () {
-                      const SecurityRoute().push(context);
+                      const CoachSecurityRoute().push(context);
                     },
                   ),
                   Divider(color: Color(0xffEDEDED), height: 0),
@@ -132,7 +130,7 @@ class CoachUserProfileScreen extends StatelessWidget {
                     icon: SvgPicture.asset('assets/svgs/support.svg'),
                     title: 'Support & Legal',
                     onTap: () {
-                      const SupportRoute().push(context);
+                      const CoachSupportRoute().push(context);
                     },
                   ),
                 ],

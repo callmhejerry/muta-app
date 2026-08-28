@@ -4,11 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/observability/sentry_init.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
-import 'package:muta_app/user_app/features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
+import 'package:muta_app/shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/shared_features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
 
-import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
-import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/shared_features/onboarding/view_model/onboarding_view_model.dart';
+import 'package:muta_app/shared_features/shared/service/notification_service.dart';
 import 'package:muta_app/firebase_options.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/muta.dart';

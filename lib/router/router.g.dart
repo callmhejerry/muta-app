@@ -8,7 +8,6 @@ part of 'router.dart';
 
 List<RouteBase> get $appRoutes => [
   $splashRoute,
-  $redeemSubscriptionRoute,
   $viewRedeemCodeRoute,
   $viewWorkoutPlansRoute,
   $viewAllDietRoute,
@@ -18,7 +17,6 @@ List<RouteBase> get $appRoutes => [
   $dietCategoryRoute,
   $dailyChallengeRoute,
   $weeklyChallengeRoute,
-  $notificationRoute,
 ];
 
 RouteBase get $splashRoute => GoRouteData.$route(
@@ -32,33 +30,6 @@ mixin $SplashRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/splash');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-RouteBase get $redeemSubscriptionRoute => GoRouteData.$route(
-  path: '/redeem-code',
-  hasOverriddenOnExit: false,
-  factory: $RedeemSubscriptionRoute._fromState,
-);
-
-mixin $RedeemSubscriptionRoute on GoRouteData {
-  static RedeemSubscriptionRoute _fromState(GoRouterState state) =>
-      const RedeemSubscriptionRoute();
-
-  @override
-  String get location => GoRouteData.$location('/redeem-code');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -377,33 +348,6 @@ mixin $WeeklyChallengeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/weekly-challenge');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-RouteBase get $notificationRoute => GoRouteData.$route(
-  path: '/notification',
-  hasOverriddenOnExit: false,
-  factory: $NotificationRoute._fromState,
-);
-
-mixin $NotificationRoute on GoRouteData {
-  static NotificationRoute _fromState(GoRouterState state) =>
-      const NotificationRoute();
-
-  @override
-  String get location => GoRouteData.$location('/notification');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -7,7 +7,7 @@ import '../screens/home_screen.dart';
 
 const homeRoute = TypedGoRoute<HomeRoute>(
   path: '/users/home',
-  routes: [TypedGoRoute<HealthNuggetScreenRoute>(path: 'health-nugget')],
+  routes: [TypedGoRoute<UserHealthNuggetScreenRoute>(path: 'health-nugget')],
 );
 
 class HomeRoute extends GoRouteData with $HomeRoute {
@@ -16,11 +16,11 @@ class HomeRoute extends GoRouteData with $HomeRoute {
   Widget build(BuildContext context, GoRouterState state) => const HomeScreen();
 }
 
-class HealthNuggetScreenRoute extends GoRouteData
-    with $HealthNuggetScreenRoute {
+class UserHealthNuggetScreenRoute extends GoRouteData
+    with $UserHealthNuggetScreenRoute {
   static final $parentNavigatorKey = userAppNavigatorKey;
 
-  const HealthNuggetScreenRoute();
+  const UserHealthNuggetScreenRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const HealthNuggetScreen();

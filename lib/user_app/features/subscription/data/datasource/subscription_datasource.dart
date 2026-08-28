@@ -88,8 +88,11 @@ class SubscriptionDatasource with FormValidationMixin {
     );
   }
 
-  Future<dynamic> redeemSubscription({required String redeemCode}) async {
-    final data = {'couponCode': redeemCode};
+  Future<dynamic> redeemSubscription({
+    required String redeemCode,
+    required String coachId,
+  }) async {
+    final data = {'couponCode': redeemCode, "coachId": coachId};
     final response = await appClient.post(
       path: SubscriptionEndpoint.redeemPlan,
       data: data,

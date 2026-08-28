@@ -9,7 +9,7 @@ import 'package:muta_app/user_app/features/diet/bloc/diet_plan_bloc/diet_plan_bl
 import 'package:muta_app/user_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/user_app/features/diet/domain/entities/daily_meal_breakdown_entity.dart';
 import 'package:muta_app/user_app/features/diet/domain/entities/diet_plan_entity.dart';
-import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/shared_features/shared/service/notification_service.dart';
 
 class DietPlanBloc extends Cubit<DietPlanBlocState> {
   final IDietRepository dietRepository;

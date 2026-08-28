@@ -4,16 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
-import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
-import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
+import 'package:muta_app/shared_features/calls/data/service/call_notification_service.dart';
+import 'package:muta_app/shared_features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc.dart';
+import 'package:muta_app/shared_features/chat_sync/bloc/private_chat_sync_bloc/private_chat_sync_bloc_event.dart';
 import 'package:muta_app/user_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
-import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
-import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/shared_features/notification/bloc/notification_bloc.dart';
+import 'package:muta_app/shared_features/shared/service/notification_service.dart';
 
-import '../../../features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart'
+import '../../../shared_features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart'
     show ForumSyncBloc;
-import '../../../features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
+import '../../../shared_features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
 
 import '../subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../user_profile/bloc/notification_reminder_bloc/notification_reminder_bloc.dart';

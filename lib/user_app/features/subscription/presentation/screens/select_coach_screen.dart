@@ -5,10 +5,11 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/features/coach/domain/entities/coach_entity.dart';
+import 'package:muta_app/shared_features/coach/domain/entities/coach_entity.dart';
 
-import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
-import 'package:muta_app/features/coach/presentation/widgets/coach_card.dart';
+import 'package:muta_app/shared_features/coach/presentation/screens/coach_profile_screen.dart';
+import 'package:muta_app/shared_features/coach/presentation/widgets/coach_card.dart';
+import 'package:muta_app/user_app/features/subscription/presentation/routes/subscription_route.dart';
 
 import '../../bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 import '../../bloc/payment_subscription_bloc/payment_subscription_state.dart';
@@ -47,109 +48,124 @@ class _SelectCoachScreenState extends State<SelectCoachScreen> {
         title: Text('Select a Coach'),
         automaticallyImplyLeading: true,
       ),
-      body: BlocBuilder<SelectCoachBloc, SelectCoachBlocState>(
-        builder: (context, state) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 19),
-            child: Column(
-              children: [
-                switch (state) {
-                  SelectCoachLoadedState state => _buildLoadedCoachesState(
-                    state: state,
-                    selectCoachNotifier: selectedCoach,
-                  ),
-                  SelectCoachLoadingState _ => Expanded(
-                    child: Center(
-                      child: SpinKitFadingCircle(
-                        color: AppColors.primaryColor,
-                        size: 25,
+      body: SafeArea(
+        child: BlocBuilder<SelectCoachBloc, SelectCoachBlocState>(
+          builder: (context, state) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 19),
+              child: Column(
+                children: [
+                  switch (state) {
+                    SelectCoachLoadedState state => _buildLoadedCoachesState(
+                      state: state,
+                      selectCoachNotifier: selectedCoach,
+                    ),
+                    SelectCoachLoadingState _ => Expanded(
+                      child: Center(
+                        child: SpinKitFadingCircle(
+                          color: AppColors.primaryColor,
+                          size: 25,
+                        ),
                       ),
                     ),
-                  ),
-                  SelectCoachErrorState state => Expanded(
-                    child: Center(
-                      child: Column(
-                        spacing: 10,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(state.errorMessage, textAlign: TextAlign.center),
-                          FilledButton(
-                            style: FilledButton.styleFrom(
-                              backgroundColor: AppColors.primaryColor,
+                    SelectCoachErrorState state => Expanded(
+                      child: Center(
+                        child: Column(
+                          spacing: 10,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              state.errorMessage,
+                              textAlign: TextAlign.center,
                             ),
-                            onPressed: () {
-                              context.read<SelectCoachBloc>().add(
-                                SelectCoachLoadInitialCoaches(),
-                              );
-                            },
-                            child: Text("Try again"),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  _ => SizedBox(),
-                },
-
-                ValueListenableBuilder(
-                  valueListenable: selectedCoach,
-                  builder: (context, value, child) {
-                    if (value != null) {
-                      return Padding(
-                        padding: EdgeInsets.symmetric(vertical: 20),
-                        child:
-                            BlocBuilder<
-                              PaymentSubscriptionBloc,
-                              PaymentSubscriptionState
-                            >(
-                              builder: (context, state) {
-                                return AppPremiumButton(
-                                  showLoading:
-                                      state.stateStatus == StateStatus.loading,
-                                  onTap: () async {
-                                    final shouldContinue =
-                                        await Navigator.push<bool>(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) {
-                                              return UserSharingConsentScreen();
-                                            },
-                                          ),
-                                        );
-
-                                    if (shouldContinue != true) return;
-                                    if (!context.mounted) return;
-
-                                    if (widget.couponCode != null) {
-                                      context
-                                          .read<PaymentSubscriptionBloc>()
-                                          .redeemSubscription(
-                                            widget.couponCode!,
-                                          );
-                                    } else {
-                                      context
-                                          .read<PaymentSubscriptionBloc>()
-                                          .subcribe(context: context);
-                                    }
-                                  },
-                                  child: Text(
-                                    widget.couponCode == null
-                                        ? "Continue"
-                                        : "Redeem and activate premium",
-                                    style: AppText.buttonText,
-                                  ),
+                            FilledButton(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: AppColors.primaryColor,
+                              ),
+                              onPressed: () {
+                                context.read<SelectCoachBloc>().add(
+                                  SelectCoachLoadInitialCoaches(),
                                 );
                               },
+                              child: Text("Try again"),
                             ),
-                      );
-                    }
-                    return SizedBox.shrink();
+                          ],
+                        ),
+                      ),
+                    ),
+                    _ => SizedBox(),
                   },
-                ),
-              ],
-            ),
-          );
-        },
+
+                  ValueListenableBuilder(
+                    valueListenable: selectedCoach,
+                    builder: (context, value, child) {
+                      if (value != null) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 20),
+                          child:
+                              BlocConsumer<
+                                PaymentSubscriptionBloc,
+                                PaymentSubscriptionState
+                              >(
+                                listener: (context, state) {
+                                  if (state.stateStatus == .success &&
+                                      widget.couponCode != null) {
+                                    SubscriptionSuccessScreenRoute().go(
+                                      context,
+                                    );
+                                  }
+                                },
+                                builder: (context, state) {
+                                  return AppPremiumButton(
+                                    showLoading:
+                                        state.stateStatus ==
+                                        StateStatus.loading,
+                                    onTap: () async {
+                                      final shouldContinue =
+                                          await Navigator.push<bool>(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) {
+                                                return UserSharingConsentScreen();
+                                              },
+                                            ),
+                                          );
+
+                                      if (shouldContinue != true) return;
+                                      if (!context.mounted) return;
+
+                                      if (widget.couponCode != null) {
+                                        context
+                                            .read<PaymentSubscriptionBloc>()
+                                            .redeemSubscription(
+                                              widget.couponCode!,
+                                              value.id,
+                                            );
+                                      } else {
+                                        context
+                                            .read<PaymentSubscriptionBloc>()
+                                            .subcribe(context: context);
+                                      }
+                                    },
+                                    child: Text(
+                                      widget.couponCode == null
+                                          ? "Continue"
+                                          : "Redeem and activate premium",
+                                      style: AppText.buttonText,
+                                    ),
+                                  );
+                                },
+                              ),
+                        );
+                      }
+                      return SizedBox.shrink();
+                    },
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:muta_app/features/authentication/domain/usecases/logout_usecase.dart';
-import 'package:muta_app/features/authentication/domain/usecases/delete_account_usecase.dart';
+import 'package:muta_app/shared_features/authentication/domain/usecases/logout_usecase.dart';
+import 'package:muta_app/shared_features/authentication/domain/usecases/delete_account_usecase.dart';
 import 'package:muta_app/locator.dart';
 
 class LogoutDialog extends StatelessWidget {

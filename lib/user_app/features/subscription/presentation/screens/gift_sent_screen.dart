@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/user_app/features/subscription/presentation/routes/subscription_route.dart';
 
 import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
@@ -254,7 +255,9 @@ class GiftCard extends StatelessWidget {
                   color: AppColors.primaryColor,
                 ),
               ),
-              onTap: () {},
+              onTap: () {
+                SelectCoachRoute(couponCode: couponCode).push(context);
+              },
             ),
         ],
       ),

@@ -5,8 +5,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 
-import 'package:muta_app/router/coach_shell_route.dart';
-
+import '../../../../../coach_app/profile/presentation/routes/coach_profile_routes.dart';
 import '../user_profile_route/user_profile_route.dart';
 
 class SecurityScreen extends StatelessWidget {

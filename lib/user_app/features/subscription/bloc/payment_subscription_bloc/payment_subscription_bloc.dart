@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/paystack/paystack_webview.dart';
+import 'package:muta_app/shared_features/paystack/paystack_webview.dart';
 import 'package:muta_app/user_app/features/subscription/entities/subscription_plan_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
@@ -42,11 +42,14 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
     );
   }
 
-  Future<void> redeemSubscription(String couponCode) async {
+  Future<void> redeemSubscription(String couponCode, String coachId) async {
     if (state.stateStatus == .loading) return;
     emit(state.copyWith(stateStatus: .loading));
     try {
-      await subscriptionRepository.redeemSubscription(redeemCode: couponCode);
+      await subscriptionRepository.redeemSubscription(
+        redeemCode: couponCode,
+        coachId: coachId,
+      );
       emit(state.copyWith(stateStatus: .success));
     } catch (e, s) {
       showErrorMessage(e.toString(), stackTrace: s, error: e);

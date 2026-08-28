@@ -14,8 +14,8 @@ import 'package:muta_app/user_app/features/home/presentation/widgets/challenge_r
 import 'package:muta_app/user_app/features/home/presentation/widgets/current_plan_card.dart';
 import 'package:muta_app/user_app/features/diet/presentation/widgets/diet_card.dart';
 import 'package:muta_app/user_app/features/home/presentation/widgets/health_nugget_card.dart';
-import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
-import 'package:muta_app/features/notification/bloc/notification_bloc_state.dart';
+import 'package:muta_app/shared_features/notification/bloc/notification_bloc.dart';
+import 'package:muta_app/shared_features/notification/bloc/notification_bloc_state.dart';
 import 'package:muta_app/user_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:muta_app/user_app/features/home/presentation/widgets/quick_stat_card.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
@@ -23,11 +23,10 @@ import 'package:muta_app/locator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../../../shared_features/notification/presentation/routes/user_notification_route.dart';
 import '../../../user_profile/presentation/user_profile_route/user_profile_route.dart';
 import '../../../workout_plans/presentation/routes/workout_route.dart';
 import '../widgets/coupon_balance_widget.dart';
-
-import 'package:muta_app/router/router.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -125,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Gap(20),
                       InkWell(
                         onTap: () {
-                          const NotificationRoute().push(context);
+                          const UserNotificationRoute().push(context);
                         },
                         child:
                             BlocBuilder<

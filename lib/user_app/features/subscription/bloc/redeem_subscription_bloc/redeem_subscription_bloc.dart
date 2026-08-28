@@ -9,16 +9,31 @@ class RedeemSubscriptionBloc extends Cubit<RedeemSubscriptionState> {
   ISubscriptionRepository subscriptionRepository;
   RedeemSubscriptionBloc({required this.subscriptionRepository})
     : super(
-        RedeemSubscriptionState(error: null, stateStatus: StateStatus.initial),
+        RedeemSubscriptionState(
+          error: null,
+          stateStatus: StateStatus.initial,
+          couponCode: null,
+        ),
       );
 
-  Future<void> redeemSubscription({required String redeemCode}) async {
+  Future<void> redeemSubscription({
+    required String redeemCode,
+    required String coachId,
+  }) async {
     if (state.stateStatus == StateStatus.loading) return;
 
     try {
-      emit(state.copyWith(stateStatus: StateStatus.loading));
-      await subscriptionRepository.redeemSubscription(redeemCode: redeemCode);
-      emit(state.copyWith(stateStatus: StateStatus.success));
+      emit(
+        state.copyWith(
+          stateStatus: StateStatus.loading,
+          couponCode: redeemCode,
+        ),
+      );
+      await subscriptionRepository.redeemSubscription(
+        redeemCode: redeemCode,
+        coachId: coachId,
+      );
+      emit(state.copyWith(stateStatus: StateStatus.success, couponCode: null));
     } catch (e, stackTrace) {
       showErrorMessage(
         e.toString(),

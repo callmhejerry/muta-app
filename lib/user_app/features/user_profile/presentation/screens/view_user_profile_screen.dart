@@ -8,8 +8,8 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
-import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
-import 'package:muta_app/features/coach/presentation/screens/personalized_guide_screen.dart';
+import 'package:muta_app/shared_features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
+import 'package:muta_app/shared_features/coach/presentation/screens/personalized_guide_screen.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_profile_entity.dart';
 

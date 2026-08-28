@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../shared_features/forum/presentation/routes/user_forum_route.dart';
 import '../../../diet/presentation/routes/diet_route.dart';
-import '../../../muta_store/presentation/routes/muta_store_routes.dart';
+import '../../../../../shared_features/muta_store/presentation/routes/muta_store_routes.dart';
+import '../../../subscription/presentation/routes/subscription_route.dart';
 import '../../../subscription/presentation/screens/gift_welcome_scren.dart';
 import '../../../workout_plans/presentation/routes/workout_route.dart';
-
-import 'package:muta_app/router/user_shell_route.dart';
 
 import '../../presentation/route/home_route.dart';
 

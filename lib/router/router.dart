@@ -2,38 +2,35 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
-import 'package:muta_app/features/coach/presentation/screens/view_recommeded_workout_plan.dart';
-import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
+import 'package:muta_app/coach_app/routes/coach_app_routes.dart';
+import 'package:muta_app/shared_features/authentication/presentation/auth_routes.dart';
+import 'package:muta_app/shared_features/coach/presentation/screens/view_recommeded_workout_plan.dart';
+import 'package:muta_app/shared_features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
 import 'package:muta_app/user_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
 import 'package:muta_app/user_app/features/diet/presentation/screens/diet_category_screen.dart';
 import 'package:muta_app/user_app/features/diet/presentation/screens/view_all_diet_screen.dart';
 import 'package:muta_app/user_app/features/home/presentation/screens/daily_challenge_screen.dart';
 import 'package:muta_app/user_app/features/home/presentation/screens/weekly_challenge_screen.dart';
-import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
-import 'package:muta_app/features/onboarding/presentation/screens/splash_screen.dart';
-import 'package:muta_app/user_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
+import 'package:muta_app/shared_features/onboarding/presentation/onboarding_routes.dart';
+import 'package:muta_app/shared_features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:muta_app/user_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
-import 'package:muta_app/user_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
 import 'package:muta_app/user_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
 
 import 'package:muta_app/user_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/user_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
-import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
+
 import 'package:muta_app/user_app/features/workout_plans/presentation/screen/workout_category_screen.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router/coach_shell_route.dart';
 import 'package:muta_app/router/redirect.dart';
 import 'package:muta_app/router/go_router_refresh_stream.dart';
-import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
 
 import 'package:muta_app/user_app/route/user_app_route.dart';
 
 export 'user_shell_route.dart';
-export 'coach_shell_route.dart' hide $appRoutes;
-export '../features/authentication/presentation/auth_routes.dart'
+export '../shared_features/authentication/presentation/auth_routes.dart'
     hide $appRoutes;
-export '../features/onboarding/presentation/onboarding_routes.dart'
+export '../shared_features/onboarding/presentation/onboarding_routes.dart'
     hide $appRoutes;
 
 part 'router.g.dart';
@@ -78,7 +75,7 @@ abstract class AppRouter {
       },
       routes: [
         $splashRoute,
-        $coachShellRouteData,
+        $coachAppRoute,
         $userAppRoute,
 
         ...authRoutes,
@@ -94,19 +91,6 @@ class SplashRoute extends GoRouteData with $SplashRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const SplashScreen();
-}
-
-@TypedGoRoute<RedeemSubscriptionRoute>(path: '/redeem-code')
-class RedeemSubscriptionRoute extends GoRouteData
-    with $RedeemSubscriptionRoute {
-  const RedeemSubscriptionRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => RedeemSubscriptionBloc(subscriptionRepository: sl()),
-      child: RedeemSubscriptionScreen(),
-    );
-  }
 }
 
 @TypedGoRoute<ViewRedeemCodeRoute>(path: '/view-redeem-code-screen')
@@ -249,12 +233,4 @@ class WeeklyChallengeRoute extends GoRouteData with $WeeklyChallengeRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       WeeklyChallengeScreen();
-}
-
-@TypedGoRoute<NotificationRoute>(path: '/notification')
-class NotificationRoute extends GoRouteData with $NotificationRoute {
-  const NotificationRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const NotificationScreen();
 }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:muta_app/coach_app/home/presentation/routes/coach_home_routes.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/user_app/features/home/domain/entities/health_nugget_entity.dart';
 import 'package:muta_app/user_app/features/home/presentation/route/home_route.dart';
 
@@ -13,7 +15,11 @@ class HealthNuggetCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        HealthNuggetScreenRoute().push(context);
+        if (AppConfig.userType == .coach) {
+          CoachHealthNuggetScreenRoute().push(context);
+        } else {
+          UserHealthNuggetScreenRoute().push(context);
+        }
       },
       child: Container(
         width: double.infinity,

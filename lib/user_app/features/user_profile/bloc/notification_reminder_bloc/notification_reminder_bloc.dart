@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/enums/state_status.dart';
-import 'package:muta_app/features/shared/service/notification_service.dart';
+import 'package:muta_app/shared_features/shared/service/notification_service.dart';
 import 'package:muta_app/user_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 
 import '../../../../../core/utils/app_logger.dart';

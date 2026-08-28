@@ -6,9 +6,7 @@ import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 
-
-
-import 'package:muta_app/router/router.dart';
+import '../routes/subscription_route.dart';
 
 class GiftSubscriptionScreen extends StatefulWidget {
   const GiftSubscriptionScreen({super.key});
@@ -41,7 +39,10 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
         actions: [
           TextButton(
             onPressed: () {
-              const RedeemSubscriptionRoute().push(context);
+              const RedeemSubscriptionRoute(
+                couponCode: "Redeem code",
+                gifter: "Gifted by",
+              ).push(context);
             },
             child: Text("Redeem"),
           ),
@@ -128,7 +129,12 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
                       return;
                     }
 
-                    SelectPlanRoute(email: emailController.text, isGift: true, recipientName: firstNameController.text, phoneNumber: phoneController.text).push(context);
+                    SelectPlanRoute(
+                      email: emailController.text,
+                      isGift: true,
+                      recipientName: firstNameController.text,
+                      phoneNumber: phoneController.text,
+                    ).push(context);
                   },
                 );
               },

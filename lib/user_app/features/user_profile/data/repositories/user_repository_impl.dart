@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:muta_app/core/enums/fitness_level.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/shared/file_upload/file_upload_datasource.dart';
+import 'package:muta_app/shared_features/shared/service/file_upload_datasource.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/data/datasources/user_datasource.dart';
 import 'package:muta_app/user_app/features/user_profile/data/datasources/user_local_datasource.dart';

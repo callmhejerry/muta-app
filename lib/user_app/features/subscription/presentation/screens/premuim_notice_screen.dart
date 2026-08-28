@@ -86,6 +86,7 @@ class _PremuimNoticeScreenState extends State<PremuimNoticeScreen> {
 
 class SubscriptionView extends StatelessWidget {
   final SubscriptionPlanEntity subscriptionPlanEntity;
+
   const SubscriptionView({super.key, required this.subscriptionPlanEntity});
 
   @override

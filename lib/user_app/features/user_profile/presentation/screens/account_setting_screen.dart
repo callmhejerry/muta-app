@@ -5,12 +5,11 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
+import '../../../../../coach_app/profile/presentation/routes/coach_profile_routes.dart';
 import '../user_profile_route/user_profile_route.dart';
 import '../widget/logout_dialog.dart';
-import 'package:muta_app/router/router.dart';
 
 class AccountSettingScreen extends StatelessWidget {
-  static const coachPath = 'coach/account-setting';
   const AccountSettingScreen({super.key});
 
   @override

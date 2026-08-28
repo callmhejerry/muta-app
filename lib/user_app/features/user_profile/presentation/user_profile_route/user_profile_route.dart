@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/user_app/features/user_profile/presentation/screens/notification_setting_screeen.dart';
 
 import '../../../analysis/presentation/screens/analysis_screen.dart';
-import '../../../../../features/shared/service/image_service.dart';
+import '../../../../../shared_features/shared/service/image_service.dart';
 import '../../../../../locator.dart';
 import '../../../../route/user_app_route.dart';
 import '../../bloc/change_password_bloc/change_password_bloc.dart';

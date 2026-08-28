@@ -9,7 +9,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/user_app/features/analysis/bloc/log_sleep_hours_bloc/log_sleep_hours_bloc.dart';
 import 'package:muta_app/user_app/features/analysis/bloc/log_sleep_hours_bloc/log_sleep_hours_bloc_state.dart';
-import 'package:muta_app/features/onboarding/presentation/screens/widgets/fitness_info_text_field.dart';
+import 'package:muta_app/shared_features/onboarding/presentation/screens/widgets/fitness_info_text_field.dart';
 import 'package:muta_app/locator.dart';
 
 class UpdateSleepBottomSheet extends StatefulWidget {

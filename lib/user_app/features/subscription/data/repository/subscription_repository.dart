@@ -1,4 +1,4 @@
-import 'package:muta_app/features/coach/domain/entities/coach_entity.dart';
+import 'package:muta_app/shared_features/coach/domain/entities/coach_entity.dart';
 
 import '../../entities/active_subscriptoin_plan_entity.dart';
 import '../../entities/subscription_category_entity.dart';
@@ -108,8 +108,14 @@ class SubscriptionRepository implements ISubscriptionRepository {
   }
 
   @override
-  Future<void> redeemSubscription({required String redeemCode}) {
-    return subscriptionDatasource.redeemSubscription(redeemCode: redeemCode);
+  Future<void> redeemSubscription({
+    required String redeemCode,
+    required String coachId,
+  }) {
+    return subscriptionDatasource.redeemSubscription(
+      redeemCode: redeemCode,
+      coachId: coachId,
+    );
   }
 
   @override

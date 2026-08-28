@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/user_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
 
 import '../../../../../locator.dart';
 import '../../../../route/user_app_route.dart';
@@ -11,16 +12,20 @@ import '../../entities/subscription_plan_entity.dart';
 import '../screens/coupon_codes_screen.dart';
 import '../screens/gift_received_screen.dart';
 import '../screens/gift_sent_screen.dart';
+import '../screens/gift_subscription_screen.dart';
 import '../screens/manage_subcription_new_screen.dart';
 import '../screens/muta_features_screens.dart';
 import '../screens/premuim_notice_screen.dart';
 import '../screens/select_coach_screen.dart';
+import '../screens/select_plan_screen.dart';
 import '../screens/subscription_history_screen.dart';
 import '../screens/subscription_payment_confirmed_screen.dart';
+import '../screens/subscription_success_screen.dart';
 
 const subscriptionRoute = TypedGoRoute<SubscriptionRoute>(
   path: '/subscription',
   routes: [
+    TypedGoRoute<RedeemSubscriptionRoute>(path: 'redeem-subscription'),
     TypedGoRoute<SubscriptionPaymentConfirmedRoute>(
       path: 'subscription-payment-confirmed',
     ),
@@ -36,6 +41,10 @@ const subscriptionRoute = TypedGoRoute<SubscriptionRoute>(
     TypedGoRoute<SelectCoachRoute>(path: 'select-coach'),
     TypedGoRoute<CouponCodesRoute>(path: 'coupon-codes'),
     TypedGoRoute<GiftSentRoute>(path: 'gift-sent'),
+    TypedGoRoute<SubscriptionSuccessScreenRoute>(path: "subscription-success"),
+
+    TypedGoRoute<GiftSubscriptionRoute>(path: 'gift-subcription', routes: []),
+    TypedGoRoute<SelectPlanRoute>(path: 'select-plan'),
   ],
 );
 
@@ -154,6 +163,67 @@ class SelectCoachRoute extends GoRouteData with $SelectCoachRoute {
           SelectCoachBloc(subscriptionRepository: sl())
             ..add(SelectCoachLoadInitialCoaches()),
       child: SelectCoachScreen(couponCode: couponCode),
+    );
+  }
+}
+
+class SubscriptionSuccessScreenRoute extends GoRouteData
+    with $SubscriptionSuccessScreenRoute {
+  const SubscriptionSuccessScreenRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return SubscriptionSuccessScreen();
+  }
+}
+
+class RedeemSubscriptionRoute extends GoRouteData
+    with $RedeemSubscriptionRoute {
+  final String couponCode;
+  final String gifter;
+  const RedeemSubscriptionRoute({
+    required this.couponCode,
+    required this.gifter,
+  });
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => GetSubscriptionBloc(subscriptionRepository: sl()),
+      child: RedeemSubscriptionScreen(couponCode: couponCode, gifter: gifter),
+    );
+  }
+}
+
+class GiftSubscriptionRoute extends GoRouteData with $GiftSubscriptionRoute {
+  const GiftSubscriptionRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const GiftSubscriptionScreen();
+}
+
+class SelectPlanRoute extends GoRouteData with $SelectPlanRoute {
+  const SelectPlanRoute({
+    required this.email,
+    this.phoneNumber,
+    this.recipientName,
+    this.isGift = false,
+  });
+
+  final String email;
+  final String? phoneNumber;
+  final String? recipientName;
+  final bool isGift;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => GetSubscriptionBloc(subscriptionRepository: sl()),
+      child: SelectPlanScreen(
+        email: email,
+        isGift: isGift,
+        phoneNumber: phoneNumber,
+        recipientName: recipientName,
+      ),
     );
   }
 }

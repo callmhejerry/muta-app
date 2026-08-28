@@ -287,7 +287,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   ],
                 ),
               ),
-              Gap(80),
+              Gap(40),
               switch (AppConfig.userType) {
                 UserType.user =>
                   BlocBuilder<
@@ -338,7 +338,8 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                   onTap: () {},
                 ),
               },
-              Gap(45),
+
+              Gap(40),
               InkWell(
                 onTap: () {
                   showDialog(

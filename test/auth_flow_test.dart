@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:muta_app/muta.dart';
-import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/enums/auth_state.dart';
-import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:muta_app/shared_features/authentication/domain/repositories/auth_repository.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mocktail/mocktail.dart';
 import '../test/helpers/test_locator.dart';
 import '../test/helpers/mock_setup.dart';
-import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
+import 'package:muta_app/shared_features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/router/router.dart';
-import 'package:muta_app/features/authentication/presentation/screens/welcome_screen.dart';
+import 'package:muta_app/shared_features/authentication/presentation/screens/welcome_screen.dart';
 import 'package:muta_app/user_app/features/home/presentation/screens/home_screen.dart';
-import 'package:muta_app/user_app/features/home/presentation/screens/coach_overview_screen.dart';
+import 'package:muta_app/coach_app/home/presentation/screens/coach_overview_screen.dart';
 
 void main() {
   Widget createTestApp() {

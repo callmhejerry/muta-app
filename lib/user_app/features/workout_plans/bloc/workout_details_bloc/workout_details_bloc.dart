@@ -5,7 +5,7 @@ import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/widgets/thank_you_for_rating_bottom_sheet.dart';
+import 'package:muta_app/shared_features/muta_store/presentation/widgets/thank_you_for_rating_bottom_sheet.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/entities/daily_workout_plan_entity.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/entities/workout_plan_entity.dart';

@@ -3,7 +3,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/utils/string_extension.dart';
-import 'package:muta_app/features/shared/service/file_picker_service.dart';
+import 'package:muta_app/shared_features/shared/service/file_picker_service.dart';
 
 class UploadBox extends StatelessWidget {
   final String title;

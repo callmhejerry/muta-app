@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
-import 'package:muta_app/user_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
+import 'package:muta_app/coach_app/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
 import 'package:provider/provider.dart';
 
 class ApplicationSubmittedBottomSheet extends StatelessWidget {
