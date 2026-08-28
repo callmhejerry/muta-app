@@ -20,7 +20,7 @@ import 'package:muta_app/user_app/features/home/presentation/screens/coach_overv
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 import 'package:muta_app/user_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
 import 'dart:io';
 

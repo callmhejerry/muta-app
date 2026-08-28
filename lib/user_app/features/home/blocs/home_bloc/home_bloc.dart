@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
-import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
-import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
+import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
+import 'package:muta_app/user_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/user_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/user_app/features/home/blocs/home_bloc/home_bloc_state.dart';
 import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_repository.dart';

@@ -16,7 +16,7 @@ import 'package:muta_app/user_app/features/home/presentation/screens/home_screen
 import 'package:muta_app/user_app/features/diet/presentation/screens/diet_screen.dart';
 import 'package:muta_app/user_app/features/workout_plans/presentation/screen/workout_plans_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/muta_store_screen.dart';
 
 void main() {
   Widget createTestApp() {

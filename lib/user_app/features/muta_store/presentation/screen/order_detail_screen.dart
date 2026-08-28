@@ -1,0 +1,283 @@
+import 'package:flutter/material.dart';
+import 'package:muta_app/router/router.dart';
+import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/core/utils/int_extention.dart';
+import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/user_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/widgets/cancel_order_dialog.dart';
+import 'package:provider/provider.dart';
+
+import '../../entities/order_entity.dart';
+import '../../entities/order_status.dart';
+
+class OrderDetailScreen extends StatelessWidget {
+  final OrderEntity orderEntity;
+  const OrderDetailScreen({super.key, required this.orderEntity});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Order Detail'),
+        leading: IconButton(
+          onPressed: () {
+            context.pop();
+          },
+          icon: Icon(Icons.close),
+        ),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: [
+              Gap(16),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 24),
+                decoration: BoxDecoration(
+                  color: Color(0xffFAFAFA),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.symmetric(
+                    horizontal: BorderSide(width: 4, color: Color(0xffC2C2C2)),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Gap(28),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Date ordered',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          // '13 May 2024',
+                          DateFormat(
+                            'dd MMM yyyy',
+                          ).format(orderEntity.dateOrdered),
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Color(0xff262626),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Product',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          orderEntity.items[0].productEntity.name,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Color(0xff262626),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Quantity',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          orderEntity.quantity.toString(),
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Color(0xff262626),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Order Status',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Row(children: [Text(orderEntity.status.name)]),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Item Total',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          (orderEntity.totalAmount - orderEntity.deliveryFee)
+                              .formatToNaira(),
+                          style: TextStyle(
+                            fontFamilyFallback: [
+                              'Inter',
+                              'Roboto',
+                              'AlbertSans',
+                            ],
+                            fontSize: 14,
+                            color: Color(0xff262626),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Delivery Fee',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          (orderEntity.deliveryFee).formatToNaira(),
+                          style: TextStyle(
+                            fontFamilyFallback: ['Inter'],
+                            fontSize: 14,
+                            color: Color(0xff262626),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Delivery Method',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          orderEntity.paymentMethod,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Color(0xff262626),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Total',
+                          style: AppText.smallText.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          (orderEntity.totalAmount).formatToNaira(),
+                          style: AppText.smallText.copyWith(
+                            fontFamilyFallback: [
+                              'Inter',
+                              'Roboto',
+                              'AlbertSans',
+                            ],
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xff262626),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Divider(height: 40, color: Color(0xffD9D9D9)),
+                    Gap(40),
+                  ],
+                ),
+              ),
+
+              Gap(22),
+              if (orderEntity.paymentStatus == 'pending') ...[
+                AppPrimaryButton(
+                  child: Text("Make payment", style: AppText.buttonText),
+                  onTap: () {
+                    if (AppConfig.userType == UserType.coach) {
+                      CoachSelectPaymentRoute(
+                        orderId: orderEntity.id,
+                        deliveryFee: orderEntity.deliveryFee,
+                        totalItems: orderEntity.quantity,
+                        amount: orderEntity.totalAmount,
+                      ).push(context);
+                    } else {
+                      SelectPaymentRoute(
+                        orderId: orderEntity.id,
+                        deliveryFee: orderEntity.deliveryFee,
+                        totalItems: orderEntity.quantity,
+                        amount: orderEntity.totalAmount,
+                      ).push(context);
+                    }
+                  },
+                ),
+                Gap(22),
+              ],
+
+              if (orderEntity.status == OrderStatus.pending)
+                AppSecondaryButton(
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return CancelOrderDialog(
+                          no: () {
+                            context.pop();
+                          },
+                          yes: () {
+                            final orderBloc = context.read<OrderBloc>();
+                            orderBloc.cancelOrder(orderId: orderEntity.id);
+                            context.pop();
+                          },
+                        );
+                      },
+                    );
+                  },
+                  color: Color(0xffFF5252),
+                  child: Text(
+                    "Cancel Order",
+                    style: AppText.secButtonText.copyWith(
+                      color: Color(0xffFF5252),
+                    ),
+                  ),
+                ),
+
+              if (orderEntity.status == OrderStatus.pending) Gap(17),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

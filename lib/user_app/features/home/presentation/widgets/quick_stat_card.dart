@@ -3,9 +3,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
-import 'package:muta_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
-import 'package:muta_app/features/analysis/entities/sleep_log_entity.dart';
-import 'package:muta_app/features/analysis/presentation/widgets/sleep_bar_chart_widget.dart';
+import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
+import 'package:muta_app/user_app/features/analysis/entities/sleep_log_entity.dart';
+import 'package:muta_app/user_app/features/analysis/presentation/widgets/sleep_bar_chart_widget.dart';
 
 class QuickStatCard extends StatelessWidget {
   final BMIData? bmiData;

@@ -11,26 +11,26 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/user_app/features/diet/presentation/routes/diet_route.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/user_app/features/home/user_app_shell.dart';
-import 'package:muta_app/features/muta_store/bloc/current_order_price_bloc/current_order_price_bloc.dart';
+import 'package:muta_app/user_app/features/muta_store/bloc/current_order_price_bloc/current_order_price_bloc.dart';
 import 'package:muta_app/user_app/features/subscription/presentation/screens/select_plan_screen.dart';
 
 import 'package:muta_app/user_app/features/workout_plans/presentation/routes/workout_route.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
-import 'package:muta_app/features/muta_store/bloc/product_category_bloc/product_category_bloc.dart';
-import 'package:muta_app/features/muta_store/bloc/search_product_bloc/search_product_bloc.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/cart_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/favorite_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/order_history_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/product_categories_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/search_product_screen.dart';
-import 'package:muta_app/features/muta_store/presentation/screen/select_payment_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
+import 'package:muta_app/user_app/features/muta_store/bloc/product_category_bloc/product_category_bloc.dart';
+import 'package:muta_app/user_app/features/muta_store/bloc/search_product_bloc/search_product_bloc.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/cart_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/favorite_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/muta_store_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/order_history_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/product_categories_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/search_product_screen.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 
 import '../user_app/features/home/presentation/route/home_route.dart';
-import '../features/muta_store/entities/product_entity.dart';
-import '../features/muta_store/presentation/screen/product_screen.dart';
+import '../user_app/features/muta_store/entities/product_entity.dart';
+import '../user_app/features/muta_store/presentation/screen/product_screen.dart';
 
 import 'package:muta_app/shared/bloc_providers.dart';
 

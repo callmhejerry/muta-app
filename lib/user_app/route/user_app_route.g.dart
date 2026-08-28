@@ -20,6 +20,14 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           path: '/users/home',
           hasOverriddenOnExit: false,
           factory: $HomeRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'health-nugget',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: HealthNuggetScreenRoute.$parentNavigatorKey,
+              factory: $HealthNuggetScreenRoute._fromState,
+            ),
+          ],
         ),
         GoRouteData.$route(
           path: '/diet',
@@ -277,6 +285,27 @@ mixin $HomeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/users/home');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $HealthNuggetScreenRoute on GoRouteData {
+  static HealthNuggetScreenRoute _fromState(GoRouterState state) =>
+      const HealthNuggetScreenRoute();
+
+  @override
+  String get location => GoRouteData.$location('/users/home/health-nugget');
 
   @override
   void go(BuildContext context) => context.go(location);

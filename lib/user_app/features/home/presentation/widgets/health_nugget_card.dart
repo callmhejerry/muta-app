@@ -3,8 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/user_app/features/home/domain/entities/health_nugget_entity.dart';
-import 'package:muta_app/user_app/features/home/presentation/screens/health_nugget_screen.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/user_app/features/home/presentation/route/home_route.dart';
 
 class HealthNuggetCard extends StatelessWidget {
   final HealthNuggetEntity healthNuggetEntity;
@@ -14,14 +13,7 @@ class HealthNuggetCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Navigator.push(
-          AppRouter.rootNavigatorKey.currentContext!,
-          MaterialPageRoute(
-            builder: (context) {
-              return const HealthNuggetScreen();
-            },
-          ),
-        );
+        HealthNuggetScreenRoute().push(context);
       },
       child: Container(
         width: double.infinity,

@@ -1,7 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
-import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
+import 'package:muta_app/user_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
 import 'package:muta_app/features/authentication/domain/usecases/get_auth_stream_usecase.dart';
 import 'package:muta_app/features/authentication/domain/usecases/get_user_auth_usecase.dart';
@@ -18,9 +18,9 @@ import 'package:muta_app/user_app/features/diet/domain/repositories/i_diet_repos
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
 import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_repository.dart';
 import 'package:muta_app/user_app/features/home/domain/repositories/i_health_nugget_repository.dart';
-import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
-import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
-import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
+import 'package:muta_app/user_app/features/muta_store/data/respository/cart_repository.dart';
+import 'package:muta_app/user_app/features/muta_store/data/respository/orders_repository.dart';
+import 'package:muta_app/user_app/features/muta_store/data/respository/product_repository.dart';
 import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
 import 'package:muta_app/features/shared/service/loader_service.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
