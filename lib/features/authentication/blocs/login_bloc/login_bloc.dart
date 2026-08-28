@@ -10,6 +10,7 @@ import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_go
 import 'package:muta_app/router/router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
+import '../../../../user_app/features/home/presentation/route/home_route.dart';
 
 class LoginBloc extends Cubit<LoginBlocState> {
   final LoginUseCase loginUseCase;
@@ -40,10 +41,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
           method: 'registerWithEmailAndPassword',
         ),
       );
-      await loginUseCase(
-        email: email,
-        password: password,
-      );
+      await loginUseCase(email: email, password: password);
       await transaction.finish(status: const SpanStatus.ok());
       // const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
@@ -65,7 +63,9 @@ class LoginBloc extends Cubit<LoginBlocState> {
         ),
       );
       await signInWithAppleUseCase();
-      const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
+      const HomeRoute().go(
+        AppRouter.router.routerDelegate.navigatorKey.currentContext!,
+      );
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);

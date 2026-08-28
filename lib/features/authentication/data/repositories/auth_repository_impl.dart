@@ -9,8 +9,8 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/auth_key_manager.dart';
 import 'package:muta_app/features/authentication/data/datasources/auth_datasource.dart';
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -172,10 +172,7 @@ class AuthRepositoryImpl implements IAuthRepository {
   }
 
   @override
-  Future<void> verifyOtp({
-    required String email,
-    required String otp,
-  }) async {
+  Future<void> verifyOtp({required String email, required String otp}) async {
     final response = await authDatasource.verifyOtp(email: email, otp: otp);
     final token = response.token;
     await authKeyManager.setAuthKey(token);

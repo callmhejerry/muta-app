@@ -11,7 +11,7 @@ import 'package:muta_app/features/calls/domain/entities/call_entity.dart';
 import 'package:muta_app/features/calls/domain/entities/call_update.dart';
 import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';
 

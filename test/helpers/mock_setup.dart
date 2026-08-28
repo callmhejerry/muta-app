@@ -1,25 +1,25 @@
 import 'package:mocktail/mocktail.dart';
 import 'package:muta_app/core/enums/auth_state.dart';
-import 'package:muta_app/features/home/domain/entities/daily_challenge.dart';
-import 'package:muta_app/features/home/domain/entities/weekly_challenge_entity.dart';
-import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
-import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
+import 'package:muta_app/user_app/features/home/domain/entities/daily_challenge.dart';
+import 'package:muta_app/user_app/features/home/domain/entities/weekly_challenge_entity.dart';
+import 'package:muta_app/user_app/features/home/domain/entities/health_nugget_entity.dart';
+import 'package:muta_app/user_app/features/diet/domain/entities/diet_plan_entity.dart';
+import 'package:muta_app/user_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
-import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
-import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
-import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
-import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_repository.dart';
+import 'package:muta_app/user_app/features/home/domain/repositories/i_health_nugget_repository.dart';
+import 'package:muta_app/user_app/features/diet/domain/repositories/i_diet_repository.dart';
+import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 import 'package:muta_app/client/web_socket_client.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
-import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
+import 'package:muta_app/user_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
 import 'test_locator.dart';
@@ -133,7 +133,9 @@ void setupDefaultMocks() {
   final callRepo = testSl<ICallRepository>();
   when(() => callRepo.onCallUpdate).thenAnswer((_) => Stream.empty());
   when(() => callRepo.getCallHistory()).thenAnswer((_) async => []);
-  when(() => callRepo.getMissedCalls(callType: any(named: 'callType'))).thenAnswer((_) async => []);
+  when(
+    () => callRepo.getMissedCalls(callType: any(named: 'callType')),
+  ).thenAnswer((_) async => []);
   when(() => callRepo.getAllScheduledCalls()).thenAnswer((_) async => []);
 
   final webSocketClient = testSl<WebSocketClient>();
@@ -177,6 +179,11 @@ void setupDefaultMocks() {
   when(() => orderRepo.getOrders()).thenAnswer((_) async => []);
 
   final productRepo = testSl<ProductRepository>();
-  when(() => productRepo.getAllProducts(limit: any(named: 'limit'), page: any(named: 'page'))).thenAnswer((_) async => []);
+  when(
+    () => productRepo.getAllProducts(
+      limit: any(named: 'limit'),
+      page: any(named: 'page'),
+    ),
+  ).thenAnswer((_) async => []);
   when(() => productRepo.getProductCategories()).thenAnswer((_) async => []);
 }

@@ -9,12 +9,12 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_event.dart';
-import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
-import 'package:muta_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/user_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
+import 'package:muta_app/user_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 
-import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
-import '../../../workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
+import '../../../../user_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
+import '../../../../user_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
     show RecommendWorkoutBloc;
 import '../../bloc/coach_guidance_bloc/coach_guidance_bloc_state.dart';
 import '../../domain/entities/coach_guidance_entity.dart';
@@ -111,7 +111,8 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                       } else if (AppConfig.userType == .user) {
                         ViewRecommendedDietplanRoute(
                           coachId: widget.user.id,
-                          coachName: "${widget.user.firstName} ${widget.user.lastName}",
+                          coachName:
+                              "${widget.user.firstName} ${widget.user.lastName}",
                           coachImage: widget.user.image?.imageUrl,
                           isVerified: widget.user.isCoachVerified,
                         ).push(context);
@@ -126,7 +127,8 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                       } else if (AppConfig.userType == .user) {
                         ViewRecommededWorkoutPlanRoute(
                           coachId: widget.user.id,
-                          coachName: "${widget.user.firstName} ${widget.user.lastName}",
+                          coachName:
+                              "${widget.user.firstName} ${widget.user.lastName}",
                           coachImage: widget.user.image?.imageUrl,
                           isVerified: widget.user.isCoachVerified,
                         ).push(context);

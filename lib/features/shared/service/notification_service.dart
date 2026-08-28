@@ -11,8 +11,8 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_timezone/flutter_timezone.dart';
 
 import '../../../core/utils/app_logger.dart';
-import '../../home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
-import '../../home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
+import '../../../user_app/features/home/blocs/coach_bottom_navigation_bloc/coach_navigation_bloc.dart';
+import '../../../user_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 
 enum NotificationType { call, general, reminder, chat, forum, scheduledCall }
 

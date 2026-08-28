@@ -1,4 +1,4 @@
-import 'package:muta_app/features/user_profile/data/models/user_response_dto.dart'
+import 'package:muta_app/user_app/features/user_profile/data/models/user_response_dto.dart'
     show UserResponseDto;
 
 class PrivateChatResponseDto {

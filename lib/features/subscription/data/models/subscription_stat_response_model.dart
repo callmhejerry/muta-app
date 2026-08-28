@@ -1,7 +1,7 @@
 class GiftReceived {
   final String id;
   final String coachId;
-  final String giftedByUserId;
+  final GiftUser giftedByUserId;
   final String planId;
   final String code;
   final String recipientEmail;
@@ -35,7 +35,7 @@ class GiftReceived {
       code: json['code'],
       createdAt: json['createdAt'],
       expiresAt: json['expiresAt'],
-      giftedByUserId: json['giftedByUserId'],
+      giftedByUserId: GiftUser.fromJson(json['giftedByUserId']),
       id: json['_id'],
       phoneNumber: json['phoneNumber'],
       planId: json['planId'],
@@ -267,5 +267,28 @@ class Used {
   }
   static List<Used> fromList(List<dynamic> list) {
     return list.map((l) => Used.fromJson(l)).toList();
+  }
+}
+
+class GiftUser {
+  final String id;
+  final String email;
+  final String firstName;
+  final String lastName;
+
+  GiftUser({
+    required this.email,
+    required this.firstName,
+    required this.id,
+    required this.lastName,
+  });
+
+  factory GiftUser.fromJson(Map<String, dynamic> json) {
+    return GiftUser(
+      email: json['email'],
+      firstName: json['firstName'],
+      id: json['_id'],
+      lastName: json['lastName'],
+    );
   }
 }

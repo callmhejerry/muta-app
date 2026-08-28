@@ -12,8 +12,8 @@ import 'package:muta_app/features/forum/data/models/like_response_model.dart'
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
 import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
 import 'package:muta_app/features/forum/entity/grouped_messages.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {

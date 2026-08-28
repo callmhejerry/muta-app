@@ -9,7 +9,7 @@ import 'package:muta_app/features/chat_sync/bloc/private_chat_sync_bloc/private_
 import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
 import 'package:muta_app/features/chats/domain/repository/chat_repository.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 class PrivateChatSyncBloc

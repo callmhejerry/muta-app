@@ -12,8 +12,8 @@ import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bl
 import 'package:muta_app/features/calls/bloc/schedule_call_bloc/schedule_call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/widgets/call_history_tile.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 import '../widgets/scheduled_call_widget.dart';

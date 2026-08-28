@@ -1,4 +1,4 @@
-import 'package:muta_app/features/user_profile/data/repositories/user_repository_impl.dart';
+import 'package:muta_app/user_app/features/user_profile/data/repositories/user_repository_impl.dart';
 import 'package:get_it/get_it.dart';
 import 'package:muta_app/client/app_client.dart';
 import 'package:muta_app/client/web_socket_client.dart';
@@ -36,18 +36,18 @@ import 'package:muta_app/features/coach/domain/repositories/coach_guidance_repos
 import 'package:muta_app/features/coach/domain/repositories/coach_verification.dart';
 import 'package:muta_app/features/customer_support/data/customer_support_data_source.dart';
 import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
-import 'package:muta_app/features/diet/data/datasource/diet_remote_datasource.dart';
-import 'package:muta_app/features/diet/data/repositories/diet_repository.dart';
-import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
+import 'package:muta_app/user_app/features/diet/data/datasource/diet_remote_datasource.dart';
+import 'package:muta_app/user_app/features/diet/data/repositories/diet_repository.dart';
+import 'package:muta_app/user_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/features/forum/data/datasource/forum_datasource.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
-import 'package:muta_app/features/home/data/data_source/challenge_datasource/challenge_remote_datasource.dart';
-import 'package:muta_app/features/home/data/data_source/challenge_datasource/local_challenge_datasource.dart';
-import 'package:muta_app/features/home/data/data_source/health_nugget_datasource/health_remote_datasource.dart';
-import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
-import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
-import 'package:muta_app/features/home/data/repositories/challenge_repository.dart';
-import 'package:muta_app/features/home/data/repositories/health_nugget_repository.dart';
+import 'package:muta_app/user_app/features/home/data/data_source/challenge_datasource/challenge_remote_datasource.dart';
+import 'package:muta_app/user_app/features/home/data/data_source/challenge_datasource/local_challenge_datasource.dart';
+import 'package:muta_app/user_app/features/home/data/data_source/health_nugget_datasource/health_remote_datasource.dart';
+import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_repository.dart';
+import 'package:muta_app/user_app/features/home/domain/repositories/i_health_nugget_repository.dart';
+import 'package:muta_app/user_app/features/home/data/repositories/challenge_repository.dart';
+import 'package:muta_app/user_app/features/home/data/repositories/health_nugget_repository.dart';
 import 'package:muta_app/features/muta_store/data/datasource/cart/cart_datasource.dart';
 import 'package:muta_app/features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
 import 'package:muta_app/features/muta_store/data/datasource/orders/order_datasource.dart';
@@ -66,14 +66,14 @@ import 'package:muta_app/features/shared/service/push_notification_service.dart'
 import 'package:muta_app/features/subscription/data/datasource/subscription_datasource.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/features/subscription/data/repository/subscription_repository.dart';
-import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
-import 'package:muta_app/features/user_profile/data/datasources/user_datasource.dart';
-import 'package:muta_app/features/user_profile/data/datasources/user_local_datasource.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
+import 'package:muta_app/user_app/features/user_profile/data/datasources/user_datasource.dart';
+import 'package:muta_app/user_app/features/user_profile/data/datasources/user_local_datasource.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/shared/service/remote_config_service.dart';
-import 'package:muta_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
-import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
-import 'package:muta_app/features/workout_plans/data/repositories/workout_plan_repository.dart';
+import 'package:muta_app/user_app/features/workout_plans/data/datasource/workout_plan_datasource.dart';
+import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/user_app/features/workout_plans/data/repositories/workout_plan_repository.dart';
 import 'package:muta_app/features/shared/service/file_picker_service.dart';
 import 'package:muta_app/router/router.dart';
 
@@ -173,7 +173,7 @@ void registerRepositories() {
       userRepository: sl(),
     ),
   );
-  
+
   // Auth UseCases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => GetAuthStreamUseCase(sl()));

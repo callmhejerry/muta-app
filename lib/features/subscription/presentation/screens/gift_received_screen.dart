@@ -44,7 +44,8 @@ class GiftReceivedScreen extends StatelessWidget {
 
                   return GiftCard(
                     couponCode: gift.code,
-                    giftedTo: "",
+                    giftedTo:
+                        "${gift.giftedByUserId.firstName} ${gift.giftedByUserId.lastName}",
                     giftedToEmail: gift.recipientEmail,
                     giftedToPhone: gift.phoneNumber,
                     expiresAt: gift.expiresAt,

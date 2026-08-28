@@ -10,11 +10,10 @@ import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
 
-import '../../../home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
+import '../../../../user_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import '../../bloc/view_gift_code_bloc/view_gift_code_bloc_state.dart';
 
 class ViewRedeemCodeScreen extends StatefulWidget {
-
   final String paystackReferenceCode;
 
   const ViewRedeemCodeScreen({super.key, required this.paystackReferenceCode});

@@ -4,7 +4,7 @@ import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/calls/bloc/call_bloc/call_bloc_state.dart';
 import 'package:muta_app/features/calls/domain/repositories/i_call_repository.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo.dart';
-import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
+import 'package:muta_app/user_app/features/home/domain/repositories/i_health_nugget_repository.dart';
 
 import 'coach_overview_bloc_state.dart';
 

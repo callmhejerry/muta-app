@@ -5,42 +5,38 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/features/authentication/presentation/auth_routes.dart';
 import 'package:muta_app/features/coach/presentation/screens/view_recommeded_workout_plan.dart';
 import 'package:muta_app/features/coach/presentation/screens/view_recommended_dietplan_screen.dart';
-import 'package:muta_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
-import 'package:muta_app/features/diet/bloc/diet_plan_bloc/diet_plan_bloc.dart';
-import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
-import 'package:muta_app/features/diet/presentation/screens/diet_category_screen.dart';
-import 'package:muta_app/features/diet/presentation/screens/diet_details_screen.dart';
-import 'package:muta_app/features/diet/presentation/screens/view_all_diet_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/daily_challenge_screen.dart';
-import 'package:muta_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/user_app/features/diet/bloc/diet_category_bloc/diet_category_bloc.dart';
+import 'package:muta_app/user_app/features/diet/presentation/screens/diet_category_screen.dart';
+import 'package:muta_app/user_app/features/diet/presentation/screens/view_all_diet_screen.dart';
+import 'package:muta_app/user_app/features/home/presentation/screens/daily_challenge_screen.dart';
+import 'package:muta_app/user_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
 import 'package:muta_app/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:muta_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
 import 'package:muta_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
 import 'package:muta_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/user_profile_routes.dart' as user_profile_routes;
-import 'package:muta_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
-import 'package:muta_app/features/workout_plans/bloc/workout_details_bloc/workout_details_bloc.dart';
-import 'package:muta_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/workout_details_screen.dart';
+
+import 'package:muta_app/user_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
+import 'package:muta_app/user_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
 import 'package:muta_app/features/notification/presentation/screen/notification_screen.dart';
-import 'package:muta_app/features/workout_plans/presentation/screen/workout_category_screen.dart';
+import 'package:muta_app/user_app/features/workout_plans/presentation/screen/workout_category_screen.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/coach_shell_route.dart';
-import 'package:muta_app/router/user_shell_route.dart';
 import 'package:muta_app/router/redirect.dart';
 import 'package:muta_app/router/go_router_refresh_stream.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
-import 'package:muta_app/features/subscription/presentation/subscription_route.dart' as subscription_routes;
 
-export 'user_shell_route.dart' hide $appRoutes;
+import 'package:muta_app/user_app/route/user_app_route.dart';
+
+export 'user_shell_route.dart';
 export 'coach_shell_route.dart' hide $appRoutes;
-export '../features/authentication/presentation/auth_routes.dart' hide $appRoutes;
-export '../features/onboarding/presentation/onboarding_routes.dart' hide $appRoutes;
-export '../features/user_profile/presentation/user_profile_routes.dart' hide $appRoutes;
-export '../features/subscription/presentation/subscription_route.dart' hide $appRoutes;
+export '../features/authentication/presentation/auth_routes.dart'
+    hide $appRoutes;
+export '../features/onboarding/presentation/onboarding_routes.dart'
+    hide $appRoutes;
+export '../features/subscription/presentation/subscription_route.dart'
+    hide $appRoutes;
 
 part 'router.g.dart';
 
@@ -85,9 +81,8 @@ abstract class AppRouter {
       routes: [
         $splashRoute,
         $coachShellRouteData,
-        $userShellRouteData,
-        ...user_profile_routes.$appRoutes,
-        ...subscription_routes.$appRoutes,
+        $userAppRoute,
+
         ...authRoutes,
         ...onboardingRoutes,
       ],
@@ -242,35 +237,6 @@ class DietCategoryRoute extends GoRouteData with $DietCategoryRoute {
   }
 }
 
-@TypedGoRoute<WorkoutDetailsRoute>(path: '/workout-details')
-class WorkoutDetailsRoute extends GoRouteData with $WorkoutDetailsRoute {
-  const WorkoutDetailsRoute({required this.$extra});
-  final WorkoutPlanEntity? $extra;
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) =>
-          WorkoutDetailsBloc(workoutPlan: $extra!, workoutPlanRepository: sl()),
-      child: WorkoutDetailsScreen(),
-    );
-  }
-}
-
-@TypedGoRoute<DietDetailsRoute>(path: '/diet-details')
-class DietDetailsRoute extends GoRouteData with $DietDetailsRoute {
-  const DietDetailsRoute({required this.$extra});
-  final DietPlanEntity? $extra;
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) =>
-          DietPlanBloc(dietPlan: $extra!, dietRepository: sl())
-            ..getDietMealPlans(dietPlanId: $extra!.id),
-      child: DietDetailsScreen(),
-    );
-  }
-}
-
 @TypedGoRoute<DailyChallengeRoute>(path: '/daily-challenge')
 class DailyChallengeRoute extends GoRouteData with $DailyChallengeRoute {
   const DailyChallengeRoute();
@@ -294,4 +260,3 @@ class NotificationRoute extends GoRouteData with $NotificationRoute {
   Widget build(BuildContext context, GoRouterState state) =>
       const NotificationScreen();
 }
-

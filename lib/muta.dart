@@ -6,8 +6,8 @@ import 'package:muta_app/core/theme/app_theme.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/features/calls/data/service/call_notification_service.dart';
-import 'package:muta_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
-import 'package:muta_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
+import 'package:muta_app/user_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
+import 'package:muta_app/user_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/locator.dart';
 
 import 'package:muta_app/router/router.dart';

@@ -11,7 +11,7 @@ import 'package:muta_app/features/authentication/domain/usecases/get_user_auth_u
 import 'package:muta_app/features/authentication/domain/usecases/logout_usecase.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 class AuthBloc extends Cubit<AuthBlocState> {
@@ -25,8 +25,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
     required this.getAuthStreamUseCase,
     required this.getUserAuthUseCase,
     required this.logoutUseCase,
-  })
-    : super(const AuthBlocState(authState: AuthState.unknown, token: null)) {
+  }) : super(const AuthBlocState(authState: AuthState.unknown, token: null)) {
     _authStreamSubscription = getAuthStreamUseCase().listen((authState) {
       emit(state.copyWith(authState: authState.$1, token: authState.$2));
 
@@ -45,7 +44,7 @@ class AuthBloc extends Cubit<AuthBlocState> {
         }
       }
     });
-    
+
     if (!OnboardingViewModel.isFirstTimeUser) {
       getUserAuthUseCase();
     } else {

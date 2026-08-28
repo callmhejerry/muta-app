@@ -1,7 +1,7 @@
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/features/calls/domain/entities/call_history_entity.dart';
 import 'package:muta_app/features/coach/domain/entities/today_activity_entity.dart';
-import 'package:muta_app/features/home/domain/entities/health_nugget_entity.dart';
+import 'package:muta_app/user_app/features/home/domain/entities/health_nugget_entity.dart';
 
 class CoachOverviewBlocState {
   final HealthNuggetEntity? healthNuggetEntity;

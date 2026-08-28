@@ -8,8 +8,9 @@ import 'package:muta_app/core/widgets/app_button.dart';
 
 import 'package:muta_app/router/user_shell_route.dart';
 
-class SubscriptionSuccessScreen extends StatefulWidget {
+import '../../../../user_app/features/home/presentation/route/home_route.dart';
 
+class SubscriptionSuccessScreen extends StatefulWidget {
   const SubscriptionSuccessScreen({super.key});
 
   @override

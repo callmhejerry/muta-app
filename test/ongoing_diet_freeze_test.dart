@@ -6,31 +6,41 @@ import 'package:muta_app/core/enums/sort_order.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/feed_key.dart';
 import 'package:muta_app/core/utils/load_wrappers.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
-import 'package:muta_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
-import 'package:muta_app/features/diet/domain/entities/active_diet_plan_entity.dart';
-import 'package:muta_app/features/diet/domain/entities/diet_category_entity.dart';
-import 'package:muta_app/features/diet/domain/entities/diet_plan_entity.dart';
-import 'package:muta_app/features/diet/presentation/screens/diet_screen.dart';
+import 'package:muta_app/user_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
+import 'package:muta_app/user_app/features/diet/bloc/diet_screen_bloc/diet_screen_state_m.dart';
+import 'package:muta_app/user_app/features/diet/domain/entities/active_diet_plan_entity.dart';
+import 'package:muta_app/user_app/features/diet/domain/entities/diet_category_entity.dart';
+import 'package:muta_app/user_app/features/diet/domain/entities/diet_plan_entity.dart';
+import 'package:muta_app/user_app/features/diet/presentation/screens/diet_screen.dart';
 
 class MockDietScreenBloc extends Mock implements DietScreenBloc {}
 
 void main() {
-  testWidgets('DietScreen freezes when ongoing is loading?', (WidgetTester tester) async {
+  testWidgets('DietScreen freezes when ongoing is loading?', (
+    WidgetTester tester,
+  ) async {
     final mockBloc = MockDietScreenBloc();
-    
+
     final mockState = DietScreenBlocState(
       mode: BrowseMode(
         currentKey: const FeedKey(DietFeedKind.all, SortOrder.des),
         feeds: {
-          const FeedKey(DietFeedKind.all, SortOrder.des): PagingCache<DietPlanEntity>(
+          const FeedKey(
+            DietFeedKind.all,
+            SortOrder.des,
+          ): PagingCache<DietPlanEntity>(
             status: StateStatus.success, // not loading
             items: [],
           ),
         },
       ),
-      ongoing: const Loadable<List<ActiveDietPlanEntity>>(status: StateStatus.loading), // loading
-      categories: const Loadable<List<DietCategoryEntity>>(status: StateStatus.success, data: []), // not loading
+      ongoing: const Loadable<List<ActiveDietPlanEntity>>(
+        status: StateStatus.loading,
+      ), // loading
+      categories: const Loadable<List<DietCategoryEntity>>(
+        status: StateStatus.success,
+        data: [],
+      ), // not loading
       lastBrowse: const BrowseMode(
         currentKey: FeedKey(DietFeedKind.all, SortOrder.des),
         feeds: {},
@@ -52,12 +62,12 @@ void main() {
         ),
       ),
     );
-    
+
     // We expect it to not freeze here
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 100));
-    
+
     expect(find.byType(DietScreen), findsOneWidget);
   });
 }

@@ -1,0 +1,32 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/home/presentation/route/home_route.dart';
+import '../../router/user_shell_route.dart';
+import '../../shared/bloc_providers.dart';
+import '../features/diet/domain/entities/diet_plan_entity.dart';
+import '../features/diet/presentation/routes/diet_route.dart';
+import '../features/user_profile/presentation/user_profile_route/user_profile_route.dart';
+import '../features/workout_plans/domain/entities/workout_plan_entity.dart';
+import '../features/workout_plans/presentation/routes/workout_route.dart';
+
+part 'user_app_route.g.dart';
+
+final GlobalKey<NavigatorState> userAppNavigatorKey =
+    GlobalKey<NavigatorState>();
+
+@TypedShellRoute<UserAppRoute>(
+  routes: [userBottomNavShellRoute, userProfileRoute],
+)
+class UserAppRoute extends ShellRouteData {
+  static final GlobalKey<NavigatorState> $navigatorKey = userAppNavigatorKey;
+
+  @override
+  Widget builder(BuildContext context, GoRouterState state, Widget navigator) {
+    return MultiBlocProvider(
+      providers: [...sharedBlocProviders, ...userBlocProviders],
+      child: navigator,
+    );
+  }
+}

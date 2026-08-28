@@ -14,9 +14,9 @@ import 'package:muta_app/features/calls/domain/entities/call_user_entity.dart';
 import 'package:muta_app/features/calls/presentation/screens/schedule_call_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/features/coach/presentation/screens/personalized_guide_screen.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_profile_entity.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/view_user_profile_screen.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_profile_entity.dart';
+import 'package:muta_app/user_app/features/user_profile/presentation/screens/view_user_profile_screen.dart';
 
 import '../../../../client/web_socket_client.dart';
 import '../../../../locator.dart';

@@ -12,7 +12,6 @@ import 'package:muta_app/features/subscription/presentation/screens/select_coach
 import 'package:muta_app/features/subscription/presentation/screens/subscription_history_screen.dart';
 import 'package:muta_app/features/subscription/presentation/screens/subscription_payment_confirmed_screen.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../bloc/select_coach_bloc/select_coach_bloc.dart';
 import '../bloc/select_coach_bloc/select_coach_bloc_event.dart';
 import 'screens/gift_received_screen.dart';
@@ -50,7 +49,9 @@ class MutaFeaturesRoute extends GoRouteData with $MutaFeaturesRoute {
   }
 }
 
-@TypedGoRoute<SubscriptionPaymentConfirmedRoute>(path: '/subscription-payment-confirmed')
+@TypedGoRoute<SubscriptionPaymentConfirmedRoute>(
+  path: '/subscription-payment-confirmed',
+)
 class SubscriptionPaymentConfirmedRoute extends GoRouteData
     with $SubscriptionPaymentConfirmedRoute {
   const SubscriptionPaymentConfirmedRoute({
@@ -86,13 +87,7 @@ class ManageSubscriptionRoute extends GoRouteData
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => ManageSubcriptionBloc(
-        subscriptionRepository: sl(),
-        userRepository: sl(),
-      ),
-      child: ManageSubscriptionNewScreen(),
-    );
+    return ManageSubscriptionNewScreen();
   }
 }
 
@@ -102,13 +97,7 @@ class CouponCodesRoute extends GoRouteData with $CouponCodesRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => ManageSubcriptionBloc(
-        subscriptionRepository: sl(),
-        userRepository: sl(),
-      ),
-      child: CouponCodesScreen(),
-    );
+    return CouponCodesScreen();
   }
 }
 
@@ -118,13 +107,7 @@ class GiftSentRoute extends GoRouteData with $GiftSentRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => ManageSubcriptionBloc(
-        subscriptionRepository: sl(),
-        userRepository: sl(),
-      ),
-      child: GiftSentScreen(),
-    );
+    return GiftSentScreen();
   }
 }
 
@@ -134,13 +117,7 @@ class GiftReceivedRoute extends GoRouteData with $GiftReceivedRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => ManageSubcriptionBloc(
-        subscriptionRepository: sl(),
-        userRepository: sl(),
-      ),
-      child: GiftReceivedScreen(),
-    );
+    return GiftReceivedScreen();
   }
 }
 
@@ -151,13 +128,7 @@ class SubscriptionHistoryRoute extends GoRouteData
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => ManageSubcriptionBloc(
-        subscriptionRepository: sl(),
-        userRepository: sl(),
-      ),
-      child: SubscriptionHistoryScreen(),
-    );
+    return SubscriptionHistoryScreen();
   }
 }
 

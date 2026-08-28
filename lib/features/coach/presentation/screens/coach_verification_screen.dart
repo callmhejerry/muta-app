@@ -9,9 +9,9 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/features/coach/bloc/coach_verification_bloc/coach_verification_bloc.dart';
 import 'package:muta_app/features/coach/bloc/coach_verification_bloc/coach_verification_bloc_state.dart';
-import 'package:muta_app/features/user_profile/presentation/widget/application_submitted_bottom_sheet.dart';
-import 'package:muta_app/features/user_profile/presentation/widget/upload_box_widget.dart';
-import 'package:muta_app/features/user_profile/presentation/widget/why_get_verified_bottom_sheet.dart';
+import 'package:muta_app/user_app/features/user_profile/presentation/widget/application_submitted_bottom_sheet.dart';
+import 'package:muta_app/user_app/features/user_profile/presentation/widget/upload_box_widget.dart';
+import 'package:muta_app/user_app/features/user_profile/presentation/widget/why_get_verified_bottom_sheet.dart';
 
 class CoachVerificationScreen extends StatefulWidget {
   const CoachVerificationScreen({super.key});

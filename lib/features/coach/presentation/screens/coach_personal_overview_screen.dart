@@ -8,11 +8,11 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/form_validation_mixin.dart';
-import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
-import 'package:muta_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc_state.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_profile_entity.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/widget/specialty_bottom_sheet.dart';
+import 'package:muta_app/user_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc.dart';
+import 'package:muta_app/user_app/features/user_profile/bloc/personal_overview_bloc/personal_overview_bloc_state.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_profile_entity.dart';
+import 'package:muta_app/user_app/features/user_profile/presentation/screens/personal_overview_screen.dart';
+import 'package:muta_app/user_app/features/user_profile/presentation/widget/specialty_bottom_sheet.dart';
 
 class CoachPersonalOverviewScreen extends StatefulWidget {
   const CoachPersonalOverviewScreen({super.key});

@@ -2,7 +2,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 
 import 'manage_subscription_bloc_state.dart';
 
@@ -30,14 +30,13 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
     try {
       emit(state.copyWith(getSubscriptionStatsStatus: .loading));
       final response = await subscriptionRepository.getSubscriptionStats();
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            getSubscriptionStatsStatus: .success,
-            subscriptionStatResponseModel: response,
-          ),
-        );
-      }
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          getSubscriptionStatsStatus: .success,
+          subscriptionStatResponseModel: response,
+        ),
+      );
     } catch (e) {
       if (isClosed) return;
       emit(

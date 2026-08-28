@@ -10,13 +10,12 @@ import 'package:muta_app/features/chats/presentation/screens/empty_chat_screen.d
 import 'package:muta_app/features/chats/presentation/widgets/chat_screen_header.dart';
 import 'package:muta_app/features/chats/presentation/widgets/sender_chat_message.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_input_widget.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:shimmer/shimmer.dart';
 import '../widgets/receiver_chat_message_box.dart';
 
 class ChatScreen extends StatefulWidget {
-
   final String chatId;
 
   const ChatScreen({super.key, required this.chatId});

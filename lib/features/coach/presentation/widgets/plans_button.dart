@@ -3,11 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
-import 'package:muta_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
-import 'package:muta_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
+import 'package:muta_app/user_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_diet_plan_bloc.dart';
+import 'package:muta_app/user_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
 
-import '../../../diet/bloc/coach_recommended_diet_plan/coach_recommended_dietplan_bloc_state.dart';
-import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workoutplan_bloc_state.dart';
+import '../../../../user_app/features/diet/bloc/coach_recommended_diet_plan/coach_recommended_dietplan_bloc_state.dart';
+import '../../../../user_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workoutplan_bloc_state.dart';
 
 class PlansButton extends StatelessWidget {
   final VoidCallback onTapWorkoutPlans;

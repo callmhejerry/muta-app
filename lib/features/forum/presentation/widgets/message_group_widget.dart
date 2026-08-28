@@ -9,7 +9,7 @@ import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc
 import 'package:muta_app/features/forum/entity/forum_message_entity.dart';
 import 'package:muta_app/features/forum/entity/grouped_messages.dart';
 import 'package:muta_app/features/forum/presentation/widgets/forum_time_header.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:provider/provider.dart';
 

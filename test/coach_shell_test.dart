@@ -13,15 +13,15 @@ import '../test/helpers/mock_setup.dart';
 import '../test/helpers/mock_hydrated_storage.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/router/router.dart';
-import 'package:muta_app/features/user_profile/domain/entities/user_entity.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 
-import 'package:muta_app/features/home/presentation/screens/coach_overview_screen.dart';
+import 'package:muta_app/user_app/features/home/presentation/screens/coach_overview_screen.dart';
 import 'package:muta_app/features/chats/presentation/screens/chat_list_screen.dart';
 import 'package:muta_app/features/calls/presentation/screens/call_history_screen.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/features/muta_store/presentation/screen/muta_store_screen.dart';
-import 'package:muta_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
+import 'package:muta_app/user_app/features/user_profile/presentation/screens/coach_profile_screen.dart';
 import 'dart:io';
 
 void main() {

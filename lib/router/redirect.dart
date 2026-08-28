@@ -2,9 +2,11 @@ import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/router/router.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/features/authentication/blocs/auth_bloc/auth_bloc_state.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
+
+import '../user_app/features/home/presentation/route/home_route.dart';
 
 String? redirectLogic({
   required String currentPath,

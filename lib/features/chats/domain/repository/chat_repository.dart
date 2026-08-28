@@ -1,7 +1,7 @@
 import 'package:muta_app/features/chats/data/chat_datasource.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_entity.dart';
 import 'package:muta_app/features/chats/domain/entities/chat_list_tile_entity.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 abstract interface class IChatRepository {

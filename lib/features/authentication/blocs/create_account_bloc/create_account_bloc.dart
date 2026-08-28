@@ -8,6 +8,7 @@ import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_ap
 import 'package:muta_app/features/authentication/domain/usecases/sign_in_with_google_usecase.dart';
 import 'package:muta_app/router/router.dart';
 
+import '../../../../user_app/features/home/presentation/route/home_route.dart';
 
 class CreateAccountBloc extends Cubit<CreateAccountState> {
   final RegisterUseCase registerUseCase;
@@ -43,7 +44,9 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         'We have sent you a verification email. Please check your inbox.',
         title: 'Account Created',
       );
-      VerifyEmailRoute(email: email).push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
+      VerifyEmailRoute(
+        email: email,
+      ).push(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);
@@ -65,7 +68,9 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         ),
       );
       await signInWithAppleUseCase();
-      const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
+      const HomeRoute().go(
+        AppRouter.router.routerDelegate.navigatorKey.currentContext!,
+      );
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);
@@ -87,7 +92,9 @@ class CreateAccountBloc extends Cubit<CreateAccountState> {
         ),
       );
       await signInWithGoogleUseCase();
-      const HomeRoute().go(AppRouter.router.routerDelegate.navigatorKey.currentContext!);
+      const HomeRoute().go(
+        AppRouter.router.routerDelegate.navigatorKey.currentContext!,
+      );
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);

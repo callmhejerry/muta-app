@@ -12,7 +12,7 @@ import '../test/helpers/test_locator.dart';
 import '../test/helpers/mock_setup.dart';
 import 'package:muta_app/features/onboarding/view_model/onboarding_view_model.dart';
 import 'package:muta_app/router/router.dart';
-import 'package:muta_app/features/home/presentation/screens/home_screen.dart';
+import 'package:muta_app/user_app/features/home/presentation/screens/home_screen.dart';
 
 void main() {
   Widget createTestApp() {
@@ -31,33 +31,35 @@ void main() {
     setupTestLocator();
     setupDefaultMocks();
     OnboardingViewModel.isFirstTimeUser = false;
-    
+
     final authRepo = testSl<IAuthRepository>();
-    when(() => authRepo.onStateChanged).thenAnswer((_) => Stream.value((AuthState.authenticated, 'valid_token')));
+    when(
+      () => authRepo.onStateChanged,
+    ).thenAnswer((_) => Stream.value((AuthState.authenticated, 'valid_token')));
     when(() => authRepo.loadAuthKey()).thenAnswer((_) async => 'valid_token');
     when(() => authRepo.getUser()).thenAnswer((_) async => 'valid_token');
 
     AppConfig.userType = UserType.user;
 
     await tester.pumpWidget(createTestApp());
-    for(int i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 500));
     }
-    
+
     // Check current router location
     final router = AppRouter.router;
     final lastMatch = router.routerDelegate.currentConfiguration.last;
     final matchList = router.routerDelegate.currentConfiguration.matches;
     final path = matchList.last.matchedLocation;
     print('Current path: $path');
-    
+
     if (find.byType(HomeScreen).evaluate().isEmpty) {
-       print('HomeScreen NOT found. Dumping tree:');
-       debugDumpApp();
+      print('HomeScreen NOT found. Dumping tree:');
+      debugDumpApp();
     } else {
-       print('HomeScreen FOUND');
+      print('HomeScreen FOUND');
     }
-    
+
     testSl.reset();
   });
 }

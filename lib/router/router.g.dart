@@ -16,8 +16,6 @@ List<RouteBase> get $appRoutes => [
   $viewRecommededWorkoutPlanRoute,
   $workoutCategoryRoute,
   $dietCategoryRoute,
-  $workoutDetailsRoute,
-  $dietDetailsRoute,
   $dailyChallengeRoute,
   $weeklyChallengeRoute,
   $notificationRoute,
@@ -338,68 +336,6 @@ mixin $DietCategoryRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
-}
-
-RouteBase get $workoutDetailsRoute => GoRouteData.$route(
-  path: '/workout-details',
-  hasOverriddenOnExit: false,
-  factory: $WorkoutDetailsRoute._fromState,
-);
-
-mixin $WorkoutDetailsRoute on GoRouteData {
-  static WorkoutDetailsRoute _fromState(GoRouterState state) =>
-      WorkoutDetailsRoute($extra: state.extra as WorkoutPlanEntity?);
-
-  WorkoutDetailsRoute get _self => this as WorkoutDetailsRoute;
-
-  @override
-  String get location => GoRouteData.$location('/workout-details');
-
-  @override
-  void go(BuildContext context) => context.go(location, extra: _self.$extra);
-
-  @override
-  Future<T?> push<T>(BuildContext context) =>
-      context.push<T>(location, extra: _self.$extra);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location, extra: _self.$extra);
-
-  @override
-  void replace(BuildContext context) =>
-      context.replace(location, extra: _self.$extra);
-}
-
-RouteBase get $dietDetailsRoute => GoRouteData.$route(
-  path: '/diet-details',
-  hasOverriddenOnExit: false,
-  factory: $DietDetailsRoute._fromState,
-);
-
-mixin $DietDetailsRoute on GoRouteData {
-  static DietDetailsRoute _fromState(GoRouterState state) =>
-      DietDetailsRoute($extra: state.extra as DietPlanEntity?);
-
-  DietDetailsRoute get _self => this as DietDetailsRoute;
-
-  @override
-  String get location => GoRouteData.$location('/diet-details');
-
-  @override
-  void go(BuildContext context) => context.go(location, extra: _self.$extra);
-
-  @override
-  Future<T?> push<T>(BuildContext context) =>
-      context.push<T>(location, extra: _self.$extra);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location, extra: _self.$extra);
-
-  @override
-  void replace(BuildContext context) =>
-      context.replace(location, extra: _self.$extra);
 }
 
 RouteBase get $dailyChallengeRoute => GoRouteData.$route(

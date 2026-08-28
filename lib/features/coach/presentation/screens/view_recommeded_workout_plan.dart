@@ -3,15 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:muta_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
-import 'package:muta_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
+import 'package:muta_app/user_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
+import 'package:muta_app/user_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/theme/app_colors.dart' show AppColors;
-import '../../../workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workoutplan_bloc_state.dart';
+import '../../../../user_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workoutplan_bloc_state.dart';
 
 class ViewRecommededWorkoutPlan extends StatelessWidget {
-
   const ViewRecommededWorkoutPlan({
     super.key,
     required this.coachImage,

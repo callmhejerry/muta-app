@@ -9,13 +9,14 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/features/shared/service/image_service.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 
 import 'package:muta_app/router/router.dart';
 
-class ProfileImageScreen extends StatefulWidget {
+import '../../../../user_app/features/home/presentation/route/home_route.dart';
 
+class ProfileImageScreen extends StatefulWidget {
   final String firstName;
   const ProfileImageScreen({super.key, required this.firstName});
 
@@ -170,7 +171,9 @@ class _ProfileImageScreenState extends State<ProfileImageScreen>
                                             UserType.user) {
                                           const HomeRoute().go(context);
                                         } else {
-                                          const CoachOverviewRoute().go(context);
+                                          const CoachOverviewRoute().go(
+                                            context,
+                                          );
                                         }
                                       },
                                       child: Text(

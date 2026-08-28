@@ -14,10 +14,10 @@ import 'package:muta_app/features/coach/domain/repositories/coach_dashboard_repo
 import 'package:muta_app/features/coach/domain/repositories/coach_guidance_repository.dart';
 import 'package:muta_app/features/coach/domain/repositories/coach_verification.dart';
 import 'package:muta_app/features/customer_support/domain/customer_support_repository.dart';
-import 'package:muta_app/features/diet/domain/repositories/i_diet_repository.dart';
+import 'package:muta_app/user_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/features/forum/data/repository/forum_repository.dart';
-import 'package:muta_app/features/home/domain/repositories/i_challenge_repository.dart';
-import 'package:muta_app/features/home/domain/repositories/i_health_nugget_repository.dart';
+import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_repository.dart';
+import 'package:muta_app/user_app/features/home/domain/repositories/i_health_nugget_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/cart_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
@@ -26,9 +26,9 @@ import 'package:muta_app/features/shared/service/loader_service.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
-import 'package:muta_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
-import 'package:muta_app/features/user_profile/domain/repositories/user_repository.dart';
-import 'package:muta_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
+import 'package:muta_app/user_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
+import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 import 'mock_repositories.dart';
 
 final testSl = GetIt.instance;
@@ -40,30 +40,62 @@ void setupTestLocator() {
   testSl.registerLazySingleton(() => GetUserAuthUseCase(testSl()));
   testSl.registerLazySingleton(() => LogoutUseCase(testSl()));
   testSl.registerLazySingleton<CartRepository>(() => MockCartRepository());
-  testSl.registerLazySingleton<CoachGuidanceRepository>(() => MockCoachGuidanceRepository());
-  testSl.registerLazySingleton<CustomerSupportRepository>(() => MockCustomerSupportRepository());
+  testSl.registerLazySingleton<CoachGuidanceRepository>(
+    () => MockCoachGuidanceRepository(),
+  );
+  testSl.registerLazySingleton<CustomerSupportRepository>(
+    () => MockCustomerSupportRepository(),
+  );
   testSl.registerLazySingleton<ForumRepository>(() => MockForumRepository());
-  testSl.registerLazySingleton<IHealthNuggetRepository>(() => MockIHealthNuggetRepository());
+  testSl.registerLazySingleton<IHealthNuggetRepository>(
+    () => MockIHealthNuggetRepository(),
+  );
   testSl.registerLazySingleton<ICallRepository>(() => MockICallRepository());
   testSl.registerLazySingleton<IChatRepository>(() => MockIChatRepository());
-  testSl.registerLazySingleton<ICoachDashboardRepository>(() => MockICoachDashboardRepository());
-  testSl.registerLazySingleton<ICoachVerificationRepo>(() => MockICoachVerificationRepo());
+  testSl.registerLazySingleton<ICoachDashboardRepository>(
+    () => MockICoachDashboardRepository(),
+  );
+  testSl.registerLazySingleton<ICoachVerificationRepo>(
+    () => MockICoachVerificationRepo(),
+  );
   testSl.registerLazySingleton<IDietRepository>(() => MockIDietRepository());
-  testSl.registerLazySingleton<INotificationRepository>(() => MockINotificationRepository());
-  testSl.registerLazySingleton<ISubscriptionRepository>(() => MockISubscriptionRepository());
-  testSl.registerLazySingleton<IWorkoutPlanRepository>(() => MockIWorkoutPlanRepository());
+  testSl.registerLazySingleton<INotificationRepository>(
+    () => MockINotificationRepository(),
+  );
+  testSl.registerLazySingleton<ISubscriptionRepository>(
+    () => MockISubscriptionRepository(),
+  );
+  testSl.registerLazySingleton<IWorkoutPlanRepository>(
+    () => MockIWorkoutPlanRepository(),
+  );
   testSl.registerLazySingleton<OrdersRepository>(() => MockOrdersRepository());
-  testSl.registerLazySingleton<ProductRepository>(() => MockProductRepository());
+  testSl.registerLazySingleton<ProductRepository>(
+    () => MockProductRepository(),
+  );
   testSl.registerLazySingleton<IUserRepository>(() => MockUserRepository());
-  testSl.registerLazySingleton<IChallengeRepository>(() => MockIChallengeRepository());
-  testSl.registerLazySingleton<IHealthNuggetRepository>(() => MockIHealthNuggetRepository());
-  testSl.registerLazySingleton<IAnalysisrepository>(() => MockIAnalysisrepository());
-  testSl.registerLazySingleton<PushNotificationService>(() => MockPushNotificationService());
-  testSl.registerLazySingleton<CallNotificationService>(() => MockCallNotificationService());
+  testSl.registerLazySingleton<IChallengeRepository>(
+    () => MockIChallengeRepository(),
+  );
+  testSl.registerLazySingleton<IHealthNuggetRepository>(
+    () => MockIHealthNuggetRepository(),
+  );
+  testSl.registerLazySingleton<IAnalysisrepository>(
+    () => MockIAnalysisrepository(),
+  );
+  testSl.registerLazySingleton<PushNotificationService>(
+    () => MockPushNotificationService(),
+  );
+  testSl.registerLazySingleton<CallNotificationService>(
+    () => MockCallNotificationService(),
+  );
   testSl.registerLazySingleton<AuthKeyManager>(() => MockAuthKeyManager());
-  testSl.registerLazySingleton<RemoteConfigService>(() => MockRemoteConfigService());
+  testSl.registerLazySingleton<RemoteConfigService>(
+    () => MockRemoteConfigService(),
+  );
   testSl.registerLazySingleton<LoaderService>(() => MockLoaderService());
   testSl.registerLazySingleton<AgoraService>(() => MockAgoraService());
   testSl.registerLazySingleton<WebSocketClient>(() => MockWebSocketClient());
-  testSl.registerLazySingleton<NotificationReminderLocalDatasource>(() => MockNotificationReminderLocalDatasource());
+  testSl.registerLazySingleton<NotificationReminderLocalDatasource>(
+    () => MockNotificationReminderLocalDatasource(),
+  );
 }
