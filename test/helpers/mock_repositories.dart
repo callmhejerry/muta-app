@@ -6,6 +6,7 @@ import 'package:muta_app/features/shared/service/remote_config_service.dart';
 import 'package:muta_app/features/shared/service/loader_service.dart';
 import 'package:muta_app/features/calls/data/service/agora_service.dart';
 import 'package:muta_app/client/web_socket_client.dart';
+import 'package:muta_app/user_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/user_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
@@ -23,7 +24,6 @@ import 'package:muta_app/features/muta_store/data/respository/cart_repository.da
 import 'package:muta_app/features/muta_store/data/respository/orders_repository.dart';
 import 'package:muta_app/features/muta_store/data/respository/product_repository.dart';
 import 'package:muta_app/features/notification/domain/repository/i_notification_repository.dart';
-import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 

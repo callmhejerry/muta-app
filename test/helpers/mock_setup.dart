@@ -4,14 +4,16 @@ import 'package:muta_app/user_app/features/home/domain/entities/daily_challenge.
 import 'package:muta_app/user_app/features/home/domain/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/user_app/features/home/domain/entities/health_nugget_entity.dart';
 import 'package:muta_app/user_app/features/diet/domain/entities/diet_plan_entity.dart';
+import 'package:muta_app/user_app/features/subscription/data/models/coupon_balance_response_dto.dart';
+import 'package:muta_app/user_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
-import 'package:muta_app/features/subscription/data/models/coupon_balance_response_dto.dart';
+
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_repository.dart';
 import 'package:muta_app/user_app/features/home/domain/repositories/i_health_nugget_repository.dart';
 import 'package:muta_app/user_app/features/diet/domain/repositories/i_diet_repository.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
-import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
+
 import 'package:muta_app/features/authentication/domain/repositories/auth_repository.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/features/analysis/data/repository/i_analysis_repository.dart';

@@ -34,12 +34,14 @@ import 'package:muta_app/features/muta_store/bloc/favorite_product_bloc/favorite
 import 'package:muta_app/features/muta_store/bloc/muta_store_bloc/muta_store_bloc.dart';
 import 'package:muta_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/features/notification/bloc/notification_bloc.dart';
-import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
-import 'package:muta_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
+
 import 'package:muta_app/user_app/features/user_profile/bloc/notification_reminder_bloc/notification_reminder_bloc.dart';
 import 'package:muta_app/features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
 import 'package:muta_app/user_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
 import 'package:muta_app/user_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart';
+
+import '../user_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import '../user_app/features/subscription/bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
 
 final List<SingleChildWidget> sharedBlocProviders = [
   BlocProvider(create: (context) => OrderBloc(repository: sl())),

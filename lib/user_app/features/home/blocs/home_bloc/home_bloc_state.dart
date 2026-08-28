@@ -8,7 +8,7 @@ import 'package:muta_app/user_app/features/home/domain/entities/weekly_challenge
 import 'package:muta_app/user_app/features/workout_plans/domain/entities/active_workout_plan_entity.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
-import '../../../../../features/subscription/data/models/coupon_balance_response_dto.dart';
+import '../../../subscription/data/models/coupon_balance_response_dto.dart';
 
 class HomeBlocState {
   final StateStatus stateStatus;

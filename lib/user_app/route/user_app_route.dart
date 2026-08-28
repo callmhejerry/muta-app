@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/user_app/features/subscription/presentation/routes/subscription_route.dart';
 
 import '../features/home/presentation/route/home_route.dart';
 import '../../router/user_shell_route.dart';
@@ -17,7 +18,7 @@ final GlobalKey<NavigatorState> userAppNavigatorKey =
     GlobalKey<NavigatorState>();
 
 @TypedShellRoute<UserAppRoute>(
-  routes: [userBottomNavShellRoute, userProfileRoute],
+  routes: [userBottomNavShellRoute, userProfileRoute, subscriptionRoute],
 )
 class UserAppRoute extends ShellRouteData {
   static final GlobalKey<NavigatorState> $navigatorKey = userAppNavigatorKey;

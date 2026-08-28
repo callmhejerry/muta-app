@@ -12,10 +12,10 @@ import 'package:muta_app/user_app/features/home/presentation/screens/daily_chall
 import 'package:muta_app/user_app/features/home/presentation/screens/weekly_challenge_screen.dart';
 import 'package:muta_app/features/onboarding/presentation/onboarding_routes.dart';
 import 'package:muta_app/features/onboarding/presentation/screens/splash_screen.dart';
-import 'package:muta_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
-import 'package:muta_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
-import 'package:muta_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
-import 'package:muta_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
+import 'package:muta_app/user_app/features/subscription/bloc/redeem_subscription_bloc/redeem_subscription_bloc.dart';
+import 'package:muta_app/user_app/features/subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
+import 'package:muta_app/user_app/features/subscription/presentation/screens/redeem_subscription_screen.dart';
+import 'package:muta_app/user_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
 
 import 'package:muta_app/user_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc.dart';
 import 'package:muta_app/user_app/features/workout_plans/presentation/screen/view_workout_plans_screen.dart';
@@ -34,8 +34,6 @@ export 'coach_shell_route.dart' hide $appRoutes;
 export '../features/authentication/presentation/auth_routes.dart'
     hide $appRoutes;
 export '../features/onboarding/presentation/onboarding_routes.dart'
-    hide $appRoutes;
-export '../features/subscription/presentation/subscription_route.dart'
     hide $appRoutes;
 
 part 'router.g.dart';

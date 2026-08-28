@@ -11,8 +11,6 @@ import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/user_app/features/home/blocs/home_bloc/home_bloc.dart';
 import 'package:muta_app/user_app/features/home/presentation/widgets/coupon_balance_widget.dart';
-import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
-import 'package:muta_app/features/subscription/entities/active_subscriptoin_plan_entity.dart';
 
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_profile_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
@@ -21,12 +19,14 @@ import 'package:muta_app/user_app/features/user_profile/presentation/widget/prof
 import 'package:muta_app/locator.dart';
 
 import '../../../home/blocs/home_bloc/home_bloc_state.dart';
-import '../../../../../features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
-import '../../../../../features/subscription/data/models/coupon_balance_response_dto.dart';
+
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 
-import 'package:muta_app/features/subscription/presentation/subscription_route.dart';
-
+import '../../../subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import '../../../subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
+import '../../../subscription/data/models/coupon_balance_response_dto.dart';
+import '../../../subscription/entities/active_subscriptoin_plan_entity.dart';
+import '../../../subscription/presentation/routes/subscription_route.dart';
 import '../user_profile_route/user_profile_route.dart';
 
 class UserProfileScreen extends StatefulWidget {

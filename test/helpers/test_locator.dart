@@ -25,7 +25,7 @@ import 'package:muta_app/features/notification/domain/repository/i_notification_
 import 'package:muta_app/features/shared/service/loader_service.dart';
 import 'package:muta_app/features/shared/service/push_notification_service.dart';
 import 'package:muta_app/features/shared/service/remote_config_service.dart';
-import 'package:muta_app/features/subscription/data/repository/i_subscription_repository.dart';
+import 'package:muta_app/user_app/features/subscription/data/repository/i_subscription_repository.dart';
 import 'package:muta_app/user_app/features/user_profile/data/notfication_reminder/notification_reminder_local_datasource.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';

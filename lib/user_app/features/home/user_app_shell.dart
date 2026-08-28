@@ -14,8 +14,8 @@ import 'package:muta_app/features/shared/service/notification_service.dart';
 import '../../../features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart'
     show ForumSyncBloc;
 import '../../../features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
-import '../../../features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart'
-    show ManageSubcriptionBloc;
+
+import '../subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../user_profile/bloc/notification_reminder_bloc/notification_reminder_bloc.dart';
 
 class UserAppShell extends StatefulWidget {

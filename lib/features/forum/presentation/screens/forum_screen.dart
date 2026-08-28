@@ -15,11 +15,12 @@ import 'package:muta_app/features/forum/presentation/screens/forum_search_screen
 import 'package:muta_app/features/forum/presentation/widgets/forum_tab.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_group_widget.dart';
 import 'package:muta_app/features/forum/presentation/widgets/message_input_widget.dart';
-import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
-import 'package:muta_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/router/router.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../../../../user_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import '../../../../user_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 
 class ForumScreen extends StatefulWidget {
   static const coachPath = '/coach-forum';
