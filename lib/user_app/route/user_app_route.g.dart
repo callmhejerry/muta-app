@@ -62,6 +62,60 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           ],
         ),
         GoRouteData.$route(
+          path: '/muta-store',
+          hasOverriddenOnExit: false,
+          factory: $MutaStoreRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'search-product',
+              hasOverriddenOnExit: false,
+              factory: $SearchProductRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'product-screen',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: ProductRoute.$parentNavigatorKey,
+              factory: $ProductRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'product-categories',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: ProductCategoriesRoute.$parentNavigatorKey,
+              factory: $ProductCategoriesRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'favorite-product',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: FavoriteProductRoute.$parentNavigatorKey,
+              factory: $FavoriteProductRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'cart',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: CartRoute.$parentNavigatorKey,
+              factory: $CartRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'order-history',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: OrderHistoryRoute.$parentNavigatorKey,
+              factory: $OrderHistoryRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'payment-confirmed',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: PaymentConfirmedRoute.$parentNavigatorKey,
+              factory: $PaymentConfirmedRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'select-payment',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: SelectPaymentRoute.$parentNavigatorKey,
+              factory: $SelectPaymentRoute._fromState,
+            ),
+          ],
+        ),
+        GoRouteData.$route(
           path: '/coach-profile',
           hasOverriddenOnExit: false,
           factory: $UserCoachProfileRoute._fromState,
@@ -95,53 +149,6 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           path: '/forum',
           hasOverriddenOnExit: false,
           factory: $ForumRoute._fromState,
-        ),
-        GoRouteData.$route(
-          path: '/muta-store',
-          hasOverriddenOnExit: false,
-          factory: $MutaStoreRoute._fromState,
-          routes: [
-            GoRouteData.$route(
-              path: 'search-product',
-              hasOverriddenOnExit: false,
-              factory: $SearchProductRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'product-screen',
-              hasOverriddenOnExit: false,
-              factory: $ProductRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'product-categories',
-              hasOverriddenOnExit: false,
-              factory: $ProductCategoriesRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'favorite-product',
-              hasOverriddenOnExit: false,
-              factory: $FavoriteProductRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'cart',
-              hasOverriddenOnExit: false,
-              factory: $CartRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'order-history',
-              hasOverriddenOnExit: false,
-              factory: $OrderHistoryRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'payment-confirmed',
-              hasOverriddenOnExit: false,
-              factory: $PaymentConfirmedRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'select-payment',
-              hasOverriddenOnExit: false,
-              factory: $SelectPaymentRoute._fromState,
-            ),
-          ],
         ),
         GoRouteData.$route(
           path: '/gift-subcription',
@@ -440,159 +447,6 @@ mixin $WorkoutDetailsRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
-mixin $UserCoachProfileRoute on GoRouteData {
-  static UserCoachProfileRoute _fromState(GoRouterState state) =>
-      UserCoachProfileRoute($extra: state.extra as Map<String, dynamic>?);
-
-  UserCoachProfileRoute get _self => this as UserCoachProfileRoute;
-
-  @override
-  String get location => GoRouteData.$location('/coach-profile');
-
-  @override
-  void go(BuildContext context) => context.go(location, extra: _self.$extra);
-
-  @override
-  Future<T?> push<T>(BuildContext context) =>
-      context.push<T>(location, extra: _self.$extra);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location, extra: _self.$extra);
-
-  @override
-  void replace(BuildContext context) =>
-      context.replace(location, extra: _self.$extra);
-}
-
-mixin $UserChatListRoute on GoRouteData {
-  static UserChatListRoute _fromState(GoRouterState state) =>
-      const UserChatListRoute();
-
-  @override
-  String get location => GoRouteData.$location('/chat-list');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $UserChatRoute on GoRouteData {
-  static UserChatRoute _fromState(GoRouterState state) =>
-      UserChatRoute(chatId: state.uri.queryParameters['chat-id']!);
-
-  UserChatRoute get _self => this as UserChatRoute;
-
-  @override
-  String get location =>
-      GoRouteData.$location('/chat', queryParams: {'chat-id': _self.chatId});
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $UserVoiceCallRoute on GoRouteData {
-  static UserVoiceCallRoute _fromState(GoRouterState state) =>
-      const UserVoiceCallRoute();
-
-  @override
-  String get location => GoRouteData.$location('/voice-call');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $UserVideoCallRoute on GoRouteData {
-  static UserVideoCallRoute _fromState(GoRouterState state) =>
-      const UserVideoCallRoute();
-
-  @override
-  String get location => GoRouteData.$location('/video-call');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $UserCallHistoryRoute on GoRouteData {
-  static UserCallHistoryRoute _fromState(GoRouterState state) =>
-      const UserCallHistoryRoute();
-
-  @override
-  String get location => GoRouteData.$location('/call-history');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $ForumRoute on GoRouteData {
-  static ForumRoute _fromState(GoRouterState state) => const ForumRoute();
-
-  @override
-  String get location => GoRouteData.$location('/forum');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
 mixin $MutaStoreRoute on GoRouteData {
   static MutaStoreRoute _fromState(GoRouterState state) =>
       const MutaStoreRoute();
@@ -801,6 +655,159 @@ mixin $SelectPaymentRoute on GoRouteData {
       if (_self.orderId != null) 'order-id': _self.orderId,
     },
   );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $UserCoachProfileRoute on GoRouteData {
+  static UserCoachProfileRoute _fromState(GoRouterState state) =>
+      UserCoachProfileRoute($extra: state.extra as Map<String, dynamic>?);
+
+  UserCoachProfileRoute get _self => this as UserCoachProfileRoute;
+
+  @override
+  String get location => GoRouteData.$location('/coach-profile');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+mixin $UserChatListRoute on GoRouteData {
+  static UserChatListRoute _fromState(GoRouterState state) =>
+      const UserChatListRoute();
+
+  @override
+  String get location => GoRouteData.$location('/chat-list');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $UserChatRoute on GoRouteData {
+  static UserChatRoute _fromState(GoRouterState state) =>
+      UserChatRoute(chatId: state.uri.queryParameters['chat-id']!);
+
+  UserChatRoute get _self => this as UserChatRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/chat', queryParams: {'chat-id': _self.chatId});
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $UserVoiceCallRoute on GoRouteData {
+  static UserVoiceCallRoute _fromState(GoRouterState state) =>
+      const UserVoiceCallRoute();
+
+  @override
+  String get location => GoRouteData.$location('/voice-call');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $UserVideoCallRoute on GoRouteData {
+  static UserVideoCallRoute _fromState(GoRouterState state) =>
+      const UserVideoCallRoute();
+
+  @override
+  String get location => GoRouteData.$location('/video-call');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $UserCallHistoryRoute on GoRouteData {
+  static UserCallHistoryRoute _fromState(GoRouterState state) =>
+      const UserCallHistoryRoute();
+
+  @override
+  String get location => GoRouteData.$location('/call-history');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ForumRoute on GoRouteData {
+  static ForumRoute _fromState(GoRouterState state) => const ForumRoute();
+
+  @override
+  String get location => GoRouteData.$location('/forum');
 
   @override
   void go(BuildContext context) => context.go(location);

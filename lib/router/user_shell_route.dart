@@ -11,26 +11,13 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/user_app/features/diet/presentation/routes/diet_route.dart';
 import 'package:muta_app/features/forum/presentation/screens/forum_screen.dart';
 import 'package:muta_app/user_app/features/home/user_app_shell.dart';
-import 'package:muta_app/user_app/features/muta_store/bloc/current_order_price_bloc/current_order_price_bloc.dart';
+import 'package:muta_app/user_app/features/muta_store/presentation/routes/muta_store_routes.dart';
 import 'package:muta_app/user_app/features/subscription/presentation/screens/select_plan_screen.dart';
 
 import 'package:muta_app/user_app/features/workout_plans/presentation/routes/workout_route.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/user_app/features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
-import 'package:muta_app/user_app/features/muta_store/bloc/product_category_bloc/product_category_bloc.dart';
-import 'package:muta_app/user_app/features/muta_store/bloc/search_product_bloc/search_product_bloc.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/cart_screen.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/favorite_screen.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/muta_store_screen.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/order_history_screen.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/payment_confirmed_screen.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/product_categories_screen.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/search_product_screen.dart';
-import 'package:muta_app/user_app/features/muta_store/presentation/screen/select_payment_screen.dart';
 
 import '../user_app/features/home/presentation/route/home_route.dart';
-import '../user_app/features/muta_store/entities/product_entity.dart';
-import '../user_app/features/muta_store/presentation/screen/product_screen.dart';
 
 import 'package:muta_app/shared/bloc_providers.dart';
 
@@ -46,6 +33,7 @@ const userBottomNavShellRoute = TypedShellRoute<UserBottomNavShellRouteData>(
     homeRoute,
     dietRoute,
     workoutRoute,
+    mutaStoreRoute,
     TypedGoRoute<UserCoachProfileRoute>(path: '/coach-profile'),
     TypedGoRoute<UserChatListRoute>(path: '/chat-list'),
     TypedGoRoute<UserChatRoute>(path: '/chat'),
@@ -54,19 +42,6 @@ const userBottomNavShellRoute = TypedShellRoute<UserBottomNavShellRouteData>(
     TypedGoRoute<UserCallHistoryRoute>(path: '/call-history'),
 
     TypedGoRoute<ForumRoute>(path: '/forum'),
-    TypedGoRoute<MutaStoreRoute>(
-      path: '/muta-store',
-      routes: [
-        TypedGoRoute<SearchProductRoute>(path: 'search-product'),
-        TypedGoRoute<ProductRoute>(path: 'product-screen'),
-        TypedGoRoute<ProductCategoriesRoute>(path: 'product-categories'),
-        TypedGoRoute<FavoriteProductRoute>(path: 'favorite-product'),
-        TypedGoRoute<CartRoute>(path: 'cart'),
-        TypedGoRoute<OrderHistoryRoute>(path: 'order-history'),
-        TypedGoRoute<PaymentConfirmedRoute>(path: 'payment-confirmed'),
-        TypedGoRoute<SelectPaymentRoute>(path: 'select-payment'),
-      ],
-    ),
     TypedGoRoute<GiftSubscriptionRoute>(
       path: '/gift-subcription',
       routes: [TypedGoRoute<SelectPlanRoute>(path: 'select-plan')],
@@ -92,115 +67,6 @@ class ForumRoute extends GoRouteData with $ForumRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const ForumScreen();
-}
-
-class MutaStoreRoute extends GoRouteData with $MutaStoreRoute {
-  const MutaStoreRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) => MutaStoreScreen();
-}
-
-class SearchProductRoute extends GoRouteData with $SearchProductRoute {
-  const SearchProductRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => SearchProductBloc(productRepository: sl()),
-      child: SearchProductScreen(),
-    );
-  }
-}
-
-class ProductRoute extends GoRouteData with $ProductRoute {
-  const ProductRoute({required this.$extra});
-  final Map<String, dynamic>? $extra;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return ProductScreen(product: ProductEntity.fromJson($extra ?? {}));
-  }
-}
-
-class ProductCategoriesRoute extends GoRouteData with $ProductCategoriesRoute {
-  const ProductCategoriesRoute({
-    required this.categoryName,
-    required this.categoryId,
-  });
-  final String categoryName;
-  final String categoryId;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => ProductCategoryBloc(productRepository: sl()),
-      child: ProductCategoriesScreen(
-        categoryId: categoryId,
-        categoryName: categoryName,
-      ),
-    );
-  }
-}
-
-class FavoriteProductRoute extends GoRouteData with $FavoriteProductRoute {
-  const FavoriteProductRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      FavoriteProductScreen();
-}
-
-class CartRoute extends GoRouteData with $CartRoute {
-  const CartRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider<CurrentOrderPriceBloc>(
-      create: (context) => CurrentOrderPriceBloc(ordersRepository: sl()),
-      child: CartScreen(),
-    );
-  }
-}
-
-class OrderHistoryRoute extends GoRouteData with $OrderHistoryRoute {
-  const OrderHistoryRoute();
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      OrderHistoryScreen();
-}
-
-class PaymentConfirmedRoute extends GoRouteData with $PaymentConfirmedRoute {
-  const PaymentConfirmedRoute({required this.amount});
-  final String amount;
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      PaymentConfirmedScreen(amount: amount);
-}
-
-class SelectPaymentRoute extends GoRouteData with $SelectPaymentRoute {
-  const SelectPaymentRoute({
-    required this.totalItems,
-    required this.amount,
-    required this.deliveryFee,
-    this.orderId,
-  });
-
-  final int totalItems;
-  final num amount;
-  final num deliveryFee;
-  final String? orderId;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) =>
-          CheckoutBloc(repository: sl(), deliveryAddressLocalDatasource: sl()),
-      lazy: false,
-      child: SelectPaymentScreen(
-        orderId: orderId,
-        amount: amount,
-        totalItems: totalItems,
-        deliveryFee: deliveryFee,
-      ),
-    );
-  }
 }
 
 class GiftSubscriptionRoute extends GoRouteData with $GiftSubscriptionRoute {

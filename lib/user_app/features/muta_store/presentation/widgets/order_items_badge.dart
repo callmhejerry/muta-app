@@ -6,6 +6,8 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/user_app/features/muta_store/bloc/order_bloc/order_bloc.dart';
 import 'package:muta_app/user_app/features/muta_store/bloc/order_bloc/order_bloc_state.dart';
 
+import '../routes/muta_store_routes.dart';
+
 class OrderItemsBadge extends StatelessWidget {
   const OrderItemsBadge({super.key});
 

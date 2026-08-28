@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../diet/presentation/routes/diet_route.dart';
+import '../../../muta_store/presentation/routes/muta_store_routes.dart';
 import '../../../subscription/presentation/screens/gift_welcome_scren.dart';
 import '../../../workout_plans/presentation/routes/workout_route.dart';
 

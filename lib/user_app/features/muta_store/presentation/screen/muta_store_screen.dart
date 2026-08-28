@@ -24,6 +24,8 @@ import 'package:muta_app/user_app/features/muta_store/presentation/widgets/muta_
 import 'package:muta_app/user_app/features/muta_store/presentation/widgets/order_items_badge.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../routes/muta_store_routes.dart';
+
 class MutaStoreScreen extends StatefulWidget {
   static const coachPath = '/coach/muta-store';
 

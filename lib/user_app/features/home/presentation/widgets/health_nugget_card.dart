@@ -33,7 +33,6 @@ class HealthNuggetCard extends StatelessWidget {
               left: 0,
               child: SvgPicture.asset(
                 'assets/svgs/muta-fit-wave.svg',
-
                 fit: BoxFit.cover,
               ),
             ),

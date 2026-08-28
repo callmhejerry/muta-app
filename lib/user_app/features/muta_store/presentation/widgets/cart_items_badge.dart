@@ -4,8 +4,9 @@ import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/user_app/features/muta_store/bloc/cart_bloc/cart_bloc.dart';
 import 'package:muta_app/user_app/features/muta_store/bloc/cart_bloc/cart_bloc_state.dart';
 
-import 'package:muta_app/router/user_shell_route.dart';
 import 'package:muta_app/router/coach_shell_route.dart';
+
+import '../routes/muta_store_routes.dart';
 
 class CartItemsBadge extends StatelessWidget {
   const CartItemsBadge({super.key});

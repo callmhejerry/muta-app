@@ -8,6 +8,7 @@ import '../../router/user_shell_route.dart';
 import '../../shared/bloc_providers.dart';
 import '../features/diet/domain/entities/diet_plan_entity.dart';
 import '../features/diet/presentation/routes/diet_route.dart';
+import '../features/muta_store/presentation/routes/muta_store_routes.dart';
 import '../features/user_profile/presentation/user_profile_route/user_profile_route.dart';
 import '../features/workout_plans/domain/entities/workout_plan_entity.dart';
 import '../features/workout_plans/presentation/routes/workout_route.dart';

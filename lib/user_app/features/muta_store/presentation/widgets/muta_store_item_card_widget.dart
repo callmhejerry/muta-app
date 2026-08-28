@@ -13,7 +13,7 @@ import 'package:muta_app/user_app/features/muta_store/entities/cart_item_entity.
 import 'package:muta_app/user_app/features/muta_store/entities/product_entity.dart';
 
 import '../../bloc/cart_bloc/cart_bloc_state.dart';
-import 'package:muta_app/router/router.dart';
+import '../routes/muta_store_routes.dart';
 
 class MutaStoreItemCardWidget extends StatefulWidget {
   final ProductEntity productEntity;
