@@ -21,16 +21,16 @@ import 'package:muta_app/user_app/features/workout_plans/presentation/screen/vie
 
 import 'package:muta_app/user_app/features/workout_plans/presentation/screen/workout_category_screen.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router/redirect.dart';
-import 'package:muta_app/router/go_router_refresh_stream.dart';
+import 'package:muta_app/core/router/redirect.dart';
+import 'package:muta_app/core/router/go_router_refresh_stream.dart';
 import 'package:muta_app/shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
 
 import 'package:muta_app/user_app/route/user_app_route.dart';
 
 export 'user_shell_route.dart';
-export '../shared_features/authentication/presentation/auth_routes.dart'
+export '../../shared_features/authentication/presentation/auth_routes.dart'
     hide $appRoutes;
-export '../shared_features/onboarding/presentation/onboarding_routes.dart'
+export '../../shared_features/onboarding/presentation/onboarding_routes.dart'
     hide $appRoutes;
 
 part 'router.g.dart';
@@ -57,7 +57,7 @@ abstract class AppRouter {
       redirect: (context, state) {
         return redirectLogic(
           currentPath: state.uri.path,
-          authBlocState: authBloc.state,
+          authBloc: authBloc,
           allowedRoutes: [
             '/auth/welcome',
             '/auth/login',

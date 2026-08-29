@@ -970,7 +970,7 @@ mixin $SubscriptionRoute on GoRouteData {
 mixin $RedeemSubscriptionRoute on GoRouteData {
   static RedeemSubscriptionRoute _fromState(GoRouterState state) =>
       RedeemSubscriptionRoute(
-        couponCode: state.uri.queryParameters['coupon-code']!,
+        code: state.uri.queryParameters['code']!,
         gifter: state.uri.queryParameters['gifter']!,
       );
 
@@ -979,7 +979,7 @@ mixin $RedeemSubscriptionRoute on GoRouteData {
   @override
   String get location => GoRouteData.$location(
     '/subscription/redeem-subscription',
-    queryParams: {'coupon-code': _self.couponCode, 'gifter': _self.gifter},
+    queryParams: {'code': _self.code, 'gifter': _self.gifter},
   );
 
   @override

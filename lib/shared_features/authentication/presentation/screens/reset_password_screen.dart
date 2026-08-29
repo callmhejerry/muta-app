@@ -11,7 +11,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/shared_features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
 import 'package:muta_app/shared_features/authentication/blocs/reset_password_bloc/reset_password_bloc_state.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;

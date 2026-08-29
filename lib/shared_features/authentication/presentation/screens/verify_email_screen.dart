@@ -13,7 +13,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/shared_features/authentication/blocs/verification_bloc/verification_bloc.dart';
 import 'package:muta_app/shared_features/authentication/blocs/verification_bloc/verification_state.dart';
 import 'package:pinput/pinput.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
   const VerifyEmailScreen({super.key, required this.email});

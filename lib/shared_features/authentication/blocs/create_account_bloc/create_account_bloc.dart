@@ -6,7 +6,7 @@ import 'package:muta_app/shared_features/authentication/blocs/create_account_blo
 import 'package:muta_app/shared_features/authentication/domain/usecases/register_usecase.dart';
 import 'package:muta_app/shared_features/authentication/domain/usecases/sign_in_with_apple_usecase.dart';
 import 'package:muta_app/shared_features/authentication/domain/usecases/sign_in_with_google_usecase.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 import '../../../../user_app/features/home/presentation/route/home_route.dart';
 

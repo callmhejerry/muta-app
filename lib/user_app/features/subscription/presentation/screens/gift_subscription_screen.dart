@@ -40,7 +40,7 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
           TextButton(
             onPressed: () {
               const RedeemSubscriptionRoute(
-                couponCode: "Redeem code",
+                code: "code",
                 gifter: "Gifted by",
               ).push(context);
             },

@@ -7,7 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import '../test/helpers/test_locator.dart';
 import '../test/helpers/mock_setup.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 void main() {
   setUp(() {

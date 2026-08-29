@@ -9,7 +9,7 @@ import '../../shared_features/coach/presentation/routes/coach_routes.dart';
 import '../../shared_features/forum/presentation/routes/user_forum_route.dart';
 import '../../shared_features/notification/presentation/routes/user_notification_route.dart';
 import '../features/home/presentation/route/home_route.dart';
-import '../../router/user_shell_route.dart';
+import '../../core/router/user_shell_route.dart';
 import '../../shared/bloc_providers.dart';
 import '../features/diet/domain/entities/diet_plan_entity.dart';
 import '../features/diet/presentation/routes/diet_route.dart';

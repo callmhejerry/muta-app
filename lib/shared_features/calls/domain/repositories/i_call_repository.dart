@@ -7,7 +7,7 @@ import 'package:muta_app/shared_features/calls/domain/entities/call_entity.dart'
 import 'package:muta_app/shared_features/calls/domain/entities/call_history_entity.dart';
 import 'package:muta_app/shared_features/calls/domain/entities/call_update.dart';
 import 'package:muta_app/shared_features/calls/domain/entities/scheduled_call_entity.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 abstract interface class ICallRepository {
   Future<CallEntity> makeVoiceCall({

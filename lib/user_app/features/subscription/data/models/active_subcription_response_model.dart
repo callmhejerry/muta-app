@@ -15,6 +15,7 @@ class ActiveSubcriptionResponseModel {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final bool isGift;
+  final DateTime currentPeriodEnd;
   final DateTime? nextPaymentDate;
 
   ActiveSubcriptionResponseModel({
@@ -30,6 +31,7 @@ class ActiveSubcriptionResponseModel {
     required this.createdAt,
     required this.updatedAt,
     required this.isGift,
+    required this.currentPeriodEnd,
     required this.nextPaymentDate,
   });
 
@@ -39,6 +41,8 @@ class ActiveSubcriptionResponseModel {
       user: json['user'],
       plan: Plan.fromJson(json['planId']),
       categoryId: Category.fromJson(json['categoryId']),
+      currentPeriodEnd:
+          DateTime.tryParse(json['currentPeriodEnd'] ?? '') ?? DateTime.now(),
       status: json['status'],
       nextPaymentDate: json['nextPaymentDate'] != null
           ? DateTime.parse(json['nextPaymentDate'])
@@ -72,6 +76,7 @@ class ActiveSubcriptionResponseModel {
   ActiveSubscriptoinPlanEntity toSubscriptionEntity() {
     return ActiveSubscriptoinPlanEntity(
       startDate: startDate,
+      endDate: currentPeriodEnd,
       category: categoryId.toCategoryEntity(),
       subscriptionPlanEntity: plan.toEntity(),
       status: switch (status) {

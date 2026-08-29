@@ -8,7 +8,7 @@ import 'package:muta_app/shared_features/authentication/domain/usecases/send_pas
 import 'package:muta_app/shared_features/authentication/domain/usecases/send_verification_email_usecase.dart';
 import 'package:muta_app/shared_features/authentication/domain/usecases/verify_otp_usecase.dart';
 import 'package:muta_app/shared_features/authentication/domain/usecases/verify_reset_password_usecase.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class VerificationBloc extends Cubit<VerificationState> {
   final VerifyOtpUseCase verifyOtpUseCase;

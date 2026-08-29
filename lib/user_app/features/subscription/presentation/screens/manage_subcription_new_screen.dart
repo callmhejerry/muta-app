@@ -3,12 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 
 import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
+import '../../entities/active_subscriptoin_plan_entity.dart';
 import '../routes/subscription_route.dart';
 
 class ManageSubscriptionNewScreen extends StatefulWidget {
@@ -56,7 +58,9 @@ class _ManageSubscriptionNewScreenState
               children: [
                 SizedBox(),
                 if (state.activeSubscriptionPlanEntity != null)
-                  _PremiumSubscriptionCard(),
+                  _PremiumSubscriptionCard(
+                    activeSubscription: state.activeSubscriptionPlanEntity!,
+                  ),
 
                 ...switch (state.getSubscriptionStatsStatus) {
                   .success => [
@@ -288,7 +292,8 @@ class _ManageSubscriptionNewScreenState
 }
 
 class _PremiumSubscriptionCard extends StatelessWidget {
-  const _PremiumSubscriptionCard();
+  final ActiveSubscriptoinPlanEntity activeSubscription;
+  const _PremiumSubscriptionCard({required this.activeSubscription});
 
   @override
   Widget build(BuildContext context) {
@@ -358,7 +363,7 @@ class _PremiumSubscriptionCard extends StatelessWidget {
               ),
               Gap(16),
               Text(
-                "Expires on Sept 24, 2026",
+                "Expires on ${DateFormat("MMMM dd, yyyy").format(activeSubscription.endDate)}",
                 style: AppText.bodyBase.copyWith(color: Color(0xff4B5563)),
               ),
             ],

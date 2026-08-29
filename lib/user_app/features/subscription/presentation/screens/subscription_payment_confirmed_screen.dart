@@ -7,7 +7,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/user_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
 import 'package:provider/provider.dart';
 
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../routes/subscription_route.dart';

@@ -11,7 +11,7 @@ import 'package:mocktail/mocktail.dart';
 import '../test/helpers/test_locator.dart';
 import '../test/helpers/mock_setup.dart';
 import 'package:muta_app/shared_features/onboarding/view_model/onboarding_view_model.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 import 'package:muta_app/user_app/features/home/presentation/screens/home_screen.dart';
 import 'package:muta_app/user_app/features/diet/presentation/screens/diet_screen.dart';
 import 'package:muta_app/user_app/features/workout_plans/presentation/screen/workout_plans_screen.dart';

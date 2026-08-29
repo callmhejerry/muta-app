@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthBlocState {
 
- AuthState get authState; String? get token;
+ AuthState get authState; String? get token; String? get deepLink; bool get hasProcessedDeepLink;
 /// Create a copy of AuthBlocState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AuthBlocStateCopyWith<AuthBlocState> get copyWith => _$AuthBlocStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthBlocState&&(identical(other.authState, authState) || other.authState == authState)&&(identical(other.token, token) || other.token == token));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthBlocState&&(identical(other.authState, authState) || other.authState == authState)&&(identical(other.token, token) || other.token == token)&&(identical(other.deepLink, deepLink) || other.deepLink == deepLink)&&(identical(other.hasProcessedDeepLink, hasProcessedDeepLink) || other.hasProcessedDeepLink == hasProcessedDeepLink));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,authState,token);
+int get hashCode => Object.hash(runtimeType,authState,token,deepLink,hasProcessedDeepLink);
 
 @override
 String toString() {
-  return 'AuthBlocState(authState: $authState, token: $token)';
+  return 'AuthBlocState(authState: $authState, token: $token, deepLink: $deepLink, hasProcessedDeepLink: $hasProcessedDeepLink)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $AuthBlocStateCopyWith<$Res>  {
   factory $AuthBlocStateCopyWith(AuthBlocState value, $Res Function(AuthBlocState) _then) = _$AuthBlocStateCopyWithImpl;
 @useResult
 $Res call({
- AuthState authState, String? token
+ AuthState authState, String? token, String? deepLink, bool hasProcessedDeepLink
 });
 
 
@@ -62,11 +62,13 @@ class _$AuthBlocStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthBlocState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? authState = null,Object? token = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? authState = null,Object? token = freezed,Object? deepLink = freezed,Object? hasProcessedDeepLink = null,}) {
   return _then(_self.copyWith(
 authState: null == authState ? _self.authState : authState // ignore: cast_nullable_to_non_nullable
 as AuthState,token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,deepLink: freezed == deepLink ? _self.deepLink : deepLink // ignore: cast_nullable_to_non_nullable
+as String?,hasProcessedDeepLink: null == hasProcessedDeepLink ? _self.hasProcessedDeepLink : hasProcessedDeepLink // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -151,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthState authState,  String? token)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthState authState,  String? token,  String? deepLink,  bool hasProcessedDeepLink)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthBlocState() when $default != null:
-return $default(_that.authState,_that.token);case _:
+return $default(_that.authState,_that.token,_that.deepLink,_that.hasProcessedDeepLink);case _:
   return orElse();
 
 }
@@ -172,10 +174,10 @@ return $default(_that.authState,_that.token);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthState authState,  String? token)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthState authState,  String? token,  String? deepLink,  bool hasProcessedDeepLink)  $default,) {final _that = this;
 switch (_that) {
 case _AuthBlocState():
-return $default(_that.authState,_that.token);case _:
+return $default(_that.authState,_that.token,_that.deepLink,_that.hasProcessedDeepLink);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -192,10 +194,10 @@ return $default(_that.authState,_that.token);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthState authState,  String? token)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthState authState,  String? token,  String? deepLink,  bool hasProcessedDeepLink)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthBlocState() when $default != null:
-return $default(_that.authState,_that.token);case _:
+return $default(_that.authState,_that.token,_that.deepLink,_that.hasProcessedDeepLink);case _:
   return null;
 
 }
@@ -207,11 +209,13 @@ return $default(_that.authState,_that.token);case _:
 
 
 class _AuthBlocState implements AuthBlocState {
-  const _AuthBlocState({this.authState = AuthState.unknown, this.token});
+  const _AuthBlocState({this.authState = AuthState.unknown, this.token, this.deepLink, this.hasProcessedDeepLink = false});
   
 
 @override@JsonKey() final  AuthState authState;
 @override final  String? token;
+@override final  String? deepLink;
+@override@JsonKey() final  bool hasProcessedDeepLink;
 
 /// Create a copy of AuthBlocState
 /// with the given fields replaced by the non-null parameter values.
@@ -223,16 +227,16 @@ _$AuthBlocStateCopyWith<_AuthBlocState> get copyWith => __$AuthBlocStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthBlocState&&(identical(other.authState, authState) || other.authState == authState)&&(identical(other.token, token) || other.token == token));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthBlocState&&(identical(other.authState, authState) || other.authState == authState)&&(identical(other.token, token) || other.token == token)&&(identical(other.deepLink, deepLink) || other.deepLink == deepLink)&&(identical(other.hasProcessedDeepLink, hasProcessedDeepLink) || other.hasProcessedDeepLink == hasProcessedDeepLink));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,authState,token);
+int get hashCode => Object.hash(runtimeType,authState,token,deepLink,hasProcessedDeepLink);
 
 @override
 String toString() {
-  return 'AuthBlocState(authState: $authState, token: $token)';
+  return 'AuthBlocState(authState: $authState, token: $token, deepLink: $deepLink, hasProcessedDeepLink: $hasProcessedDeepLink)';
 }
 
 
@@ -243,7 +247,7 @@ abstract mixin class _$AuthBlocStateCopyWith<$Res> implements $AuthBlocStateCopy
   factory _$AuthBlocStateCopyWith(_AuthBlocState value, $Res Function(_AuthBlocState) _then) = __$AuthBlocStateCopyWithImpl;
 @override @useResult
 $Res call({
- AuthState authState, String? token
+ AuthState authState, String? token, String? deepLink, bool hasProcessedDeepLink
 });
 
 
@@ -260,11 +264,13 @@ class __$AuthBlocStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthBlocState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? authState = null,Object? token = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? authState = null,Object? token = freezed,Object? deepLink = freezed,Object? hasProcessedDeepLink = null,}) {
   return _then(_AuthBlocState(
 authState: null == authState ? _self.authState : authState // ignore: cast_nullable_to_non_nullable
 as AuthState,token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,deepLink: freezed == deepLink ? _self.deepLink : deepLink // ignore: cast_nullable_to_non_nullable
+as String?,hasProcessedDeepLink: null == hasProcessedDeepLink ? _self.hasProcessedDeepLink : hasProcessedDeepLink // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

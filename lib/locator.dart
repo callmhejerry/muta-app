@@ -72,7 +72,7 @@ import 'package:muta_app/user_app/features/workout_plans/data/datasource/workout
 import 'package:muta_app/user_app/features/workout_plans/domain/repositories/i_workout_plan_repository.dart';
 import 'package:muta_app/user_app/features/workout_plans/data/repositories/workout_plan_repository.dart';
 import 'package:muta_app/shared_features/shared/service/file_picker_service.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 import 'user_app/features/subscription/data/datasource/subscription_datasource.dart';
 import 'user_app/features/subscription/data/repository/i_subscription_repository.dart';

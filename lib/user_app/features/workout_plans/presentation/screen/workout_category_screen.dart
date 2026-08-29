@@ -14,7 +14,7 @@ import 'package:muta_app/user_app/features/workout_plans/bloc/workout_category_b
 import 'package:muta_app/user_app/features/workout_plans/bloc/workout_category_bloc/workout_category_bloc_state.dart';
 import 'package:muta_app/user_app/features/workout_plans/presentation/widgets/sort_workout_plan_popup_menu.dart';
 import 'package:muta_app/user_app/features/workout_plans/presentation/widgets/workout_plan_card.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class WorkoutCategoryScreen extends StatefulWidget {
   final String categoryName;

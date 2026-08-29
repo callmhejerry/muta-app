@@ -179,17 +179,14 @@ class SubscriptionSuccessScreenRoute extends GoRouteData
 
 class RedeemSubscriptionRoute extends GoRouteData
     with $RedeemSubscriptionRoute {
-  final String couponCode;
+  final String code;
   final String gifter;
-  const RedeemSubscriptionRoute({
-    required this.couponCode,
-    required this.gifter,
-  });
+  const RedeemSubscriptionRoute({required this.code, required this.gifter});
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
       create: (context) => GetSubscriptionBloc(subscriptionRepository: sl()),
-      child: RedeemSubscriptionScreen(couponCode: couponCode, gifter: gifter),
+      child: RedeemSubscriptionScreen(couponCode: code, gifter: gifter),
     );
   }
 }

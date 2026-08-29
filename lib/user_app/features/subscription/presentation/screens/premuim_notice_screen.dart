@@ -9,6 +9,7 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/user_app/features/home/presentation/route/home_route.dart';
 
 import '../../bloc/get_subscription_bloc/get_subscription_bloc.dart';
 import '../../bloc/get_subscription_bloc/get_subscription_state.dart';
@@ -31,54 +32,62 @@ class _PremuimNoticeScreenState extends State<PremuimNoticeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BlocBuilder<GetSubscriptionBloc, GetSubscriptionState>(
-        builder: (context, state) {
-          switch (state.stateStatus) {
-            case StateStatus.success:
-              if (state.subscriptionPlanEntity == null) {
-                return SizedBox();
-              }
-              return SubscriptionView(
-                subscriptionPlanEntity: state.subscriptionPlanEntity!,
-              );
-            case StateStatus.loading:
-              return Center(
-                child: SpinKitFadingCircle(
-                  color: AppColors.primaryColor,
-                  size: 24,
-                ),
-              );
-            case StateStatus.error:
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 8,
-                  children: [
-                    Text(
-                      state.errorMessage ?? "Something went wrong",
-                      textAlign: TextAlign.center,
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        context
-                            .read<GetSubscriptionBloc>()
-                            .getSubscriptionPlan();
-                      },
-                      icon: Icon(Icons.refresh),
-                    ),
-                  ],
-                ),
-              );
-            default:
-              return Center(
-                child: Text(
-                  "Something went wrong",
-                  textAlign: TextAlign.center,
-                ),
-              );
-          }
-        },
+    return PopScope(
+      canPop: context.canPop(),
+      onPopInvokedWithResult: (didPop, result) {
+        debugPrint(GoRouter.of(context).state.uri.toString());
+        if (didPop) return;
+        HomeRoute().go(context);
+      },
+      child: Scaffold(
+        body: BlocBuilder<GetSubscriptionBloc, GetSubscriptionState>(
+          builder: (context, state) {
+            switch (state.stateStatus) {
+              case StateStatus.success:
+                if (state.subscriptionPlanEntity == null) {
+                  return SizedBox();
+                }
+                return SubscriptionView(
+                  subscriptionPlanEntity: state.subscriptionPlanEntity!,
+                );
+              case StateStatus.loading:
+                return Center(
+                  child: SpinKitFadingCircle(
+                    color: AppColors.primaryColor,
+                    size: 24,
+                  ),
+                );
+              case StateStatus.error:
+                return Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: 8,
+                    children: [
+                      Text(
+                        state.errorMessage ?? "Something went wrong",
+                        textAlign: TextAlign.center,
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          context
+                              .read<GetSubscriptionBloc>()
+                              .getSubscriptionPlan();
+                        },
+                        icon: Icon(Icons.refresh),
+                      ),
+                    ],
+                  ),
+                );
+              default:
+                return Center(
+                  child: Text(
+                    "Something went wrong",
+                    textAlign: TextAlign.center,
+                  ),
+                );
+            }
+          },
+        ),
       ),
     );
   }

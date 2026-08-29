@@ -1,3 +1,5 @@
+import 'package:muta_app/user_app/features/subscription/data/models/active_subcription_response_model.dart';
+
 class GiftReceived {
   final String id;
   final String coachId;
@@ -99,7 +101,7 @@ class Coupons {
 
 class Subscription {
   final bool active;
-  final dynamic current;
+  final ActiveSubcriptionResponseModel? current;
   final int daysLeft;
   final List<SubscriptionHistory> history;
   final int historyCount;
@@ -114,7 +116,9 @@ class Subscription {
 
   factory Subscription.fromJson(Map<String, dynamic> json) {
     return Subscription(
-      current: json['current'],
+      current: json['current'] == null
+          ? null
+          : ActiveSubcriptionResponseModel.fromJson(json['current']),
       daysLeft: json['daysLeft'],
       history: SubscriptionHistory.fromList(json['history']),
       historyCount: json['historyCount'],
@@ -131,7 +135,7 @@ class SubscriptionHistory {
   final String currentPeriodEnd;
   final String createdAt;
   final String updatedAt;
-  final String planCode;
+  // final String planCode;
   final bool isGift;
 
   SubscriptionHistory({
@@ -139,7 +143,7 @@ class SubscriptionHistory {
     required this.currentPeriodEnd,
     required this.id,
     required this.isGift,
-    required this.planCode,
+    // required this.planCode,
     required this.startDate,
     required this.status,
     required this.updatedAt,
@@ -152,11 +156,11 @@ class SubscriptionHistory {
       currentPeriodEnd: json['currentPeriodEnd'],
       id: json['_id'],
       isGift: json['isGift'],
-      planCode: json['planCode'],
+      // planCode: json['planCode'],
       startDate: json['startDate'],
       status: json['status'],
       updatedAt: json['updatedAt'],
-      userId: json['userId'],
+      userId: json['user'],
     );
   }
   static List<SubscriptionHistory> fromList(List<dynamic> list) {

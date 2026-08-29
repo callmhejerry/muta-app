@@ -7,7 +7,7 @@ import 'package:muta_app/core/utils/datetime_extention.dart';
 import 'package:muta_app/user_app/features/home/blocs/daily_challenge_bloc/daily_challenge_bloc.dart';
 import 'package:muta_app/user_app/features/home/domain/entities/daily_challenge.dart';
 
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class DailyChallengeCard extends StatelessWidget {
   final DailyChallengeEntity dailyChallengeEntity;

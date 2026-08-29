@@ -4,6 +4,7 @@ import 'subscription_plan_entity.dart';
 enum SubcriptionStatus { active, cancelled, atttention }
 
 class ActiveSubscriptoinPlanEntity {
+  final DateTime endDate;
   final SubscriptionPlanEntity subscriptionPlanEntity;
   final DateTime startDate;
   final SubcriptionStatus status;
@@ -13,11 +14,13 @@ class ActiveSubscriptoinPlanEntity {
     required this.startDate,
     required this.subscriptionPlanEntity,
     required this.status,
+    required this.endDate,
     required this.category,
   });
 
   factory ActiveSubscriptoinPlanEntity.fromJson(Map<String, dynamic> json) {
     return ActiveSubscriptoinPlanEntity(
+      endDate: DateTime.tryParse(json['endDate'] ?? '') ?? DateTime.now(),
       startDate: DateTime.tryParse(json['startDate'] ?? '') ?? DateTime.now(),
       subscriptionPlanEntity: SubscriptionPlanEntity.fromJson(
         json['subscriptionPlanEntity'],
@@ -31,6 +34,7 @@ class ActiveSubscriptoinPlanEntity {
     return {
       'subscriptionPlanEntity': subscriptionPlanEntity.toJson(),
       'startDate': startDate.toIso8601String(),
+      'endDate': endDate.toIso8601String(),
       'status': status.name,
       'category': category.toJson(),
     };

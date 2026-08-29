@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 Future<bool> checkAndRequestPermission() async {

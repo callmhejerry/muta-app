@@ -14,7 +14,7 @@ import 'package:muta_app/core/widgets/apple_button.dart';
 import 'package:muta_app/core/widgets/google_button.dart';
 import 'package:muta_app/shared_features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
 import 'package:muta_app/shared_features/authentication/blocs/create_account_bloc/create_account_state.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});

@@ -8,5 +8,7 @@ abstract class AuthBlocState with _$AuthBlocState {
   const factory AuthBlocState({
     @Default(AuthState.unknown) AuthState authState,
     String? token,
+    String? deepLink,
+    @Default(false) bool hasProcessedDeepLink,
   }) = _AuthBlocState;
 }

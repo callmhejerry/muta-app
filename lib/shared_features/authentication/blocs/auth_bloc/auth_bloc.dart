@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/client/network_binding.dart';
 import 'package:muta_app/client/web_socket_client.dart' show WebSocketClient;
@@ -50,6 +51,21 @@ class AuthBloc extends Cubit<AuthBlocState> {
     } else {
       emit(state.copyWith(authState: AuthState.unauthenticated, token: null));
     }
+  }
+
+  void setDeepLink(String? path) {
+    debugPrint('Setting deep link: $path');
+    emit(state.copyWith(deepLink: path, hasProcessedDeepLink: false));
+  }
+
+  void clearDeepLink() {
+    debugPrint('Clearing deep link');
+    emit(state.copyWith(deepLink: null, hasProcessedDeepLink: false));
+  }
+
+  void markDeepLinkProcessed() {
+    debugPrint('Marking deep link as processed');
+    emit(state.copyWith(hasProcessedDeepLink: true));
   }
 
   void logout() {

@@ -6,7 +6,7 @@ import 'package:muta_app/shared_features/paystack/paystack_webview.dart';
 import 'package:muta_app/user_app/features/subscription/entities/subscription_plan_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 import '../../data/repository/i_subscription_repository.dart';
 import '../../entities/subscription_category_entity.dart';

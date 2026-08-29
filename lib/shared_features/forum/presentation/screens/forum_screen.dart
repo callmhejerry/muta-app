@@ -16,7 +16,7 @@ import 'package:muta_app/shared_features/forum/presentation/widgets/forum_tab.da
 import 'package:muta_app/shared_features/forum/presentation/widgets/message_group_widget.dart';
 import 'package:muta_app/shared_features/forum/presentation/widgets/message_input_widget.dart';
 import 'package:muta_app/locator.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../user_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';

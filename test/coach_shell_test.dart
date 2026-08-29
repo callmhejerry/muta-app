@@ -12,7 +12,7 @@ import '../test/helpers/test_locator.dart';
 import '../test/helpers/mock_setup.dart';
 import '../test/helpers/mock_hydrated_storage.dart';
 import 'package:muta_app/shared_features/onboarding/view_model/onboarding_view_model.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 

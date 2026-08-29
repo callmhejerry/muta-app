@@ -9,7 +9,7 @@ import 'package:muta_app/shared_features/onboarding/blocs/onboarding_bloc/onboar
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 
 import 'package:muta_app/shared_features/onboarding/presentation/onboarding_routes.dart';
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class OnboardingBloc extends Cubit<OnboardingBlocState> {
   final IUserRepository userRepository;

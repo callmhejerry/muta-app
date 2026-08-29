@@ -22,7 +22,7 @@ import '../widgets/guidance_text_box.dart';
 import '../widgets/guidance_widget.dart';
 import '../widgets/plans_button.dart';
 
-import 'package:muta_app/router/router.dart';
+import 'package:muta_app/core/router/router.dart';
 
 class PersonalizedGuideScreen extends StatefulWidget {
   final UserEntity user;
