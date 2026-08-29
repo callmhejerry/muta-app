@@ -2,7 +2,6 @@ import 'package:muta_app/core/enums/auth_state.dart';
 import 'package:muta_app/core/router/router.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
-import 'package:muta_app/user_app/features/subscription/presentation/routes/subscription_route.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/shared_features/onboarding/view_model/onboarding_view_model.dart';
@@ -92,22 +91,5 @@ String? getRedirectRoute({required AuthBloc authBloc}) {
     return null;
   }
 
-  final uri = Uri.tryParse(authBloc.state.deepLink!);
-  if (uri == null) return null;
-
-  final path = uri.path;
-  final query = uri.queryParameters;
-
-  if (query.containsKey("code") &&
-      query.containsKey("gifter") &&
-      path.contains("redeem-gift")) {
-    authBloc.markDeepLinkProcessed();
-
-    return RedeemSubscriptionRoute(
-      code: query["code"]!,
-      gifter: query["gifter"]!,
-    ).location;
-  }
-
-  return null;
+  return authBloc.state.deepLink;
 }

@@ -13,6 +13,8 @@ import '../../user_app/features/home/presentation/route/home_route.dart';
 
 import 'package:muta_app/shared/bloc_providers.dart';
 
+import '../../user_app/features/subscription/presentation/routes/subscription_route.dart';
+
 final GlobalKey<NavigatorState> userShellNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'userShell');
 
@@ -24,6 +26,7 @@ const userBottomNavShellRoute = TypedShellRoute<UserBottomNavShellRouteData>(
     userMutaStoreRoute,
     userChatRoute,
     userForumRoute,
+    giftSubscriptionRoute,
   ],
 );
 

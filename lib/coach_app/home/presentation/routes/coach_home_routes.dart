@@ -6,12 +6,16 @@ import 'package:muta_app/user_app/features/home/presentation/screens/health_nugg
 import '../../../../shared_features/calls/bloc/call_history_bloc/call_history_bloc.dart';
 import '../../../../shared_features/calls/presentation/screens/call_history_screen.dart';
 import '../../../../locator.dart';
+import '../../../guidance/presentation/routes/guidance_routes.dart';
 import '../../../routes/coach_app_routes.dart';
 import '../screens/coach_overview_screen.dart';
 
 const coachOverviewRoute = TypedGoRoute<CoachOverviewRoute>(
   path: '/coach-overview',
-  routes: [TypedGoRoute<CoachHealthNuggetScreenRoute>(path: 'health-nugget')],
+  routes: [
+    TypedGoRoute<CoachHealthNuggetScreenRoute>(path: 'health-nugget'),
+    createPeronalizedGuidanceRoute,
+  ],
 );
 
 class CoachOverviewRoute extends GoRouteData with $CoachOverviewRoute {

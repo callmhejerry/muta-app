@@ -7,7 +7,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/user_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc.dart';
 import 'package:muta_app/user_app/features/home/domain/entities/weekly_challenge_entity.dart';
 
-import 'package:muta_app/core/router/router.dart';
+import '../route/home_route.dart';
 
 class WeeklyChallengeCard extends StatelessWidget {
   final WeeklyChallengeEntity weeklyChallengeEntity;

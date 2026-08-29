@@ -7,7 +7,7 @@ import '../../../../user_app/route/user_app_route.dart';
 
 const userChatRoute = TypedGoRoute<UserChatListRoute>(
   path: '/user/chat-list',
-  routes: [TypedGoRoute<UserChatRoute>(path: ':chatId')],
+  routes: [TypedGoRoute<UserChatRoute>(path: ':chatId', routes: [])],
 );
 
 class UserChatListRoute extends GoRouteData with $UserChatListRoute {

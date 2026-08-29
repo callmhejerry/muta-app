@@ -16,13 +16,13 @@ import 'package:muta_app/user_app/features/user_profile/domain/entities/user_ent
 import '../../../../user_app/features/workout_plans/bloc/coach_recommended_workout_plan/coach_recommended_workout_plan_bloc.dart';
 import '../../../../user_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart'
     show RecommendWorkoutBloc;
-import '../../bloc/coach_guidance_bloc/coach_guidance_bloc_state.dart';
-import '../../domain/entities/coach_guidance_entity.dart';
-import '../widgets/guidance_text_box.dart';
-import '../widgets/guidance_widget.dart';
-import '../widgets/plans_button.dart';
+import '../../../../shared_features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc_state.dart';
+import '../../../../shared_features/coach/domain/entities/coach_guidance_entity.dart';
+import '../../../../shared_features/coach/presentation/widgets/guidance_text_box.dart';
+import '../../../../shared_features/coach/presentation/widgets/guidance_widget.dart';
+import '../../../../shared_features/coach/presentation/widgets/plans_button.dart';
 
-import 'package:muta_app/core/router/router.dart';
+import '../routes/guidance_routes.dart';
 
 class PersonalizedGuideScreen extends StatefulWidget {
   final UserEntity user;
@@ -125,7 +125,7 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                         );
                         const ViewWorkoutPlansRoute().push(context);
                       } else if (AppConfig.userType == .user) {
-                        ViewRecommededWorkoutPlanRoute(
+                        ViewRecommendedWorkoutPlanRoute(
                           coachId: widget.user.id,
                           coachName:
                               "${widget.user.firstName} ${widget.user.lastName}",

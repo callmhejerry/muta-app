@@ -126,7 +126,10 @@ class SubscriptionHistoryScreen extends StatelessWidget {
                               ),
                             ),
                             Gap(20),
-                            Text(5000.formatToNaira(), style: AppText.h4),
+                            Text(
+                              item.amount.formatToNaira(),
+                              style: AppText.h4,
+                            ),
                           ],
                         ),
                       ],

@@ -36,17 +36,17 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text('Gift Fit'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              const RedeemSubscriptionRoute(
-                code: "code",
-                gifter: "Gifted by",
-              ).push(context);
-            },
-            child: Text("Redeem"),
-          ),
-        ],
+        // actions: [
+        //   TextButton(
+        //     onPressed: () {
+        //       const RedeemSubscriptionRoute(
+        //         code: "code",
+        //         gifter: "Gifted by",
+        //       ).push(context);
+        //     },
+        //     child: Text("Redeem"),
+        //   ),
+        // ],
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20),

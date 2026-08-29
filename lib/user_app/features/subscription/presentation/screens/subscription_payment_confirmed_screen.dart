@@ -5,9 +5,8 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/user_app/features/home/blocs/user_bottom_navigation_bloc/user_bottom_navigation_bloc.dart';
+import 'package:muta_app/user_app/features/home/presentation/route/home_route.dart';
 import 'package:provider/provider.dart';
-
-import 'package:muta_app/core/router/router.dart';
 
 import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../routes/subscription_route.dart';
@@ -137,7 +136,7 @@ class SubscriptionPaymentConfirmedScreen extends StatelessWidget {
                     if (paystackReference != null) {
                       ViewRedeemCodeRoute(
                         paystackReferenceCode: paystackReference,
-                      ).push(context);
+                      ).go(context);
                       return;
                     }
                     context.read<UserBottomNavigationBloc>().onTap(

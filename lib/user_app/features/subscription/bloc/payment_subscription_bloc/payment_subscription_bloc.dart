@@ -7,6 +7,7 @@ import 'package:muta_app/user_app/features/subscription/entities/subscription_pl
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:muta_app/core/router/router.dart';
+import 'package:muta_app/user_app/route/user_app_route.dart';
 
 import '../../data/repository/i_subscription_repository.dart';
 import '../../entities/subscription_category_entity.dart';
@@ -112,7 +113,6 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
     required String name,
     required BuildContext context,
   }) async {
-    if (state.selectedCoachId == null) return;
     if (state.selectedSubcriptionEntity == null) return;
     if (state.selectedSubscriptionPlan == null) return;
     if (state.stateStatus == StateStatus.loading) return;
@@ -132,7 +132,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
         planId: state.selectedSubscriptionPlan!.id,
       );
 
-      final rootContext = AppRouter.rootNavigatorKey.currentContext!;
+      final rootContext = userAppNavigatorKey.currentContext!;
 
       if (response.authorizationUrl != null) {
         if (rootContext.mounted) {

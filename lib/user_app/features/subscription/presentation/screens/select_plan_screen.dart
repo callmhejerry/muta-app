@@ -9,6 +9,7 @@ import '../../../../../core/widgets/app_button.dart';
 import '../../bloc/get_subscription_bloc/get_subscription_bloc.dart';
 import '../../bloc/get_subscription_bloc/get_subscription_state.dart';
 import '../../bloc/payment_subscription_bloc/payment_subscription_bloc.dart';
+import '../../bloc/payment_subscription_bloc/payment_subscription_state.dart';
 import '../../entities/subscription_category_entity.dart';
 import '../routes/subscription_route.dart';
 import '../widgets/subscription_plan_card_widget.dart';
@@ -128,19 +129,33 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                             ),
                           ),
                           Gap(43),
-                          AppPremiumButton(
-                            child: Text('Continue', style: AppText.buttonText),
-                            onTap: () {
-                              if (widget.isGift) {
-                                context.read<PaymentSubscriptionBloc>().gift(
-                                  context: context,
-                                  email: widget.email,
-                                  name: widget.recipientName!,
-                                  phoneNumber: widget.phoneNumber!,
-                                );
-                              } else {
-                                const SelectCoachRoute().push(context);
-                              }
+                          BlocBuilder<
+                            PaymentSubscriptionBloc,
+                            PaymentSubscriptionState
+                          >(
+                            builder: (context, state) {
+                              return AppPremiumButton(
+                                showLoading:
+                                    state.stateStatus == StateStatus.loading,
+                                child: Text(
+                                  'Continue',
+                                  style: AppText.buttonText,
+                                ),
+                                onTap: () {
+                                  if (widget.isGift) {
+                                    context
+                                        .read<PaymentSubscriptionBloc>()
+                                        .gift(
+                                          context: context,
+                                          email: widget.email,
+                                          name: widget.recipientName!,
+                                          phoneNumber: widget.phoneNumber!,
+                                        );
+                                  } else {
+                                    const SelectCoachRoute().push(context);
+                                  }
+                                },
+                              );
                             },
                           ),
                         ],

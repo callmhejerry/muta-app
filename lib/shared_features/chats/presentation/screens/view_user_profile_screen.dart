@@ -1,23 +1,24 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/coach_app/guidance/presentation/routes/guidance_routes.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
-import 'package:muta_app/shared_features/coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
-import 'package:muta_app/shared_features/coach/presentation/screens/personalized_guide_screen.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_profile_entity.dart';
 
-import '../../../../../locator.dart';
-
 class ViewUserProfileScreen extends StatelessWidget {
   final UserEntity user;
-  const ViewUserProfileScreen({super.key, required this.user});
+  final String chatId;
+  const ViewUserProfileScreen({
+    super.key,
+    required this.user,
+    required this.chatId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -97,19 +98,9 @@ class ViewUserProfileScreen extends StatelessWidget {
                     InkWell(
                       borderRadius: BorderRadius.circular(50),
                       onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) {
-                              return BlocProvider(
-                                create: (context) => CoachGuidanceBloc(
-                                  coachGuidanceRepository: sl(),
-                                ),
-                                child: PersonalizedGuideScreen(user: user),
-                              );
-                            },
-                          ),
-                        );
+                        CreatePersonalisedGuidanceRoute(
+                          $extra: user,
+                        ).push(context);
                       },
                       child: Container(
                         padding: EdgeInsets.symmetric(

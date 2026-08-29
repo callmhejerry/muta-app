@@ -28,6 +28,23 @@ RouteBase get $coachAppRoute => ShellRouteData.$route(
                   CoachHealthNuggetScreenRoute.$parentNavigatorKey,
               factory: $CoachHealthNuggetScreenRoute._fromState,
             ),
+            GoRouteData.$route(
+              path: 'create-guidance',
+              hasOverriddenOnExit: false,
+              factory: $CreatePersonalisedGuidanceRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: 'view-workout-plan',
+                  hasOverriddenOnExit: false,
+                  factory: $ViewWorkoutPlansRoute._fromState,
+                ),
+                GoRouteData.$route(
+                  path: 'view-all-diet-plan',
+                  hasOverriddenOnExit: false,
+                  factory: $ViewAllDietRoute._fromState,
+                ),
+              ],
+            ),
           ],
         ),
         GoRouteData.$route(
@@ -97,6 +114,14 @@ RouteBase get $coachAppRoute => ShellRouteData.$route(
               hasOverriddenOnExit: false,
               parentNavigatorKey: CoachChatRoute.$parentNavigatorKey,
               factory: $CoachChatRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: 'view-user',
+                  hasOverriddenOnExit: false,
+                  parentNavigatorKey: ViewUserScreenRoute.$parentNavigatorKey,
+                  factory: $ViewUserScreenRoute._fromState,
+                ),
+              ],
             ),
           ],
         ),
@@ -222,6 +247,79 @@ mixin $CoachHealthNuggetScreenRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/coach-overview/health-nugget');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CreatePersonalisedGuidanceRoute on GoRouteData {
+  static CreatePersonalisedGuidanceRoute _fromState(GoRouterState state) =>
+      CreatePersonalisedGuidanceRoute($extra: state.extra as UserEntity);
+
+  CreatePersonalisedGuidanceRoute get _self =>
+      this as CreatePersonalisedGuidanceRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/coach-overview/create-guidance');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+mixin $ViewWorkoutPlansRoute on GoRouteData {
+  static ViewWorkoutPlansRoute _fromState(GoRouterState state) =>
+      const ViewWorkoutPlansRoute();
+
+  @override
+  String get location => GoRouteData.$location(
+    '/coach-overview/create-guidance/view-workout-plan',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ViewAllDietRoute on GoRouteData {
+  static ViewAllDietRoute _fromState(GoRouterState state) =>
+      const ViewAllDietRoute();
+
+  @override
+  String get location => GoRouteData.$location(
+    '/coach-overview/create-guidance/view-all-diet-plan',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -507,6 +605,36 @@ mixin $CoachChatRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ViewUserScreenRoute on GoRouteData {
+  static ViewUserScreenRoute _fromState(GoRouterState state) =>
+      ViewUserScreenRoute(
+        chatId: state.pathParameters['chatId']!,
+        $extra: state.extra as UserEntity,
+      );
+
+  ViewUserScreenRoute get _self => this as ViewUserScreenRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/coach/chat/${Uri.encodeComponent(_self.chatId)}/view-user',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 mixin $CoachUserProfileRoute on GoRouteData {

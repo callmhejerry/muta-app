@@ -6,6 +6,7 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/shared_features/coach/domain/entities/coach_entity.dart';
+import 'package:muta_app/shared_features/coach/presentation/routes/coach_routes.dart';
 
 import 'package:muta_app/shared_features/coach/presentation/screens/coach_profile_screen.dart';
 import 'package:muta_app/shared_features/coach/presentation/widgets/coach_card.dart';
@@ -209,30 +210,27 @@ Widget _buildLoadedCoachesState({
                       image: coach.image,
                       lastName: coach.lastName,
                       specialties: coach.specialties,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) {
-                              return CoachProfileScreen(
-                                fullname:
-                                    '${coach.firstName} ${coach.lastName}',
-                                gender: coach.gender,
-                                image: coach.image,
-                                isVerified: coach.isVerified,
-                                location: coach.location,
-                                specialties: coach.specialties,
-                                yearsOfExperience: coach.yoe.toString(),
-                                onSelect: () {
-                                  selectCoachNotifier.value = coach;
-                                  context
-                                      .read<PaymentSubscriptionBloc>()
-                                      .selectCoach(coachId: coach.id);
-                                },
-                              );
-                            },
-                          ),
+                      onTap: () async {
+                        final data = CoachProfileScreenData(
+                          fullname: '${coach.firstName} ${coach.lastName}',
+                          gender: coach.gender,
+                          image: coach.image,
+                          isVerified: coach.isVerified,
+                          location: coach.location,
+                          specialties: coach.specialties,
+                          yearsOfExperience: coach.yoe.toString(),
+                          canSelect: true,
                         );
+
+                        final result = await ViewCoachCoachProfileRoute(
+                          $extra: data,
+                        ).push(context);
+                        if (result == true && context.mounted) {
+                          selectCoachNotifier.value = coach;
+                          context.read<PaymentSubscriptionBloc>().selectCoach(
+                            coachId: coach.id,
+                          );
+                        }
                       },
                     );
                   },

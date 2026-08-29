@@ -12,11 +12,13 @@ import 'package:muta_app/shared_features/calls/bloc/call_bloc/call_bloc.dart';
 import 'package:muta_app/shared_features/calls/bloc/schedule_call_bloc/schedule_call_bloc.dart';
 import 'package:muta_app/shared_features/calls/domain/entities/call_user_entity.dart';
 import 'package:muta_app/shared_features/calls/presentation/screens/schedule_call_screen.dart';
+import 'package:muta_app/shared_features/chats/presentation/routes/coach_chat_routes.dart';
+import 'package:muta_app/shared_features/coach/presentation/routes/coach_routes.dart';
+
 import 'package:muta_app/shared_features/coach/presentation/screens/coach_profile_screen.dart';
-import 'package:muta_app/shared_features/coach/presentation/screens/personalized_guide_screen.dart';
+import 'package:muta_app/coach_app/guidance/presentation/screens/personalized_guide_screen.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_profile_entity.dart';
-import 'package:muta_app/user_app/features/user_profile/presentation/screens/view_user_profile_screen.dart';
 
 import '../../../../client/web_socket_client.dart';
 import '../../../../locator.dart';
@@ -26,8 +28,9 @@ import '../../../coach/bloc/coach_guidance_bloc/coach_guidance_bloc.dart';
 
 class ChatScreenHeader extends StatefulWidget {
   final UserEntity user;
+  final String chatId;
 
-  const ChatScreenHeader({super.key, required this.user});
+  const ChatScreenHeader({super.key, required this.user, required this.chatId});
 
   @override
   State<ChatScreenHeader> createState() => _ChatScreenHeaderState();
@@ -85,42 +88,38 @@ class _ChatScreenHeaderState extends State<ChatScreenHeader> {
                     onTap: () {
                       switch (AppConfig.userType) {
                         case UserType.coach:
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (context) {
-                                return ViewUserProfileScreen(user: widget.user);
-                              },
-                            ),
-                          );
+                          ViewUserScreenRoute(
+                            $extra: widget.user,
+                            chatId: widget.chatId,
+                          ).push(context);
+
                           break;
                         case UserType.user:
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) {
-                                return CoachProfileScreen(
-                                  fullname:
-                                      '${widget.user.firstName} ${widget.user.lastName}',
-                                  gender: widget.user.profileEntity.gender,
-                                  image: widget.user.image?.imageUrl,
-                                  isVerified: widget.user.isCoachVerified,
-                                  location:
-                                      (widget.user.profileEntity
-                                              as CoachProfileEntity)
-                                          .location,
-                                  specialties:
-                                      (widget.user.profileEntity
-                                              as CoachProfileEntity)
-                                          .specialty,
-                                  yearsOfExperience:
-                                      (widget.user.profileEntity
-                                              as CoachProfileEntity)
-                                          .yearsOfExperience
-                                          .toString(),
-                                );
-                              },
-                            ),
+                          final data = CoachProfileScreenData(
+                            canSelect: false,
+                            fullname:
+                                '${widget.user.firstName} ${widget.user.lastName}',
+                            gender: widget.user.profileEntity.gender,
+                            image: widget.user.image?.imageUrl,
+                            isVerified: widget.user.isCoachVerified,
+                            location:
+                                (widget.user.profileEntity
+                                        as CoachProfileEntity)
+                                    .location,
+                            specialties:
+                                (widget.user.profileEntity
+                                        as CoachProfileEntity)
+                                    .specialty,
+                            yearsOfExperience:
+                                (widget.user.profileEntity
+                                        as CoachProfileEntity)
+                                    .yearsOfExperience
+                                    .toString(),
                           );
+
+                          ViewCoachCoachProfileRoute(
+                            $extra: data,
+                          ).push(context);
                       }
                     },
                     child: SizedBox(
@@ -243,15 +242,11 @@ class _ChatScreenHeaderState extends State<ChatScreenHeader> {
                         InkWell(
                           onTap: () {
                             popupMenuController.removeOverlay();
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (context) {
-                                  return ViewUserProfileScreen(
-                                    user: widget.user,
-                                  );
-                                },
-                              ),
-                            );
+
+                            ViewUserScreenRoute(
+                              $extra: widget.user,
+                              chatId: widget.chatId,
+                            ).push(context);
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(

@@ -123,7 +123,7 @@ class RedeemSubscriptionView extends StatelessWidget {
                       begin: Alignment.topCenter,
                       // stops: [0, 0.9],
                       colors: [
-                        Color(0xffFF865A).withValues(alpha: 0.05),
+                        Color(0xffFF865A).withValues(alpha: 0.5),
                         Colors.white,
                       ],
                     ),
@@ -144,7 +144,7 @@ class RedeemSubscriptionView extends StatelessWidget {
                 ),
               ),
               Positioned(
-                top: 23,
+                top: 25,
                 left: 20,
                 right: 20,
                 child: SafeArea(

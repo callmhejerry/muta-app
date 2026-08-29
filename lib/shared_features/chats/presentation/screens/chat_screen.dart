@@ -59,7 +59,7 @@ class _ChatScreenState extends State<ChatScreen> {
           : SafeArea(
               child: Column(
                 children: [
-                  ChatScreenHeader(user: chat!.receiver),
+                  ChatScreenHeader(user: chat!.receiver, chatId: chat!.chatId),
                   Expanded(
                     child: DecoratedBox(
                       decoration: BoxDecoration(

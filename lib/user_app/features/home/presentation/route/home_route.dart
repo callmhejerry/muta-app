@@ -1,13 +1,26 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/user_app/features/home/presentation/screens/weekly_challenge_screen.dart';
+import 'package:muta_app/user_app/features/subscription/presentation/screens/view_redeem_code_screen.dart';
 
+import '../../../../../coach_app/guidance/presentation/routes/guidance_routes.dart';
+import '../../../../../locator.dart';
 import '../../../../route/user_app_route.dart';
+import '../../../subscription/bloc/view_gift_code_bloc/view_gift_code_bloc.dart';
+import '../screens/daily_challenge_screen.dart';
 import '../screens/health_nugget_screen.dart';
 import '../screens/home_screen.dart';
 
 const homeRoute = TypedGoRoute<HomeRoute>(
-  path: '/users/home',
-  routes: [TypedGoRoute<UserHealthNuggetScreenRoute>(path: 'health-nugget')],
+  path: '/users',
+  routes: [
+    TypedGoRoute<UserHealthNuggetScreenRoute>(path: 'health-nugget'),
+    TypedGoRoute<ViewRedeemCodeRoute>(path: 'view-redeem-code-screen'),
+    TypedGoRoute<DailyChallengeRoute>(path: 'daily-challenge'),
+    TypedGoRoute<WeeklyChallengeRoute>(path: 'weekly-challenge'),
+    viewPersonalizedGuidanceRoute,
+  ],
 );
 
 class HomeRoute extends GoRouteData with $HomeRoute {
@@ -24,4 +37,33 @@ class UserHealthNuggetScreenRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const HealthNuggetScreen();
+}
+
+class ViewRedeemCodeRoute extends GoRouteData with $ViewRedeemCodeRoute {
+  const ViewRedeemCodeRoute({this.paystackReferenceCode});
+  final String? paystackReferenceCode;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => ViewGiftCodeBloc(subscriptionRepository: sl()),
+      child: ViewRedeemCodeScreen(
+        paystackReferenceCode: paystackReferenceCode ?? '',
+      ),
+    );
+  }
+}
+
+class DailyChallengeRoute extends GoRouteData with $DailyChallengeRoute {
+  const DailyChallengeRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      DailyChallengeScreen();
+}
+
+class WeeklyChallengeRoute extends GoRouteData with $WeeklyChallengeRoute {
+  const WeeklyChallengeRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      WeeklyChallengeScreen();
 }

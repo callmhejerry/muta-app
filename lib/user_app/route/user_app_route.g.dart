@@ -17,7 +17,7 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
       factory: $UserBottomNavShellRouteDataExtension._fromState,
       routes: [
         GoRouteData.$route(
-          path: '/users/home',
+          path: '/users',
           hasOverriddenOnExit: false,
           factory: $HomeRoute._fromState,
           routes: [
@@ -27,6 +27,38 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
               parentNavigatorKey:
                   UserHealthNuggetScreenRoute.$parentNavigatorKey,
               factory: $UserHealthNuggetScreenRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'view-redeem-code-screen',
+              hasOverriddenOnExit: false,
+              factory: $ViewRedeemCodeRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'daily-challenge',
+              hasOverriddenOnExit: false,
+              factory: $DailyChallengeRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'weekly-challenge',
+              hasOverriddenOnExit: false,
+              factory: $WeeklyChallengeRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'personalized-guidance',
+              hasOverriddenOnExit: false,
+              factory: $ViewPersonalizedGuidanceRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: 'view-recommended-workout-plan',
+                  hasOverriddenOnExit: false,
+                  factory: $ViewRecommendedWorkoutPlanRoute._fromState,
+                ),
+                GoRouteData.$route(
+                  path: 'view-recommended-dietplan',
+                  hasOverriddenOnExit: false,
+                  factory: $ViewRecommendedDietplanRoute._fromState,
+                ),
+              ],
             ),
           ],
         ),
@@ -47,6 +79,11 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
               parentNavigatorKey: DietDetailsRoute.$parentNavigatorKey,
               factory: $DietDetailsRoute._fromState,
             ),
+            GoRouteData.$route(
+              path: 'diet-category',
+              hasOverriddenOnExit: false,
+              factory: $DietCategoryRoute._fromState,
+            ),
           ],
         ),
         GoRouteData.$route(
@@ -59,6 +96,11 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
               hasOverriddenOnExit: false,
               parentNavigatorKey: WorkoutDetailsRoute.$parentNavigatorKey,
               factory: $WorkoutDetailsRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'workout-category',
+              hasOverriddenOnExit: false,
+              factory: $WorkoutCategoryRoute._fromState,
             ),
           ],
         ),
@@ -132,6 +174,11 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           path: '/user/forum',
           hasOverriddenOnExit: false,
           factory: $ForumRoute._fromState,
+        ),
+        GoRouteData.$route(
+          path: '/gift-subcription',
+          hasOverriddenOnExit: false,
+          factory: $GiftSubscriptionRoute._fromState,
         ),
       ],
     ),
@@ -255,11 +302,6 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           factory: $SubscriptionSuccessScreenRoute._fromState,
         ),
         GoRouteData.$route(
-          path: 'gift-subcription',
-          hasOverriddenOnExit: false,
-          factory: $GiftSubscriptionRoute._fromState,
-        ),
-        GoRouteData.$route(
           path: 'select-plan',
           hasOverriddenOnExit: false,
           factory: $SelectPlanRoute._fromState,
@@ -272,7 +314,7 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
       factory: $UserNotificationRoute._fromState,
     ),
     GoRouteData.$route(
-      path: '/coach-profile',
+      path: 'coach-profile',
       hasOverriddenOnExit: false,
       factory: $ViewCoachCoachProfileRoute._fromState,
     ),
@@ -307,7 +349,7 @@ mixin $HomeRoute on GoRouteData {
   static HomeRoute _fromState(GoRouterState state) => const HomeRoute();
 
   @override
-  String get location => GoRouteData.$location('/users/home');
+  String get location => GoRouteData.$location('/users');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -328,7 +370,181 @@ mixin $UserHealthNuggetScreenRoute on GoRouteData {
       const UserHealthNuggetScreenRoute();
 
   @override
-  String get location => GoRouteData.$location('/users/home/health-nugget');
+  String get location => GoRouteData.$location('/users/health-nugget');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ViewRedeemCodeRoute on GoRouteData {
+  static ViewRedeemCodeRoute _fromState(GoRouterState state) =>
+      ViewRedeemCodeRoute(
+        paystackReferenceCode:
+            state.uri.queryParameters['paystack-reference-code'],
+      );
+
+  ViewRedeemCodeRoute get _self => this as ViewRedeemCodeRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/users/view-redeem-code-screen',
+    queryParams: {
+      if (_self.paystackReferenceCode != null)
+        'paystack-reference-code': _self.paystackReferenceCode,
+    },
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $DailyChallengeRoute on GoRouteData {
+  static DailyChallengeRoute _fromState(GoRouterState state) =>
+      const DailyChallengeRoute();
+
+  @override
+  String get location => GoRouteData.$location('/users/daily-challenge');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $WeeklyChallengeRoute on GoRouteData {
+  static WeeklyChallengeRoute _fromState(GoRouterState state) =>
+      const WeeklyChallengeRoute();
+
+  @override
+  String get location => GoRouteData.$location('/users/weekly-challenge');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ViewPersonalizedGuidanceRoute on GoRouteData {
+  static ViewPersonalizedGuidanceRoute _fromState(GoRouterState state) =>
+      ViewPersonalizedGuidanceRoute($extra: state.extra as UserEntity);
+
+  ViewPersonalizedGuidanceRoute get _self =>
+      this as ViewPersonalizedGuidanceRoute;
+
+  @override
+  String get location => GoRouteData.$location('/users/personalized-guidance');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+mixin $ViewRecommendedWorkoutPlanRoute on GoRouteData {
+  static ViewRecommendedWorkoutPlanRoute _fromState(GoRouterState state) =>
+      ViewRecommendedWorkoutPlanRoute(
+        coachImage: state.uri.queryParameters['coach-image'],
+        coachName: state.uri.queryParameters['coach-name']!,
+        coachId: state.uri.queryParameters['coach-id']!,
+        isVerified: _$boolConverter(state.uri.queryParameters['is-verified']!),
+      );
+
+  ViewRecommendedWorkoutPlanRoute get _self =>
+      this as ViewRecommendedWorkoutPlanRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/users/personalized-guidance/view-recommended-workout-plan',
+    queryParams: {
+      if (_self.coachImage != null) 'coach-image': _self.coachImage,
+      'coach-name': _self.coachName,
+      'coach-id': _self.coachId,
+      'is-verified': _self.isVerified.toString(),
+    },
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ViewRecommendedDietplanRoute on GoRouteData {
+  static ViewRecommendedDietplanRoute _fromState(GoRouterState state) =>
+      ViewRecommendedDietplanRoute(
+        coachImage: state.uri.queryParameters['coach-image'],
+        coachName: state.uri.queryParameters['coach-name']!,
+        coachId: state.uri.queryParameters['coach-id']!,
+        isVerified: _$boolConverter(state.uri.queryParameters['is-verified']!),
+      );
+
+  ViewRecommendedDietplanRoute get _self =>
+      this as ViewRecommendedDietplanRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/users/personalized-guidance/view-recommended-dietplan',
+    queryParams: {
+      if (_self.coachImage != null) 'coach-image': _self.coachImage,
+      'coach-name': _self.coachName,
+      'coach-id': _self.coachId,
+      'is-verified': _self.isVerified.toString(),
+    },
+  );
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -418,6 +634,37 @@ mixin $DietDetailsRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
+mixin $DietCategoryRoute on GoRouteData {
+  static DietCategoryRoute _fromState(GoRouterState state) => DietCategoryRoute(
+    categoryName: state.uri.queryParameters['category-name']!,
+    categoryId: state.uri.queryParameters['category-id']!,
+  );
+
+  DietCategoryRoute get _self => this as DietCategoryRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/diet/diet-category',
+    queryParams: {
+      'category-name': _self.categoryName,
+      'category-id': _self.categoryId,
+    },
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 mixin $WorkoutRoute on GoRouteData {
   static WorkoutRoute _fromState(GoRouterState state) => const WorkoutRoute();
 
@@ -461,6 +708,38 @@ mixin $WorkoutDetailsRoute on GoRouteData {
   @override
   void replace(BuildContext context) =>
       context.replace(location, extra: _self.$extra);
+}
+
+mixin $WorkoutCategoryRoute on GoRouteData {
+  static WorkoutCategoryRoute _fromState(GoRouterState state) =>
+      WorkoutCategoryRoute(
+        categoryName: state.uri.queryParameters['category-name']!,
+        categoryId: state.uri.queryParameters['category-id']!,
+      );
+
+  WorkoutCategoryRoute get _self => this as WorkoutCategoryRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/workout/workout-category',
+    queryParams: {
+      'category-name': _self.categoryName,
+      'category-id': _self.categoryId,
+    },
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
 }
 
 mixin $MutaStoreRoute on GoRouteData {
@@ -741,6 +1020,27 @@ mixin $ForumRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/user/forum');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $GiftSubscriptionRoute on GoRouteData {
+  static GiftSubscriptionRoute _fromState(GoRouterState state) =>
+      const GiftSubscriptionRoute();
+
+  @override
+  String get location => GoRouteData.$location('/gift-subcription');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -1217,28 +1517,6 @@ mixin $SubscriptionSuccessScreenRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin $GiftSubscriptionRoute on GoRouteData {
-  static GiftSubscriptionRoute _fromState(GoRouterState state) =>
-      const GiftSubscriptionRoute();
-
-  @override
-  String get location =>
-      GoRouteData.$location('/subscription/gift-subcription');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
 mixin $SelectPlanRoute on GoRouteData {
   static SelectPlanRoute _fromState(GoRouterState state) => SelectPlanRoute(
     email: state.uri.queryParameters['email']!,
@@ -1303,12 +1581,12 @@ mixin $UserNotificationRoute on GoRouteData {
 
 mixin $ViewCoachCoachProfileRoute on GoRouteData {
   static ViewCoachCoachProfileRoute _fromState(GoRouterState state) =>
-      ViewCoachCoachProfileRoute($extra: state.extra as Map<String, dynamic>?);
+      ViewCoachCoachProfileRoute($extra: state.extra as CoachProfileScreenData);
 
   ViewCoachCoachProfileRoute get _self => this as ViewCoachCoachProfileRoute;
 
   @override
-  String get location => GoRouteData.$location('/coach-profile');
+  String get location => GoRouteData.$location('coach-profile');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);
@@ -1389,15 +1667,6 @@ mixin $UserCallHistoryRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-T? _$convertMapValue<T>(
-  String key,
-  Map<String, String> map,
-  T? Function(String) converter,
-) {
-  final value = map[key];
-  return value == null ? null : converter(value);
-}
-
 bool _$boolConverter(String value) {
   switch (value) {
     case 'true':
@@ -1407,4 +1676,13 @@ bool _$boolConverter(String value) {
     default:
       throw UnsupportedError('Cannot convert "$value" into a bool.');
   }
+}
+
+T? _$convertMapValue<T>(
+  String key,
+  Map<String, String> map,
+  T? Function(String) converter,
+) {
+  final value = map[key];
+  return value == null ? null : converter(value);
 }

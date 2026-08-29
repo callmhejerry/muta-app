@@ -6,8 +6,8 @@ import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 
-class CoachProfileScreen extends StatelessWidget {
-  final VoidCallback? onSelect;
+class CoachProfileScreenData {
+  final bool canSelect;
   final String fullname;
   final String gender;
   final String yearsOfExperience;
@@ -16,9 +16,8 @@ class CoachProfileScreen extends StatelessWidget {
   final bool isVerified;
   final String? image;
 
-  const CoachProfileScreen({
-    super.key,
-    this.onSelect,
+  const CoachProfileScreenData({
+    required this.canSelect,
     required this.fullname,
     required this.gender,
     required this.isVerified,
@@ -27,6 +26,11 @@ class CoachProfileScreen extends StatelessWidget {
     required this.yearsOfExperience,
     required this.image,
   });
+}
+
+class CoachProfileScreen extends StatelessWidget {
+  final CoachProfileScreenData coachProfileScreenData;
+  const CoachProfileScreen({super.key, required this.coachProfileScreenData});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +44,7 @@ class CoachProfileScreen extends StatelessWidget {
           icon: Icon(Icons.arrow_back),
         ),
       ),
-      bottomNavigationBar: onSelect != null
+      bottomNavigationBar: coachProfileScreenData.canSelect
           ? SafeArea(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -49,8 +53,7 @@ class CoachProfileScreen extends StatelessWidget {
                 ),
                 child: AppPrimaryButton(
                   onTap: () {
-                    onSelect!();
-                    context.pop();
+                    context.pop(true);
                   },
                   child: Text("Select Coach", style: AppText.buttonText),
                 ),
@@ -73,8 +76,10 @@ class CoachProfileScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image: image != null
-                            ? CachedNetworkImageProvider(image!)
+                        image: coachProfileScreenData.image != null
+                            ? CachedNetworkImageProvider(
+                                coachProfileScreenData.image!,
+                              )
                             : AssetImage('assets/images/coach.png'),
                         fit: BoxFit.cover,
                       ),
@@ -87,12 +92,12 @@ class CoachProfileScreen extends StatelessWidget {
                     spacing: 4,
                     children: [
                       Text(
-                        fullname,
+                        coachProfileScreenData.fullname,
                         style: AppText.smallText.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      if (isVerified)
+                      if (coachProfileScreenData.isVerified)
                         Icon(
                           Icons.verified,
                           color: AppColors.secondaryColor,
@@ -112,7 +117,10 @@ class CoachProfileScreen extends StatelessWidget {
                     'Name',
                     style: AppText.smallText.copyWith(color: Color(0xff737373)),
                   ),
-                  Text(fullname, style: AppText.bodyBase),
+                  Text(
+                    coachProfileScreenData.fullname,
+                    style: AppText.bodyBase,
+                  ),
                 ],
               ),
               Gap(24),
@@ -124,7 +132,7 @@ class CoachProfileScreen extends StatelessWidget {
                     'Gender',
                     style: AppText.smallText.copyWith(color: Color(0xff737373)),
                   ),
-                  Text(gender, style: AppText.bodyBase),
+                  Text(coachProfileScreenData.gender, style: AppText.bodyBase),
                 ],
               ),
               Gap(24),
@@ -136,7 +144,10 @@ class CoachProfileScreen extends StatelessWidget {
                     'Experience',
                     style: AppText.smallText.copyWith(color: Color(0xff737373)),
                   ),
-                  Text('$yearsOfExperience+ years', style: AppText.bodyBase),
+                  Text(
+                    '${coachProfileScreenData.yearsOfExperience}+ years',
+                    style: AppText.bodyBase,
+                  ),
                 ],
               ),
               Gap(24),
@@ -148,7 +159,10 @@ class CoachProfileScreen extends StatelessWidget {
                     'Location',
                     style: AppText.smallText.copyWith(color: Color(0xff737373)),
                   ),
-                  Text('$location, NG', style: AppText.bodyBase),
+                  Text(
+                    '${coachProfileScreenData.location}, NG',
+                    style: AppText.bodyBase,
+                  ),
                 ],
               ),
               Gap(24),
@@ -164,7 +178,9 @@ class CoachProfileScreen extends StatelessWidget {
                   Wrap(
                     spacing: 21,
                     runSpacing: 16,
-                    children: specialties.map((specialty) {
+                    children: coachProfileScreenData.specialties.map((
+                      specialty,
+                    ) {
                       return Container(
                         padding: EdgeInsets.symmetric(
                           horizontal: 20,

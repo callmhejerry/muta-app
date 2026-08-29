@@ -2,10 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/user_app/features/subscription/presentation/routes/subscription_route.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 
+import '../../coach_app/guidance/presentation/routes/guidance_routes.dart';
 import '../../shared_features/calls/presentation/routes/user_call_route.dart';
 import '../../shared_features/chats/presentation/routes/user_chat_routes.dart';
 import '../../shared_features/coach/presentation/routes/coach_routes.dart';
+import '../../shared_features/coach/presentation/screens/coach_profile_screen.dart';
 import '../../shared_features/forum/presentation/routes/user_forum_route.dart';
 import '../../shared_features/notification/presentation/routes/user_notification_route.dart';
 import '../features/home/presentation/route/home_route.dart';

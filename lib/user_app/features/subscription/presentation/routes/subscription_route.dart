@@ -22,6 +22,11 @@ import '../screens/subscription_history_screen.dart';
 import '../screens/subscription_payment_confirmed_screen.dart';
 import '../screens/subscription_success_screen.dart';
 
+const giftSubscriptionRoute = TypedGoRoute<GiftSubscriptionRoute>(
+  path: '/gift-subcription',
+  routes: [],
+);
+
 const subscriptionRoute = TypedGoRoute<SubscriptionRoute>(
   path: '/subscription',
   routes: [
@@ -38,12 +43,11 @@ const subscriptionRoute = TypedGoRoute<SubscriptionRoute>(
     TypedGoRoute<GiftSentRoute>(path: 'gift-sent'),
     TypedGoRoute<GiftReceivedRoute>(path: 'gift-received'),
     TypedGoRoute<SubscriptionHistoryRoute>(path: 'subscription-history'),
-    TypedGoRoute<SelectCoachRoute>(path: 'select-coach'),
+    TypedGoRoute<SelectCoachRoute>(path: 'select-coach', routes: []),
     TypedGoRoute<CouponCodesRoute>(path: 'coupon-codes'),
     TypedGoRoute<GiftSentRoute>(path: 'gift-sent'),
     TypedGoRoute<SubscriptionSuccessScreenRoute>(path: "subscription-success"),
 
-    TypedGoRoute<GiftSubscriptionRoute>(path: 'gift-subcription', routes: []),
     TypedGoRoute<SelectPlanRoute>(path: 'select-plan'),
   ],
 );

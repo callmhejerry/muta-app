@@ -76,10 +76,17 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
+                <!-- Production HTTPS -->
                 <data
                     android:scheme="https"
                     android:host="muta.fit"
                     android:pathPrefix="/subscription/redeem-gift" />
+
+                <!-- Custom scheme for testing -->
+                <data
+                    android:scheme="muta"
+                    android:host="subscription"
+                    android:pathPrefix="/redeem-gift" />
             </intent-filter>
         </activity>
         <activity
