@@ -43,6 +43,8 @@ class ViewRedeemCodeRoute extends GoRouteData with $ViewRedeemCodeRoute {
   const ViewRedeemCodeRoute({this.paystackReferenceCode});
   final String? paystackReferenceCode;
 
+  static final $parentNavigatorKey = userAppNavigatorKey;
+
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(

@@ -50,6 +50,7 @@ abstract class AppRouter {
             break;
           case UserType.user:
             router.go(HomeRoute().location);
+
             break;
         }
       },

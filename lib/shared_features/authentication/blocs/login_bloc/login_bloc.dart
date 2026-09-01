@@ -11,6 +11,7 @@ import 'package:muta_app/core/router/router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../user_app/features/home/presentation/route/home_route.dart';
+import '../../../../user_app/route/user_app_route.dart';
 
 class LoginBloc extends Cubit<LoginBlocState> {
   final LoginUseCase loginUseCase;
@@ -63,9 +64,7 @@ class LoginBloc extends Cubit<LoginBlocState> {
         ),
       );
       await signInWithAppleUseCase();
-      const HomeRoute().go(
-        AppRouter.router.routerDelegate.navigatorKey.currentContext!,
-      );
+      const HomeRoute().go(userAppNavigatorKey.currentContext!);
     } catch (e, stackTrace) {
       if (e is AppException) {
         showErrorMessage(e.message, error: e, stackTrace: stackTrace);

@@ -33,9 +33,6 @@ class CoachShellRouteData extends ShellRouteData {
   static final GlobalKey<NavigatorState> $navigatorKey = coachShellNavigatorKey;
   @override
   Widget builder(BuildContext context, GoRouterState state, Widget navigator) {
-    return MultiBlocProvider(
-      providers: [...sharedBlocProviders, ...coachBlocProviders],
-      child: CoachAppShell(child: navigator),
-    );
+    return CoachAppShell(child: navigator);
   }
 }

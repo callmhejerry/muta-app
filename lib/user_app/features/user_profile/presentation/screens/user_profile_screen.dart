@@ -324,8 +324,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                           style: AppText.buttonText,
                         ),
                         onTap: () {
-                          const ManageSubscriptionRoute().push(context);
-                          // const PremuimNoticeRoute().push(context);
+                          const SubscriptionRoute().push(context);
                         },
                       );
                     },
