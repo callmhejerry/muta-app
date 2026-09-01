@@ -5,7 +5,7 @@ import 'package:muta_app/shared_features/coach/presentation/screens/coach_profil
 import '../../../../user_app/route/user_app_route.dart';
 
 const viewCoachProfileRoute = TypedGoRoute<ViewCoachCoachProfileRoute>(
-  path: "coach-profile",
+  path: "/coach-profile",
 );
 
 class ViewCoachCoachProfileRoute extends GoRouteData

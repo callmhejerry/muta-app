@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:muta_app/core/observability/sentry_init.dart';
+import 'package:muta_app/core/router/deep_link_service.dart';
+import 'package:muta_app/core/router/router.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
 import 'package:muta_app/shared_features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
@@ -41,20 +43,27 @@ Future<void> main() async {
 
       await initSentry(options);
     },
-    appRunner: () => runApp(
-      SentryWidget(
-        child: BlocProvider(
-          lazy: false,
-          create: (context) {
-            return AuthBloc(
-              getAuthStreamUseCase: sl(),
-              getUserAuthUseCase: sl(),
-              logoutUseCase: sl(),
-            );
-          },
-          child: MutaApp(startupTransaction: transaction as ISentrySpan?),
+    appRunner: () async {
+      final authBloc = AuthBloc(
+        getAuthStreamUseCase: sl(),
+        getUserAuthUseCase: sl(),
+        logoutUseCase: sl(),
+      );
+      final deepLinkService = DeepLinkService(authBloc: authBloc);
+      AppRouter.setupRouter(authBloc);
+      await deepLinkService.init(AppRouter.router);
+
+      runApp(
+        SentryWidget(
+          child: BlocProvider(
+            lazy: false,
+            create: (context) {
+              return authBloc;
+            },
+            child: MutaApp(startupTransaction: transaction as ISentrySpan?),
+          ),
         ),
-      ),
-    ),
+      );
+    },
   );
 }

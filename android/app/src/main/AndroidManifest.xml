@@ -66,6 +66,7 @@
               android:name="io.flutter.embedding.android.NormalTheme"
               android:resource="@style/NormalTheme"
               />
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -85,8 +86,8 @@
                 <!-- Custom scheme for testing -->
                 <data
                     android:scheme="muta"
-                    android:host="subscription"
-                    android:pathPrefix="/redeem-gift" />
+                    android:host="muta.fit"
+                    android:pathPrefix="/subscription/redeem-gift" />
             </intent-filter>
         </activity>
         <activity

@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:muta_app/coach_app/home/presentation/routes/coach_home_routes.dart';
 import 'package:muta_app/coach_app/routes/coach_app_routes.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/shared_features/authentication/presentation/auth_routes.dart';
 import 'package:muta_app/shared_features/onboarding/presentation/onboarding_routes.dart';
 import 'package:muta_app/shared_features/onboarding/presentation/screens/splash_screen.dart';
@@ -9,6 +11,7 @@ import 'package:muta_app/shared_features/onboarding/presentation/screens/splash_
 import 'package:muta_app/core/router/redirect.dart';
 import 'package:muta_app/core/router/go_router_refresh_stream.dart';
 import 'package:muta_app/shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
+import 'package:muta_app/user_app/features/home/presentation/route/home_route.dart';
 
 import 'package:muta_app/user_app/route/user_app_route.dart';
 
@@ -38,6 +41,18 @@ abstract class AppRouter {
       navigatorKey: rootNavigatorKey,
       initialLocation: '/splash',
       debugLogDiagnostics: kDebugMode,
+      onException: (context, state, router) {
+        debugPrint("❌ router exception: ${state.uri.toString()}");
+
+        switch (AppConfig.userType) {
+          case UserType.coach:
+            router.go(CoachOverviewRoute().location);
+            break;
+          case UserType.user:
+            router.go(HomeRoute().location);
+            break;
+        }
+      },
       refreshListenable: GoRouterRefreshStream(authBloc.stream),
       redirect: (context, state) {
         return redirectLogic(

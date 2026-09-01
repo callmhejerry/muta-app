@@ -159,7 +159,11 @@ class SubscriptionView extends StatelessWidget {
                         ),
                         InkWell(
                           onTap: () {
-                            context.pop();
+                            if (context.canPop()) {
+                              context.pop();
+                            } else {
+                              HomeRoute().go(context);
+                            }
                           },
                           child: Icon(Icons.close, color: Colors.white),
                         ),

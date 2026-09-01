@@ -30,7 +30,7 @@ const giftSubscriptionRoute = TypedGoRoute<GiftSubscriptionRoute>(
 const subscriptionRoute = TypedGoRoute<SubscriptionRoute>(
   path: '/subscription',
   routes: [
-    TypedGoRoute<RedeemSubscriptionRoute>(path: 'redeem-subscription'),
+    TypedGoRoute<RedeemSubscriptionRoute>(path: 'redeem-gift'),
     TypedGoRoute<SubscriptionPaymentConfirmedRoute>(
       path: 'subscription-payment-confirmed',
     ),

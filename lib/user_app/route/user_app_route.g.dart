@@ -237,7 +237,7 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
       factory: $SubscriptionRoute._fromState,
       routes: [
         GoRouteData.$route(
-          path: 'redeem-subscription',
+          path: 'redeem-gift',
           hasOverriddenOnExit: false,
           factory: $RedeemSubscriptionRoute._fromState,
         ),
@@ -314,7 +314,7 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
       factory: $UserNotificationRoute._fromState,
     ),
     GoRouteData.$route(
-      path: 'coach-profile',
+      path: '/coach-profile',
       hasOverriddenOnExit: false,
       factory: $ViewCoachCoachProfileRoute._fromState,
     ),
@@ -1278,7 +1278,7 @@ mixin $RedeemSubscriptionRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location(
-    '/subscription/redeem-subscription',
+    '/subscription/redeem-gift',
     queryParams: {'code': _self.code, 'gifter': _self.gifter},
   );
 
@@ -1586,7 +1586,7 @@ mixin $ViewCoachCoachProfileRoute on GoRouteData {
   ViewCoachCoachProfileRoute get _self => this as ViewCoachCoachProfileRoute;
 
   @override
-  String get location => GoRouteData.$location('coach-profile');
+  String get location => GoRouteData.$location('/coach-profile');
 
   @override
   void go(BuildContext context) => context.go(location, extra: _self.$extra);

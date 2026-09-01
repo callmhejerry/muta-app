@@ -6,7 +6,7 @@ import '../../shared_features/authentication/blocs/auth_bloc/auth_bloc.dart';
 
 class DeepLinkService {
   final AppLinks _appLinks = AppLinks();
-  final AuthBloc authBloc; // or whatever you use
+  final AuthBloc authBloc;
 
   DeepLinkService({required this.authBloc});
 
@@ -24,10 +24,29 @@ class DeepLinkService {
   }
 
   void _process(Uri uri, GoRouter router) {
-    if (uri.host != 'muta.fit' || !uri.path.startsWith('/redeem-gift')) return;
-    debugPrint('Processing deep link: ${uri.path}');
+    debugPrint('Received deep link: $uri');
 
-    // Save the path; redirect will handle navigation
-    authBloc.setDeepLink(uri.path);
+    // Accept both:
+    // - https://muta.fit/subscription/redeem-gift?...
+    // - muta://subscription/redeem-gift?...
+    final isHttps = uri.scheme == 'https' && uri.host == 'muta.fit';
+    final isCustomScheme = uri.scheme == 'muta';
+
+    if (!isHttps && !isCustomScheme) return;
+
+    // Normalize the path
+    // From muta://subscription/redeem-gift  →  /subscription/redeem-gift
+    // From https://muta.fit/subscription/redeem-gift → /subscription/redeem-gift
+    final path = uri.path.startsWith('/') ? uri.path : '/${uri.path}';
+
+    if (!path.startsWith('/subscription/redeem-gift')) return;
+
+    // Keep the full location including query parameters
+    final location = uri.query.isNotEmpty ? '$path?${uri.query}' : path;
+
+    debugPrint('Normalized deep link location: $location');
+
+    // Save the full location in the bloc (for redirect after login)
+    authBloc.setDeepLink(location);
   }
 }

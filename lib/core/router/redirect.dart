@@ -90,6 +90,8 @@ String? getRedirectRoute({required AuthBloc authBloc}) {
   if (authBloc.state.deepLink == null || authBloc.state.hasProcessedDeepLink) {
     return null;
   }
-
+  Future.delayed(Duration.zero, () {
+    authBloc.markDeepLinkProcessed();
+  });
   return authBloc.state.deepLink;
 }
