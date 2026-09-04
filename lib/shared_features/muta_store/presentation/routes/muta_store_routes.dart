@@ -40,6 +40,7 @@ class MutaStoreRoute extends GoRouteData with $MutaStoreRoute {
 }
 
 class SearchProductRoute extends GoRouteData with $SearchProductRoute {
+  static final $parentNavigatorKey = userAppNavigatorKey;
   const SearchProductRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) {

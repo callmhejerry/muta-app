@@ -10,7 +10,9 @@ import 'package:muta_app/user_app/features/analysis/presentation/widgets/update_
 
 class BmiInfoWidget extends StatelessWidget {
   final BMIData bmiData;
-  const BmiInfoWidget({super.key, required this.bmiData});
+  final String? username;
+
+  const BmiInfoWidget({super.key, required this.bmiData, this.username});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +31,7 @@ class BmiInfoWidget extends StatelessWidget {
                 Column(
                   children: [
                     Text(
-                      'Your BMI is',
+                      '${username ?? "Your"} BMI is',
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
@@ -59,7 +61,7 @@ class BmiInfoWidget extends StatelessWidget {
                       TextSpan(
                         children: [
                           TextSpan(
-                            text: 'Your Body Mass is ',
+                            text: '${username ?? "Your"} Body Mass is ',
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
                           TextSpan(
@@ -125,86 +127,91 @@ class BmiInfoWidget extends StatelessWidget {
                     ),
                 ],
               ),
-              Gap(30),
-              InkWell(
-                borderRadius: BorderRadius.circular(36),
-                onTap: () {
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    useRootNavigator: true,
-                    useSafeArea: true,
-                    backgroundColor: Colors.white,
 
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(45),
-                        topRight: Radius.circular(45),
+              if (username == null) ...[
+                Gap(30),
+
+                InkWell(
+                  borderRadius: BorderRadius.circular(36),
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      useRootNavigator: true,
+                      useSafeArea: true,
+                      backgroundColor: Colors.white,
+
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(45),
+                          topRight: Radius.circular(45),
+                        ),
                       ),
-                    ),
-                    builder: (context) {
-                      return UpdateBmiBottomSheet();
-                    },
-                  );
-                },
-                child: Container(
-                  height: 34,
-                  width: 302,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      width: 1.4,
-                      color: AppColors.primaryColor,
-                    ),
-                    borderRadius: BorderRadius.circular(36),
-                  ),
-                  child: Center(
-                    child: Text(
-                      'Update Weight and Height',
-                      style: AppText.smallText.copyWith(
-                        fontWeight: FontWeight.bold,
+                      builder: (context) {
+                        return UpdateBmiBottomSheet();
+                      },
+                    );
+                  },
+                  child: Container(
+                    height: 34,
+                    width: 302,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        width: 1.4,
                         color: AppColors.primaryColor,
+                      ),
+                      borderRadius: BorderRadius.circular(36),
+                    ),
+                    child: Center(
+                      child: Text(
+                        'Update Weight and Height',
+                        style: AppText.smallText.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primaryColor,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
-        Positioned(
-          top: 8,
-          right: 8,
-          child: InkWell(
-            onTap: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                useRootNavigator: true,
-                useSafeArea: true,
-                backgroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(45),
-                    topRight: Radius.circular(45),
+        if (username == null)
+          Positioned(
+            top: 8,
+            right: 8,
+            child: InkWell(
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  useRootNavigator: true,
+                  useSafeArea: true,
+                  backgroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(45),
+                      topRight: Radius.circular(45),
+                    ),
                   ),
+                  builder: (context) {
+                    return BmiTipsBottomSheet(
+                      tips: bmiData.weightImprovementTips,
+                    );
+                  },
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Icon(
+                  Icons.info_outline,
+                  color: Color(0xff777777),
+                  size: 18,
                 ),
-                builder: (context) {
-                  return BmiTipsBottomSheet(
-                    tips: bmiData.weightImprovementTips,
-                  );
-                },
-              );
-            },
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Icon(
-                Icons.info_outline,
-                color: Color(0xff777777),
-                size: 18,
               ),
             ),
           ),
-        ),
       ],
     );
   }

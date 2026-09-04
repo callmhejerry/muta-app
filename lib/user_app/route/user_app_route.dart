@@ -36,6 +36,7 @@ final GlobalKey<NavigatorState> userAppNavigatorKey =
     userVideoCallRoute,
     userVoiceCallRoute,
     userCallHistory,
+    userChatRoute,
   ],
 )
 class UserAppRoute extends ShellRouteData {

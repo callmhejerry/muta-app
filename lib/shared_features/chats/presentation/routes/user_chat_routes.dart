@@ -19,6 +19,7 @@ class UserChatListRoute extends GoRouteData with $UserChatListRoute {
 class UserChatRoute extends GoRouteData with $UserChatRoute {
   const UserChatRoute({required this.chatId});
   final String chatId;
+
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       ChatScreen(chatId: chatId);

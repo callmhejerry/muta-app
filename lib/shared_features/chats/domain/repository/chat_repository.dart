@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:muta_app/shared_features/chats/data/chat_datasource.dart';
 import 'package:muta_app/shared_features/chats/domain/entities/chat_entity.dart';
 import 'package:muta_app/shared_features/chats/domain/entities/chat_list_tile_entity.dart';
@@ -92,18 +93,22 @@ class ChatRepository implements IChatRepository {
 
     for (var chat in response) {
       if (chat.pariticipants.isNotEmpty) {
-        final participant = chat.pariticipants.firstWhere(
-          (p) => p.id != userId,
-        );
+        try {
+          final participant = chat.pariticipants.firstWhere(
+            (p) => p.id != userId,
+          );
 
-        chats.add(
-          ChatListTileEntity(
-            createdAt: chat.createdAt,
-            chatMessages: null,
-            chatId: chat.id,
-            receiver: participant.toUserEntity(),
-          ),
-        );
+          chats.add(
+            ChatListTileEntity(
+              createdAt: chat.createdAt,
+              chatMessages: null,
+              chatId: chat.id,
+              receiver: participant.toUserEntity(),
+            ),
+          );
+        } catch (e) {
+          debugPrint('error getting participant: $e');
+        }
       }
     }
     return chats;

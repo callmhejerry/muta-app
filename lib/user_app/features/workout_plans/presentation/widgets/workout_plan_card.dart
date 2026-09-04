@@ -10,6 +10,7 @@ import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/user_app/features/workout_plans/bloc/recommend_workout_bloc/recommend_workout_bloc.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/entities/workout_plan_entity.dart';
 
+import '../routes/coach_workout_route.dart';
 import '../routes/workout_route.dart';
 
 class WorkoutPlanCard extends StatelessWidget {
@@ -24,8 +25,10 @@ class WorkoutPlanCard extends StatelessWidget {
           context.read<RecommendWorkoutBloc>().setWorkoutId(
             workoutPlanEntity.id,
           );
+          CoachWorkoutDetailsRoute($extra: workoutPlanEntity).push(context);
+        } else {
+          WorkoutDetailsRoute($extra: workoutPlanEntity).push(context);
         }
-        WorkoutDetailsRoute($extra: workoutPlanEntity).push(context);
       },
       child: Container(
         width: 280,

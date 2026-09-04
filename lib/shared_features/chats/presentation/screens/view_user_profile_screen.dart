@@ -8,6 +8,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/convert_feet_inches_to_feet.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
+import 'package:muta_app/shared_features/chats/presentation/routes/coach_chat_routes.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/entities/user_profile_entity.dart';
 
@@ -77,20 +78,28 @@ class ViewUserProfileScreen extends StatelessWidget {
                         ),
                       ),
                     Gap(16),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 6,
-                        horizontal: 16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Color(0xffD0E5FD),
-                        borderRadius: BorderRadius.circular(50),
-                      ),
-                      child: Text(
-                        "View progress data",
-                        style: AppText.smallText.copyWith(
-                          color: Color(0xff062549),
-                          fontWeight: FontWeight.w600,
+                    InkWell(
+                      onTap: () {
+                        ViewUserFitnessAnalysisRoute(
+                          $extra: user,
+                          chatId: chatId,
+                        ).push(context);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 6,
+                          horizontal: 16,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color(0xffD0E5FD),
+                          borderRadius: BorderRadius.circular(50),
+                        ),
+                        child: Text(
+                          "View progress data",
+                          style: AppText.smallText.copyWith(
+                            color: Color(0xff062549),
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
@@ -228,6 +237,7 @@ class ViewUserProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
+              Gap(20),
             ],
           ),
         ),

@@ -6,8 +6,6 @@ import 'package:muta_app/shared_features/forum/presentation/routes/coach_forum_r
 
 import '../../coach_app/home/coach_app_shell.dart';
 import 'package:flutter/material.dart';
-import 'package:muta_app/shared/bloc_providers.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../coach_app/home/presentation/routes/coach_home_routes.dart';
 import '../../shared_features/chats/presentation/routes/coach_chat_routes.dart';

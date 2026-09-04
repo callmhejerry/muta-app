@@ -171,7 +171,7 @@ class GiftSent {
   final String id;
   final String code;
   final String planId;
-  final String giftedByUserId;
+  final GiftUser giftedByUserId;
   final String recipientEmail;
   final String recipientName;
   final String phoneNumber;
@@ -202,7 +202,7 @@ class GiftSent {
       code: json['code'],
       createdAt: json['createdAt'],
       expiresAt: json['expiresAt'],
-      giftedByUserId: json['giftedByUserId'],
+      giftedByUserId: GiftUser.fromJson(json['giftedByUserId']),
       id: json['_id'],
       phoneNumber: json['phoneNumber'],
       planId: json['planId'],

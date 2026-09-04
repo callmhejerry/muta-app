@@ -107,9 +107,10 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                         context.read<RecommendDietPlanBloc>().setUserId(
                           widget.user.id,
                         );
-                        const ViewAllDietRoute().push(context);
+                        ViewAllDietRoute($extra: widget.user).push(context);
                       } else if (AppConfig.userType == .user) {
                         ViewRecommendedDietplanRoute(
+                          $extra: widget.user,
                           coachId: widget.user.id,
                           coachName:
                               "${widget.user.firstName} ${widget.user.lastName}",
@@ -123,9 +124,12 @@ class _PersonalizedGuideScreenState extends State<PersonalizedGuideScreen> {
                         context.read<RecommendWorkoutBloc>().setUserId(
                           widget.user.id,
                         );
-                        const ViewWorkoutPlansRoute().push(context);
+                        ViewWorkoutPlansRoute(
+                          $extra: widget.user,
+                        ).push(context);
                       } else if (AppConfig.userType == .user) {
                         ViewRecommendedWorkoutPlanRoute(
+                          $extra: widget.user,
                           coachId: widget.user.id,
                           coachName:
                               "${widget.user.firstName} ${widget.user.lastName}",

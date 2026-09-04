@@ -16,7 +16,6 @@ const dietRoute = TypedGoRoute<DietRoute>(
   routes: [
     TypedGoRoute<DietCategoryScreenRoute>(path: "category/:categoryId"),
     TypedGoRoute<DietDetailsRoute>(path: "diet-details"),
-    TypedGoRoute<DietCategoryRoute>(path: 'diet-category'),
   ],
 );
 
@@ -51,10 +50,9 @@ class DietCategoryScreenRoute extends GoRouteData
 }
 
 class DietDetailsRoute extends GoRouteData with $DietDetailsRoute {
-  static final $parentNavigatorKey = userAppNavigatorKey;
-
   const DietDetailsRoute({required this.$extra});
   final DietPlanEntity? $extra;
+  static final $parentNavigatorKey = userAppNavigatorKey;
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
@@ -62,26 +60,6 @@ class DietDetailsRoute extends GoRouteData with $DietDetailsRoute {
           DietPlanBloc(dietPlan: $extra!, dietRepository: sl())
             ..getDietMealPlans(dietPlanId: $extra!.id),
       child: DietDetailsScreen(),
-    );
-  }
-}
-
-class DietCategoryRoute extends GoRouteData with $DietCategoryRoute {
-  const DietCategoryRoute({
-    required this.categoryName,
-    required this.categoryId,
-  });
-  final String categoryName;
-  final String categoryId;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => DietCategoryBloc(dietRepository: sl()),
-      child: DietCategoryScreen(
-        categoryName: categoryName,
-        categoryId: categoryId,
-      ),
     );
   }
 }

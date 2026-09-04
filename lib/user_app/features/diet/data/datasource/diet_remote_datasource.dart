@@ -52,10 +52,11 @@ class DietRemoteDatasource {
   }
 
   Future<List<DietResponseDto>> getCompletedDiets({
+    String? userId,
     int page = 1,
     int limit = 6,
   }) async {
-    final query = {'page': page, 'limit': limit};
+    final query = {'page': page, 'limit': limit, "userId": ?userId};
     final response = await appClient.get(
       path: DietEndpoint.getCompletedDiets,
       queryParameters: query,

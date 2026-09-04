@@ -31,31 +31,40 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
             GoRouteData.$route(
               path: 'view-redeem-code-screen',
               hasOverriddenOnExit: false,
+              parentNavigatorKey: ViewRedeemCodeRoute.$parentNavigatorKey,
               factory: $ViewRedeemCodeRoute._fromState,
             ),
             GoRouteData.$route(
               path: 'daily-challenge',
               hasOverriddenOnExit: false,
+              parentNavigatorKey: DailyChallengeRoute.$parentNavigatorKey,
               factory: $DailyChallengeRoute._fromState,
             ),
             GoRouteData.$route(
               path: 'weekly-challenge',
               hasOverriddenOnExit: false,
+              parentNavigatorKey: WeeklyChallengeRoute.$parentNavigatorKey,
               factory: $WeeklyChallengeRoute._fromState,
             ),
             GoRouteData.$route(
               path: 'personalized-guidance',
               hasOverriddenOnExit: false,
+              parentNavigatorKey:
+                  ViewPersonalizedGuidanceRoute.$parentNavigatorKey,
               factory: $ViewPersonalizedGuidanceRoute._fromState,
               routes: [
                 GoRouteData.$route(
                   path: 'view-recommended-workout-plan',
                   hasOverriddenOnExit: false,
+                  parentNavigatorKey:
+                      ViewRecommendedWorkoutPlanRoute.$parentNavigatorKey,
                   factory: $ViewRecommendedWorkoutPlanRoute._fromState,
                 ),
                 GoRouteData.$route(
                   path: 'view-recommended-dietplan',
                   hasOverriddenOnExit: false,
+                  parentNavigatorKey:
+                      ViewRecommendedDietplanRoute.$parentNavigatorKey,
                   factory: $ViewRecommendedDietplanRoute._fromState,
                 ),
               ],
@@ -79,11 +88,6 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
               parentNavigatorKey: DietDetailsRoute.$parentNavigatorKey,
               factory: $DietDetailsRoute._fromState,
             ),
-            GoRouteData.$route(
-              path: 'diet-category',
-              hasOverriddenOnExit: false,
-              factory: $DietCategoryRoute._fromState,
-            ),
           ],
         ),
         GoRouteData.$route(
@@ -100,6 +104,7 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
             GoRouteData.$route(
               path: 'workout-category',
               hasOverriddenOnExit: false,
+              parentNavigatorKey: WorkoutCategoryRoute.$parentNavigatorKey,
               factory: $WorkoutCategoryRoute._fromState,
             ),
           ],
@@ -112,6 +117,7 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
             GoRouteData.$route(
               path: 'search-product',
               hasOverriddenOnExit: false,
+              parentNavigatorKey: SearchProductRoute.$parentNavigatorKey,
               factory: $SearchProductRoute._fromState,
             ),
             GoRouteData.$route(
@@ -155,18 +161,6 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
               hasOverriddenOnExit: false,
               parentNavigatorKey: SelectPaymentRoute.$parentNavigatorKey,
               factory: $SelectPaymentRoute._fromState,
-            ),
-          ],
-        ),
-        GoRouteData.$route(
-          path: '/user/chat-list',
-          hasOverriddenOnExit: false,
-          factory: $UserChatListRoute._fromState,
-          routes: [
-            GoRouteData.$route(
-              path: ':chatId',
-              hasOverriddenOnExit: false,
-              factory: $UserChatRoute._fromState,
             ),
           ],
         ),
@@ -333,6 +327,18 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
       hasOverriddenOnExit: false,
       factory: $UserCallHistoryRoute._fromState,
     ),
+    GoRouteData.$route(
+      path: '/user/chat-list',
+      hasOverriddenOnExit: false,
+      factory: $UserChatListRoute._fromState,
+      routes: [
+        GoRouteData.$route(
+          path: ':chatId',
+          hasOverriddenOnExit: false,
+          factory: $UserChatRoute._fromState,
+        ),
+      ],
+    ),
   ],
 );
 
@@ -493,6 +499,7 @@ mixin $ViewRecommendedWorkoutPlanRoute on GoRouteData {
         coachName: state.uri.queryParameters['coach-name']!,
         coachId: state.uri.queryParameters['coach-id']!,
         isVerified: _$boolConverter(state.uri.queryParameters['is-verified']!),
+        $extra: state.extra as UserEntity?,
       );
 
   ViewRecommendedWorkoutPlanRoute get _self =>
@@ -510,17 +517,19 @@ mixin $ViewRecommendedWorkoutPlanRoute on GoRouteData {
   );
 
   @override
-  void go(BuildContext context) => context.go(location);
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
 
   @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
 
   @override
   void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
+      context.pushReplacement(location, extra: _self.$extra);
 
   @override
-  void replace(BuildContext context) => context.replace(location);
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 mixin $ViewRecommendedDietplanRoute on GoRouteData {
@@ -530,6 +539,7 @@ mixin $ViewRecommendedDietplanRoute on GoRouteData {
         coachName: state.uri.queryParameters['coach-name']!,
         coachId: state.uri.queryParameters['coach-id']!,
         isVerified: _$boolConverter(state.uri.queryParameters['is-verified']!),
+        $extra: state.extra as UserEntity?,
       );
 
   ViewRecommendedDietplanRoute get _self =>
@@ -547,17 +557,19 @@ mixin $ViewRecommendedDietplanRoute on GoRouteData {
   );
 
   @override
-  void go(BuildContext context) => context.go(location);
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
 
   @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
 
   @override
   void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
+      context.pushReplacement(location, extra: _self.$extra);
 
   @override
-  void replace(BuildContext context) => context.replace(location);
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 mixin $DietRoute on GoRouteData {
@@ -632,37 +644,6 @@ mixin $DietDetailsRoute on GoRouteData {
   @override
   void replace(BuildContext context) =>
       context.replace(location, extra: _self.$extra);
-}
-
-mixin $DietCategoryRoute on GoRouteData {
-  static DietCategoryRoute _fromState(GoRouterState state) => DietCategoryRoute(
-    categoryName: state.uri.queryParameters['category-name']!,
-    categoryId: state.uri.queryParameters['category-id']!,
-  );
-
-  DietCategoryRoute get _self => this as DietCategoryRoute;
-
-  @override
-  String get location => GoRouteData.$location(
-    '/diet/diet-category',
-    queryParams: {
-      'category-name': _self.categoryName,
-      'category-id': _self.categoryId,
-    },
-  );
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
 }
 
 mixin $WorkoutRoute on GoRouteData {
@@ -953,52 +934,6 @@ mixin $SelectPaymentRoute on GoRouteData {
       'delivery-fee': _self.deliveryFee.toString(),
       if (_self.orderId != null) 'order-id': _self.orderId,
     },
-  );
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $UserChatListRoute on GoRouteData {
-  static UserChatListRoute _fromState(GoRouterState state) =>
-      const UserChatListRoute();
-
-  @override
-  String get location => GoRouteData.$location('/user/chat-list');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $UserChatRoute on GoRouteData {
-  static UserChatRoute _fromState(GoRouterState state) =>
-      UserChatRoute(chatId: state.pathParameters['chatId']!);
-
-  UserChatRoute get _self => this as UserChatRoute;
-
-  @override
-  String get location => GoRouteData.$location(
-    '/user/chat-list/${Uri.encodeComponent(_self.chatId)}',
   );
 
   @override
@@ -1652,6 +1587,52 @@ mixin $UserCallHistoryRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/user/call-history');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $UserChatListRoute on GoRouteData {
+  static UserChatListRoute _fromState(GoRouterState state) =>
+      const UserChatListRoute();
+
+  @override
+  String get location => GoRouteData.$location('/user/chat-list');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $UserChatRoute on GoRouteData {
+  static UserChatRoute _fromState(GoRouterState state) =>
+      UserChatRoute(chatId: state.pathParameters['chatId']!);
+
+  UserChatRoute get _self => this as UserChatRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/user/chat-list/${Uri.encodeComponent(_self.chatId)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

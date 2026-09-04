@@ -9,7 +9,7 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
   AnalysisScreenBloc({required this.analysisrepository})
     : super(AnalysisScreenBlocState());
 
-  Future<void> loadAnalysisData() async {
+  Future<void> loadAnalysisData({String? userId}) async {
     if (state.stateStatus == StateStatus.loading) return;
 
     if (state.bmiData.data == null &&
@@ -20,8 +20,8 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
     }
 
     await Future.wait([
-      loadBMIData(),
-      loadSleepData(),
+      loadBMIData(userId: userId),
+      loadSleepData(userId: userId),
       loadCompletedPlans(),
       loadWaterIntake(),
     ]);
@@ -40,13 +40,14 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
     }
   }
 
-  Future<void> loadCompletedPlans() async {
+  Future<void> loadCompletedPlans({String? userId}) async {
     if (state.completedPlans.status == StateStatus.loading) return;
     try {
-      final completedDietPlans = await analysisrepository
-          .getCompletedDietPlans();
+      final completedDietPlans = await analysisrepository.getCompletedDietPlans(
+        userId: userId,
+      );
       final completedWorkoutPlans = await analysisrepository
-          .getCompletedWorkoutPlans();
+          .getCompletedWorkoutPlans(userId: userId);
 
       final completedPlans = CompletedPlans(
         dietPlans: completedDietPlans,
@@ -73,10 +74,10 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
     }
   }
 
-  Future<void> loadSleepData() async {
+  Future<void> loadSleepData({String? userId}) async {
     if (state.sleepData.status == StateStatus.loading) return;
     try {
-      final result = await analysisrepository.getSleepData();
+      final result = await analysisrepository.getSleepData(userId: userId);
       final sleepData = result;
       emit(
         state.copyWith(
@@ -99,10 +100,10 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
     }
   }
 
-  Future<void> loadWaterIntake() async {
+  Future<void> loadWaterIntake({String? userId}) async {
     if (state.waterIntake.status == StateStatus.loading) return;
     try {
-      final result = await analysisrepository.getWaterInTake();
+      final result = await analysisrepository.getWaterInTake(userId: userId);
       final waterIntake = result;
       emit(
         state.copyWith(
@@ -125,12 +126,12 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
     }
   }
 
-  Future<void> loadBMIData() async {
+  Future<void> loadBMIData({String? userId}) async {
     if (state.bmiData.status == StateStatus.loading) return;
     try {
-      final result = await analysisrepository.getBmi();
-      final weight = await analysisrepository.getCurrentWeight();
-      final weightLoss = await analysisrepository.getWeightLoss();
+      final result = await analysisrepository.getBmi(userId: userId);
+      final weight = await analysisrepository.getCurrentWeight(userId: userId);
+      final weightLoss = await analysisrepository.getWeightLoss(userId: userId);
       final weightImprovementTips = await analysisrepository
           .getWeightImprovementTips();
 

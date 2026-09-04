@@ -18,8 +18,11 @@ class AnalysisDatasource {
     return response;
   }
 
-  Future<List<SleepLogResponseModel>> getSleepLogs() async {
-    final response = await appClient.get(path: AnalysisEndpoint.getSleepLogs);
+  Future<List<SleepLogResponseModel>> getSleepLogs({String? userId}) async {
+    final response = await appClient.get(
+      path: AnalysisEndpoint.getSleepLogs,
+      queryParameters: {"userId": ?userId},
+    );
     return SleepLogResponseModel.toList(response['data']['message']);
   }
 
@@ -32,34 +35,46 @@ class AnalysisDatasource {
     return response;
   }
 
-  Future<WaterIntakeLogResponseModel?> getWaterIntakeLog() async {
-    final response = await appClient.get(path: AnalysisEndpoint.getWaterLogs);
+  Future<WaterIntakeLogResponseModel?> getWaterIntakeLog({
+    String? userId,
+  }) async {
+    final response = await appClient.get(
+      path: AnalysisEndpoint.getWaterLogs,
+      queryParameters: {"userId": ?userId},
+    );
 
     if (response['data']['message'] == null) return null;
 
     return WaterIntakeLogResponseModel.fromJson(response['data']['message']);
   }
 
-  Future<List<String>> getWeightImprovementTips() async {
+  Future<List<String>> getWeightImprovementTips({String? userId}) async {
     final response = await appClient.get(
       path: AnalysisEndpoint.getWeightImmprovementTips,
+      queryParameters: {"userId": ?userId},
     );
     final tips = (response['data']['message'] as List).cast<String>();
     return tips;
   }
 
-  Future<double?> getWeightLoss() async {
-    final response = await appClient.get(path: AnalysisEndpoint.getWeightLoss);
+  Future<double?> getWeightLoss({String? userId}) async {
+    final response = await appClient.get(
+      path: AnalysisEndpoint.getWeightLoss,
+      queryParameters: {"userId": ?userId},
+    );
     return response['data']['message']?.toDouble();
   }
 
   /// Method to get weight trend analysis
   /// Returns a [WeightTrendResponse] containing the analysis data
   /// [range] can be in ["e.g. 1W, 1M, 6M, 1Y, ALL"]
-  Future<WeightTrendResponse> getWeightTrend({String range = "1M"}) async {
+  Future<WeightTrendResponse> getWeightTrend({
+    String range = "1M",
+    String? userId,
+  }) async {
     final response = await appClient.get(
       path: AnalysisEndpoint.getWeightTrend,
-      queryParameters: {'range': range},
+      queryParameters: {'range': range, "userId": ?userId},
     );
     return WeightTrendResponse.fromJson(response['data']);
   }

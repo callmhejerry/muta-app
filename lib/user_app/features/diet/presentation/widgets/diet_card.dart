@@ -7,6 +7,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/user_app/features/diet/bloc/recommend_diet_bloc/recommend_diet_bloc.dart';
 import 'package:muta_app/user_app/features/diet/domain/entities/diet_plan_entity.dart';
+import 'package:muta_app/user_app/features/diet/presentation/routes/coach_diet_route.dart';
 
 import '../../../../../core/utils/app_config.dart';
 import '../routes/diet_route.dart';
@@ -22,8 +23,10 @@ class DietCard extends StatelessWidget {
       onTap: () {
         if (AppConfig.userType == .coach) {
           context.read<RecommendDietPlanBloc>().setDietId(dietPlanEntity.id);
+          CoachDietDetailsRoute($extra: dietPlanEntity).push(context);
+        } else {
+          DietDetailsRoute($extra: dietPlanEntity).push(context);
         }
-        DietDetailsRoute($extra: dietPlanEntity).push(context);
       },
       child: Container(
         width: 280,

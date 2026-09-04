@@ -48,7 +48,7 @@ class WorkoutCategoryRoute extends GoRouteData with $WorkoutCategoryRoute {
   });
   final String categoryName;
   final String categoryId;
-
+  static final $parentNavigatorKey = userAppNavigatorKey;
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(

@@ -11,14 +11,17 @@ abstract interface class IAnalysisrepository {
     required num? heightInFeet,
   });
   Future<bool> updateWeight({required num weightInKg});
-  Future<int> getCompletedDietPlans();
-  Future<int> getCompletedWorkoutPlans();
-  Future<int?> getWaterInTake();
-  Future<double?> getBmi();
-  Future<double?> getCurrentWeight();
-  Future<double?> getWeightLoss();
-  Future<List<SleepLogEntity>> getSleepData();
+  Future<int> getCompletedDietPlans({String? userId});
+  Future<int> getCompletedWorkoutPlans({String? userId});
+  Future<int?> getWaterInTake({String? userId});
+  Future<double?> getBmi({String? userId});
+  Future<double?> getCurrentWeight({String? userId});
+  Future<double?> getWeightLoss({String? userId});
+  Future<List<SleepLogEntity>> getSleepData({String? userId});
 
   Future<List<String>> getWeightImprovementTips();
-  Future<WeightTrendResponse> getWeightTrend({WeightRange range = .oneMonth});
+  Future<WeightTrendResponse> getWeightTrend({
+    WeightRange range = .oneMonth,
+    String? userId,
+  });
 }

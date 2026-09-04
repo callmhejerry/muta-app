@@ -15,9 +15,12 @@ class WorkoutPlanDatasource {
     return WorkoutplanResponseDto.toList(response['data']['message']);
   }
 
-  Future<List<WorkoutplanResponseDto>> getCompletedWorkoutPlans() async {
+  Future<List<WorkoutplanResponseDto>> getCompletedWorkoutPlans({
+    String? userId,
+  }) async {
     final response = await appClient.get(
       path: WorkoutPlanEndpoint.completedWorkoutPlans,
+      queryParameters: {"userId": ?userId},
     );
     return WorkoutplanResponseDto.toList(response['data']['plans']);
   }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:logger/web.dart';
 import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/client/web_socket_client.dart';
@@ -62,7 +63,7 @@ class AuthRepositoryImpl implements IAuthRepository {
     try {
       final authToken = await authKeyManager.loadAuthKey();
 
-      if (authToken == null) {
+      if (authToken == null || JwtDecoder.isExpired(authToken)) {
         _authStateController.add((AuthState.unauthenticated, null));
       } else {
         await userRepository.getAccount();

@@ -21,7 +21,9 @@ import 'package:muta_app/user_app/features/analysis/presentation/widgets/water_i
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/weight_chart.dart';
 
 class AnalysisScreen extends StatefulWidget {
-  const AnalysisScreen({super.key});
+  final String? userId;
+  final String? userName;
+  const AnalysisScreen({super.key, this.userId, this.userName});
 
   @override
   State<AnalysisScreen> createState() => _AnalysisScreenState();
@@ -36,14 +38,22 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     weightTrendBloc = context.read<WeightTrendBloc>();
     analysisScreenBloc = context.read<AnalysisScreenBloc>();
 
-    analysisScreenBloc.loadAnalysisData();
-    weightTrendBloc.add(FetchWeightTrendEvent(range: .oneWeek));
+    analysisScreenBloc.loadAnalysisData(userId: widget.userId);
+    weightTrendBloc.add(
+      FetchWeightTrendEvent(range: .oneWeek, userId: widget.userId),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Analysis')),
+      appBar: AppBar(
+        title: Text(
+          widget.userId != null
+              ? "${widget.userName}'s progress data"
+              : 'Analysis',
+        ),
+      ),
       body: BlocBuilder<AnalysisScreenBloc, AnalysisScreenBlocState>(
         builder: (context, state) {
           if (state.stateStatus == StateStatus.loading) {
@@ -114,7 +124,10 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                     ),
                     Gap(8),
                     if (state.bmiData.data != null)
-                      BmiInfoWidget(bmiData: state.bmiData.data!),
+                      BmiInfoWidget(
+                        bmiData: state.bmiData.data!,
+                        username: widget.userName,
+                      ),
                     Gap(26),
                     if (state.sleepData.data != null) ...[
                       Text(
@@ -124,7 +137,10 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                         ),
                       ),
                       Gap(8),
-                      SleepHoursInfoWidget(sleepLogs: state.sleepData.data!),
+                      SleepHoursInfoWidget(
+                        sleepLogs: state.sleepData.data!,
+                        canChangeSleepLog: widget.userId == null,
+                      ),
                     ],
 
                     Gap(26),
@@ -138,6 +154,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                       Gap(8),
                       WaterIntakeInfoWidget(
                         waterIntake: state.waterIntake.data?.toDouble(),
+                        canChangeWaterIntake: widget.userId == null,
                       ),
                       Gap(26),
                     ],

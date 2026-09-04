@@ -16,24 +16,24 @@ class RecommendedWorkoutPlansBloc
         ),
       );
 
-  Future<void> getWorkoutPlans() async {
-    if (state.stateStatus == StateStatus.loading) return;
-    try {
-      emit(state.copyWith(stateStatus: StateStatus.loading));
-      final workoutPlans = await Future.wait([
-        workoutRepository.getRecommendedWorkoutPlans(limit: 4, page: 1),
-        workoutRepository.getPopularWorkoutPlans(limit: 4, page: 1),
-      ]);
+  // Future<void> getWorkoutPlans() async {
+  //   if (state.stateStatus == StateStatus.loading) return;
+  //   try {
+  //     emit(state.copyWith(stateStatus: StateStatus.loading));
+  //     final workoutPlans = await Future.wait([
+  //       workoutRepository.getRecommendedWorkoutPlans(limit: 4, page: 1),
+  //       workoutRepository.getPopularWorkoutPlans(limit: 4, page: 1),
+  //     ]);
 
-      emit(
-        state.copyWith(
-          recommendedWorkoutPlans: workoutPlans[0],
-          popularWorkoutPlans: workoutPlans[1],
-          stateStatus: StateStatus.success,
-        ),
-      );
-    } catch (e) {
-      emit(state.copyWith(stateStatus: StateStatus.initial));
-    }
-  }
+  //     emit(
+  //       state.copyWith(
+  //         recommendedWorkoutPlans: workoutPlans[0],
+  //         popularWorkoutPlans: workoutPlans[1],
+  //         stateStatus: StateStatus.success,
+  //       ),
+  //     );
+  //   } catch (e) {
+  //     emit(state.copyWith(stateStatus: StateStatus.initial));
+  //   }
+  // }
 }

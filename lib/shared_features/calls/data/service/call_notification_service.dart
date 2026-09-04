@@ -62,6 +62,7 @@ class CallNotificationService {
 
   static Future<void> showIncomingCall({required CallEntity call}) async {
     currentCallUUID = call.callId;
+    final extra = call.toJson();
     CallKitParams callKitParams = CallKitParams(
       id: currentCallUUID!,
       nameCaller: call.callInitiator.userName,
@@ -82,7 +83,7 @@ class CallNotificationService {
         callbackText: 'Hang Up',
       ),
       duration: 30000,
-      extra: call.toJson(),
+      extra: extra,
       android: AndroidParams(
         isShowLogo: false,
         logoUrl: call.callInitiator.imageUrl,

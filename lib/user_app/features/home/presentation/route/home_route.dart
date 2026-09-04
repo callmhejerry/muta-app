@@ -57,6 +57,7 @@ class ViewRedeemCodeRoute extends GoRouteData with $ViewRedeemCodeRoute {
 }
 
 class DailyChallengeRoute extends GoRouteData with $DailyChallengeRoute {
+  static final $parentNavigatorKey = userAppNavigatorKey;
   const DailyChallengeRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) =>
@@ -64,6 +65,7 @@ class DailyChallengeRoute extends GoRouteData with $DailyChallengeRoute {
 }
 
 class WeeklyChallengeRoute extends GoRouteData with $WeeklyChallengeRoute {
+  static final $parentNavigatorKey = userAppNavigatorKey;
   const WeeklyChallengeRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) =>

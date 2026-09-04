@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/search_input_decoration.dart';
 import 'package:muta_app/user_app/features/diet/bloc/diet_screen_bloc/diet_screen_bloc.dart';
@@ -58,70 +57,62 @@ class _ViewAllDietScreenState extends State<ViewAllDietScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text('Diet Plans', style: AppText.bodyLarge),
+        actions: [
+          BlocBuilder<DietScreenBloc, DietScreenBlocState>(
+            builder: (context, state) {
+              if (state.mode is BrowseMode) {
+                return CustomPopupMenu(
+                  popupMenuController: sortPopupMenuController,
+                  relativePosition: Offset(-150, 35), // Fixed position
+                  width: 176,
+                  height: 275,
+                  backgroundColor: Colors.white,
+                  borderRadius: 7,
+                  border: Border.all(color: Color(0xffD1D5DB)),
+                  boxShadow: [
+                    BoxShadow(
+                      offset: Offset(0, 4),
+                      color: Colors.black.withValues(alpha: .16),
+                      blurRadius: 4,
+                    ),
+                  ],
+                  content: SortDietPopupMenu(
+                    ratingAsc: () {
+                      dietScreenBloc.sortByRating(SortOrder.asc);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                    ratingDes: () {
+                      dietScreenBloc.sortByRating(SortOrder.des);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                    usersAsc: () {
+                      dietScreenBloc.sortByNumberOfUser(SortOrder.asc);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                    usersDes: () {
+                      dietScreenBloc.sortByNumberOfUser(SortOrder.des);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: SvgPicture.asset('assets/svgs/sort.svg'),
+                  ),
+                );
+              }
+
+              return SizedBox.shrink();
+            },
+          ),
+          Gap(16),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-              child: Row(
-                children: [
-                  IconButton(
-                    onPressed: () => context.pop(),
-                    icon: Icon(Icons.arrow_back),
-                  ),
-                  Gap(20),
-                  Text('Diet Plans', style: AppText.bodyLarge),
-                  Spacer(),
-                  BlocBuilder<DietScreenBloc, DietScreenBlocState>(
-                    builder: (context, state) {
-                      if (state.mode is BrowseMode) {
-                        return CustomPopupMenu(
-                          popupMenuController: sortPopupMenuController,
-                          relativePosition: Offset(-150, 35), // Fixed position
-                          width: 176,
-                          height: 275,
-                          backgroundColor: Colors.white,
-                          borderRadius: 7,
-                          border: Border.all(color: Color(0xffD1D5DB)),
-                          boxShadow: [
-                            BoxShadow(
-                              offset: Offset(0, 4),
-                              color: Colors.black.withValues(alpha: .16),
-                              blurRadius: 4,
-                            ),
-                          ],
-                          content: SortDietPopupMenu(
-                            ratingAsc: () {
-                              dietScreenBloc.sortByRating(SortOrder.asc);
-                              sortPopupMenuController.removeOverlay();
-                            },
-                            ratingDes: () {
-                              dietScreenBloc.sortByRating(SortOrder.des);
-                              sortPopupMenuController.removeOverlay();
-                            },
-                            usersAsc: () {
-                              dietScreenBloc.sortByNumberOfUser(SortOrder.asc);
-                              sortPopupMenuController.removeOverlay();
-                            },
-                            usersDes: () {
-                              dietScreenBloc.sortByNumberOfUser(SortOrder.des);
-                              sortPopupMenuController.removeOverlay();
-                            },
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(4.0),
-                            child: SvgPicture.asset('assets/svgs/sort.svg'),
-                          ),
-                        );
-                      }
-
-                      return SizedBox.shrink();
-                    },
-                  ),
-                ],
-              ),
-            ),
             Expanded(
               child: BlocBuilder<DietScreenBloc, DietScreenBlocState>(
                 builder: (context, state) {

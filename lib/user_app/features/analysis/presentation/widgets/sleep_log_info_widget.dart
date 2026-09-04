@@ -10,7 +10,12 @@ import 'package:muta_app/user_app/features/analysis/presentation/widgets/update_
 
 class SleepHoursInfoWidget extends StatelessWidget {
   final List<SleepLogEntity> sleepLogs;
-  const SleepHoursInfoWidget({super.key, required this.sleepLogs});
+  final bool canChangeSleepLog;
+  const SleepHoursInfoWidget({
+    super.key,
+    required this.sleepLogs,
+    this.canChangeSleepLog = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -43,37 +48,39 @@ class SleepHoursInfoWidget extends StatelessWidget {
               aspectRatio: 350 - 40 / 128,
             ),
           ),
-          Gap(5),
-          AppSecondaryButton(
-            onTap: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                useRootNavigator: true,
-                useSafeArea: true,
-                backgroundColor: Colors.white,
+          if (canChangeSleepLog) ...[
+            Gap(5),
+            AppSecondaryButton(
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  useRootNavigator: true,
+                  useSafeArea: true,
+                  backgroundColor: Colors.white,
 
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(45),
-                    topRight: Radius.circular(45),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(45),
+                      topRight: Radius.circular(45),
+                    ),
                   ),
+                  builder: (context) {
+                    return UpdateSleepBottomSheet();
+                  },
+                );
+              },
+              color: AppColors.tertiaryColor,
+              height: 34,
+              child: Text(
+                'Update Sleep for Last Night',
+                style: AppText.smallText.copyWith(
+                  color: AppColors.tertiaryColor,
+                  fontWeight: FontWeight.w600,
                 ),
-                builder: (context) {
-                  return UpdateSleepBottomSheet();
-                },
-              );
-            },
-            color: AppColors.tertiaryColor,
-            height: 34,
-            child: Text(
-              'Update Sleep for Last Night',
-              style: AppText.smallText.copyWith(
-                color: AppColors.tertiaryColor,
-                fontWeight: FontWeight.w600,
               ),
             ),
-          ),
+          ],
         ],
       ),
     );

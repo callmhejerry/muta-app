@@ -31,16 +31,20 @@ RouteBase get $coachAppRoute => ShellRouteData.$route(
             GoRouteData.$route(
               path: 'create-guidance',
               hasOverriddenOnExit: false,
+              parentNavigatorKey:
+                  CreatePersonalisedGuidanceRoute.$parentNavigatorKey,
               factory: $CreatePersonalisedGuidanceRoute._fromState,
               routes: [
                 GoRouteData.$route(
                   path: 'view-workout-plan',
                   hasOverriddenOnExit: false,
+                  parentNavigatorKey: ViewWorkoutPlansRoute.$parentNavigatorKey,
                   factory: $ViewWorkoutPlansRoute._fromState,
                 ),
                 GoRouteData.$route(
                   path: 'view-all-diet-plan',
                   hasOverriddenOnExit: false,
+                  parentNavigatorKey: ViewAllDietRoute.$parentNavigatorKey,
                   factory: $ViewAllDietRoute._fromState,
                 ),
               ],
@@ -120,6 +124,15 @@ RouteBase get $coachAppRoute => ShellRouteData.$route(
                   hasOverriddenOnExit: false,
                   parentNavigatorKey: ViewUserScreenRoute.$parentNavigatorKey,
                   factory: $ViewUserScreenRoute._fromState,
+                  routes: [
+                    GoRouteData.$route(
+                      path: 'analytics',
+                      hasOverriddenOnExit: false,
+                      parentNavigatorKey:
+                          ViewUserFitnessAnalysisRoute.$parentNavigatorKey,
+                      factory: $ViewUserFitnessAnalysisRoute._fromState,
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -208,6 +221,40 @@ RouteBase get $coachAppRoute => ShellRouteData.$route(
       hasOverriddenOnExit: false,
       factory: $CoachVoiceCallRoute._fromState,
     ),
+    GoRouteData.$route(
+      path: '/coach/workout',
+      hasOverriddenOnExit: false,
+      factory: $CoachWorkoutRoute._fromState,
+      routes: [
+        GoRouteData.$route(
+          path: 'workout-details',
+          hasOverriddenOnExit: false,
+          factory: $CoachWorkoutDetailsRoute._fromState,
+        ),
+        GoRouteData.$route(
+          path: 'workout-category',
+          hasOverriddenOnExit: false,
+          factory: $CoachWorkoutCategoryRoute._fromState,
+        ),
+      ],
+    ),
+    GoRouteData.$route(
+      path: '/coach/diet',
+      hasOverriddenOnExit: false,
+      factory: $CoachDietRoute._fromState,
+      routes: [
+        GoRouteData.$route(
+          path: 'category/:categoryId',
+          hasOverriddenOnExit: false,
+          factory: $CoachDietCategoryScreenRoute._fromState,
+        ),
+        GoRouteData.$route(
+          path: 'diet-details',
+          hasOverriddenOnExit: false,
+          factory: $CoachDietDetailsRoute._fromState,
+        ),
+      ],
+    ),
   ],
 );
 
@@ -291,7 +338,9 @@ mixin $CreatePersonalisedGuidanceRoute on GoRouteData {
 
 mixin $ViewWorkoutPlansRoute on GoRouteData {
   static ViewWorkoutPlansRoute _fromState(GoRouterState state) =>
-      const ViewWorkoutPlansRoute();
+      ViewWorkoutPlansRoute($extra: state.extra as UserEntity);
+
+  ViewWorkoutPlansRoute get _self => this as ViewWorkoutPlansRoute;
 
   @override
   String get location => GoRouteData.$location(
@@ -299,22 +348,26 @@ mixin $ViewWorkoutPlansRoute on GoRouteData {
   );
 
   @override
-  void go(BuildContext context) => context.go(location);
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
 
   @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
 
   @override
   void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
+      context.pushReplacement(location, extra: _self.$extra);
 
   @override
-  void replace(BuildContext context) => context.replace(location);
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 mixin $ViewAllDietRoute on GoRouteData {
   static ViewAllDietRoute _fromState(GoRouterState state) =>
-      const ViewAllDietRoute();
+      ViewAllDietRoute($extra: state.extra as UserEntity);
+
+  ViewAllDietRoute get _self => this as ViewAllDietRoute;
 
   @override
   String get location => GoRouteData.$location(
@@ -322,17 +375,19 @@ mixin $ViewAllDietRoute on GoRouteData {
   );
 
   @override
-  void go(BuildContext context) => context.go(location);
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
 
   @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
 
   @override
   void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
+      context.pushReplacement(location, extra: _self.$extra);
 
   @override
-  void replace(BuildContext context) => context.replace(location);
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 mixin $CoachMutaStoreRoute on GoRouteData {
@@ -637,6 +692,37 @@ mixin $ViewUserScreenRoute on GoRouteData {
       context.replace(location, extra: _self.$extra);
 }
 
+mixin $ViewUserFitnessAnalysisRoute on GoRouteData {
+  static ViewUserFitnessAnalysisRoute _fromState(GoRouterState state) =>
+      ViewUserFitnessAnalysisRoute(
+        chatId: state.pathParameters['chatId']!,
+        $extra: state.extra as UserEntity,
+      );
+
+  ViewUserFitnessAnalysisRoute get _self =>
+      this as ViewUserFitnessAnalysisRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/coach/chat/${Uri.encodeComponent(_self.chatId)}/view-user/analytics',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
 mixin $CoachUserProfileRoute on GoRouteData {
   static CoachUserProfileRoute _fromState(GoRouterState state) =>
       const CoachUserProfileRoute();
@@ -914,4 +1000,159 @@ mixin $CoachVoiceCallRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachWorkoutRoute on GoRouteData {
+  static CoachWorkoutRoute _fromState(GoRouterState state) =>
+      const CoachWorkoutRoute();
+
+  @override
+  String get location => GoRouteData.$location('/coach/workout');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachWorkoutDetailsRoute on GoRouteData {
+  static CoachWorkoutDetailsRoute _fromState(GoRouterState state) =>
+      CoachWorkoutDetailsRoute($extra: state.extra as WorkoutPlanEntity?);
+
+  CoachWorkoutDetailsRoute get _self => this as CoachWorkoutDetailsRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/coach/workout/workout-details');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+mixin $CoachWorkoutCategoryRoute on GoRouteData {
+  static CoachWorkoutCategoryRoute _fromState(GoRouterState state) =>
+      CoachWorkoutCategoryRoute(
+        categoryName: state.uri.queryParameters['category-name']!,
+        categoryId: state.uri.queryParameters['category-id']!,
+      );
+
+  CoachWorkoutCategoryRoute get _self => this as CoachWorkoutCategoryRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/coach/workout/workout-category',
+    queryParams: {
+      'category-name': _self.categoryName,
+      'category-id': _self.categoryId,
+    },
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachDietRoute on GoRouteData {
+  static CoachDietRoute _fromState(GoRouterState state) =>
+      const CoachDietRoute();
+
+  @override
+  String get location => GoRouteData.$location('/coach/diet');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachDietCategoryScreenRoute on GoRouteData {
+  static CoachDietCategoryScreenRoute _fromState(GoRouterState state) =>
+      CoachDietCategoryScreenRoute(
+        categoryId: state.pathParameters['categoryId']!,
+        categoryName: state.uri.queryParameters['category-name']!,
+      );
+
+  CoachDietCategoryScreenRoute get _self =>
+      this as CoachDietCategoryScreenRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/coach/diet/category/${Uri.encodeComponent(_self.categoryId)}',
+    queryParams: {'category-name': _self.categoryName},
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachDietDetailsRoute on GoRouteData {
+  static CoachDietDetailsRoute _fromState(GoRouterState state) =>
+      CoachDietDetailsRoute($extra: state.extra as DietPlanEntity?);
+
+  CoachDietDetailsRoute get _self => this as CoachDietDetailsRoute;
+
+  @override
+  String get location => GoRouteData.$location('/coach/diet/diet-details');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }

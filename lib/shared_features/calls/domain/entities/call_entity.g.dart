@@ -27,8 +27,8 @@ Map<String, dynamic> _$CallEntityToJson(_CallEntity instance) =>
       'channelId': instance.channelId,
       'token': instance.token,
       'agoraUid': instance.agoraUid,
-      'callInitiator': instance.callInitiator,
-      'callRecipient': instance.callRecipient,
+      'callInitiator': instance.callInitiator.toJson(),
+      'callRecipient': instance.callRecipient.toJson(),
       'callType': _$CallTypeEnumMap[instance.callType]!,
       'callStatus': _$CallStatusEnumMap[instance.callStatus]!,
     };

@@ -6,7 +6,6 @@ import 'package:muta_app/shared_features/muta_store/presentation/routes/muta_sto
 
 import 'package:muta_app/user_app/features/workout_plans/presentation/routes/workout_route.dart';
 
-import '../../shared_features/chats/presentation/routes/user_chat_routes.dart';
 import '../../shared_features/forum/presentation/routes/user_forum_route.dart';
 import '../../user_app/features/home/presentation/route/home_route.dart';
 
@@ -21,7 +20,6 @@ const userBottomNavShellRoute = TypedShellRoute<UserBottomNavShellRouteData>(
     dietRoute,
     workoutRoute,
     userMutaStoreRoute,
-    userChatRoute,
     userForumRoute,
     giftSubscriptionRoute,
   ],

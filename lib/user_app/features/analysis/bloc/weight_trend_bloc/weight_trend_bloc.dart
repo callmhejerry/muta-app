@@ -31,6 +31,7 @@ class WeightTrendBloc extends Bloc<WeightTrendBlocEvent, WeightTrendBlocState> {
       );
       final response = await analysisRepository.getWeightTrend(
         range: event.range,
+        userId: event.userId,
       );
 
       DateTime? first = response.dataPoints.firstOrNull?.date;
@@ -75,6 +76,7 @@ class WeightTrendBloc extends Bloc<WeightTrendBlocEvent, WeightTrendBlocState> {
       emit(state.copyWith(stateStatus: .loading, selectedRange: event.range));
       final response = await analysisRepository.getWeightTrend(
         range: event.range,
+        userId: event.userId,
       );
 
       DateTime? first = response.dataPoints.firstOrNull?.date;

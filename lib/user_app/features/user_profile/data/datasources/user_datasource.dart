@@ -103,9 +103,10 @@ class UserDatasource {
     return UserResponseDto.fromJson(response['data']['data']);
   }
 
-  Future<UserResponseDto> getUserAccount() async {
+  Future<UserResponseDto> getUserAccount({String? userId}) async {
     final response = await appClient.get(
       path: UserEndpoint.getAccount,
+      queryParameters: {"userId": ?userId},
       options: Options(
         receiveTimeout: Duration(seconds: 10),
         sendTimeout: Duration(seconds: 10),

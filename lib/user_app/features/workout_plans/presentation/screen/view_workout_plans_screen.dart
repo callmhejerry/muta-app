@@ -56,74 +56,67 @@ class _ViewWorkoutPlansScreenState extends State<ViewWorkoutPlansScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text('Workout Plans', style: AppText.bodyLarge),
+        actions: [
+          BlocBuilder<WorkoutScreenBloc, WorkoutScreenBlocState>(
+            builder: (context, state) {
+              if (state.mode is BrowseMode &&
+                  (state.mode as BrowseMode)
+                          .feeds[(state.mode as BrowseMode).currentKey]
+                          ?.items
+                          .isNotEmpty ==
+                      true) {
+                return CustomPopupMenu(
+                  popupMenuController: sortPopupMenuController,
+                  relativePosition: Offset(-150, 35), // Fixed position
+                  width: 176,
+                  height: 275,
+                  backgroundColor: Colors.white,
+                  borderRadius: 7,
+                  border: Border.all(color: Color(0xffD1D5DB)),
+                  boxShadow: [
+                    BoxShadow(
+                      offset: Offset(0, 4),
+                      color: Colors.black.withValues(alpha: .16),
+                      blurRadius: 4,
+                    ),
+                  ],
+                  content: SortWorkoutPlanPopupMenu(
+                    ratingAsc: () {
+                      workoutScreenBloc.sortByRating(SortOrder.asc);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                    ratingDes: () {
+                      workoutScreenBloc.sortByRating(SortOrder.des);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                    usersAsc: () {
+                      workoutScreenBloc.sortByNumberOfUser(SortOrder.asc);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                    usersDes: () {
+                      workoutScreenBloc.sortByNumberOfUser(SortOrder.des);
+                      sortPopupMenuController.removeOverlay();
+                    },
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: SvgPicture.asset('assets/svgs/sort.svg'),
+                  ),
+                );
+              }
+
+              return SizedBox.shrink();
+            },
+          ),
+          Gap(16),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-              child: Row(
-                children: [
-                  Text('Workout Plans', style: AppText.bodyLarge),
-                  Spacer(),
-                  BlocBuilder<WorkoutScreenBloc, WorkoutScreenBlocState>(
-                    builder: (context, state) {
-                      if (state.mode is BrowseMode &&
-                          (state.mode as BrowseMode)
-                                  .feeds[(state.mode as BrowseMode).currentKey]
-                                  ?.items
-                                  .isNotEmpty ==
-                              true) {
-                        return CustomPopupMenu(
-                          popupMenuController: sortPopupMenuController,
-                          relativePosition: Offset(-150, 35), // Fixed position
-                          width: 176,
-                          height: 275,
-                          backgroundColor: Colors.white,
-                          borderRadius: 7,
-                          border: Border.all(color: Color(0xffD1D5DB)),
-                          boxShadow: [
-                            BoxShadow(
-                              offset: Offset(0, 4),
-                              color: Colors.black.withValues(alpha: .16),
-                              blurRadius: 4,
-                            ),
-                          ],
-                          content: SortWorkoutPlanPopupMenu(
-                            ratingAsc: () {
-                              workoutScreenBloc.sortByRating(SortOrder.asc);
-                              sortPopupMenuController.removeOverlay();
-                            },
-                            ratingDes: () {
-                              workoutScreenBloc.sortByRating(SortOrder.des);
-                              sortPopupMenuController.removeOverlay();
-                            },
-                            usersAsc: () {
-                              workoutScreenBloc.sortByNumberOfUser(
-                                SortOrder.asc,
-                              );
-                              sortPopupMenuController.removeOverlay();
-                            },
-                            usersDes: () {
-                              workoutScreenBloc.sortByNumberOfUser(
-                                SortOrder.des,
-                              );
-                              sortPopupMenuController.removeOverlay();
-                            },
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(4.0),
-                            child: SvgPicture.asset('assets/svgs/sort.svg'),
-                          ),
-                        );
-                      }
-
-                      return SizedBox.shrink();
-                    },
-                  ),
-                ],
-              ),
-            ),
             Expanded(
               child: BlocBuilder<WorkoutScreenBloc, WorkoutScreenBlocState>(
                 builder: (context, state) {

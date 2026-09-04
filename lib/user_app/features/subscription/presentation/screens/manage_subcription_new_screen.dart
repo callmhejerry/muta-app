@@ -12,6 +12,7 @@ import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 import '../../entities/active_subscriptoin_plan_entity.dart';
 import '../routes/subscription_route.dart';
+import '../widgets/show_cancel_subscription_modal.dart';
 
 class ManageSubscriptionNewScreen extends StatefulWidget {
   const ManageSubscriptionNewScreen({super.key});
@@ -417,10 +418,12 @@ class _PremiumSubscriptionCard extends StatelessWidget {
           ),
           Gap(20),
           AppSecondaryButton(
-            onTap: () {},
+            onTap: () async {
+              await showCancelSubscriptionModal(context: context);
+            },
             color: AppColors.accent,
             child: Text(
-              "Manage plan",
+              "Cancel Subscription",
               style: AppText.buttonText.copyWith(color: AppColors.accent),
             ),
           ),

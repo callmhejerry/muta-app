@@ -11,5 +11,6 @@ abstract class CallUserEntity with _$CallUserEntity {
     String? imageUrl,
   }) = _CallUserEntity;
 
-  factory CallUserEntity.fromJson(Map<String, dynamic> json) => _$CallUserEntityFromJson(json);
+  factory CallUserEntity.fromJson(Map<String, dynamic> json) =>
+      _$CallUserEntityFromJson(json);
 }

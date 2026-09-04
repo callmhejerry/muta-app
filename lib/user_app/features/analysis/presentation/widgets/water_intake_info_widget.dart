@@ -8,7 +8,12 @@ import 'package:muta_app/user_app/features/analysis/presentation/widgets/update_
 
 class WaterIntakeInfoWidget extends StatelessWidget {
   final double? waterIntake;
-  const WaterIntakeInfoWidget({super.key, required this.waterIntake});
+  final bool canChangeWaterIntake;
+  const WaterIntakeInfoWidget({
+    super.key,
+    required this.waterIntake,
+    this.canChangeWaterIntake = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -77,45 +82,47 @@ class WaterIntakeInfoWidget extends StatelessWidget {
               return Text('${index}L');
             }),
           ),
-          Gap(37),
-          InkWell(
-            borderRadius: BorderRadius.circular(36),
-            onTap: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                useRootNavigator: true,
-                useSafeArea: true,
-                backgroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(45),
-                    topRight: Radius.circular(45),
+          if (canChangeWaterIntake) ...[
+            Gap(37),
+            InkWell(
+              borderRadius: BorderRadius.circular(36),
+              onTap: () {
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  useRootNavigator: true,
+                  useSafeArea: true,
+                  backgroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(45),
+                      topRight: Radius.circular(45),
+                    ),
                   ),
+                  builder: (context) {
+                    return UpdateWaterIntakeBottomSheet();
+                  },
+                );
+              },
+              child: Container(
+                height: 34,
+                width: 302,
+                decoration: BoxDecoration(
+                  border: Border.all(width: 1.4, color: AppColors.primaryColor),
+                  borderRadius: BorderRadius.circular(36),
                 ),
-                builder: (context) {
-                  return UpdateWaterIntakeBottomSheet();
-                },
-              );
-            },
-            child: Container(
-              height: 34,
-              width: 302,
-              decoration: BoxDecoration(
-                border: Border.all(width: 1.4, color: AppColors.primaryColor),
-                borderRadius: BorderRadius.circular(36),
-              ),
-              child: Center(
-                child: Text(
-                  'Update Water Intake',
-                  style: AppText.smallText.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primaryColor,
+                child: Center(
+                  child: Text(
+                    'Update Water Intake',
+                    style: AppText.smallText.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primaryColor,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );

@@ -7,7 +7,6 @@ import 'package:muta_app/shared_features/authentication/domain/usecases/login_us
 import 'package:muta_app/shared_features/authentication/domain/usecases/sign_in_with_apple_usecase.dart';
 import 'package:muta_app/shared_features/authentication/domain/usecases/sign_in_with_google_usecase.dart';
 
-import 'package:muta_app/core/router/router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 import '../../../../user_app/features/home/presentation/route/home_route.dart';

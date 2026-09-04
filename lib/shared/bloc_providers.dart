@@ -127,6 +127,13 @@ final List<SingleChildWidget> userBlocProviders = [
     create: (context) => AnalysisScreenBloc(analysisrepository: sl()),
   ),
   BlocProvider(create: (context) => WeightTrendBloc(analysisRepository: sl())),
+  BlocProvider(
+    create: (context) => CoachRecommendedDietPlanBloc(dietPlanRepository: sl()),
+  ),
+  BlocProvider(
+    create: (context) =>
+        CoachRecommendedWorkoutPlanBloc(workoutPlanRepository: sl()),
+  ),
 ];
 
 final List<SingleChildWidget> coachBlocProviders = [
