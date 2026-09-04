@@ -25,7 +25,7 @@ class AnalysisRepository implements IAnalysisrepository {
   Future<double?> getBmi({String? userId}) async {
     final weightTrend = await analysisDatasource.getWeightTrend(userId: userId);
 
-    return weightTrend.currentWeight;
+    return weightTrend.bmi;
   }
 
   @override

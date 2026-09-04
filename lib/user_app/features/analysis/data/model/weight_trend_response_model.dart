@@ -1,5 +1,6 @@
 class WeightTrendResponse {
   final double? currentWeight;
+  final double? bmi;
   final double? previousWeight;
   final double? growthPercentage;
   final String? trendDirection;
@@ -11,6 +12,7 @@ class WeightTrendResponse {
     required this.growthPercentage,
     required this.dataPoints,
     required this.trendDirection,
+    required this.bmi,
   });
 
   factory WeightTrendResponse.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class WeightTrendResponse {
         .toList();
 
     return WeightTrendResponse(
+      bmi: json["summary"]["bmi"],
       trendDirection: json['summary']['trend_direction'],
       currentWeight: json['summary']['current_weight']?.toDouble(),
       previousWeight: json['summary']['previous_weight']?.toDouble(),
