@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/update_water_intake_bottom_sheet.dart';
 
 class WaterIntakeInfoWidget extends StatelessWidget {
@@ -99,8 +101,11 @@ class WaterIntakeInfoWidget extends StatelessWidget {
                       topRight: Radius.circular(45),
                     ),
                   ),
-                  builder: (context) {
-                    return UpdateWaterIntakeBottomSheet();
+                  builder: (_) {
+                    return BlocProvider<AnalysisScreenBloc>.value(
+                      value: context.read(),
+                      child: UpdateWaterIntakeBottomSheet(),
+                    );
                   },
                 );
               },

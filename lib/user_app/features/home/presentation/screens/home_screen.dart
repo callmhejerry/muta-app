@@ -132,7 +132,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               NotificationBlocState
                             >(
                               builder: (context, state) {
-                                print(state.unreadNotificationCount);
                                 return Badge.count(
                                   count: state.unreadNotificationCount ?? 0,
                                   isLabelVisible:

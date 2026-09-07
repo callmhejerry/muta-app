@@ -22,11 +22,11 @@ class WeightTrendResponse {
         .toList();
 
     return WeightTrendResponse(
-      bmi: json["summary"]["bmi"],
-      trendDirection: json['summary']['trend_direction'],
-      currentWeight: json['summary']['current_weight']?.toDouble(),
-      previousWeight: json['summary']['previous_weight']?.toDouble(),
-      growthPercentage: json['summary']['growth_percentage']?.toDouble(),
+      bmi: json["summary"]?["bmi"],
+      trendDirection: json['summary']?['trend_direction'],
+      currentWeight: json['summary']?['current_weight']?.toDouble(),
+      previousWeight: json['summary']?['previous_weight']?.toDouble(),
+      growthPercentage: json['summary']?['growth_percentage']?.toDouble(),
       dataPoints: points,
     );
   }

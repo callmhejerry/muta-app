@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/user_app/features/analysis/entities/sleep_log_entity.dart';
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/sleep_bar_chart_widget.dart';
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/update_sleep_bottom_sheet.dart';
+import 'package:muta_app/user_app/route/user_app_route.dart';
 
 class SleepHoursInfoWidget extends StatelessWidget {
   final List<SleepLogEntity> sleepLogs;
@@ -65,8 +68,11 @@ class SleepHoursInfoWidget extends StatelessWidget {
                       topRight: Radius.circular(45),
                     ),
                   ),
-                  builder: (context) {
-                    return UpdateSleepBottomSheet();
+                  builder: (_) {
+                    return BlocProvider<AnalysisScreenBloc>.value(
+                      value: context.read<AnalysisScreenBloc>(),
+                      child: UpdateSleepBottomSheet(),
+                    );
                   },
                 );
               },
