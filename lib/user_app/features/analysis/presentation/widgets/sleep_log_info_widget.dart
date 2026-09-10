@@ -9,7 +9,6 @@ import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/an
 import 'package:muta_app/user_app/features/analysis/entities/sleep_log_entity.dart';
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/sleep_bar_chart_widget.dart';
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/update_sleep_bottom_sheet.dart';
-import 'package:muta_app/user_app/route/user_app_route.dart';
 
 class SleepHoursInfoWidget extends StatelessWidget {
   final List<SleepLogEntity> sleepLogs;

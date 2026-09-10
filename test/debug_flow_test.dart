@@ -48,7 +48,6 @@ void main() {
 
     // Check current router location
     final router = AppRouter.router;
-    final lastMatch = router.routerDelegate.currentConfiguration.last;
     final matchList = router.routerDelegate.currentConfiguration.matches;
     final path = matchList.last.matchedLocation;
     debugPrint('Current path: $path');

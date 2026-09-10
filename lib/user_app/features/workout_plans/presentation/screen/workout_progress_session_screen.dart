@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/user_app/features/workout_plans/bloc/workout_session_bloc/workout_session_bloc.dart';
 import 'package:muta_app/user_app/features/workout_plans/bloc/workout_session_bloc/workout_session_state.dart';
 import 'package:muta_app/user_app/features/workout_plans/domain/entities/workout_exercise_entity.dart';
@@ -182,7 +183,16 @@ class _WorkoutSessionProgressScreenState
                                       WorkoutExerciseType.timeBased)
                                     InkWell(
                                       onTap: () {
-                                        restartCount();
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            return Dialog(
+                                              child: RestartDialog(
+                                                restart: restartCount,
+                                              ),
+                                            );
+                                          },
+                                        );
                                       },
                                       child: Padding(
                                         padding: const EdgeInsets.all(4.0),
@@ -437,6 +447,63 @@ class _WorkoutSessionProgressScreenState
           ],
         );
       },
+    );
+  }
+}
+
+class RestartDialog extends StatelessWidget {
+  final VoidCallback restart;
+  const RestartDialog({super.key, required this.restart});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: .all(24),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: .circular(8),
+      ),
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          Text(
+            "Are you sure you want to restart\nthis workout?",
+            textAlign: .center,
+            style: TextStyle(fontSize: 15, fontWeight: .w600),
+          ),
+          Gap(30),
+          Row(
+            spacing: 20,
+            children: [
+              Expanded(
+                child: AppSecondaryButton(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: Text(
+                    "Cancel",
+                    style: AppText.buttonText.copyWith(
+                      color: AppColors.primaryColor,
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: AppPrimaryButton(
+                  onTap: () {
+                    context.pop();
+                    restart();
+                  },
+                  child: Text(
+                    "Yes, restart",
+                    style: AppText.buttonText.copyWith(color: Colors.white),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
