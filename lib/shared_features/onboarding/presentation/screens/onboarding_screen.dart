@@ -144,23 +144,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Column(
                     children: [
                       Gap(24),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          SvgPicture.asset('assets/logo/app_logo.svg'),
-                          TextButton(
-                            onPressed: () {
-                              const WelcomeRoute().go(context);
-                            },
-                            child: Text(
-                              "SKIP",
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: AppColors.brandWhite,
+                      ListenableBuilder(
+                        listenable: pageController,
+                        builder: (context, child) {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Visibility.maintain(
+                                visible: pageIndex > 0,
+                                child: IconButton(
+                                  onPressed: () {
+                                    if (pageIndex > 0) {
+                                      pageController.previousPage(
+                                        duration: Duration(milliseconds: 200),
+                                        curve: Curves.easeOut,
+                                      );
+                                    }
+                                  },
+                                  icon: Icon(
+                                    Icons.arrow_back,
+                                    color: Colors.white,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                        ],
+                              SvgPicture.asset('assets/logo/app_logo.svg'),
+                              Visibility.maintain(
+                                visible: false,
+                                child: IconButton(
+                                  onPressed: () {},
+                                  icon: Icon(
+                                    Icons.arrow_forward,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                       Gap(90),
                       Expanded(
@@ -188,28 +208,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             return Row(
                               spacing: 26,
                               children: [
-                                Expanded(
-                                  child: AppGrayButton(
-                                    child: Text(
-                                      'Previous',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w700,
-                                        fontSize: 16,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    onTap: () {
-                                      pageController.previousPage(
-                                        duration: Duration(milliseconds: 300),
-                                        curve: Curves.easeInOut,
-                                      );
-                                    },
-                                  ),
-                                ),
+                                // Expanded(
+                                //   child: AppGrayButton(
+                                //     child: Text(
+                                //       'Previous',
+                                //       style: TextStyle(
+                                //         fontWeight: FontWeight.w700,
+                                //         fontSize: 16,
+                                //         color: Colors.white,
+                                //       ),
+                                //     ),
+                                //     onTap: () {
+                                //       pageController.previousPage(
+                                //         duration: Duration(milliseconds: 300),
+                                //         curve: Curves.easeInOut,
+                                //       );
+                                //     },
+                                //   ),
+                                // ),
                                 Expanded(
                                   child: AppPrimaryButton(
                                     child: Text(
-                                      'Next',
+                                      'Continue',
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         fontSize: 16,
@@ -234,7 +254,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           }
                           return AppPrimaryButton(
                             child: Text(
-                              'Next',
+                              'Continue',
                               style: TextStyle(
                                 fontWeight: FontWeight.w700,
                                 fontSize: 16,

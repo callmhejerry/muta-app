@@ -168,6 +168,13 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           path: '/user/forum',
           hasOverriddenOnExit: false,
           factory: $ForumRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'view-user',
+              hasOverriddenOnExit: false,
+              factory: $ForumViewUserProfileRoute._fromState,
+            ),
+          ],
         ),
         GoRouteData.$route(
           path: '/gift-subcription',
@@ -970,12 +977,50 @@ mixin $ForumRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin $GiftSubscriptionRoute on GoRouteData {
-  static GiftSubscriptionRoute _fromState(GoRouterState state) =>
-      const GiftSubscriptionRoute();
+mixin $ForumViewUserProfileRoute on GoRouteData {
+  static ForumViewUserProfileRoute _fromState(GoRouterState state) =>
+      ForumViewUserProfileRoute($extra: state.extra as UserEntity);
+
+  ForumViewUserProfileRoute get _self => this as ForumViewUserProfileRoute;
 
   @override
-  String get location => GoRouteData.$location('/gift-subcription');
+  String get location => GoRouteData.$location('/user/forum/view-user');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
+}
+
+mixin $GiftSubscriptionRoute on GoRouteData {
+  static GiftSubscriptionRoute _fromState(GoRouterState state) =>
+      GiftSubscriptionRoute(
+        email: state.uri.queryParameters['email'],
+        firstName: state.uri.queryParameters['first-name'],
+        phoneNumber: state.uri.queryParameters['phone-number'],
+      );
+
+  GiftSubscriptionRoute get _self => this as GiftSubscriptionRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/gift-subcription',
+    queryParams: {
+      if (_self.email != null) 'email': _self.email,
+      if (_self.firstName != null) 'first-name': _self.firstName,
+      if (_self.phoneNumber != null) 'phone-number': _self.phoneNumber,
+    },
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -196,10 +196,18 @@ class RedeemSubscriptionRoute extends GoRouteData
 }
 
 class GiftSubscriptionRoute extends GoRouteData with $GiftSubscriptionRoute {
-  const GiftSubscriptionRoute();
+  final String? phoneNumber;
+  final String? email;
+  final String? firstName;
+
+  const GiftSubscriptionRoute({this.email, this.firstName, this.phoneNumber});
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const GiftSubscriptionScreen();
+      GiftSubscriptionScreen(
+        emailAddress: email,
+        firstName: firstName,
+        phoneNumber: phoneNumber,
+      );
 }
 
 class SelectPlanRoute extends GoRouteData with $SelectPlanRoute {

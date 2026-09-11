@@ -4,6 +4,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -227,7 +228,33 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ],
                       ),
-                      Gap(30),
+                      Gap(5),
+                      InkWell(
+                        onTap: () {
+                          switch (AppConfig.userType) {
+                            case UserType.coach:
+                              AppConfig.setUserType(UserType.user);
+                            case UserType.user:
+                              AppConfig.setUserType(UserType.coach);
+                          }
+                          const LoginRoute().pushReplacement(context);
+                        },
+                        child: Padding(
+                          padding: .symmetric(vertical: 10.0),
+                          child: Text(
+                            switch (AppConfig.userType) {
+                              .coach => 'Join as a User',
+                              .user => "Join as a Coach",
+                            },
+                            style: AppText.buttonText.copyWith(
+                              color: AppColors.primaryColor,
+                              fontSize: 16,
+                              fontWeight: .w500,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Gap(20),
                     ],
                   ),
                 ),

@@ -115,27 +115,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             const LoginRoute().push(context);
                           },
                           child: Text(
-                            'Continue as a User',
+                            // 'Continue as a User',
+                            "Continue",
                             style: AppText.buttonText,
                           ),
                         ),
 
                         Gap(23),
-
-                        InkWell(
-                          onTap: () {
-                            AppConfig.setUserType(UserType.coach);
-                            const LoginRoute().push(context);
-                          },
-                          child: Padding(
-                            padding: .symmetric(vertical: 10.0),
-                            child: Text(
-                              'Continue as a Coach',
-                              style: AppText.buttonText.copyWith(fontSize: 12),
-                            ),
-                          ),
-                        ),
-                        Gap(30),
                       ],
                     ),
                   ),

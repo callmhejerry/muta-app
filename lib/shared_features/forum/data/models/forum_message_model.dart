@@ -1,5 +1,7 @@
 import 'package:muta_app/shared_features/forum/entity/forum_message_entity.dart';
 
+import '../../../../user_app/features/user_profile/data/models/user_response_dto.dart';
+
 class ForumMessageModel {
   final String id;
   final String roomId;
@@ -7,7 +9,7 @@ class ForumMessageModel {
   final DateTime createdAt;
   final DateTime updatedAt;
   final String messageType;
-  final MessageSender? sender;
+  final UserResponseDto sender;
   final String message;
   final int likesCount;
   final bool isLikedByMe;
@@ -26,10 +28,15 @@ class ForumMessageModel {
   });
 
   factory ForumMessageModel.fromJson(Map<String, dynamic> json) {
-    final MessageSender? sender = switch (json['senderId']) {
-      Map<String, dynamic> value => MessageSender.fromJson(value),
+    final UserResponseDto? sender = switch (json['senderId']) {
+      Map<String, dynamic> value => UserResponseDto.fromJson(value),
       _ => null,
     };
+
+    if (sender == null) {
+      throw Exception("Forum message Sender is null");
+    }
+
     final List<String> readyBy = switch (json['readBy']) {
       List<Map<String, dynamic>> value => List<Map<String, dynamic>>.from(
         value,
@@ -56,33 +63,13 @@ class ForumMessageModel {
     return messages.map((m) => ForumMessageModel.fromJson(m)).toList();
   }
 
-  static ForumMessageModel sample = ForumMessageModel(
-    updatedAt: DateTime.now(),
-    createdAt: DateTime.now(),
-    id: '',
-    isLikedByMe: false,
-    likesCount: 0,
-    message: '',
-    messageType: 'text',
-    readBy: [],
-    roomId: '',
-    sender: MessageSender(
-      id: '',
-      image: null,
-      firstName: 'unknown',
-      lastName: '',
-    ),
-  );
-
   ForumMessageEntity toEntity() {
     return ForumMessageEntity(
       forumId: roomId,
       id: id,
       content: message,
       createdAt: createdAt,
-      authorId: sender?.id,
-      authorName: sender?.firstName ?? "Unknown",
-      authorImage: sender?.image,
+      author: sender.toUserEntity(),
       reactionsCount: likesCount,
       messageStatus: ForumMessageEntityStatus.sent,
     );
@@ -101,32 +88,5 @@ class ForumMessageModel {
       likesCount: likesCount,
       isLikedByMe: isLikedByMe,
     );
-  }
-}
-
-class MessageSender {
-  final String id;
-  final String firstName;
-  final String lastName;
-  final String? image;
-
-  MessageSender({
-    required this.id,
-    required this.image,
-    required this.firstName,
-    required this.lastName,
-  });
-
-  factory MessageSender.fromJson(Map<String, dynamic> json) {
-    return MessageSender(
-      id: json['_id'],
-      image: json['image']['imageUrl'],
-      firstName: json['firstName'] ?? json['email'] ?? 'unknown',
-      lastName: json['lastName'] ?? json['email'] ?? 'unknown',
-    );
-  }
-
-  static List<MessageSender> fromList(List readby) {
-    return readby.map((rb) => MessageSender.fromJson(rb)).toList();
   }
 }

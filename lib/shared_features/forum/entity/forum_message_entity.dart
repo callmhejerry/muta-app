@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:muta_app/user_app/features/user_profile/domain/entities/user_entity.dart';
 
 enum ForumMessageEntityStatus { sending, sent, failed }
 
@@ -7,9 +8,7 @@ class ForumMessageEntity extends ChangeNotifier {
   final String forumId;
   final String content;
   final DateTime createdAt;
-  final String? authorId;
-  String authorName;
-  final String? authorImage;
+  final UserEntity author;
   int reactionsCount;
   final bool isDeletedByAdmin;
   ForumMessageEntityStatus messageStatus;
@@ -20,9 +19,7 @@ class ForumMessageEntity extends ChangeNotifier {
     required this.id,
     required this.content,
     required this.createdAt,
-    required this.authorId,
-    required this.authorName,
-    required this.authorImage,
+    required this.author,
     required this.reactionsCount,
     required this.messageStatus,
     this.isDeletedByAdmin = false,
@@ -35,9 +32,7 @@ class ForumMessageEntity extends ChangeNotifier {
       id: json['id'],
       content: json['content'],
       createdAt: DateTime.parse(json['createdAt']).toLocal(),
-      authorId: json['authorId'],
-      authorName: json['authorName'],
-      authorImage: json['authorImage'],
+      author: UserEntity.fromJson(json['author']),
       reactionsCount: json['reactionsCount'],
       isLiked: json['isLiked'],
       messageStatus: ForumMessageEntityStatus.values.byName(
@@ -76,9 +71,7 @@ class ForumMessageEntity extends ChangeNotifier {
     String? id,
     String? content,
     DateTime? createdAt,
-    String? authorId,
-    String? authorName,
-    String? authorImage,
+    UserEntity? author,
     int? reactionsCount,
     bool? isDeletedByAdmin,
     bool? isLiked,
@@ -90,9 +83,7 @@ class ForumMessageEntity extends ChangeNotifier {
       messageStatus: messageStatus ?? this.messageStatus,
       content: content ?? this.content,
       createdAt: createdAt ?? this.createdAt,
-      authorId: authorId ?? this.authorId,
-      authorName: authorName ?? this.authorName,
-      authorImage: authorImage ?? this.authorImage,
+      author: author ?? this.author,
       reactionsCount: reactionsCount ?? this.reactionsCount,
       isDeletedByAdmin: isDeletedByAdmin ?? this.isDeletedByAdmin,
       isLiked: isLiked ?? this.isLiked,
@@ -101,7 +92,7 @@ class ForumMessageEntity extends ChangeNotifier {
 
   @override
   String toString() {
-    return 'ForumMessageEntity(id: $id, content: $content, createdAt: $createdAt, authorId: $authorId)';
+    return 'ForumMessageEntity(id: $id, content: $content, createdAt: $createdAt, authorId: ${author.id})';
   }
 
   Map<String, dynamic> toJson() {
@@ -110,49 +101,10 @@ class ForumMessageEntity extends ChangeNotifier {
       'forumId': forumId,
       'content': content,
       'createdAt': createdAt.toIso8601String(),
-      'authorId': authorId,
-      'authorName': authorName,
-      'authorImage': authorImage,
+      'author': author.toJson(),
       'reactionsCount': reactionsCount,
       'isLiked': isLiked,
       'messageStatus': messageStatus.name,
     };
   }
-
-  static ForumMessageEntity sample = ForumMessageEntity(
-    forumId: '121',
-    id: '1',
-    content: 'This is a sample tweet for the forum.',
-    createdAt: DateTime.now(),
-    authorId: 'author123',
-    authorName: 'John Doe',
-    authorImage: 'https://images.app.goo.gl/i2BssBqPcCBzqQ859',
-    reactionsCount: 10,
-    messageStatus: ForumMessageEntityStatus.sending,
-  );
-
-  static List<ForumMessageEntity> sampleList = [
-    ForumMessageEntity(
-      id: '1',
-      forumId: '32',
-      messageStatus: ForumMessageEntityStatus.sending,
-      content: 'This is a sample tweet for the forum.',
-      createdAt: DateTime.now(),
-      authorId: 'author123',
-      authorName: 'John Doe',
-      authorImage: 'https://images.app.goo.gl/i2BssBqPcCBzqQ859',
-      reactionsCount: 10,
-    ),
-    ForumMessageEntity(
-      forumId: 'ere',
-      id: '2',
-      messageStatus: ForumMessageEntityStatus.sending,
-      content: 'Another sample tweet for testing purposes.',
-      createdAt: DateTime.now().subtract(Duration(days: 1)),
-      authorId: 'author456',
-      authorName: 'Jane Smith',
-      authorImage: 'https://images.app.goo.gl/i2BssBqPcCBzqQ859',
-      reactionsCount: 5,
-    ),
-  ];
 }

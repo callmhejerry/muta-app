@@ -9,7 +9,16 @@ import 'package:muta_app/core/widgets/app_text_field.dart';
 import '../routes/subscription_route.dart';
 
 class GiftSubscriptionScreen extends StatefulWidget {
-  const GiftSubscriptionScreen({super.key});
+  final String? firstName;
+  final String? emailAddress;
+  final String? phoneNumber;
+
+  const GiftSubscriptionScreen({
+    super.key,
+    required this.emailAddress,
+    required this.firstName,
+    required this.phoneNumber,
+  });
 
   @override
   State<GiftSubscriptionScreen> createState() => _GiftSubscriptionScreenState();
@@ -17,10 +26,19 @@ class GiftSubscriptionScreen extends StatefulWidget {
 
 class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
     with FormValidationMixin {
-  TextEditingController emailController = TextEditingController();
-  TextEditingController phoneController = TextEditingController();
-  TextEditingController firstNameController = TextEditingController();
-  TextEditingController customMessageController = TextEditingController();
+  late TextEditingController emailController;
+  late TextEditingController phoneController;
+  late TextEditingController firstNameController;
+  late TextEditingController customMessageController;
+
+  @override
+  void initState() {
+    super.initState();
+    emailController = TextEditingController(text: widget.emailAddress);
+    phoneController = TextEditingController(text: widget.phoneNumber);
+    firstNameController = TextEditingController(text: widget.firstName);
+    customMessageController = TextEditingController();
+  }
 
   @override
   void dispose() {

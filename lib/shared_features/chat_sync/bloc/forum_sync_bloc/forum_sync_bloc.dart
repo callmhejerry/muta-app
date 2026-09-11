@@ -154,9 +154,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
       id: UniqueKey().toString(),
       content: event.message,
       createdAt: DateTime.now(),
-      authorId: user!.id,
-      authorName: user!.firstName ?? user!.email,
-      authorImage: user!.image?.imageUrl,
+      author: user!,
       reactionsCount: 0,
       messageStatus: ForumMessageEntityStatus.sending,
     );

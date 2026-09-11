@@ -226,9 +226,7 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
       id: "",
       content: event.content,
       createdAt: DateTime.now(),
-      authorId: user.id,
-      authorName: user.firstName ?? user.email,
-      authorImage: user.image?.imageUrl,
+      author: user,
       reactionsCount: 0,
       messageStatus: ForumMessageEntityStatus.sending,
     );

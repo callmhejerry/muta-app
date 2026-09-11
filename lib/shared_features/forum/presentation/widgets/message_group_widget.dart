@@ -1,19 +1,23 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
+import 'package:muta_app/core/utils/app_config.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/shared_features/chat_sync/bloc/forum_sync_bloc/forum_sync_bloc.dart';
 import 'package:muta_app/shared_features/forum/entity/forum_message_entity.dart';
 import 'package:muta_app/shared_features/forum/entity/grouped_messages.dart';
+import 'package:muta_app/shared_features/forum/presentation/routes/user_forum_route.dart';
 import 'package:muta_app/shared_features/forum/presentation/widgets/forum_time_header.dart';
 import 'package:muta_app/user_app/features/user_profile/domain/repositories/user_repository.dart';
 import 'package:muta_app/locator.dart';
 import 'package:provider/provider.dart';
 
 import '../../../chat_sync/bloc/forum_sync_bloc/forum_sync_bloc_event.dart';
+import '../routes/coach_forum_route.dart';
 
 class MessageGroup extends StatelessWidget {
   final GroupedMessages groupedMessages;
@@ -112,27 +116,42 @@ class ForumMessageWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           ClipOval(
-                            child: SizedBox.square(
-                              dimension: 30,
-                              child: message.authorImage != null
-                                  ? CachedNetworkImage(
-                                      imageUrl: message.authorImage!,
-                                      fit: BoxFit.cover,
-                                      placeholder: (context, url) =>
-                                          Image.asset(
-                                            'assets/images/avatar.png',
-                                            fit: BoxFit.cover,
-                                          ),
-                                      errorWidget: (context, url, error) =>
-                                          Image.asset(
-                                            'assets/images/avatar.png',
-                                            fit: BoxFit.cover,
-                                          ),
-                                    )
-                                  : Image.asset(
-                                      'assets/images/avatar.png',
-                                      fit: BoxFit.cover,
-                                    ),
+                            child: InkWell(
+                              onTap: () {
+                                if (message.author.userType == .coach) return;
+                                if (AppConfig.userType == .user) {
+                                  ForumViewUserProfileRoute(
+                                    $extra: message.author,
+                                  ).push(context);
+                                } else {
+                                  CoachForumViewUserProfileRoute(
+                                    $extra: message.author,
+                                  ).push(context);
+                                }
+                              },
+                              child: SizedBox.square(
+                                dimension: 30,
+                                child: message.author.image?.imageUrl != null
+                                    ? CachedNetworkImage(
+                                        imageUrl:
+                                            message.author.image!.imageUrl!,
+                                        fit: BoxFit.cover,
+                                        placeholder: (context, url) =>
+                                            Image.asset(
+                                              'assets/images/avatar.png',
+                                              fit: BoxFit.cover,
+                                            ),
+                                        errorWidget: (context, url, error) =>
+                                            Image.asset(
+                                              'assets/images/avatar.png',
+                                              fit: BoxFit.cover,
+                                            ),
+                                      )
+                                    : Image.asset(
+                                        'assets/images/avatar.png',
+                                        fit: BoxFit.cover,
+                                      ),
+                              ),
                             ),
                           ),
                           Expanded(
@@ -148,16 +167,28 @@ class ForumMessageWidget extends StatelessWidget {
                                       stream: sl<IUserRepository>().userStream,
                                       builder: (context, asyncSnapshot) {
                                         return Text(
-                                          message.authorId ==
+                                          message.author.id ==
                                                   asyncSnapshot.data?.id
                                               ? "You"
-                                              : message.authorName,
+                                              : message.author.firstName ??
+                                                    "Unknown",
                                           style: AppText.smallText.copyWith(
                                             color: AppColors.tertiaryColor,
                                           ),
                                         );
                                       },
                                     ),
+
+                                    if (message.author.userType == .coach)
+                                      SvgPicture.asset(
+                                        "assets/svgs/people-group.svg",
+                                        height: 16,
+                                        colorFilter: .mode(
+                                          AppColors.tertiaryColor,
+                                          .srcIn,
+                                        ),
+                                      ),
+
                                     Text(
                                       DateFormat.jm().format(message.createdAt),
                                       style: AppText.tinyText.copyWith(
