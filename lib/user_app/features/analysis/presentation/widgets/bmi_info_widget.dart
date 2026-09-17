@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/get_bmi_pointer_position.dart';
+import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc.dart';
 import 'package:muta_app/user_app/features/analysis/bloc/analysis_screen_bloc/analysis_screen_bloc_state.dart';
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/multi_color_bmi_graph_widget.dart';
 import 'package:muta_app/user_app/features/analysis/presentation/widgets/update_bmi_bottom_sheet.dart';
@@ -196,8 +198,11 @@ class BmiInfoWidget extends StatelessWidget {
                     ),
                   ),
                   builder: (context) {
-                    return BmiTipsBottomSheet(
-                      tips: bmiData.weightImprovementTips,
+                    return BlocProvider<AnalysisScreenBloc>(
+                      create: (context) => context.read<AnalysisScreenBloc>(),
+                      child: BmiTipsBottomSheet(
+                        tips: bmiData.weightImprovementTips,
+                      ),
                     );
                   },
                 );
