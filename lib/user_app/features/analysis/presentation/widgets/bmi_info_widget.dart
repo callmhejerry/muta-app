@@ -150,7 +150,10 @@ class BmiInfoWidget extends StatelessWidget {
                         ),
                       ),
                       builder: (context) {
-                        return UpdateBmiBottomSheet();
+                        return BlocProvider.value(
+                          value: context.read(),
+                          child: UpdateBmiBottomSheet(),
+                        );
                       },
                     );
                   },

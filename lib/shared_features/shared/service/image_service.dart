@@ -30,10 +30,10 @@ class ImageService {
     ],
   }) async {
     try {
-      // Check and request permissions
-      if (!await _checkPermissions(source)) {
-        throw Exception('Permission denied');
-      }
+      // // Check and request permissions
+      // if (!await _checkPermissions(source)) {
+      //   throw Exception('Permission denied');
+      // }
 
       // Pick image
       final XFile? pickedFile = await _picker.pickImage(

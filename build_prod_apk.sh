@@ -1,3 +1,3 @@
 #!/bin/bash
 
-flutter build apk --flavor prod --dart-define-from-file=env/prod.json
+flutter build appbundle --flavor prod --dart-define-from-file=env/prod.json

@@ -37,10 +37,10 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
   void uploadImage() async {
     if (state.isUploadingImage) return;
     try {
+      emit(state.copyWith(isUploadingImage: true));
       final image = await imageService.pickAndProcessImage();
       selectedImageNotifier.value = image;
       if (image != null) {
-        emit(state.copyWith(isUploadingImage: true));
         await userRepository.updateProfileImage(imageUrl: image.path);
         emit(state.copyWith(isUploadingImage: false));
         selectedImageNotifier.value = null;
