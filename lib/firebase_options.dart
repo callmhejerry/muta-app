@@ -51,22 +51,19 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyCIPQyIBjD-UW2BYV7iNGMKKqVeEAwJjd8',
-    appId: '1:559789789701:android:6b55746fcca02f55df426c',
+    appId: '1:559789789701:android:f0043a55088032b7df426c',
     messagingSenderId: '559789789701',
     projectId: 'muta-fit',
     storageBucket: 'muta-fit.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyB0yqypcBPEj03Wayy6ejTnhfygGlPNCcA',
-    appId: '1:559789789701:ios:3e1ddb32d32a4e6ddf426c',
+    appId: '1:559789789701:ios:07647056ffea8d7ddf426c',
     messagingSenderId: '559789789701',
     projectId: 'muta-fit',
     storageBucket: 'muta-fit.firebasestorage.app',
-    androidClientId:
-        '559789789701-ioltk33ff56tadmj6lgdooa14aoinshi.apps.googleusercontent.com',
-    iosClientId:
-        '559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com',
-    iosBundleId: 'com.mutafit.app',
+    androidClientId: '559789789701-cv74dujthoq1gdr6spvdubr68n4huaod.apps.googleusercontent.com',
+    iosClientId: '559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com',
+    iosBundleId: 'com.mutafit.app.dev',
   );
 }

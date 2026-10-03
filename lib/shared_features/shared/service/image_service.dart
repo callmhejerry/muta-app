@@ -1,12 +1,10 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class ImageService {
   static final ImageService _instance = ImageService._internal();
@@ -92,39 +90,6 @@ class ImageService {
       maxHeight: maxHeight,
       cropStyle: cropStyle,
     );
-  }
-
-  /// Check permissions based on image source
-  Future<bool> _checkPermissions(ImageSource source) async {
-    if (source == ImageSource.camera) {
-      final cameraStatus = await Permission.camera.request();
-      return cameraStatus.isGranted;
-    } else {
-      // For gallery access
-      if (Platform.isAndroid) {
-        // Android 13+ uses different permissions
-        if (await _isAndroid13OrAbove()) {
-          final photoStatus = await Permission.photos.request();
-          return photoStatus.isGranted;
-        } else {
-          final storageStatus = await Permission.storage.request();
-          return storageStatus.isGranted;
-        }
-      } else if (Platform.isIOS) {
-        final photoStatus = await Permission.photos.request();
-        return photoStatus.isGranted;
-      }
-    }
-    return true;
-  }
-
-  /// Check if Android version is 13 or above
-  Future<bool> _isAndroid13OrAbove() async {
-    if (Platform.isAndroid) {
-      var androidInfo = await DeviceInfoPlugin().androidInfo;
-      return androidInfo.version.sdkInt >= 33;
-    }
-    return false;
   }
 
   /// Crop the selected image
