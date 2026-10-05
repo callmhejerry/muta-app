@@ -54,96 +54,107 @@ class _UpdateBmiBottomSheetState extends State<UpdateBmiBottomSheet> {
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Gap(17),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 30.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Visibility.maintain(visible: false, child: Icon(Icons.close)),
-                  Text('Update Weight and Height', style: AppText.bodyLarge),
-                  InkWell(
-                    onTap: () {
-                      context.pop();
-                    },
-                    child: Icon(Icons.close),
-                  ),
-                ],
-              ),
-            ),
-            Divider(height: 19 + 19, color: AppColors.neutrals),
-            Gap(42 - 19),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FitnessInfoTextField(
-                    controller: weightControler,
-                    hintText: '',
-                    title: 'Your weight(kg)',
-                    isOptional: false,
-                    keyboardType: TextInputType.numberWithOptions(
-                      decimal: true,
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Gap(17),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 30.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Visibility.maintain(
+                      visible: false,
+                      child: Icon(Icons.close),
                     ),
-                  ),
-                  Gap(16),
-                  FitnessInfoTextField(
-                    controller: heightController,
-                    hintText: '',
-                    title: 'Your height(ft • in)',
-                    inputFormatters: [SmartHeightInputFormatter()],
-                    isOptional: false,
-                  ),
-                  Gap(33),
-                  BlocBuilder<LogWeightAndHeightBloc, LogWeightAndHeightState>(
-                    builder: (context, state) {
-                      return AppPrimaryButton(
-                        showLoading: state.status == StateStatus.loading,
-                        child: Text('Update', style: AppText.buttonText),
-                        onTap: () {
-                          FocusManager.instance.primaryFocus?.unfocus();
-                          try {
-                            final weight = weightControler.text.trim().isEmpty
-                                ? null
-                                : double.parse(weightControler.text.trim());
-                            final height = heightController.text.trim().isEmpty
-                                ? null
-                                : feetInchesToFeet(
-                                    heightController.text.trim(),
-                                  );
-                            logWeightAndHeightBloc.logWeightAndHeight(
-                              weight: weight,
-                              height: height,
-                              onSuccess: () {
-                                if (context.mounted) {
-                                  context
-                                      .read<AnalysisScreenBloc>()
-                                      .loadBMIData();
-                                  context.pop();
-                                }
-                              },
-                            );
-                          } catch (e, stackTrace) {
-                            showErrorMessage(
-                              'Invalid value',
-                              error: e,
-                              stackTrace: stackTrace,
-                            );
-                          }
-                        },
-                      );
-                    },
-                  ),
-                  Gap(17),
-                ],
+                    Text('Update Weight and Height', style: AppText.bodyLarge),
+                    InkWell(
+                      onTap: () {
+                        context.pop();
+                      },
+                      child: Icon(Icons.close),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              Divider(height: 19 + 19, color: AppColors.neutrals),
+              Gap(42 - 19),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FitnessInfoTextField(
+                      controller: weightControler,
+
+                      title: 'Your weight(kg)',
+                      hintText: 'Your weight(kg)',
+                      isOptional: false,
+                      keyboardType: TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                    ),
+                    Gap(16),
+                    FitnessInfoTextField(
+                      controller: heightController,
+                      hintText: 'Your height(ft • in)',
+                      title: 'Your height(ft • in)',
+                      inputFormatters: [SmartHeightInputFormatter()],
+                      isOptional: false,
+                    ),
+                    Gap(33),
+                    BlocBuilder<
+                      LogWeightAndHeightBloc,
+                      LogWeightAndHeightState
+                    >(
+                      builder: (context, state) {
+                        return AppPrimaryButton(
+                          showLoading: state.status == StateStatus.loading,
+                          child: Text('Update', style: AppText.buttonText),
+                          onTap: () {
+                            FocusManager.instance.primaryFocus?.unfocus();
+                            try {
+                              final weight = weightControler.text.trim().isEmpty
+                                  ? null
+                                  : double.parse(weightControler.text.trim());
+                              final height =
+                                  heightController.text.trim().isEmpty
+                                  ? null
+                                  : feetInchesToFeet(
+                                      heightController.text.trim(),
+                                    );
+                              logWeightAndHeightBloc.logWeightAndHeight(
+                                weight: weight,
+                                height: height,
+                                onSuccess: () {
+                                  if (context.mounted) {
+                                    context
+                                        .read<AnalysisScreenBloc>()
+                                        .loadBMIData();
+                                    context.pop();
+                                  }
+                                },
+                              );
+                            } catch (e, stackTrace) {
+                              showErrorMessage(
+                                'Invalid value',
+                                error: e,
+                                stackTrace: stackTrace,
+                              );
+                            }
+                          },
+                        );
+                      },
+                    ),
+                    Gap(17),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

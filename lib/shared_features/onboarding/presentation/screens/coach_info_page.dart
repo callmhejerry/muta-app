@@ -56,7 +56,7 @@ class _CoachInfoPageState extends State<CoachInfoPage> {
           Gap(45),
           FitnessInfoTextField(
             controller: nameController,
-            hintText: "Jerry Doe",
+            hintText: "Your Full Name*",
             isOptional: false,
             title: "Your Full Name*",
           ),
@@ -74,7 +74,7 @@ class _CoachInfoPageState extends State<CoachInfoPage> {
           Gap(16),
           FitnessInfoTextField(
             controller: yearsOfExperienceController,
-            hintText: "3",
+            hintText: 'Years of experience*',
             title: 'Years of experience*',
             isOptional: false,
             keyboardType: TextInputType.number,

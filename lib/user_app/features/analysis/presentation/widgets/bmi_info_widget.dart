@@ -149,7 +149,7 @@ class BmiInfoWidget extends StatelessWidget {
                           topRight: Radius.circular(45),
                         ),
                       ),
-                      builder: (context) {
+                      builder: (_) {
                         return BlocProvider<AnalysisScreenBloc>.value(
                           value: context.read<AnalysisScreenBloc>(),
                           child: UpdateBmiBottomSheet(),

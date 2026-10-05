@@ -38,11 +38,11 @@ class FitnessInfoTextField extends StatelessWidget {
           child: Row(
             spacing: 20,
             children: [
-              if (title != null)
-                Text(
-                  title!,
-                  style: AppText.bodyBase.copyWith(color: Color(0xff4B5563)),
-                ),
+              // if (title != null)
+              //   Text(
+              //     title!,
+              //     style: AppText.bodyBase.copyWith(color: Color(0xff4B5563)),
+              //   ),
               Expanded(
                 child: TextField(
                   onTapOutside: (event) {
@@ -51,14 +51,15 @@ class FitnessInfoTextField extends StatelessWidget {
                   inputFormatters: inputFormatters,
                   keyboardType: keyboardType,
                   controller: controller,
-                  textAlign: TextAlign.right,
+                  // textAlign: TextAlign.right,
                   style: AppText.bodyLarge.copyWith(color: Colors.black),
                   decoration: InputDecoration(
                     border: InputBorder.none,
                     hintText: hintText,
-                    hintTextDirection: TextDirection.rtl,
-                    hintStyle: AppText.bodyLarge.copyWith(
-                      color: Colors.black.withValues(alpha: .16),
+
+                    // hintTextDirection: TextDirection.rtl,
+                    hintStyle: AppText.bodyBase.copyWith(
+                      color: Color(0xff4B5563),
                     ),
                   ),
                 ),

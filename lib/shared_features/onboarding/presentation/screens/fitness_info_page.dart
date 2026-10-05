@@ -63,7 +63,7 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           Gap(45),
           FitnessInfoTextField(
             controller: nameController,
-            hintText: "Jerry",
+            hintText: "Your name*",
             isOptional: false,
             title: "Your name*",
           ),
@@ -81,14 +81,14 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           Gap(16),
           FitnessInfoTextField(
             controller: ageController,
-            hintText: "23",
+            hintText: 'Your Age',
             title: 'Your Age',
             isOptional: true,
           ),
           Gap(16),
           FitnessInfoTextField(
             controller: weightController,
-            hintText: "63",
+            hintText: 'Your weight (kg)',
             title: 'Your weight (kg)',
             isOptional: true,
             keyboardType: TextInputType.numberWithOptions(decimal: true),
@@ -96,7 +96,7 @@ class _FitnessInfoPageState extends State<FitnessInfoPage> {
           Gap(16),
           FitnessInfoTextField(
             controller: heightController,
-            hintText: "e.g 6'1",
+            hintText: 'Your height (ft)',
             title: 'Your height (ft)',
             inputFormatters: [SmartHeightInputFormatter()],
             isOptional: true,
