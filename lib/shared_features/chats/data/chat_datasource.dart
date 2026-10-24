@@ -39,8 +39,8 @@ class ChatDatasource {
     int limit = 50,
   }) async {
     final param = {
-      if (afterTime != null) 'afterTime': afterTime,
-      if (beforeTime != null) 'beforeTime': beforeTime,
+      'afterTime': ?afterTime,
+      'beforeTime': ?beforeTime,
       'limit': limit,
     };
 

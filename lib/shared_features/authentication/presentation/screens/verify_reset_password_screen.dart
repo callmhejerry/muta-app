@@ -122,24 +122,27 @@ class _VerifyResetPasswordScreenState extends State<VerifyResetPasswordScreen> {
                       ],
                     ),
                     Gap(60),
-                    Pinput(
-                      length: 6,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      onCompleted: (value) {
-                        _otp = value;
-                      },
-                      defaultPinTheme: PinTheme(
-                        textStyle: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                        height: 48,
-                        width: 48,
-                        decoration: BoxDecoration(
-                          color: Color(0xffF3F4F6),
-                          border: Border.all(
-                            color: Color(0xffE0E0E0),
-                            width: 1.5,
+                    Material(
+                      color: Colors.transparent,
+                      child: Pinput(
+                        length: 6,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        onCompleted: (value) {
+                          _otp = value;
+                        },
+                        defaultPinTheme: PinTheme(
+                          textStyle: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                          ),
+                          height: 48,
+                          width: 48,
+                          decoration: BoxDecoration(
+                            color: Color(0xffF3F4F6),
+                            border: Border.all(
+                              color: Color(0xffE0E0E0),
+                              width: 1.5,
+                            ),
                           ),
                         ),
                       ),

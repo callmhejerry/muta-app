@@ -50,7 +50,7 @@ class QuickStatCard extends StatelessWidget {
                     ),
                     Gap(5),
                     Text(
-                      "${bmiData!.currentWeight} kg",
+                      "${bmiData!.currentWeight ?? "0"} kg",
                       style: AppText.bodyLarge,
                     ),
                     Gap(10),

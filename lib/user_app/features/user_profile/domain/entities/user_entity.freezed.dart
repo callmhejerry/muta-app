@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_entity.dart';
@@ -9,6 +9,7 @@ part of 'user_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ImageEntityCopyWith<ImageEntity> get copyWith => _$ImageEntityCopyWithImpl<Imag
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageEntity&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+  final _this = this as ImageEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageEntity&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl)&&(identical(other.publicId, _this.publicId) || other.publicId == _this.publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+  final _this = this as ImageEntity;
+  return Object.hash(runtimeType,_this.imageUrl,_this.publicId);
+}
 
 @override
 String toString() {
-  return 'ImageEntity(imageUrl: $imageUrl, publicId: $publicId)';
+  final _this = this as ImageEntity;
+  return 'ImageEntity(imageUrl: ${_this.imageUrl}, publicId: ${_this.publicId})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ImageEntityCopyWithImpl<$Res>
 /// Create a copy of ImageEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? imageUrl = freezed,Object? publicId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ImageEntity(
 imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,publicId: freezed == publicId ? _self.publicId : publicId // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageEntity&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageEntity&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+    return Object.hash(runtimeType,imageUrl,publicId);
+}
 
 @override
 String toString() {
-  return 'ImageEntity(imageUrl: $imageUrl, publicId: $publicId)';
+    return 'ImageEntity(imageUrl: $imageUrl, publicId: $publicId)';
 }
 
 
@@ -294,16 +302,21 @@ $UserEntityCopyWith<UserEntity> get copyWith => _$UserEntityCopyWithImpl<UserEnt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.image, image) || other.image == image)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.isRegistrationComplete, isRegistrationComplete) || other.isRegistrationComplete == isRegistrationComplete)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.profileEntity, profileEntity) || other.profileEntity == profileEntity)&&(identical(other.signInMethod, signInMethod) || other.signInMethod == signInMethod));
+  final _this = this as UserEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.isVerified, _this.isVerified) || other.isVerified == _this.isVerified)&&(identical(other.isRegistrationComplete, _this.isRegistrationComplete) || other.isRegistrationComplete == _this.isRegistrationComplete)&&(identical(other.userType, _this.userType) || other.userType == _this.userType)&&(identical(other.profileEntity, _this.profileEntity) || other.profileEntity == _this.profileEntity)&&(identical(other.signInMethod, _this.signInMethod) || other.signInMethod == _this.signInMethod));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,image,isVerified,isRegistrationComplete,userType,profileEntity,signInMethod);
+int get hashCode {
+  final _this = this as UserEntity;
+  return Object.hash(runtimeType,_this.id,_this.firstName,_this.lastName,_this.phoneNumber,_this.email,_this.image,_this.isVerified,_this.isRegistrationComplete,_this.userType,_this.profileEntity,_this.signInMethod);
+}
 
 @override
 String toString() {
-  return 'UserEntity(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, image: $image, isVerified: $isVerified, isRegistrationComplete: $isRegistrationComplete, userType: $userType, profileEntity: $profileEntity, signInMethod: $signInMethod)';
+  final _this = this as UserEntity;
+  return 'UserEntity(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, phoneNumber: ${_this.phoneNumber}, email: ${_this.email}, image: ${_this.image}, isVerified: ${_this.isVerified}, isRegistrationComplete: ${_this.isRegistrationComplete}, userType: ${_this.userType}, profileEntity: ${_this.profileEntity}, signInMethod: ${_this.signInMethod})';
 }
 
 
@@ -332,7 +345,7 @@ class _$UserEntityCopyWithImpl<$Res>
 /// Create a copy of UserEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = freezed,Object? lastName = freezed,Object? phoneNumber = freezed,Object? email = null,Object? image = freezed,Object? isVerified = null,Object? isRegistrationComplete = null,Object? userType = null,Object? profileEntity = null,Object? signInMethod = null,}) {
-  return _then(_self.copyWith(
+  return _then(UserEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,firstName: freezed == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String?,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
@@ -534,16 +547,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.image, image) || other.image == image)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.isRegistrationComplete, isRegistrationComplete) || other.isRegistrationComplete == isRegistrationComplete)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.profileEntity, profileEntity) || other.profileEntity == profileEntity)&&(identical(other.signInMethod, signInMethod) || other.signInMethod == signInMethod));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.image, image) || other.image == image)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.isRegistrationComplete, isRegistrationComplete) || other.isRegistrationComplete == isRegistrationComplete)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.profileEntity, profileEntity) || other.profileEntity == profileEntity)&&(identical(other.signInMethod, signInMethod) || other.signInMethod == signInMethod));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,image,isVerified,isRegistrationComplete,userType,profileEntity,signInMethod);
+int get hashCode {
+    return Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,image,isVerified,isRegistrationComplete,userType,profileEntity,signInMethod);
+}
 
 @override
 String toString() {
-  return 'UserEntity(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, image: $image, isVerified: $isVerified, isRegistrationComplete: $isRegistrationComplete, userType: $userType, profileEntity: $profileEntity, signInMethod: $signInMethod)';
+    return 'UserEntity(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, image: $image, isVerified: $isVerified, isRegistrationComplete: $isRegistrationComplete, userType: $userType, profileEntity: $profileEntity, signInMethod: $signInMethod)';
 }
 
 

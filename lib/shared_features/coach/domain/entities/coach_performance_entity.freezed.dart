@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'coach_performance_entity.dart';
@@ -9,6 +9,7 @@ part of 'coach_performance_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CoachPerformanceEntityCopyWith<CoachPerformanceEntity> get copyWith => _$CoachP
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachPerformanceEntity&&const DeepCollectionEquality().equals(other.thisWeek, thisWeek)&&const DeepCollectionEquality().equals(other.lastWeek, lastWeek));
+  final _this = this as CoachPerformanceEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachPerformanceEntity&&const DeepCollectionEquality().equals(other.thisWeek, _this.thisWeek)&&const DeepCollectionEquality().equals(other.lastWeek, _this.lastWeek));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(thisWeek),const DeepCollectionEquality().hash(lastWeek));
+int get hashCode {
+  final _this = this as CoachPerformanceEntity;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.thisWeek),const DeepCollectionEquality().hash(_this.lastWeek));
+}
 
 @override
 String toString() {
-  return 'CoachPerformanceEntity(thisWeek: $thisWeek, lastWeek: $lastWeek)';
+  final _this = this as CoachPerformanceEntity;
+  return 'CoachPerformanceEntity(thisWeek: ${_this.thisWeek}, lastWeek: ${_this.lastWeek})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CoachPerformanceEntityCopyWithImpl<$Res>
 /// Create a copy of CoachPerformanceEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? thisWeek = null,Object? lastWeek = null,}) {
-  return _then(_self.copyWith(
+  return _then(CoachPerformanceEntity(
 thisWeek: null == thisWeek ? _self.thisWeek : thisWeek // ignore: cast_nullable_to_non_nullable
 as Map<String, num>,lastWeek: null == lastWeek ? _self.lastWeek : lastWeek // ignore: cast_nullable_to_non_nullable
 as Map<String, num>,
@@ -210,7 +216,7 @@ return $default(_that.thisWeek,_that.lastWeek);case _:
 @JsonSerializable()
 
 class _CoachPerformanceEntity implements CoachPerformanceEntity {
-  const _CoachPerformanceEntity({required final  Map<String, num> thisWeek, required final  Map<String, num> lastWeek}): _thisWeek = thisWeek,_lastWeek = lastWeek;
+  const _CoachPerformanceEntity({required  Map<String, num> thisWeek, required  Map<String, num> lastWeek}): _thisWeek = thisWeek,_lastWeek = lastWeek;
   factory _CoachPerformanceEntity.fromJson(Map<String, dynamic> json) => _$CoachPerformanceEntityFromJson(json);
 
  final  Map<String, num> _thisWeek;
@@ -241,16 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachPerformanceEntity&&const DeepCollectionEquality().equals(other._thisWeek, _thisWeek)&&const DeepCollectionEquality().equals(other._lastWeek, _lastWeek));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachPerformanceEntity&&const DeepCollectionEquality().equals(other.thisWeek, _thisWeek)&&const DeepCollectionEquality().equals(other.lastWeek, _lastWeek));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_thisWeek),const DeepCollectionEquality().hash(_lastWeek));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_thisWeek),const DeepCollectionEquality().hash(_lastWeek));
+}
 
 @override
 String toString() {
-  return 'CoachPerformanceEntity(thisWeek: $thisWeek, lastWeek: $lastWeek)';
+    return 'CoachPerformanceEntity(thisWeek: $thisWeek, lastWeek: $lastWeek)';
 }
 
 

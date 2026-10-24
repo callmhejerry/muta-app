@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'coach_entity.dart';
@@ -9,6 +9,7 @@ part of 'coach_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CoachEntityCopyWith<CoachEntity> get copyWith => _$CoachEntityCopyWithImpl<Coac
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.location, location) || other.location == location)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.specialties, specialties)&&(identical(other.yoe, yoe) || other.yoe == yoe)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified));
+  final _this = this as CoachEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.gender, _this.gender) || other.gender == _this.gender)&&(identical(other.image, _this.image) || other.image == _this.image)&&const DeepCollectionEquality().equals(other.specialties, _this.specialties)&&(identical(other.yoe, _this.yoe) || other.yoe == _this.yoe)&&(identical(other.isVerified, _this.isVerified) || other.isVerified == _this.isVerified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,location,gender,image,const DeepCollectionEquality().hash(specialties),yoe,isVerified);
+int get hashCode {
+  final _this = this as CoachEntity;
+  return Object.hash(runtimeType,_this.id,_this.firstName,_this.lastName,_this.location,_this.gender,_this.image,const DeepCollectionEquality().hash(_this.specialties),_this.yoe,_this.isVerified);
+}
 
 @override
 String toString() {
-  return 'CoachEntity(id: $id, firstName: $firstName, lastName: $lastName, location: $location, gender: $gender, image: $image, specialties: $specialties, yoe: $yoe, isVerified: $isVerified)';
+  final _this = this as CoachEntity;
+  return 'CoachEntity(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, location: ${_this.location}, gender: ${_this.gender}, image: ${_this.image}, specialties: ${_this.specialties}, yoe: ${_this.yoe}, isVerified: ${_this.isVerified})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CoachEntityCopyWithImpl<$Res>
 /// Create a copy of CoachEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? location = null,Object? gender = null,Object? image = freezed,Object? specialties = null,Object? yoe = null,Object? isVerified = null,}) {
-  return _then(_self.copyWith(
+  return _then(CoachEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
@@ -217,7 +223,7 @@ return $default(_that.id,_that.firstName,_that.lastName,_that.location,_that.gen
 @JsonSerializable()
 
 class _CoachEntity implements CoachEntity {
-  const _CoachEntity({required this.id, required this.firstName, required this.lastName, required this.location, required this.gender, this.image, required final  List<String> specialties, required this.yoe, required this.isVerified}): _specialties = specialties;
+  const _CoachEntity({required this.id, required this.firstName, required this.lastName, required this.location, required this.gender, this.image, required  List<String> specialties, required this.yoe, required this.isVerified}): _specialties = specialties;
   factory _CoachEntity.fromJson(Map<String, dynamic> json) => _$CoachEntityFromJson(json);
 
 @override final  String id;
@@ -249,16 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.location, location) || other.location == location)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other._specialties, _specialties)&&(identical(other.yoe, yoe) || other.yoe == yoe)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.location, location) || other.location == location)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.specialties, _specialties)&&(identical(other.yoe, yoe) || other.yoe == yoe)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,location,gender,image,const DeepCollectionEquality().hash(_specialties),yoe,isVerified);
+int get hashCode {
+    return Object.hash(runtimeType,id,firstName,lastName,location,gender,image,const DeepCollectionEquality().hash(_specialties),yoe,isVerified);
+}
 
 @override
 String toString() {
-  return 'CoachEntity(id: $id, firstName: $firstName, lastName: $lastName, location: $location, gender: $gender, image: $image, specialties: $specialties, yoe: $yoe, isVerified: $isVerified)';
+    return 'CoachEntity(id: $id, firstName: $firstName, lastName: $lastName, location: $location, gender: $gender, image: $image, specialties: $specialties, yoe: $yoe, isVerified: $isVerified)';
 }
 
 

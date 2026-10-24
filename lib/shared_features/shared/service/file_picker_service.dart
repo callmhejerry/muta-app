@@ -2,11 +2,13 @@
 
 import 'dart:async';
 import 'dart:typed_data';
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:file_picker/file_picker.dart';
 
-import 'dart:io' show Platform, File;
+import 'dart:io' show Platform;
+
 import 'package:permission_handler/permission_handler.dart';
 
 /// Model returned by the service — stable across platforms.
@@ -61,11 +63,6 @@ abstract class FilePickerService {
 
 /// Implementation using file_picker + optional permission checks.
 class FilePickerServiceImpl implements FilePickerService {
-  final FilePicker _picker;
-
-  FilePickerServiceImpl({FilePicker? filePicker})
-    : _picker = filePicker ?? FilePicker.platform;
-
   Future<void> _ensurePermissionsIfNeeded() async {
     if (kIsWeb) return;
     if (!Platform.isAndroid && !Platform.isIOS) return;
@@ -116,39 +113,31 @@ class FilePickerServiceImpl implements FilePickerService {
     try {
       await _ensurePermissionsIfNeeded();
 
-      final resultFuture = _picker.pickFiles(
-        allowMultiple: false,
+      final resultFuture = FilePicker.pickFile(
         type: type,
         allowedExtensions: allowedExtensions,
-        withData: withData,
-        allowCompression: allowCompression,
       );
 
       final result = await _withTimeout(resultFuture, timeout);
 
-      if (result == null || result.files.isEmpty) {
+      if (result == null) {
         return null; // user cancelled
       }
 
-      final f = result.files.first;
+      final f = result.xFile;
 
-      final int size = f.size;
+      final int size = await f.length();
       if (maxSizeBytes > 0 && size > maxSizeBytes) {
         throw FilePickerException(
           'Selected file "${f.name}" exceeds maximum allowed size ($maxSizeBytes bytes). Actual: $size bytes.',
         );
       }
 
-      final Uint8List? bytes = f.bytes;
-      return PickedFile(
-        name: f.name,
-        path: f.path,
-        bytes: bytes ?? (withData ? await _tryLoadBytesFromPath(f.path) : null),
-        size: size,
-      );
+      final Uint8List bytes = await f.readAsBytes();
+      return PickedFile(name: f.name, path: f.path, bytes: bytes, size: size);
     } on FilePickerException {
       rethrow;
-    } catch (e, _) {
+    } catch (e) {
       throw FilePickerException('Failed to pick file: $e');
     }
   }
@@ -164,32 +153,34 @@ class FilePickerServiceImpl implements FilePickerService {
     try {
       await _ensurePermissionsIfNeeded();
 
-      final resultFuture = _picker.pickFiles(
-        allowMultiple: true,
+      final resultFuture = FilePicker.pickFiles(
         type: type,
         allowedExtensions: allowedExtensions,
-        withData: withData,
       );
 
       final result = await _withTimeout(resultFuture, timeout);
 
-      if (result == null || result.files.isEmpty) return <PickedFile>[];
+      if (result == null || result.isEmpty) return <PickedFile>[];
 
       int totalSize = 0;
       final List<PickedFile> picked = [];
-      for (final f in result.files) {
-        totalSize += f.size;
+      for (final f in result) {
+        totalSize += f.lengthSync() ?? 0;
         if (maxTotalSizeBytes > 0 && totalSize > maxTotalSizeBytes) {
           throw FilePickerException(
             'Total selected files size exceeds allowed maximum ($maxTotalSizeBytes bytes).',
           );
         }
 
-        final bytes =
-            f.bytes ?? (withData ? await _tryLoadBytesFromPath(f.path) : null);
+        final bytes = await f.readAsBytes();
 
         picked.add(
-          PickedFile(name: f.name, path: f.path, bytes: bytes, size: f.size),
+          PickedFile(
+            name: f.name,
+            path: f.path,
+            bytes: bytes,
+            size: f.lengthSync(),
+          ),
         );
       }
       return picked;
@@ -210,28 +201,12 @@ class FilePickerServiceImpl implements FilePickerService {
         throw FilePickerException('Directory picking is unsupported on Web.');
       }
 
-      final resultFuture = _picker.getDirectoryPath();
+      final resultFuture = FilePicker.getDirectoryPath();
       final path = await _withTimeout(resultFuture, timeout);
       // result is null if cancelled
       return path;
     } catch (e) {
       throw FilePickerException('Failed to pick directory: $e');
-    }
-  }
-
-  // If bytes weren't returned by file_picker but path is available (mobile/desktop),
-  // try to load from path. This will read into memory — caller requested withData so be cautious.
-  Future<Uint8List?> _tryLoadBytesFromPath(String? path) async {
-    if (path == null) return null;
-    if (kIsWeb) return null;
-    try {
-      // Avoid importing dart:io at top-level to keep web compatibility;
-      // Platform import is already used earlier.
-      final file = File(path);
-      final bytes = await file.readAsBytes();
-      return bytes;
-    } catch (_) {
-      return null;
     }
   }
 }

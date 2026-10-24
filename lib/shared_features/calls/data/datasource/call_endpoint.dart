@@ -11,7 +11,10 @@ abstract class CallEndpoint {
   static const scheduleCall = '/calls/schedule-call';
   static const getAllScheduledCalls = '/calls/get-scheduled-calls';
   static const getAgoraToken = "/calls/generate-join-token";
-  static getScheduledCallById(String id) => "/calls/get-scheduled-call/$id";
-  static updateScheduledCall(String id) => "/calls/update-scheduled-call/$id";
-  static deleteScheduledCall(String id) => "/calls/delete-scheduled-call/$id";
+  static String getScheduledCallById(String id) =>
+      "/calls/get-scheduled-call/$id";
+  static String updateScheduledCall(String id) =>
+      "/calls/update-scheduled-call/$id";
+  static String deleteScheduledCall(String id) =>
+      "/calls/delete-scheduled-call/$id";
 }

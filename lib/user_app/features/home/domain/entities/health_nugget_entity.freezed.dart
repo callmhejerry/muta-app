@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'health_nugget_entity.dart';
@@ -9,6 +9,7 @@ part of 'health_nugget_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $HealthNuggetEntityCopyWith<HealthNuggetEntity> get copyWith => _$HealthNuggetEn
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthNuggetEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.healthNugget, healthNugget) || other.healthNugget == healthNugget)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.downloads, downloads) || other.downloads == downloads)&&(identical(other.shares, shares) || other.shares == shares)&&(identical(other.hasLiked, hasLiked) || other.hasLiked == hasLiked));
+  final _this = this as HealthNuggetEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthNuggetEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.healthNugget, _this.healthNugget) || other.healthNugget == _this.healthNugget)&&(identical(other.likes, _this.likes) || other.likes == _this.likes)&&(identical(other.downloads, _this.downloads) || other.downloads == _this.downloads)&&(identical(other.shares, _this.shares) || other.shares == _this.shares)&&(identical(other.hasLiked, _this.hasLiked) || other.hasLiked == _this.hasLiked));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,healthNugget,likes,downloads,shares,hasLiked);
+int get hashCode {
+  final _this = this as HealthNuggetEntity;
+  return Object.hash(runtimeType,_this.id,_this.healthNugget,_this.likes,_this.downloads,_this.shares,_this.hasLiked);
+}
 
 @override
 String toString() {
-  return 'HealthNuggetEntity(id: $id, healthNugget: $healthNugget, likes: $likes, downloads: $downloads, shares: $shares, hasLiked: $hasLiked)';
+  final _this = this as HealthNuggetEntity;
+  return 'HealthNuggetEntity(id: ${_this.id}, healthNugget: ${_this.healthNugget}, likes: ${_this.likes}, downloads: ${_this.downloads}, shares: ${_this.shares}, hasLiked: ${_this.hasLiked})';
 }
 
 
@@ -66,7 +72,7 @@ class _$HealthNuggetEntityCopyWithImpl<$Res>
 /// Create a copy of HealthNuggetEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? healthNugget = null,Object? likes = null,Object? downloads = null,Object? shares = null,Object? hasLiked = null,}) {
-  return _then(_self.copyWith(
+  return _then(HealthNuggetEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,healthNugget: null == healthNugget ? _self.healthNugget : healthNugget // ignore: cast_nullable_to_non_nullable
 as String,likes: null == likes ? _self.likes : likes // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthNuggetEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.healthNugget, healthNugget) || other.healthNugget == healthNugget)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.downloads, downloads) || other.downloads == downloads)&&(identical(other.shares, shares) || other.shares == shares)&&(identical(other.hasLiked, hasLiked) || other.hasLiked == hasLiked));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthNuggetEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.healthNugget, healthNugget) || other.healthNugget == healthNugget)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.downloads, downloads) || other.downloads == downloads)&&(identical(other.shares, shares) || other.shares == shares)&&(identical(other.hasLiked, hasLiked) || other.hasLiked == hasLiked));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,healthNugget,likes,downloads,shares,hasLiked);
+int get hashCode {
+    return Object.hash(runtimeType,id,healthNugget,likes,downloads,shares,hasLiked);
+}
 
 @override
 String toString() {
-  return 'HealthNuggetEntity(id: $id, healthNugget: $healthNugget, likes: $likes, downloads: $downloads, shares: $shares, hasLiked: $hasLiked)';
+    return 'HealthNuggetEntity(id: $id, healthNugget: $healthNugget, likes: $likes, downloads: $downloads, shares: $shares, hasLiked: $hasLiked)';
 }
 
 

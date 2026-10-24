@@ -29,7 +29,7 @@ class NotificationRepository implements INotificationRepository {
         description: r.description,
         type: NotificationType.values.byName(r.type ?? "system"),
         isRead: r.isRead,
-        time: r.time,
+        createdAt: r.createdAt,
         id: r.id,
         title: r.title,
       );

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'workoutplan_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'workoutplan_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $WorkoutplanResponseDtoCopyWith<WorkoutplanResponseDto> get copyWith => _$Workou
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutplanResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.level, level) || other.level == level)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.image, image) || other.image == image)&&(identical(other.roundsCount, roundsCount) || other.roundsCount == roundsCount)&&(identical(other.totalRatings, totalRatings) || other.totalRatings == totalRatings)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.planRounds, planRounds));
+  final _this = this as WorkoutplanResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutplanResponseDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.roundsCount, _this.roundsCount) || other.roundsCount == _this.roundsCount)&&(identical(other.totalRatings, _this.totalRatings) || other.totalRatings == _this.totalRatings)&&(identical(other.totalUsers, _this.totalUsers) || other.totalUsers == _this.totalUsers)&&(identical(other.calories, _this.calories) || other.calories == _this.calories)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.planRounds, _this.planRounds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,level,duration,image,roundsCount,totalRatings,totalUsers,calories,status,const DeepCollectionEquality().hash(planRounds));
+int get hashCode {
+  final _this = this as WorkoutplanResponseDto;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.description,_this.level,_this.duration,_this.image,_this.roundsCount,_this.totalRatings,_this.totalUsers,_this.calories,_this.status,const DeepCollectionEquality().hash(_this.planRounds));
+}
 
 @override
 String toString() {
-  return 'WorkoutplanResponseDto(id: $id, title: $title, description: $description, level: $level, duration: $duration, image: $image, roundsCount: $roundsCount, totalRatings: $totalRatings, totalUsers: $totalUsers, calories: $calories, status: $status, planRounds: $planRounds)';
+  final _this = this as WorkoutplanResponseDto;
+  return 'WorkoutplanResponseDto(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, level: ${_this.level}, duration: ${_this.duration}, image: ${_this.image}, roundsCount: ${_this.roundsCount}, totalRatings: ${_this.totalRatings}, totalUsers: ${_this.totalUsers}, calories: ${_this.calories}, status: ${_this.status}, planRounds: ${_this.planRounds})';
 }
 
 
@@ -64,7 +70,7 @@ class _$WorkoutplanResponseDtoCopyWithImpl<$Res>
 /// Create a copy of WorkoutplanResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? level = freezed,Object? duration = null,Object? image = freezed,Object? roundsCount = null,Object? totalRatings = null,Object? totalUsers = null,Object? calories = null,Object? status = null,Object? planRounds = null,}) {
-  return _then(_self.copyWith(
+  return _then(WorkoutplanResponseDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -218,7 +224,7 @@ return $default(_that.id,_that.title,_that.description,_that.level,_that.duratio
 @JsonSerializable(createToJson: false)
 
 class _WorkoutplanResponseDto extends WorkoutplanResponseDto {
-  const _WorkoutplanResponseDto({@JsonKey(name: '_id', readValue: WorkoutplanResponseDto._readId) required this.id, required this.title, required this.description, required this.level, @JsonKey(name: 'durationInDays', readValue: WorkoutplanResponseDto._readDuration) required this.duration, @JsonKey(readValue: WorkoutplanResponseDto._readImage) required this.image, @JsonKey(name: 'roundsCount', defaultValue: 0) required this.roundsCount, @JsonKey(name: 'totalRatings', defaultValue: 0) required this.totalRatings, @JsonKey(name: 'numberOfUsers', readValue: WorkoutplanResponseDto._readUsers) required this.totalUsers, @JsonKey(name: 'calories', defaultValue: 0) required this.calories, required this.status, @JsonKey(name: 'planRounds') required final  List<WorkoutPlanProgramDto> planRounds}): _planRounds = planRounds,super._();
+  const _WorkoutplanResponseDto({@JsonKey(name: '_id', readValue: WorkoutplanResponseDto._readId) required this.id, required this.title, required this.description, required this.level, @JsonKey(name: 'durationInDays', readValue: WorkoutplanResponseDto._readDuration) required this.duration, @JsonKey(readValue: WorkoutplanResponseDto._readImage) required this.image, @JsonKey(name: 'roundsCount', defaultValue: 0) required this.roundsCount, @JsonKey(name: 'totalRatings', defaultValue: 0) required this.totalRatings, @JsonKey(name: 'numberOfUsers', readValue: WorkoutplanResponseDto._readUsers) required this.totalUsers, @JsonKey(name: 'calories', defaultValue: 0) required this.calories, required this.status, @JsonKey(name: 'planRounds') required  List<WorkoutPlanProgramDto> planRounds}): _planRounds = planRounds,super._();
   factory _WorkoutplanResponseDto.fromJson(Map<String, dynamic> json) => _$WorkoutplanResponseDtoFromJson(json);
 
 @override@JsonKey(name: '_id', readValue: WorkoutplanResponseDto._readId) final  String id;
@@ -250,16 +256,18 @@ _$WorkoutplanResponseDtoCopyWith<_WorkoutplanResponseDto> get copyWith => __$Wor
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutplanResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.level, level) || other.level == level)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.image, image) || other.image == image)&&(identical(other.roundsCount, roundsCount) || other.roundsCount == roundsCount)&&(identical(other.totalRatings, totalRatings) || other.totalRatings == totalRatings)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._planRounds, _planRounds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutplanResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.level, level) || other.level == level)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.image, image) || other.image == image)&&(identical(other.roundsCount, roundsCount) || other.roundsCount == roundsCount)&&(identical(other.totalRatings, totalRatings) || other.totalRatings == totalRatings)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.planRounds, _planRounds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,level,duration,image,roundsCount,totalRatings,totalUsers,calories,status,const DeepCollectionEquality().hash(_planRounds));
+int get hashCode {
+    return Object.hash(runtimeType,id,title,description,level,duration,image,roundsCount,totalRatings,totalUsers,calories,status,const DeepCollectionEquality().hash(_planRounds));
+}
 
 @override
 String toString() {
-  return 'WorkoutplanResponseDto(id: $id, title: $title, description: $description, level: $level, duration: $duration, image: $image, roundsCount: $roundsCount, totalRatings: $totalRatings, totalUsers: $totalUsers, calories: $calories, status: $status, planRounds: $planRounds)';
+    return 'WorkoutplanResponseDto(id: $id, title: $title, description: $description, level: $level, duration: $duration, image: $image, roundsCount: $roundsCount, totalRatings: $totalRatings, totalUsers: $totalUsers, calories: $calories, status: $status, planRounds: $planRounds)';
 }
 
 
@@ -323,16 +331,21 @@ $WorkoutPlanProgramDtoCopyWith<WorkoutPlanProgramDto> get copyWith => _$WorkoutP
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutPlanProgramDto&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.workoutExercise, workoutExercise)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.dateLabel, dateLabel) || other.dateLabel == dateLabel));
+  final _this = this as WorkoutPlanProgramDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutPlanProgramDto&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.workoutExercise, _this.workoutExercise)&&(identical(other.dayLabel, _this.dayLabel) || other.dayLabel == _this.dayLabel)&&(identical(other.dateLabel, _this.dateLabel) || other.dateLabel == _this.dateLabel));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(workoutExercise),dayLabel,dateLabel);
+int get hashCode {
+  final _this = this as WorkoutPlanProgramDto;
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.workoutExercise),_this.dayLabel,_this.dateLabel);
+}
 
 @override
 String toString() {
-  return 'WorkoutPlanProgramDto(id: $id, workoutExercise: $workoutExercise, dayLabel: $dayLabel, dateLabel: $dateLabel)';
+  final _this = this as WorkoutPlanProgramDto;
+  return 'WorkoutPlanProgramDto(id: ${_this.id}, workoutExercise: ${_this.workoutExercise}, dayLabel: ${_this.dayLabel}, dateLabel: ${_this.dateLabel})';
 }
 
 
@@ -361,7 +374,7 @@ class _$WorkoutPlanProgramDtoCopyWithImpl<$Res>
 /// Create a copy of WorkoutPlanProgramDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? workoutExercise = null,Object? dayLabel = freezed,Object? dateLabel = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(WorkoutPlanProgramDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,workoutExercise: null == workoutExercise ? _self.workoutExercise : workoutExercise // ignore: cast_nullable_to_non_nullable
 as List<WorkoutExerciseDto>,dayLabel: freezed == dayLabel ? _self.dayLabel : dayLabel // ignore: cast_nullable_to_non_nullable
@@ -507,7 +520,7 @@ return $default(_that.id,_that.workoutExercise,_that.dayLabel,_that.dateLabel);c
 @JsonSerializable(createToJson: false)
 
 class _WorkoutPlanProgramDto extends WorkoutPlanProgramDto {
-  const _WorkoutPlanProgramDto({@JsonKey(name: '_id') required this.id, @JsonKey(name: 'rounds') required final  List<WorkoutExerciseDto> workoutExercise, required this.dayLabel, @JsonKey(name: 'dayDate') required this.dateLabel}): _workoutExercise = workoutExercise,super._();
+  const _WorkoutPlanProgramDto({@JsonKey(name: '_id') required this.id, @JsonKey(name: 'rounds') required  List<WorkoutExerciseDto> workoutExercise, required this.dayLabel, @JsonKey(name: 'dayDate') required this.dateLabel}): _workoutExercise = workoutExercise,super._();
   factory _WorkoutPlanProgramDto.fromJson(Map<String, dynamic> json) => _$WorkoutPlanProgramDtoFromJson(json);
 
 @override@JsonKey(name: '_id') final  String id;
@@ -531,16 +544,18 @@ _$WorkoutPlanProgramDtoCopyWith<_WorkoutPlanProgramDto> get copyWith => __$Worko
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutPlanProgramDto&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other._workoutExercise, _workoutExercise)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.dateLabel, dateLabel) || other.dateLabel == dateLabel));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutPlanProgramDto&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.workoutExercise, _workoutExercise)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.dateLabel, dateLabel) || other.dateLabel == dateLabel));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_workoutExercise),dayLabel,dateLabel);
+int get hashCode {
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_workoutExercise),dayLabel,dateLabel);
+}
 
 @override
 String toString() {
-  return 'WorkoutPlanProgramDto(id: $id, workoutExercise: $workoutExercise, dayLabel: $dayLabel, dateLabel: $dateLabel)';
+    return 'WorkoutPlanProgramDto(id: $id, workoutExercise: $workoutExercise, dayLabel: $dayLabel, dateLabel: $dateLabel)';
 }
 
 
@@ -596,16 +611,21 @@ $WorkoutExerciseDtoCopyWith<WorkoutExerciseDto> get copyWith => _$WorkoutExercis
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutExerciseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.set, set) || other.set == set)&&(identical(other.animation, animation) || other.animation == animation)&&(identical(other.youtubeLink, youtubeLink) || other.youtubeLink == youtubeLink)&&(identical(other.workoutExerciseType, workoutExerciseType) || other.workoutExerciseType == workoutExerciseType)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.restBetweenSet, restBetweenSet) || other.restBetweenSet == restBetweenSet)&&(identical(other.instruction, instruction) || other.instruction == instruction)&&const DeepCollectionEquality().equals(other.commonMistakesToAvoid, commonMistakesToAvoid)&&const DeepCollectionEquality().equals(other.breathingTips, breathingTips)&&const DeepCollectionEquality().equals(other.focusArea, focusArea)&&(identical(other.status, status) || other.status == status)&&(identical(other.image, image) || other.image == image));
+  final _this = this as WorkoutExerciseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutExerciseDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.set, _this.set) || other.set == _this.set)&&(identical(other.animation, _this.animation) || other.animation == _this.animation)&&(identical(other.youtubeLink, _this.youtubeLink) || other.youtubeLink == _this.youtubeLink)&&(identical(other.workoutExerciseType, _this.workoutExerciseType) || other.workoutExerciseType == _this.workoutExerciseType)&&(identical(other.reps, _this.reps) || other.reps == _this.reps)&&(identical(other.restBetweenSet, _this.restBetweenSet) || other.restBetweenSet == _this.restBetweenSet)&&(identical(other.instruction, _this.instruction) || other.instruction == _this.instruction)&&const DeepCollectionEquality().equals(other.commonMistakesToAvoid, _this.commonMistakesToAvoid)&&const DeepCollectionEquality().equals(other.breathingTips, _this.breathingTips)&&const DeepCollectionEquality().equals(other.focusArea, _this.focusArea)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.image, _this.image) || other.image == _this.image));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,duration,set,animation,youtubeLink,workoutExerciseType,reps,restBetweenSet,instruction,const DeepCollectionEquality().hash(commonMistakesToAvoid),const DeepCollectionEquality().hash(breathingTips),const DeepCollectionEquality().hash(focusArea),status,image);
+int get hashCode {
+  final _this = this as WorkoutExerciseDto;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.duration,_this.set,_this.animation,_this.youtubeLink,_this.workoutExerciseType,_this.reps,_this.restBetweenSet,_this.instruction,const DeepCollectionEquality().hash(_this.commonMistakesToAvoid),const DeepCollectionEquality().hash(_this.breathingTips),const DeepCollectionEquality().hash(_this.focusArea),_this.status,_this.image);
+}
 
 @override
 String toString() {
-  return 'WorkoutExerciseDto(id: $id, title: $title, duration: $duration, set: $set, animation: $animation, youtubeLink: $youtubeLink, workoutExerciseType: $workoutExerciseType, reps: $reps, restBetweenSet: $restBetweenSet, instruction: $instruction, commonMistakesToAvoid: $commonMistakesToAvoid, breathingTips: $breathingTips, focusArea: $focusArea, status: $status, image: $image)';
+  final _this = this as WorkoutExerciseDto;
+  return 'WorkoutExerciseDto(id: ${_this.id}, title: ${_this.title}, duration: ${_this.duration}, set: ${_this.set}, animation: ${_this.animation}, youtubeLink: ${_this.youtubeLink}, workoutExerciseType: ${_this.workoutExerciseType}, reps: ${_this.reps}, restBetweenSet: ${_this.restBetweenSet}, instruction: ${_this.instruction}, commonMistakesToAvoid: ${_this.commonMistakesToAvoid}, breathingTips: ${_this.breathingTips}, focusArea: ${_this.focusArea}, status: ${_this.status}, image: ${_this.image})';
 }
 
 
@@ -634,7 +654,7 @@ class _$WorkoutExerciseDtoCopyWithImpl<$Res>
 /// Create a copy of WorkoutExerciseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? duration = freezed,Object? set = freezed,Object? animation = freezed,Object? youtubeLink = freezed,Object? workoutExerciseType = null,Object? reps = freezed,Object? restBetweenSet = freezed,Object? instruction = null,Object? commonMistakesToAvoid = null,Object? breathingTips = null,Object? focusArea = null,Object? status = freezed,Object? image = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(WorkoutExerciseDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,duration: freezed == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
@@ -791,7 +811,7 @@ return $default(_that.id,_that.title,_that.duration,_that.set,_that.animation,_t
 @JsonSerializable(createToJson: false)
 
 class _WorkoutExerciseDto extends WorkoutExerciseDto {
-  const _WorkoutExerciseDto({@JsonKey(name: '_id') required this.id, required this.title, required this.duration, required this.set, required this.animation, required this.youtubeLink, required this.workoutExerciseType, required this.reps, required this.restBetweenSet, required this.instruction, @JsonKey(defaultValue: []) required final  List<String> commonMistakesToAvoid, @JsonKey(defaultValue: []) required final  List<String> breathingTips, @JsonKey(defaultValue: []) required final  List<Map<String, dynamic>> focusArea, required this.status, @JsonKey(readValue: WorkoutExerciseDto._readImage) required this.image}): _commonMistakesToAvoid = commonMistakesToAvoid,_breathingTips = breathingTips,_focusArea = focusArea,super._();
+  const _WorkoutExerciseDto({@JsonKey(name: '_id') required this.id, required this.title, required this.duration, required this.set, required this.animation, required this.youtubeLink, required this.workoutExerciseType, required this.reps, required this.restBetweenSet, required this.instruction, @JsonKey(defaultValue: []) required  List<String> commonMistakesToAvoid, @JsonKey(defaultValue: []) required  List<String> breathingTips, @JsonKey(defaultValue: []) required  List<Map<String, dynamic>> focusArea, required this.status, @JsonKey(readValue: WorkoutExerciseDto._readImage) required this.image}): _commonMistakesToAvoid = commonMistakesToAvoid,_breathingTips = breathingTips,_focusArea = focusArea,super._();
   factory _WorkoutExerciseDto.fromJson(Map<String, dynamic> json) => _$WorkoutExerciseDtoFromJson(json);
 
 @override@JsonKey(name: '_id') final  String id;
@@ -838,16 +858,18 @@ _$WorkoutExerciseDtoCopyWith<_WorkoutExerciseDto> get copyWith => __$WorkoutExer
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutExerciseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.set, set) || other.set == set)&&(identical(other.animation, animation) || other.animation == animation)&&(identical(other.youtubeLink, youtubeLink) || other.youtubeLink == youtubeLink)&&(identical(other.workoutExerciseType, workoutExerciseType) || other.workoutExerciseType == workoutExerciseType)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.restBetweenSet, restBetweenSet) || other.restBetweenSet == restBetweenSet)&&(identical(other.instruction, instruction) || other.instruction == instruction)&&const DeepCollectionEquality().equals(other._commonMistakesToAvoid, _commonMistakesToAvoid)&&const DeepCollectionEquality().equals(other._breathingTips, _breathingTips)&&const DeepCollectionEquality().equals(other._focusArea, _focusArea)&&(identical(other.status, status) || other.status == status)&&(identical(other.image, image) || other.image == image));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutExerciseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.set, set) || other.set == set)&&(identical(other.animation, animation) || other.animation == animation)&&(identical(other.youtubeLink, youtubeLink) || other.youtubeLink == youtubeLink)&&(identical(other.workoutExerciseType, workoutExerciseType) || other.workoutExerciseType == workoutExerciseType)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.restBetweenSet, restBetweenSet) || other.restBetweenSet == restBetweenSet)&&(identical(other.instruction, instruction) || other.instruction == instruction)&&const DeepCollectionEquality().equals(other.commonMistakesToAvoid, _commonMistakesToAvoid)&&const DeepCollectionEquality().equals(other.breathingTips, _breathingTips)&&const DeepCollectionEquality().equals(other.focusArea, _focusArea)&&(identical(other.status, status) || other.status == status)&&(identical(other.image, image) || other.image == image));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,duration,set,animation,youtubeLink,workoutExerciseType,reps,restBetweenSet,instruction,const DeepCollectionEquality().hash(_commonMistakesToAvoid),const DeepCollectionEquality().hash(_breathingTips),const DeepCollectionEquality().hash(_focusArea),status,image);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,duration,set,animation,youtubeLink,workoutExerciseType,reps,restBetweenSet,instruction,const DeepCollectionEquality().hash(_commonMistakesToAvoid),const DeepCollectionEquality().hash(_breathingTips),const DeepCollectionEquality().hash(_focusArea),status,image);
+}
 
 @override
 String toString() {
-  return 'WorkoutExerciseDto(id: $id, title: $title, duration: $duration, set: $set, animation: $animation, youtubeLink: $youtubeLink, workoutExerciseType: $workoutExerciseType, reps: $reps, restBetweenSet: $restBetweenSet, instruction: $instruction, commonMistakesToAvoid: $commonMistakesToAvoid, breathingTips: $breathingTips, focusArea: $focusArea, status: $status, image: $image)';
+    return 'WorkoutExerciseDto(id: $id, title: $title, duration: $duration, set: $set, animation: $animation, youtubeLink: $youtubeLink, workoutExerciseType: $workoutExerciseType, reps: $reps, restBetweenSet: $restBetweenSet, instruction: $instruction, commonMistakesToAvoid: $commonMistakesToAvoid, breathingTips: $breathingTips, focusArea: $focusArea, status: $status, image: $image)';
 }
 
 

@@ -190,8 +190,8 @@ class _ChatListLoadingSkeleton extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       itemCount: 8,
-      separatorBuilder: (_, __) => const Gap(10),
-      itemBuilder: (_, __) {
+      separatorBuilder: (_, _) => const Gap(10),
+      itemBuilder: (_, _) {
         return Shimmer.fromColors(
           baseColor: baseColor,
           highlightColor: highlightColor,

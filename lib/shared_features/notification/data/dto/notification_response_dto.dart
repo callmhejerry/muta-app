@@ -5,6 +5,7 @@ class NotificationResponseDto {
   final String time;
   final String? type;
   final bool isRead;
+  final DateTime createdAt;
 
   NotificationResponseDto({
     required this.description,
@@ -13,6 +14,7 @@ class NotificationResponseDto {
     required this.type,
     required this.title,
     required this.isRead,
+    required this.createdAt,
   });
 
   factory NotificationResponseDto.fromJson(Map<String, dynamic> json) {
@@ -23,6 +25,7 @@ class NotificationResponseDto {
       time: json['time'],
       isRead: json['isRead'] ?? false,
       title: json['title'],
+      createdAt: DateTime.parse(json['createdAt']).toLocal(),
     );
   }
 

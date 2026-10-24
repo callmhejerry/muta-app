@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'coach_guidance_response.dart';
@@ -9,6 +9,7 @@ part of 'coach_guidance_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $CoachGuidanceResponseCopyWith<CoachGuidanceResponse> get copyWith => _$CoachGui
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachGuidanceResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.status, status) || other.status == status));
+  final _this = this as CoachGuidanceResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachGuidanceResponse&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,text,createdAt,updatedAt,status);
+int get hashCode {
+  final _this = this as CoachGuidanceResponse;
+  return Object.hash(runtimeType,_this.id,_this.text,_this.createdAt,_this.updatedAt,_this.status);
+}
 
 @override
 String toString() {
-  return 'CoachGuidanceResponse(id: $id, text: $text, createdAt: $createdAt, updatedAt: $updatedAt, status: $status)';
+  final _this = this as CoachGuidanceResponse;
+  return 'CoachGuidanceResponse(id: ${_this.id}, text: ${_this.text}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, status: ${_this.status})';
 }
 
 
@@ -64,7 +70,7 @@ class _$CoachGuidanceResponseCopyWithImpl<$Res>
 /// Create a copy of CoachGuidanceResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = null,Object? createdAt = null,Object? updatedAt = null,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(CoachGuidanceResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -230,16 +236,18 @@ _$CoachGuidanceResponseCopyWith<_CoachGuidanceResponse> get copyWith => __$Coach
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachGuidanceResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachGuidanceResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,text,createdAt,updatedAt,status);
+int get hashCode {
+    return Object.hash(runtimeType,id,text,createdAt,updatedAt,status);
+}
 
 @override
 String toString() {
-  return 'CoachGuidanceResponse(id: $id, text: $text, createdAt: $createdAt, updatedAt: $updatedAt, status: $status)';
+    return 'CoachGuidanceResponse(id: $id, text: $text, createdAt: $createdAt, updatedAt: $updatedAt, status: $status)';
 }
 
 

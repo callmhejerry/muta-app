@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'active_workout_plan_entity.dart';
@@ -9,6 +9,7 @@ part of 'active_workout_plan_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $ActiveWorkoutPlanEntityCopyWith<ActiveWorkoutPlanEntity> get copyWith => _$Acti
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActiveWorkoutPlanEntity&&(identical(other.workoutPlanEntity, workoutPlanEntity) || other.workoutPlanEntity == workoutPlanEntity)&&(identical(other.currentDay, currentDay) || other.currentDay == currentDay)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.progress, progress)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted));
+  final _this = this as ActiveWorkoutPlanEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActiveWorkoutPlanEntity&&(identical(other.workoutPlanEntity, _this.workoutPlanEntity) || other.workoutPlanEntity == _this.workoutPlanEntity)&&(identical(other.currentDay, _this.currentDay) || other.currentDay == _this.currentDay)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.progress, _this.progress)&&(identical(other.daysCompleted, _this.daysCompleted) || other.daysCompleted == _this.daysCompleted));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,workoutPlanEntity,currentDay,status,const DeepCollectionEquality().hash(progress),daysCompleted);
+int get hashCode {
+  final _this = this as ActiveWorkoutPlanEntity;
+  return Object.hash(runtimeType,_this.workoutPlanEntity,_this.currentDay,_this.status,const DeepCollectionEquality().hash(_this.progress),_this.daysCompleted);
+}
 
 @override
 String toString() {
-  return 'ActiveWorkoutPlanEntity(workoutPlanEntity: $workoutPlanEntity, currentDay: $currentDay, status: $status, progress: $progress, daysCompleted: $daysCompleted)';
+  final _this = this as ActiveWorkoutPlanEntity;
+  return 'ActiveWorkoutPlanEntity(workoutPlanEntity: ${_this.workoutPlanEntity}, currentDay: ${_this.currentDay}, status: ${_this.status}, progress: ${_this.progress}, daysCompleted: ${_this.daysCompleted})';
 }
 
 
@@ -63,7 +69,7 @@ class _$ActiveWorkoutPlanEntityCopyWithImpl<$Res>
 /// Create a copy of ActiveWorkoutPlanEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? workoutPlanEntity = null,Object? currentDay = null,Object? status = null,Object? progress = null,Object? daysCompleted = null,}) {
-  return _then(_self.copyWith(
+  return _then(ActiveWorkoutPlanEntity(
 workoutPlanEntity: null == workoutPlanEntity ? _self.workoutPlanEntity : workoutPlanEntity // ignore: cast_nullable_to_non_nullable
 as WorkoutPlanEntity,currentDay: null == currentDay ? _self.currentDay : currentDay // ignore: cast_nullable_to_non_nullable
 as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -219,7 +225,7 @@ return $default(_that.workoutPlanEntity,_that.currentDay,_that.status,_that.prog
 
 
 class _ActiveWorkoutPlanEntity implements ActiveWorkoutPlanEntity {
-  const _ActiveWorkoutPlanEntity({required this.workoutPlanEntity, required this.currentDay, required this.status, required final  List<DailyWorkoutPlanEntity> progress, required this.daysCompleted}): _progress = progress;
+  const _ActiveWorkoutPlanEntity({required this.workoutPlanEntity, required this.currentDay, required this.status, required  List<DailyWorkoutPlanEntity> progress, required this.daysCompleted}): _progress = progress;
   
 
 @override final  WorkoutPlanEntity workoutPlanEntity;
@@ -244,16 +250,18 @@ _$ActiveWorkoutPlanEntityCopyWith<_ActiveWorkoutPlanEntity> get copyWith => __$A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActiveWorkoutPlanEntity&&(identical(other.workoutPlanEntity, workoutPlanEntity) || other.workoutPlanEntity == workoutPlanEntity)&&(identical(other.currentDay, currentDay) || other.currentDay == currentDay)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._progress, _progress)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActiveWorkoutPlanEntity&&(identical(other.workoutPlanEntity, workoutPlanEntity) || other.workoutPlanEntity == workoutPlanEntity)&&(identical(other.currentDay, currentDay) || other.currentDay == currentDay)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.progress, _progress)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,workoutPlanEntity,currentDay,status,const DeepCollectionEquality().hash(_progress),daysCompleted);
+int get hashCode {
+    return Object.hash(runtimeType,workoutPlanEntity,currentDay,status,const DeepCollectionEquality().hash(_progress),daysCompleted);
+}
 
 @override
 String toString() {
-  return 'ActiveWorkoutPlanEntity(workoutPlanEntity: $workoutPlanEntity, currentDay: $currentDay, status: $status, progress: $progress, daysCompleted: $daysCompleted)';
+    return 'ActiveWorkoutPlanEntity(workoutPlanEntity: $workoutPlanEntity, currentDay: $currentDay, status: $status, progress: $progress, daysCompleted: $daysCompleted)';
 }
 
 

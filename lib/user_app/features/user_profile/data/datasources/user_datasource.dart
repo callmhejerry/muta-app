@@ -65,8 +65,8 @@ class UserDatasource {
       if (firstName != null && firstName.isNotEmpty) 'firstName': firstName,
       if (lastName != null && lastName.isNotEmpty) 'lastName': lastName,
       if (location != null && location.isNotEmpty) 'location': location,
-      if (yearsOfExperience != null) 'yearsOfExperience': yearsOfExperience,
-      if (specialty != null) 'specialty': specialty,
+      'yearsOfExperience': ?yearsOfExperience,
+      'specialty': ?specialty,
     };
 
     final response = await appClient.put(
@@ -90,7 +90,7 @@ class UserDatasource {
       if (firstName != null && firstName.isNotEmpty) 'firstName': firstName,
       if (lastName != null && lastName.isNotEmpty) 'lastName': lastName,
       if (age != null && age > 0) 'age': age,
-      if (focusArea != null) 'focusArea': focusArea,
+      'focusArea': ?focusArea,
       if (weight != null) 'weight': {'unit': 'kg', 'value': weight},
       if (height != null && height.isNotEmpty)
         'height': {'unit': 'ft', 'value': feetInchesToFeet(height)},
@@ -157,7 +157,7 @@ class UserDatasource {
     final data = {
       'firstName': name,
       if (lastName != null && lastName.isEmpty) 'lastName': lastName,
-      if (age != null) 'age': age,
+      'age': ?age,
       'gender': gender,
       'focusArea': focusArea,
       'fitnessLevel': switch (fitnessLevel) {

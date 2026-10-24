@@ -57,6 +57,85 @@ class _ScheduleCallScreenState extends State<ScheduleCallScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisSize: .min,
+            spacing: 22,
+            children: [
+              BlocConsumer<ScheduleCallBloc, ScheduleCallBlocState>(
+                listener: (context, state) async {
+                  if (state.stateStatus == .success) {
+                    await showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: .only(
+                          topLeft: .circular(45),
+                          topRight: .circular(45),
+                        ),
+                      ),
+                      builder: (context) {
+                        return SuccessfulScheduleCallBottomSheet(
+                          callDate: callDate,
+                          callType: callType,
+                          description: descriptionController.text,
+                          endTime: endTime,
+                          startTime: startTime,
+                        );
+                      },
+                    );
+                    if (context.mounted) {
+                      context.pop();
+                    }
+                  }
+                },
+                builder: (context, state) {
+                  return AppPrimaryButton(
+                    onTap: () {
+                      context.read<ScheduleCallBloc>().scheduleCall(
+                        userId: widget.userId,
+                        callDate: callDate,
+                        startTime: startTime,
+                        endTime: endTime,
+                        callType: callType,
+                        context: context,
+                        description: descriptionController.text.trim(),
+                      );
+                    },
+                    child: state.stateStatus == .loading
+                        ? SpinKitFadingCircle(
+                            color: AppColors.brandWhite,
+                            size: 25,
+                          )
+                        : Text("Schedule call", style: AppText.buttonText),
+                  );
+                },
+              ),
+              AppSecondaryButton(
+                onTap: () async {
+                  final answer = await showDialog<bool>(
+                    context: context,
+                    builder: (context) {
+                      return DiscardDialog();
+                    },
+                  );
+
+                  if (answer == true && context.mounted) {
+                    context.pop();
+                  }
+                },
+                color: AppColors.error,
+                child: Text(
+                  "Discard",
+                  style: AppText.secButtonText.copyWith(color: AppColors.error),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
       appBar: AppBar(
         title: Text('Schedule Call'),
         leading: IconButton(
@@ -66,7 +145,7 @@ class _ScheduleCallScreenState extends State<ScheduleCallScreen> {
           icon: Icon(Icons.close),
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 20.0),
         child: Column(
           crossAxisAlignment: .start,
@@ -115,84 +194,8 @@ class _ScheduleCallScreenState extends State<ScheduleCallScreen> {
               maxlines: 6,
               controller: descriptionController,
             ),
-            Spacer(),
-            SafeArea(
-              child: Column(
-                spacing: 22,
-                children: [
-                  BlocConsumer<ScheduleCallBloc, ScheduleCallBlocState>(
-                    listener: (context, state) async {
-                      if (state.stateStatus == .success) {
-                        await showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: .only(
-                              topLeft: .circular(45),
-                              topRight: .circular(45),
-                            ),
-                          ),
-                          builder: (context) {
-                            return SuccessfulScheduleCallBottomSheet(
-                              callDate: callDate,
-                              callType: callType,
-                              description: descriptionController.text,
-                              endTime: endTime,
-                              startTime: startTime,
-                            );
-                          },
-                        );
-                        if (context.mounted) {
-                          context.pop();
-                        }
-                      }
-                    },
-                    builder: (context, state) {
-                      return AppPrimaryButton(
-                        onTap: () {
-                          context.read<ScheduleCallBloc>().scheduleCall(
-                            userId: widget.userId,
-                            callDate: callDate,
-                            startTime: startTime,
-                            endTime: endTime,
-                            callType: callType,
-                            context: context,
-                            description: descriptionController.text.trim(),
-                          );
-                        },
-                        child: state.stateStatus == .loading
-                            ? SpinKitFadingCircle(
-                                color: AppColors.brandWhite,
-                                size: 25,
-                              )
-                            : Text("Schedule call", style: AppText.buttonText),
-                      );
-                    },
-                  ),
-                  AppSecondaryButton(
-                    onTap: () async {
-                      final answer = await showDialog<bool>(
-                        context: context,
-                        builder: (context) {
-                          return DiscardDialog();
-                        },
-                      );
+            // Spacer(),
 
-                      if (answer == true && context.mounted) {
-                        context.pop();
-                      }
-                    },
-                    color: AppColors.error,
-                    child: Text(
-                      "Discard",
-                      style: AppText.secButtonText.copyWith(
-                        color: AppColors.error,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
             Gap(16),
           ],
         ),

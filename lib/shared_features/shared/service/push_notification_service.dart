@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:muta_app/core/constants.dart';
 import 'package:muta_app/core/utils/app_logger.dart';
 import 'package:muta_app/shared_features/calls/data/datasource/call_local_storage.dart';
@@ -132,7 +131,7 @@ class PushNotificationService {
       FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {});
 
       FirebaseMessaging.onBackgroundMessage(handleBackgroundMessages);
-      FirebaseMessaging.instance.onTokenRefresh.listen((newToken) async {
+      FirebaseMessaging.instance.onRegistered.listen((newToken) async {
         try {
           await userRepository.updateDeviceToken(deviceToken: newToken);
         } catch (_) {}
@@ -148,16 +147,11 @@ class PushNotificationService {
     } catch (_) {}
   }
 
-  Future<String?> getDeviceToken() async {
+  Future<void> getDeviceToken() async {
     try {
-      String? token = await messaging.getToken();
-      if (token != null) {
-        await userRepository.updateDeviceToken(deviceToken: token);
-      }
-      debugPrint("[PushNotificationService] Device Token: $token");
-      return token;
+      await messaging.register();
     } catch (e) {
-      return null;
+      return;
     }
   }
 

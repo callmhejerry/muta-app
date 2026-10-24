@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'user_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ImageResponseDtoCopyWith<ImageResponseDto> get copyWith => _$ImageResponseDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageResponseDto&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+  final _this = this as ImageResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageResponseDto&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl)&&(identical(other.publicId, _this.publicId) || other.publicId == _this.publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+  final _this = this as ImageResponseDto;
+  return Object.hash(runtimeType,_this.imageUrl,_this.publicId);
+}
 
 @override
 String toString() {
-  return 'ImageResponseDto(imageUrl: $imageUrl, publicId: $publicId)';
+  final _this = this as ImageResponseDto;
+  return 'ImageResponseDto(imageUrl: ${_this.imageUrl}, publicId: ${_this.publicId})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ImageResponseDtoCopyWithImpl<$Res>
 /// Create a copy of ImageResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? imageUrl = freezed,Object? publicId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ImageResponseDto(
 imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,publicId: freezed == publicId ? _self.publicId : publicId // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageResponseDto&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageResponseDto&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+    return Object.hash(runtimeType,imageUrl,publicId);
+}
 
 @override
 String toString() {
-  return 'ImageResponseDto(imageUrl: $imageUrl, publicId: $publicId)';
+    return 'ImageResponseDto(imageUrl: $imageUrl, publicId: $publicId)';
 }
 
 
@@ -294,16 +302,21 @@ $UserResponseDtoCopyWith<UserResponseDto> get copyWith => _$UserResponseDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserResponseDto&&const DeepCollectionEquality().equals(other.focusArea, focusArea)&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isRegistrationComplete, isRegistrationComplete) || other.isRegistrationComplete == isRegistrationComplete)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&const DeepCollectionEquality().equals(other.specialty, specialty)&&(identical(other.yearsOfExperience, yearsOfExperience) || other.yearsOfExperience == yearsOfExperience)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.image, image) || other.image == image)&&(identical(other.fitnessLevel, fitnessLevel) || other.fitnessLevel == fitnessLevel)&&(identical(other.gender, gender) || other.gender == gender)&&const DeepCollectionEquality().equals(other.height, height)&&const DeepCollectionEquality().equals(other.weight, weight)&&(identical(other.location, location) || other.location == location)&&(identical(other.age, age) || other.age == age)&&(identical(other.coachVerification, coachVerification) || other.coachVerification == coachVerification));
+  final _this = this as UserResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserResponseDto&&const DeepCollectionEquality().equals(other.focusArea, _this.focusArea)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.isRegistrationComplete, _this.isRegistrationComplete) || other.isRegistrationComplete == _this.isRegistrationComplete)&&(identical(other.isVerified, _this.isVerified) || other.isVerified == _this.isVerified)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&const DeepCollectionEquality().equals(other.specialty, _this.specialty)&&(identical(other.yearsOfExperience, _this.yearsOfExperience) || other.yearsOfExperience == _this.yearsOfExperience)&&(identical(other.userType, _this.userType) || other.userType == _this.userType)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.fitnessLevel, _this.fitnessLevel) || other.fitnessLevel == _this.fitnessLevel)&&(identical(other.gender, _this.gender) || other.gender == _this.gender)&&const DeepCollectionEquality().equals(other.height, _this.height)&&const DeepCollectionEquality().equals(other.weight, _this.weight)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.age, _this.age) || other.age == _this.age)&&(identical(other.coachVerification, _this.coachVerification) || other.coachVerification == _this.coachVerification));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,const DeepCollectionEquality().hash(focusArea),status,id,phoneNumber,email,isRegistrationComplete,isVerified,createdAt,updatedAt,firstName,lastName,const DeepCollectionEquality().hash(specialty),yearsOfExperience,userType,image,fitnessLevel,gender,const DeepCollectionEquality().hash(height),const DeepCollectionEquality().hash(weight),location,age,coachVerification]);
+int get hashCode {
+  final _this = this as UserResponseDto;
+  return Object.hashAll([runtimeType,const DeepCollectionEquality().hash(_this.focusArea),_this.status,_this.id,_this.phoneNumber,_this.email,_this.isRegistrationComplete,_this.isVerified,_this.createdAt,_this.updatedAt,_this.firstName,_this.lastName,const DeepCollectionEquality().hash(_this.specialty),_this.yearsOfExperience,_this.userType,_this.image,_this.fitnessLevel,_this.gender,const DeepCollectionEquality().hash(_this.height),const DeepCollectionEquality().hash(_this.weight),_this.location,_this.age,_this.coachVerification]);
+}
 
 @override
 String toString() {
-  return 'UserResponseDto(focusArea: $focusArea, status: $status, id: $id, phoneNumber: $phoneNumber, email: $email, isRegistrationComplete: $isRegistrationComplete, isVerified: $isVerified, createdAt: $createdAt, updatedAt: $updatedAt, firstName: $firstName, lastName: $lastName, specialty: $specialty, yearsOfExperience: $yearsOfExperience, userType: $userType, image: $image, fitnessLevel: $fitnessLevel, gender: $gender, height: $height, weight: $weight, location: $location, age: $age, coachVerification: $coachVerification)';
+  final _this = this as UserResponseDto;
+  return 'UserResponseDto(focusArea: ${_this.focusArea}, status: ${_this.status}, id: ${_this.id}, phoneNumber: ${_this.phoneNumber}, email: ${_this.email}, isRegistrationComplete: ${_this.isRegistrationComplete}, isVerified: ${_this.isVerified}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, specialty: ${_this.specialty}, yearsOfExperience: ${_this.yearsOfExperience}, userType: ${_this.userType}, image: ${_this.image}, fitnessLevel: ${_this.fitnessLevel}, gender: ${_this.gender}, height: ${_this.height}, weight: ${_this.weight}, location: ${_this.location}, age: ${_this.age}, coachVerification: ${_this.coachVerification})';
 }
 
 
@@ -332,7 +345,7 @@ class _$UserResponseDtoCopyWithImpl<$Res>
 /// Create a copy of UserResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? focusArea = freezed,Object? status = null,Object? id = null,Object? phoneNumber = freezed,Object? email = null,Object? isRegistrationComplete = null,Object? isVerified = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? firstName = freezed,Object? lastName = freezed,Object? specialty = freezed,Object? yearsOfExperience = freezed,Object? userType = null,Object? image = freezed,Object? fitnessLevel = freezed,Object? gender = freezed,Object? height = freezed,Object? weight = freezed,Object? location = freezed,Object? age = freezed,Object? coachVerification = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(UserResponseDto(
 focusArea: freezed == focusArea ? _self.focusArea : focusArea // ignore: cast_nullable_to_non_nullable
 as List<String>?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -520,7 +533,7 @@ return $default(_that.focusArea,_that.status,_that.id,_that.phoneNumber,_that.em
 @JsonSerializable()
 
 class _UserResponseDto extends UserResponseDto {
-  const _UserResponseDto({final  List<String>? focusArea, required this.status, @JsonKey(name: '_id') required this.id, this.phoneNumber, required this.email, required this.isRegistrationComplete, required this.isVerified, this.createdAt, this.updatedAt, this.firstName, this.lastName, final  List<String>? specialty, this.yearsOfExperience, required this.userType, this.image, this.fitnessLevel, this.gender, final  Map<String, dynamic>? height, final  Map<String, dynamic>? weight, this.location, this.age, this.coachVerification}): _focusArea = focusArea,_specialty = specialty,_height = height,_weight = weight,super._();
+  const _UserResponseDto({ List<String>? focusArea, required this.status, @JsonKey(name: '_id') required this.id, this.phoneNumber, required this.email, required this.isRegistrationComplete, required this.isVerified, this.createdAt, this.updatedAt, this.firstName, this.lastName,  List<String>? specialty, this.yearsOfExperience, required this.userType, this.image, this.fitnessLevel, this.gender,  Map<String, dynamic>? height,  Map<String, dynamic>? weight, this.location, this.age, this.coachVerification}): _focusArea = focusArea,_specialty = specialty,_height = height,_weight = weight,super._();
   factory _UserResponseDto.fromJson(Map<String, dynamic> json) => _$UserResponseDtoFromJson(json);
 
  final  List<String>? _focusArea;
@@ -591,16 +604,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserResponseDto&&const DeepCollectionEquality().equals(other._focusArea, _focusArea)&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isRegistrationComplete, isRegistrationComplete) || other.isRegistrationComplete == isRegistrationComplete)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&const DeepCollectionEquality().equals(other._specialty, _specialty)&&(identical(other.yearsOfExperience, yearsOfExperience) || other.yearsOfExperience == yearsOfExperience)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.image, image) || other.image == image)&&(identical(other.fitnessLevel, fitnessLevel) || other.fitnessLevel == fitnessLevel)&&(identical(other.gender, gender) || other.gender == gender)&&const DeepCollectionEquality().equals(other._height, _height)&&const DeepCollectionEquality().equals(other._weight, _weight)&&(identical(other.location, location) || other.location == location)&&(identical(other.age, age) || other.age == age)&&(identical(other.coachVerification, coachVerification) || other.coachVerification == coachVerification));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserResponseDto&&const DeepCollectionEquality().equals(other.focusArea, _focusArea)&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isRegistrationComplete, isRegistrationComplete) || other.isRegistrationComplete == isRegistrationComplete)&&(identical(other.isVerified, isVerified) || other.isVerified == isVerified)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&const DeepCollectionEquality().equals(other.specialty, _specialty)&&(identical(other.yearsOfExperience, yearsOfExperience) || other.yearsOfExperience == yearsOfExperience)&&(identical(other.userType, userType) || other.userType == userType)&&(identical(other.image, image) || other.image == image)&&(identical(other.fitnessLevel, fitnessLevel) || other.fitnessLevel == fitnessLevel)&&(identical(other.gender, gender) || other.gender == gender)&&const DeepCollectionEquality().equals(other.height, _height)&&const DeepCollectionEquality().equals(other.weight, _weight)&&(identical(other.location, location) || other.location == location)&&(identical(other.age, age) || other.age == age)&&(identical(other.coachVerification, coachVerification) || other.coachVerification == coachVerification));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,const DeepCollectionEquality().hash(_focusArea),status,id,phoneNumber,email,isRegistrationComplete,isVerified,createdAt,updatedAt,firstName,lastName,const DeepCollectionEquality().hash(_specialty),yearsOfExperience,userType,image,fitnessLevel,gender,const DeepCollectionEquality().hash(_height),const DeepCollectionEquality().hash(_weight),location,age,coachVerification]);
+int get hashCode {
+    return Object.hashAll([runtimeType,const DeepCollectionEquality().hash(_focusArea),status,id,phoneNumber,email,isRegistrationComplete,isVerified,createdAt,updatedAt,firstName,lastName,const DeepCollectionEquality().hash(_specialty),yearsOfExperience,userType,image,fitnessLevel,gender,const DeepCollectionEquality().hash(_height),const DeepCollectionEquality().hash(_weight),location,age,coachVerification]);
+}
 
 @override
 String toString() {
-  return 'UserResponseDto(focusArea: $focusArea, status: $status, id: $id, phoneNumber: $phoneNumber, email: $email, isRegistrationComplete: $isRegistrationComplete, isVerified: $isVerified, createdAt: $createdAt, updatedAt: $updatedAt, firstName: $firstName, lastName: $lastName, specialty: $specialty, yearsOfExperience: $yearsOfExperience, userType: $userType, image: $image, fitnessLevel: $fitnessLevel, gender: $gender, height: $height, weight: $weight, location: $location, age: $age, coachVerification: $coachVerification)';
+    return 'UserResponseDto(focusArea: $focusArea, status: $status, id: $id, phoneNumber: $phoneNumber, email: $email, isRegistrationComplete: $isRegistrationComplete, isVerified: $isVerified, createdAt: $createdAt, updatedAt: $updatedAt, firstName: $firstName, lastName: $lastName, specialty: $specialty, yearsOfExperience: $yearsOfExperience, userType: $userType, image: $image, fitnessLevel: $fitnessLevel, gender: $gender, height: $height, weight: $weight, location: $location, age: $age, coachVerification: $coachVerification)';
 }
 
 

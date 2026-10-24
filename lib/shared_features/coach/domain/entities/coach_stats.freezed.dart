@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'coach_stats.dart';
@@ -9,6 +9,7 @@ part of 'coach_stats.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CoachStatsCopyWith<CoachStats> get copyWith => _$CoachStatsCopyWithImpl<CoachSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachStats&&(identical(other.totalChats, totalChats) || other.totalChats == totalChats)&&(identical(other.totalAudioCalls, totalAudioCalls) || other.totalAudioCalls == totalAudioCalls)&&(identical(other.totalVideoCalls, totalVideoCalls) || other.totalVideoCalls == totalVideoCalls)&&(identical(other.totalSubs, totalSubs) || other.totalSubs == totalSubs)&&(identical(other.statsDay, statsDay) || other.statsDay == statsDay)&&(identical(other.clients, clients) || other.clients == clients)&&(identical(other.chats, chats) || other.chats == chats)&&(identical(other.audioCalls, audioCalls) || other.audioCalls == audioCalls)&&(identical(other.vidoeCalls, vidoeCalls) || other.vidoeCalls == vidoeCalls));
+  final _this = this as CoachStats;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachStats&&(identical(other.totalChats, _this.totalChats) || other.totalChats == _this.totalChats)&&(identical(other.totalAudioCalls, _this.totalAudioCalls) || other.totalAudioCalls == _this.totalAudioCalls)&&(identical(other.totalVideoCalls, _this.totalVideoCalls) || other.totalVideoCalls == _this.totalVideoCalls)&&(identical(other.totalSubs, _this.totalSubs) || other.totalSubs == _this.totalSubs)&&(identical(other.statsDay, _this.statsDay) || other.statsDay == _this.statsDay)&&(identical(other.clients, _this.clients) || other.clients == _this.clients)&&(identical(other.chats, _this.chats) || other.chats == _this.chats)&&(identical(other.audioCalls, _this.audioCalls) || other.audioCalls == _this.audioCalls)&&(identical(other.vidoeCalls, _this.vidoeCalls) || other.vidoeCalls == _this.vidoeCalls));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalChats,totalAudioCalls,totalVideoCalls,totalSubs,statsDay,clients,chats,audioCalls,vidoeCalls);
+int get hashCode {
+  final _this = this as CoachStats;
+  return Object.hash(runtimeType,_this.totalChats,_this.totalAudioCalls,_this.totalVideoCalls,_this.totalSubs,_this.statsDay,_this.clients,_this.chats,_this.audioCalls,_this.vidoeCalls);
+}
 
 @override
 String toString() {
-  return 'CoachStats(totalChats: $totalChats, totalAudioCalls: $totalAudioCalls, totalVideoCalls: $totalVideoCalls, totalSubs: $totalSubs, statsDay: $statsDay, clients: $clients, chats: $chats, audioCalls: $audioCalls, vidoeCalls: $vidoeCalls)';
+  final _this = this as CoachStats;
+  return 'CoachStats(totalChats: ${_this.totalChats}, totalAudioCalls: ${_this.totalAudioCalls}, totalVideoCalls: ${_this.totalVideoCalls}, totalSubs: ${_this.totalSubs}, statsDay: ${_this.statsDay}, clients: ${_this.clients}, chats: ${_this.chats}, audioCalls: ${_this.audioCalls}, vidoeCalls: ${_this.vidoeCalls})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CoachStatsCopyWithImpl<$Res>
 /// Create a copy of CoachStats
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? totalChats = null,Object? totalAudioCalls = null,Object? totalVideoCalls = null,Object? totalSubs = null,Object? statsDay = null,Object? clients = null,Object? chats = null,Object? audioCalls = null,Object? vidoeCalls = null,}) {
-  return _then(_self.copyWith(
+  return _then(CoachStats(
 totalChats: null == totalChats ? _self.totalChats : totalChats // ignore: cast_nullable_to_non_nullable
 as int,totalAudioCalls: null == totalAudioCalls ? _self.totalAudioCalls : totalAudioCalls // ignore: cast_nullable_to_non_nullable
 as int,totalVideoCalls: null == totalVideoCalls ? _self.totalVideoCalls : totalVideoCalls // ignore: cast_nullable_to_non_nullable
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachStats&&(identical(other.totalChats, totalChats) || other.totalChats == totalChats)&&(identical(other.totalAudioCalls, totalAudioCalls) || other.totalAudioCalls == totalAudioCalls)&&(identical(other.totalVideoCalls, totalVideoCalls) || other.totalVideoCalls == totalVideoCalls)&&(identical(other.totalSubs, totalSubs) || other.totalSubs == totalSubs)&&(identical(other.statsDay, statsDay) || other.statsDay == statsDay)&&(identical(other.clients, clients) || other.clients == clients)&&(identical(other.chats, chats) || other.chats == chats)&&(identical(other.audioCalls, audioCalls) || other.audioCalls == audioCalls)&&(identical(other.vidoeCalls, vidoeCalls) || other.vidoeCalls == vidoeCalls));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachStats&&(identical(other.totalChats, totalChats) || other.totalChats == totalChats)&&(identical(other.totalAudioCalls, totalAudioCalls) || other.totalAudioCalls == totalAudioCalls)&&(identical(other.totalVideoCalls, totalVideoCalls) || other.totalVideoCalls == totalVideoCalls)&&(identical(other.totalSubs, totalSubs) || other.totalSubs == totalSubs)&&(identical(other.statsDay, statsDay) || other.statsDay == statsDay)&&(identical(other.clients, clients) || other.clients == clients)&&(identical(other.chats, chats) || other.chats == chats)&&(identical(other.audioCalls, audioCalls) || other.audioCalls == audioCalls)&&(identical(other.vidoeCalls, vidoeCalls) || other.vidoeCalls == vidoeCalls));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalChats,totalAudioCalls,totalVideoCalls,totalSubs,statsDay,clients,chats,audioCalls,vidoeCalls);
+int get hashCode {
+    return Object.hash(runtimeType,totalChats,totalAudioCalls,totalVideoCalls,totalSubs,statsDay,clients,chats,audioCalls,vidoeCalls);
+}
 
 @override
 String toString() {
-  return 'CoachStats(totalChats: $totalChats, totalAudioCalls: $totalAudioCalls, totalVideoCalls: $totalVideoCalls, totalSubs: $totalSubs, statsDay: $statsDay, clients: $clients, chats: $chats, audioCalls: $audioCalls, vidoeCalls: $vidoeCalls)';
+    return 'CoachStats(totalChats: $totalChats, totalAudioCalls: $totalAudioCalls, totalVideoCalls: $totalVideoCalls, totalSubs: $totalSubs, statsDay: $statsDay, clients: $clients, chats: $chats, audioCalls: $audioCalls, vidoeCalls: $vidoeCalls)';
 }
 
 

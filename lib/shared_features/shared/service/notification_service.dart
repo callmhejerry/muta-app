@@ -37,8 +37,8 @@ class NotificationService {
         DarwinInitializationSettings();
 
     tz.initializeTimeZones();
-    final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(currentTimeZone));
+    final currentTimeZone = await FlutterTimezone.getLocalTimezone();
+    tz.setLocalLocation(tz.getLocation(currentTimeZone.identifier));
 
     const InitializationSettings settings = InitializationSettings(
       android: androidSettings,
@@ -57,7 +57,7 @@ class NotificationService {
     );
 
     await _notificationsPlugin.initialize(
-      settings,
+      settings: settings,
       onDidReceiveNotificationResponse: (details) {
         if (details.payload == null) return;
         handleOnReceiveNotification(details.payload!);
@@ -98,7 +98,7 @@ class NotificationService {
     }
   }
 
-  static navigateToCallScreen() {
+  static void navigateToCallScreen() {
     final context = AppRouter.rootNavigatorKey.currentContext;
     if (context == null) return;
     if (AppConfig.userType == .user) {
@@ -110,7 +110,7 @@ class NotificationService {
     }
   }
 
-  static navigateBasedOnNotification() {
+  static void navigateBasedOnNotification() {
     if (AppConfig.userType == UserType.user) {
       final context = AppRouter.rootNavigatorKey.currentContext;
       if (context == null) return;
@@ -139,10 +139,10 @@ class NotificationService {
     );
 
     await _notificationsPlugin.show(
-      title.hashCode,
-      title,
-      body,
-      notificationDetails,
+      id: title.hashCode,
+      title: title,
+      body: body,
+      notificationDetails: notificationDetails,
       payload: payload,
     );
   }
@@ -160,13 +160,13 @@ class NotificationService {
     return const NotificationDetails(android: androidDetails, iOS: iosDetails);
   }
 
-  static scheduleWaterReminders({
+  static Future<void> scheduleWaterReminders({
     required bool isReminderEnabled,
     required List<TimeOfDay> reminderTimes,
   }) async {
-    _notificationsPlugin.cancel(waterReminder1Id);
-    _notificationsPlugin.cancel(waterReminder2Id);
-    _notificationsPlugin.cancel(waterReminder3Id);
+    _notificationsPlugin.cancel(id: waterReminder1Id);
+    _notificationsPlugin.cancel(id: waterReminder2Id);
+    _notificationsPlugin.cancel(id: waterReminder3Id);
 
     if (!isReminderEnabled) {
       return;
@@ -192,11 +192,12 @@ class NotificationService {
       }
 
       await _notificationsPlugin.zonedSchedule(
-        reminderId,
-        "💦 Water Reminder",
-        "You’re one step closer to your 8L goal. Every sip counts towards a fitter you. Log it in!",
-        scheduledDate,
-        _reminderNotificationDetails(),
+        id: reminderId,
+        title: "💦 Water Reminder",
+        body:
+            "You’re one step closer to your 8L goal. Every sip counts towards a fitter you. Log it in!",
+        scheduledDate: scheduledDate,
+        notificationDetails: _reminderNotificationDetails(),
         androidScheduleMode: .exact,
         matchDateTimeComponents: .time,
         payload: jsonEncode({
@@ -213,7 +214,7 @@ class NotificationService {
     required bool isReminderEnabled,
   }) async {
     const int sleepReminderId = 201;
-    await _notificationsPlugin.cancel(sleepReminderId);
+    await _notificationsPlugin.cancel(id: sleepReminderId);
 
     if (!isReminderEnabled) return;
 
@@ -234,11 +235,11 @@ class NotificationService {
     }
 
     await _notificationsPlugin.zonedSchedule(
-      sleepReminderId,
-      "😴 How was your sleep",
-      "Log your sleep hours for better analysis",
-      scheduledDate,
-      _reminderNotificationDetails(),
+      id: sleepReminderId,
+      title: "😴 How was your sleep",
+      body: "Log your sleep hours for better analysis",
+      scheduledDate: scheduledDate,
+      notificationDetails: _reminderNotificationDetails(),
       androidScheduleMode: .exact,
       matchDateTimeComponents: .time,
       payload: jsonEncode({
@@ -277,11 +278,11 @@ class NotificationService {
       );
 
       await _notificationsPlugin.zonedSchedule(
-        id,
-        title,
-        body,
-        _nextInstanceOfTime(date),
-        platformDetails,
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: _nextInstanceOfTime(date),
+        notificationDetails: platformDetails,
         payload: payload,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         matchDateTimeComponents: isDaily

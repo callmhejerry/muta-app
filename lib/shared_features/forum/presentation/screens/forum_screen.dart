@@ -450,7 +450,7 @@ class _ForumMessagesLoadingSkeleton extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       itemCount: bubbleHeights.length,
-      separatorBuilder: (_, __) => const Gap(24),
+      separatorBuilder: (_, _) => const Gap(24),
       itemBuilder: (context, index) {
         final isSender = index.isEven;
         final height = bubbleHeights[index % bubbleHeights.length];

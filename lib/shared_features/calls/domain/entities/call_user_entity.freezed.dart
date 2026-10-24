@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'call_user_entity.dart';
@@ -9,6 +9,7 @@ part of 'call_user_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CallUserEntityCopyWith<CallUserEntity> get copyWith => _$CallUserEntityCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallUserEntity&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
+  final _this = this as CallUserEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallUserEntity&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.userName, _this.userName) || other.userName == _this.userName)&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,userName,imageUrl);
+int get hashCode {
+  final _this = this as CallUserEntity;
+  return Object.hash(runtimeType,_this.userId,_this.userName,_this.imageUrl);
+}
 
 @override
 String toString() {
-  return 'CallUserEntity(userId: $userId, userName: $userName, imageUrl: $imageUrl)';
+  final _this = this as CallUserEntity;
+  return 'CallUserEntity(userId: ${_this.userId}, userName: ${_this.userName}, imageUrl: ${_this.imageUrl})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CallUserEntityCopyWithImpl<$Res>
 /// Create a copy of CallUserEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? userName = null,Object? imageUrl = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CallUserEntity(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,userName: null == userName ? _self.userName : userName // ignore: cast_nullable_to_non_nullable
 as String,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
@@ -231,16 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallUserEntity&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallUserEntity&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.userName, userName) || other.userName == userName)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,userId,userName,imageUrl);
+int get hashCode {
+    return Object.hash(runtimeType,userId,userName,imageUrl);
+}
 
 @override
 String toString() {
-  return 'CallUserEntity(userId: $userId, userName: $userName, imageUrl: $imageUrl)';
+    return 'CallUserEntity(userId: $userId, userName: $userName, imageUrl: $imageUrl)';
 }
 
 

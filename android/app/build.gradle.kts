@@ -17,8 +17,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.mutafit.app"
-    // compileSdk = 36
-    // ndkVersion = "29.0.14033849"
+    compileSdk = 37
+    ndkVersion = flutter.ndkVersion
 
     // compileOptions {
     //     isCoreLibraryDesugaringEnabled = true
@@ -30,9 +30,7 @@ android {
     //     jvmTarget = JavaVersion.VERSION_11.toString()
     //     // languageVersion = "1.8"
     // }
-
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+   
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
@@ -56,13 +54,13 @@ android {
         applicationId = "com.mutafit.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 26
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
     
-    packagingOptions {
+    packaging {
         jniLibs {
             excludes += setOf(
                 "lib/armeabi-v7a/libagora_ai_denoise_extension.so",

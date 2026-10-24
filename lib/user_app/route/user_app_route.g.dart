@@ -258,11 +258,6 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           factory: $MutaFeaturesRoute._fromState,
         ),
         GoRouteData.$route(
-          path: 'manage-subscription',
-          hasOverriddenOnExit: false,
-          factory: $ManageSubscriptionRoute._fromState,
-        ),
-        GoRouteData.$route(
           path: 'coupon-codes',
           hasOverriddenOnExit: false,
           factory: $CouponCodesRoute._fromState,
@@ -286,16 +281,6 @@ RouteBase get $userAppRoute => ShellRouteData.$route(
           path: 'select-coach',
           hasOverriddenOnExit: false,
           factory: $SelectCoachRoute._fromState,
-        ),
-        GoRouteData.$route(
-          path: 'coupon-codes',
-          hasOverriddenOnExit: false,
-          factory: $CouponCodesRoute._fromState,
-        ),
-        GoRouteData.$route(
-          path: 'gift-sent',
-          hasOverriddenOnExit: false,
-          factory: $GiftSentRoute._fromState,
         ),
         GoRouteData.$route(
           path: 'subscription-success',

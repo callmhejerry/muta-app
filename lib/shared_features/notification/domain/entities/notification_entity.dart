@@ -6,14 +6,14 @@ class NotificationEntity extends ChangeNotifier {
   final String id;
   final String title;
   final String description;
-  final String time;
+  final DateTime createdAt;
   final NotificationType type;
   bool isRead;
 
   NotificationEntity({
     required this.description,
     required this.isRead,
-    required this.time,
+    required this.createdAt,
     required this.title,
     required this.id,
     required this.type,
@@ -33,7 +33,7 @@ class NotificationEntity extends ChangeNotifier {
     return NotificationEntity(
       description: description,
       isRead: isRead ?? this.isRead,
-      time: time,
+      createdAt: createdAt,
       title: title,
       type: type,
       id: id,

@@ -4,6 +4,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
@@ -317,8 +318,9 @@ void showNotificationDialog({
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    notification.time,
-
+                    DateFormat(
+                      "dd MMM, yyyy hh:mm",
+                    ).format(notification.createdAt),
                     style: AppText.tinyText.copyWith(color: AppColors.neutrals),
                   ),
                   InkWell(

@@ -83,7 +83,7 @@ class WorkoutPlanDatasource {
     required double rating,
     String? review,
   }) async {
-    final data = {'rating': rating, if (review != null) 'review': review};
+    final data = {'rating': rating, 'review': ?review};
 
     final response = await appClient.post(
       path: WorkoutPlanEndpoint.rateWorkoutPlan(workoutplanId),

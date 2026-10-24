@@ -24,5 +24,5 @@ Map<String, dynamic> _$ScheduledCallEntityToJson(
   'startTime': instance.startTime,
   'endTime': instance.endTime,
   'description': instance.description,
-  'callDetails': instance.callDetails,
+  'callDetails': instance.callDetails.toJson(),
 };

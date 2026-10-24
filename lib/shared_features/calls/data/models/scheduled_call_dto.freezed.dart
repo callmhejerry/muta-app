@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'scheduled_call_dto.dart';
@@ -9,6 +9,7 @@ part of 'scheduled_call_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $ScheduledCallDtoCopyWith<ScheduledCallDto> get copyWith => _$ScheduledCallDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduledCallDto&&(identical(other.callDate, callDate) || other.callDate == callDate)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.description, description) || other.description == description)&&(identical(other.callDetails, callDetails) || other.callDetails == callDetails));
+  final _this = this as ScheduledCallDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduledCallDto&&(identical(other.callDate, _this.callDate) || other.callDate == _this.callDate)&&(identical(other.startTime, _this.startTime) || other.startTime == _this.startTime)&&(identical(other.endTime, _this.endTime) || other.endTime == _this.endTime)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.callDetails, _this.callDetails) || other.callDetails == _this.callDetails));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,callDate,startTime,endTime,description,callDetails);
+int get hashCode {
+  final _this = this as ScheduledCallDto;
+  return Object.hash(runtimeType,_this.callDate,_this.startTime,_this.endTime,_this.description,_this.callDetails);
+}
 
 @override
 String toString() {
-  return 'ScheduledCallDto(callDate: $callDate, startTime: $startTime, endTime: $endTime, description: $description, callDetails: $callDetails)';
+  final _this = this as ScheduledCallDto;
+  return 'ScheduledCallDto(callDate: ${_this.callDate}, startTime: ${_this.startTime}, endTime: ${_this.endTime}, description: ${_this.description}, callDetails: ${_this.callDetails})';
 }
 
 
@@ -64,7 +70,7 @@ class _$ScheduledCallDtoCopyWithImpl<$Res>
 /// Create a copy of ScheduledCallDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? callDate = null,Object? startTime = null,Object? endTime = null,Object? description = freezed,Object? callDetails = null,}) {
-  return _then(_self.copyWith(
+  return _then(ScheduledCallDto(
 callDate: null == callDate ? _self.callDate : callDate // ignore: cast_nullable_to_non_nullable
 as String,startTime: null == startTime ? _self.startTime : startTime // ignore: cast_nullable_to_non_nullable
 as String,endTime: null == endTime ? _self.endTime : endTime // ignore: cast_nullable_to_non_nullable
@@ -239,16 +245,18 @@ _$ScheduledCallDtoCopyWith<_ScheduledCallDto> get copyWith => __$ScheduledCallDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduledCallDto&&(identical(other.callDate, callDate) || other.callDate == callDate)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.description, description) || other.description == description)&&(identical(other.callDetails, callDetails) || other.callDetails == callDetails));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduledCallDto&&(identical(other.callDate, callDate) || other.callDate == callDate)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.description, description) || other.description == description)&&(identical(other.callDetails, callDetails) || other.callDetails == callDetails));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,callDate,startTime,endTime,description,callDetails);
+int get hashCode {
+    return Object.hash(runtimeType,callDate,startTime,endTime,description,callDetails);
+}
 
 @override
 String toString() {
-  return 'ScheduledCallDto(callDate: $callDate, startTime: $startTime, endTime: $endTime, description: $description, callDetails: $callDetails)';
+    return 'ScheduledCallDto(callDate: $callDate, startTime: $startTime, endTime: $endTime, description: $description, callDetails: $callDetails)';
 }
 
 
@@ -313,16 +321,21 @@ $ScheduleCallUserResponseCopyWith<ScheduleCallUserResponse> get copyWith => _$Sc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduleCallUserResponse&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.image, image)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+  final _this = this as ScheduleCallUserResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduleCallUserResponse&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.image, _this.image)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(image),firstName,lastName);
+int get hashCode {
+  final _this = this as ScheduleCallUserResponse;
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.image),_this.firstName,_this.lastName);
+}
 
 @override
 String toString() {
-  return 'ScheduleCallUserResponse(id: $id, image: $image, firstName: $firstName, lastName: $lastName)';
+  final _this = this as ScheduleCallUserResponse;
+  return 'ScheduleCallUserResponse(id: ${_this.id}, image: ${_this.image}, firstName: ${_this.firstName}, lastName: ${_this.lastName})';
 }
 
 
@@ -351,7 +364,7 @@ class _$ScheduleCallUserResponseCopyWithImpl<$Res>
 /// Create a copy of ScheduleCallUserResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? image = freezed,Object? firstName = null,Object? lastName = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ScheduleCallUserResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
 as dynamic,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
@@ -515,16 +528,18 @@ _$ScheduleCallUserResponseCopyWith<_ScheduleCallUserResponse> get copyWith => __
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduleCallUserResponse&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.image, image)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduleCallUserResponse&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.image, image)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(image),firstName,lastName);
+int get hashCode {
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(image),firstName,lastName);
+}
 
 @override
 String toString() {
-  return 'ScheduleCallUserResponse(id: $id, image: $image, firstName: $firstName, lastName: $lastName)';
+    return 'ScheduleCallUserResponse(id: $id, image: $image, firstName: $firstName, lastName: $lastName)';
 }
 
 
@@ -579,16 +594,21 @@ $ScheduleCallResponseDtoCopyWith<ScheduleCallResponseDto> get copyWith => _$Sche
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduleCallResponseDto&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.caller, caller)&&const DeepCollectionEquality().equals(other.receiver, receiver)&&(identical(other.status, status) || other.status == status)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.channelId, channelId) || other.channelId == channelId));
+  final _this = this as ScheduleCallResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduleCallResponseDto&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.caller, _this.caller)&&const DeepCollectionEquality().equals(other.receiver, _this.receiver)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.callType, _this.callType) || other.callType == _this.callType)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(caller),const DeepCollectionEquality().hash(receiver),status,callType,channelId);
+int get hashCode {
+  final _this = this as ScheduleCallResponseDto;
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.caller),const DeepCollectionEquality().hash(_this.receiver),_this.status,_this.callType,_this.channelId);
+}
 
 @override
 String toString() {
-  return 'ScheduleCallResponseDto(id: $id, caller: $caller, receiver: $receiver, status: $status, callType: $callType, channelId: $channelId)';
+  final _this = this as ScheduleCallResponseDto;
+  return 'ScheduleCallResponseDto(id: ${_this.id}, caller: ${_this.caller}, receiver: ${_this.receiver}, status: ${_this.status}, callType: ${_this.callType}, channelId: ${_this.channelId})';
 }
 
 
@@ -617,7 +637,7 @@ class _$ScheduleCallResponseDtoCopyWithImpl<$Res>
 /// Create a copy of ScheduleCallResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? caller = freezed,Object? receiver = freezed,Object? status = null,Object? callType = null,Object? channelId = null,}) {
-  return _then(_self.copyWith(
+  return _then(ScheduleCallResponseDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,caller: freezed == caller ? _self.caller : caller // ignore: cast_nullable_to_non_nullable
 as dynamic,receiver: freezed == receiver ? _self.receiver : receiver // ignore: cast_nullable_to_non_nullable
@@ -785,16 +805,18 @@ _$ScheduleCallResponseDtoCopyWith<_ScheduleCallResponseDto> get copyWith => __$S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduleCallResponseDto&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.caller, caller)&&const DeepCollectionEquality().equals(other.receiver, receiver)&&(identical(other.status, status) || other.status == status)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.channelId, channelId) || other.channelId == channelId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduleCallResponseDto&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.caller, caller)&&const DeepCollectionEquality().equals(other.receiver, receiver)&&(identical(other.status, status) || other.status == status)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.channelId, channelId) || other.channelId == channelId));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(caller),const DeepCollectionEquality().hash(receiver),status,callType,channelId);
+int get hashCode {
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(caller),const DeepCollectionEquality().hash(receiver),status,callType,channelId);
+}
 
 @override
 String toString() {
-  return 'ScheduleCallResponseDto(id: $id, caller: $caller, receiver: $receiver, status: $status, callType: $callType, channelId: $channelId)';
+    return 'ScheduleCallResponseDto(id: $id, caller: $caller, receiver: $receiver, status: $status, callType: $callType, channelId: $channelId)';
 }
 
 

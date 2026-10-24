@@ -1,6 +1,6 @@
 class GiftReceived {
   final String id;
-  final String coachId;
+  final String? coachId;
   final GiftUser giftedByUserId;
   final String planId;
   final String code;

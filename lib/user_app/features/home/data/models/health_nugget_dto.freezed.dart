@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'health_nugget_dto.dart';
@@ -9,6 +9,7 @@ part of 'health_nugget_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $HealthNuggetDtoCopyWith<HealthNuggetDto> get copyWith => _$HealthNuggetDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthNuggetDto&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.downloads, downloads) || other.downloads == downloads)&&(identical(other.id, id) || other.id == id)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.shares, shares) || other.shares == shares)&&(identical(other.title, title) || other.title == title)&&(identical(other.hasLiked, hasLiked) || other.hasLiked == hasLiked)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as HealthNuggetDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthNuggetDto&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.downloads, _this.downloads) || other.downloads == _this.downloads)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.likes, _this.likes) || other.likes == _this.likes)&&(identical(other.shares, _this.shares) || other.shares == _this.shares)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.hasLiked, _this.hasLiked) || other.hasLiked == _this.hasLiked)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,createdAt,downloads,id,likes,shares,title,hasLiked,updatedAt);
+int get hashCode {
+  final _this = this as HealthNuggetDto;
+  return Object.hash(runtimeType,_this.createdAt,_this.downloads,_this.id,_this.likes,_this.shares,_this.title,_this.hasLiked,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'HealthNuggetDto(createdAt: $createdAt, downloads: $downloads, id: $id, likes: $likes, shares: $shares, title: $title, hasLiked: $hasLiked, updatedAt: $updatedAt)';
+  final _this = this as HealthNuggetDto;
+  return 'HealthNuggetDto(createdAt: ${_this.createdAt}, downloads: ${_this.downloads}, id: ${_this.id}, likes: ${_this.likes}, shares: ${_this.shares}, title: ${_this.title}, hasLiked: ${_this.hasLiked}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -64,7 +70,7 @@ class _$HealthNuggetDtoCopyWithImpl<$Res>
 /// Create a copy of HealthNuggetDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? createdAt = null,Object? downloads = null,Object? id = null,Object? likes = null,Object? shares = null,Object? title = null,Object? hasLiked = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(HealthNuggetDto(
 createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as String,downloads: null == downloads ? _self.downloads : downloads // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -236,16 +242,18 @@ _$HealthNuggetDtoCopyWith<_HealthNuggetDto> get copyWith => __$HealthNuggetDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthNuggetDto&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.downloads, downloads) || other.downloads == downloads)&&(identical(other.id, id) || other.id == id)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.shares, shares) || other.shares == shares)&&(identical(other.title, title) || other.title == title)&&(identical(other.hasLiked, hasLiked) || other.hasLiked == hasLiked)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthNuggetDto&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.downloads, downloads) || other.downloads == downloads)&&(identical(other.id, id) || other.id == id)&&(identical(other.likes, likes) || other.likes == likes)&&(identical(other.shares, shares) || other.shares == shares)&&(identical(other.title, title) || other.title == title)&&(identical(other.hasLiked, hasLiked) || other.hasLiked == hasLiked)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,createdAt,downloads,id,likes,shares,title,hasLiked,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,createdAt,downloads,id,likes,shares,title,hasLiked,updatedAt);
+}
 
 @override
 String toString() {
-  return 'HealthNuggetDto(createdAt: $createdAt, downloads: $downloads, id: $id, likes: $likes, shares: $shares, title: $title, hasLiked: $hasLiked, updatedAt: $updatedAt)';
+    return 'HealthNuggetDto(createdAt: $createdAt, downloads: $downloads, id: $id, likes: $likes, shares: $shares, title: $title, hasLiked: $hasLiked, updatedAt: $updatedAt)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'daily_meal_breakdown_entity.dart';
@@ -9,6 +9,7 @@ part of 'daily_meal_breakdown_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $DailyMealBreakdownEntityCopyWith<DailyMealBreakdownEntity> get copyWith => _$Da
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyMealBreakdownEntity&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.id, id) || other.id == id)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.meals, meals));
+  final _this = this as DailyMealBreakdownEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyMealBreakdownEntity&&(identical(other.dayLabel, _this.dayLabel) || other.dayLabel == _this.dayLabel)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.dayNumber, _this.dayNumber) || other.dayNumber == _this.dayNumber)&&(identical(other.date, _this.date) || other.date == _this.date)&&const DeepCollectionEquality().equals(other.meals, _this.meals));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dayLabel,id,dayNumber,date,const DeepCollectionEquality().hash(meals));
+int get hashCode {
+  final _this = this as DailyMealBreakdownEntity;
+  return Object.hash(runtimeType,_this.dayLabel,_this.id,_this.dayNumber,_this.date,const DeepCollectionEquality().hash(_this.meals));
+}
 
 @override
 String toString() {
-  return 'DailyMealBreakdownEntity(dayLabel: $dayLabel, id: $id, dayNumber: $dayNumber, date: $date, meals: $meals)';
+  final _this = this as DailyMealBreakdownEntity;
+  return 'DailyMealBreakdownEntity(dayLabel: ${_this.dayLabel}, id: ${_this.id}, dayNumber: ${_this.dayNumber}, date: ${_this.date}, meals: ${_this.meals})';
 }
 
 
@@ -63,7 +69,7 @@ class _$DailyMealBreakdownEntityCopyWithImpl<$Res>
 /// Create a copy of DailyMealBreakdownEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? dayLabel = null,Object? id = null,Object? dayNumber = null,Object? date = freezed,Object? meals = null,}) {
-  return _then(_self.copyWith(
+  return _then(DailyMealBreakdownEntity(
 dayLabel: null == dayLabel ? _self.dayLabel : dayLabel // ignore: cast_nullable_to_non_nullable
 as String,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
@@ -210,7 +216,7 @@ return $default(_that.dayLabel,_that.id,_that.dayNumber,_that.date,_that.meals);
 
 
 class _DailyMealBreakdownEntity extends DailyMealBreakdownEntity {
-  const _DailyMealBreakdownEntity({required this.dayLabel, required this.id, required this.dayNumber, required this.date, required final  List<MealEntity> meals}): _meals = meals,super._();
+  const _DailyMealBreakdownEntity({required this.dayLabel, required this.id, required this.dayNumber, required this.date, required  List<MealEntity> meals}): _meals = meals,super._();
   
 
 @override final  String dayLabel;
@@ -235,16 +241,18 @@ _$DailyMealBreakdownEntityCopyWith<_DailyMealBreakdownEntity> get copyWith => __
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyMealBreakdownEntity&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.id, id) || other.id == id)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other._meals, _meals));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyMealBreakdownEntity&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.id, id) || other.id == id)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.meals, _meals));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dayLabel,id,dayNumber,date,const DeepCollectionEquality().hash(_meals));
+int get hashCode {
+    return Object.hash(runtimeType,dayLabel,id,dayNumber,date,const DeepCollectionEquality().hash(_meals));
+}
 
 @override
 String toString() {
-  return 'DailyMealBreakdownEntity(dayLabel: $dayLabel, id: $id, dayNumber: $dayNumber, date: $date, meals: $meals)';
+    return 'DailyMealBreakdownEntity(dayLabel: $dayLabel, id: $id, dayNumber: $dayNumber, date: $date, meals: $meals)';
 }
 
 
@@ -300,16 +308,21 @@ $MealEntityCopyWith<MealEntity> get copyWith => _$MealEntityCopyWithImpl<MealEnt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MealEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.mealType, mealType) || other.mealType == mealType)&&(identical(other.carbs, carbs) || other.carbs == carbs)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.fats, fats) || other.fats == fats)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.recommendedTime, recommendedTime) || other.recommendedTime == recommendedTime)&&(identical(other.missedBy, missedBy) || other.missedBy == missedBy)&&(identical(other.status, status) || other.status == status));
+  final _this = this as MealEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MealEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.mealType, _this.mealType) || other.mealType == _this.mealType)&&(identical(other.carbs, _this.carbs) || other.carbs == _this.carbs)&&(identical(other.protein, _this.protein) || other.protein == _this.protein)&&(identical(other.fats, _this.fats) || other.fats == _this.fats)&&(identical(other.calories, _this.calories) || other.calories == _this.calories)&&(identical(other.recommendedTime, _this.recommendedTime) || other.recommendedTime == _this.recommendedTime)&&(identical(other.missedBy, _this.missedBy) || other.missedBy == _this.missedBy)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,mealType,carbs,protein,fats,calories,recommendedTime,missedBy,status);
+int get hashCode {
+  final _this = this as MealEntity;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.mealType,_this.carbs,_this.protein,_this.fats,_this.calories,_this.recommendedTime,_this.missedBy,_this.status);
+}
 
 @override
 String toString() {
-  return 'MealEntity(id: $id, title: $title, mealType: $mealType, carbs: $carbs, protein: $protein, fats: $fats, calories: $calories, recommendedTime: $recommendedTime, missedBy: $missedBy, status: $status)';
+  final _this = this as MealEntity;
+  return 'MealEntity(id: ${_this.id}, title: ${_this.title}, mealType: ${_this.mealType}, carbs: ${_this.carbs}, protein: ${_this.protein}, fats: ${_this.fats}, calories: ${_this.calories}, recommendedTime: ${_this.recommendedTime}, missedBy: ${_this.missedBy}, status: ${_this.status})';
 }
 
 
@@ -338,7 +351,7 @@ class _$MealEntityCopyWithImpl<$Res>
 /// Create a copy of MealEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? mealType = null,Object? carbs = null,Object? protein = null,Object? fats = null,Object? calories = null,Object? recommendedTime = null,Object? missedBy = null,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(MealEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,mealType: null == mealType ? _self.mealType : mealType // ignore: cast_nullable_to_non_nullable
@@ -514,16 +527,18 @@ _$MealEntityCopyWith<_MealEntity> get copyWith => __$MealEntityCopyWithImpl<_Mea
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MealEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.mealType, mealType) || other.mealType == mealType)&&(identical(other.carbs, carbs) || other.carbs == carbs)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.fats, fats) || other.fats == fats)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.recommendedTime, recommendedTime) || other.recommendedTime == recommendedTime)&&(identical(other.missedBy, missedBy) || other.missedBy == missedBy)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MealEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.mealType, mealType) || other.mealType == mealType)&&(identical(other.carbs, carbs) || other.carbs == carbs)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.fats, fats) || other.fats == fats)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.recommendedTime, recommendedTime) || other.recommendedTime == recommendedTime)&&(identical(other.missedBy, missedBy) || other.missedBy == missedBy)&&(identical(other.status, status) || other.status == status));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,mealType,carbs,protein,fats,calories,recommendedTime,missedBy,status);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,mealType,carbs,protein,fats,calories,recommendedTime,missedBy,status);
+}
 
 @override
 String toString() {
-  return 'MealEntity(id: $id, title: $title, mealType: $mealType, carbs: $carbs, protein: $protein, fats: $fats, calories: $calories, recommendedTime: $recommendedTime, missedBy: $missedBy, status: $status)';
+    return 'MealEntity(id: $id, title: $title, mealType: $mealType, carbs: $carbs, protein: $protein, fats: $fats, calories: $calories, recommendedTime: $recommendedTime, missedBy: $missedBy, status: $status)';
 }
 
 

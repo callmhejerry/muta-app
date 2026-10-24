@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_profile_entity.dart';
@@ -9,6 +9,7 @@ part of 'user_profile_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 ProfileEntity _$ProfileEntityFromJson(
@@ -51,16 +52,21 @@ $ProfileEntityCopyWith<ProfileEntity> get copyWith => _$ProfileEntityCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEntity&&(identical(other.gender, gender) || other.gender == gender));
+  final _this = this as ProfileEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileEntity&&(identical(other.gender, _this.gender) || other.gender == _this.gender));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,gender);
+int get hashCode {
+  final _this = this as ProfileEntity;
+  return Object.hash(runtimeType,_this.gender);
+}
 
 @override
 String toString() {
-  return 'ProfileEntity(gender: $gender)';
+  final _this = this as ProfileEntity;
+  return 'ProfileEntity(gender: ${_this.gender})';
 }
 
 
@@ -238,7 +244,7 @@ return coachProfile(_that.gender,_that.yearsOfExperience,_that.location,_that.sp
 @JsonSerializable()
 
 class UserProfileEntity extends ProfileEntity {
-  const UserProfileEntity({required this.gender, this.age, final  Map<String, dynamic>? weight, final  Map<String, dynamic>? height, required final  List<String> fitnessGoal, required this.fitnessLevel, final  String? $type}): _weight = weight,_height = height,_fitnessGoal = fitnessGoal,$type = $type ?? 'userProfile',super._();
+  const UserProfileEntity({required this.gender, this.age,  Map<String, dynamic>? weight,  Map<String, dynamic>? height, required  List<String> fitnessGoal, required this.fitnessLevel,  String? $type}): _weight = weight,_height = height,_fitnessGoal = fitnessGoal,$type = $type ?? 'userProfile',super._();
   factory UserProfileEntity.fromJson(Map<String, dynamic> json) => _$UserProfileEntityFromJson(json);
 
 @override final  String gender;
@@ -287,16 +293,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEntity&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.age, age) || other.age == age)&&const DeepCollectionEquality().equals(other._weight, _weight)&&const DeepCollectionEquality().equals(other._height, _height)&&const DeepCollectionEquality().equals(other._fitnessGoal, _fitnessGoal)&&(identical(other.fitnessLevel, fitnessLevel) || other.fitnessLevel == fitnessLevel));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileEntity&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.age, age) || other.age == age)&&const DeepCollectionEquality().equals(other.weight, _weight)&&const DeepCollectionEquality().equals(other.height, _height)&&const DeepCollectionEquality().equals(other.fitnessGoal, _fitnessGoal)&&(identical(other.fitnessLevel, fitnessLevel) || other.fitnessLevel == fitnessLevel));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,gender,age,const DeepCollectionEquality().hash(_weight),const DeepCollectionEquality().hash(_height),const DeepCollectionEquality().hash(_fitnessGoal),fitnessLevel);
+int get hashCode {
+    return Object.hash(runtimeType,gender,age,const DeepCollectionEquality().hash(_weight),const DeepCollectionEquality().hash(_height),const DeepCollectionEquality().hash(_fitnessGoal),fitnessLevel);
+}
 
 @override
 String toString() {
-  return 'ProfileEntity.userProfile(gender: $gender, age: $age, weight: $weight, height: $height, fitnessGoal: $fitnessGoal, fitnessLevel: $fitnessLevel)';
+    return 'ProfileEntity.userProfile(gender: $gender, age: $age, weight: $weight, height: $height, fitnessGoal: $fitnessGoal, fitnessLevel: $fitnessLevel)';
 }
 
 
@@ -343,7 +351,7 @@ as FitnessLevel,
 @JsonSerializable()
 
 class CoachProfileEntity extends ProfileEntity {
-  const CoachProfileEntity({required this.gender, required this.yearsOfExperience, required this.location, required final  List<String> specialty, this.coachVerification, final  String? $type}): _specialty = specialty,$type = $type ?? 'coachProfile',super._();
+  const CoachProfileEntity({required this.gender, required this.yearsOfExperience, required this.location, required  List<String> specialty, this.coachVerification,  String? $type}): _specialty = specialty,$type = $type ?? 'coachProfile',super._();
   factory CoachProfileEntity.fromJson(Map<String, dynamic> json) => _$CoachProfileEntityFromJson(json);
 
 @override final  String gender;
@@ -375,16 +383,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachProfileEntity&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.yearsOfExperience, yearsOfExperience) || other.yearsOfExperience == yearsOfExperience)&&(identical(other.location, location) || other.location == location)&&const DeepCollectionEquality().equals(other._specialty, _specialty)&&(identical(other.coachVerification, coachVerification) || other.coachVerification == coachVerification));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachProfileEntity&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.yearsOfExperience, yearsOfExperience) || other.yearsOfExperience == yearsOfExperience)&&(identical(other.location, location) || other.location == location)&&const DeepCollectionEquality().equals(other.specialty, _specialty)&&(identical(other.coachVerification, coachVerification) || other.coachVerification == coachVerification));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,gender,yearsOfExperience,location,const DeepCollectionEquality().hash(_specialty),coachVerification);
+int get hashCode {
+    return Object.hash(runtimeType,gender,yearsOfExperience,location,const DeepCollectionEquality().hash(_specialty),coachVerification);
+}
 
 @override
 String toString() {
-  return 'ProfileEntity.coachProfile(gender: $gender, yearsOfExperience: $yearsOfExperience, location: $location, specialty: $specialty, coachVerification: $coachVerification)';
+    return 'ProfileEntity.coachProfile(gender: $gender, yearsOfExperience: $yearsOfExperience, location: $location, specialty: $specialty, coachVerification: $coachVerification)';
 }
 
 
@@ -455,16 +465,21 @@ $CoachVerificationCopyWith<CoachVerification> get copyWith => _$CoachVerificatio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachVerification&&(identical(other.status, status) || other.status == status)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.coachCertificate, coachCertificate) || other.coachCertificate == coachCertificate)&&(identical(other.governmentIssuedId, governmentIssuedId) || other.governmentIssuedId == governmentIssuedId));
+  final _this = this as CoachVerification;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CoachVerification&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.reviewedAt, _this.reviewedAt) || other.reviewedAt == _this.reviewedAt)&&(identical(other.submittedAt, _this.submittedAt) || other.submittedAt == _this.submittedAt)&&(identical(other.coachCertificate, _this.coachCertificate) || other.coachCertificate == _this.coachCertificate)&&(identical(other.governmentIssuedId, _this.governmentIssuedId) || other.governmentIssuedId == _this.governmentIssuedId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,reviewedAt,submittedAt,coachCertificate,governmentIssuedId);
+int get hashCode {
+  final _this = this as CoachVerification;
+  return Object.hash(runtimeType,_this.status,_this.reviewedAt,_this.submittedAt,_this.coachCertificate,_this.governmentIssuedId);
+}
 
 @override
 String toString() {
-  return 'CoachVerification(status: $status, reviewedAt: $reviewedAt, submittedAt: $submittedAt, coachCertificate: $coachCertificate, governmentIssuedId: $governmentIssuedId)';
+  final _this = this as CoachVerification;
+  return 'CoachVerification(status: ${_this.status}, reviewedAt: ${_this.reviewedAt}, submittedAt: ${_this.submittedAt}, coachCertificate: ${_this.coachCertificate}, governmentIssuedId: ${_this.governmentIssuedId})';
 }
 
 
@@ -493,7 +508,7 @@ class _$CoachVerificationCopyWithImpl<$Res>
 /// Create a copy of CoachVerification
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? reviewedAt = freezed,Object? submittedAt = freezed,Object? coachCertificate = freezed,Object? governmentIssuedId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CoachVerification(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as CoachVerificationStatus,reviewedAt: freezed == reviewedAt ? _self.reviewedAt : reviewedAt // ignore: cast_nullable_to_non_nullable
 as String?,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
@@ -686,16 +701,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachVerification&&(identical(other.status, status) || other.status == status)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.coachCertificate, coachCertificate) || other.coachCertificate == coachCertificate)&&(identical(other.governmentIssuedId, governmentIssuedId) || other.governmentIssuedId == governmentIssuedId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CoachVerification&&(identical(other.status, status) || other.status == status)&&(identical(other.reviewedAt, reviewedAt) || other.reviewedAt == reviewedAt)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.coachCertificate, coachCertificate) || other.coachCertificate == coachCertificate)&&(identical(other.governmentIssuedId, governmentIssuedId) || other.governmentIssuedId == governmentIssuedId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,reviewedAt,submittedAt,coachCertificate,governmentIssuedId);
+int get hashCode {
+    return Object.hash(runtimeType,status,reviewedAt,submittedAt,coachCertificate,governmentIssuedId);
+}
 
 @override
 String toString() {
-  return 'CoachVerification(status: $status, reviewedAt: $reviewedAt, submittedAt: $submittedAt, coachCertificate: $coachCertificate, governmentIssuedId: $governmentIssuedId)';
+    return 'CoachVerification(status: $status, reviewedAt: $reviewedAt, submittedAt: $submittedAt, coachCertificate: $coachCertificate, governmentIssuedId: $governmentIssuedId)';
 }
 
 
@@ -778,16 +795,21 @@ $VerificationDocumentCopyWith<VerificationDocument> get copyWith => _$Verificati
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerificationDocument&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+  final _this = this as VerificationDocument;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerificationDocument&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl)&&(identical(other.publicId, _this.publicId) || other.publicId == _this.publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+  final _this = this as VerificationDocument;
+  return Object.hash(runtimeType,_this.imageUrl,_this.publicId);
+}
 
 @override
 String toString() {
-  return 'VerificationDocument(imageUrl: $imageUrl, publicId: $publicId)';
+  final _this = this as VerificationDocument;
+  return 'VerificationDocument(imageUrl: ${_this.imageUrl}, publicId: ${_this.publicId})';
 }
 
 
@@ -816,7 +838,7 @@ class _$VerificationDocumentCopyWithImpl<$Res>
 /// Create a copy of VerificationDocument
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? imageUrl = freezed,Object? publicId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(VerificationDocument(
 imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String?,publicId: freezed == publicId ? _self.publicId : publicId // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -979,16 +1001,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerificationDocument&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerificationDocument&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+    return Object.hash(runtimeType,imageUrl,publicId);
+}
 
 @override
 String toString() {
-  return 'VerificationDocument(imageUrl: $imageUrl, publicId: $publicId)';
+    return 'VerificationDocument(imageUrl: $imageUrl, publicId: $publicId)';
 }
 
 

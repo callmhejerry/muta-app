@@ -150,13 +150,13 @@ class CallNotificationService {
   static Future<String?> getDevicePushVoipToken() async {
     try {
       final pushToken = await FlutterCallkitIncoming.getDevicePushTokenVoIP();
-      await handleVoipPushToken(string: pushToken);
+      handleVoipPushToken(string: pushToken);
       return pushToken;
     } catch (_) {}
     return null;
   }
 
-  static handleVoipPushToken({required String? string}) {
+  static void handleVoipPushToken({required String? string}) {
     // TODO: IMPLEMENT SENDING THE PUSH TOKEN TO BACKEND
   }
 

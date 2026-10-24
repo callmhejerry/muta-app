@@ -26,7 +26,7 @@ Map<String, dynamic> _$UserProfileEntityToJson(UserProfileEntity instance) =>
       'weight': instance.weight,
       'height': instance.height,
       'fitnessGoal': instance.fitnessGoal,
-      'fitnessLevel': instance.fitnessLevel,
+      'fitnessLevel': instance.fitnessLevel.toJson(),
       'runtimeType': instance.$type,
     };
 
@@ -58,7 +58,7 @@ Map<String, dynamic> _$CoachProfileEntityToJson(CoachProfileEntity instance) =>
       'yearsOfExperience': instance.yearsOfExperience,
       'location': instance.location,
       'specialty': instance.specialty,
-      'coachVerification': instance.coachVerification,
+      'coachVerification': instance.coachVerification?.toJson(),
       'runtimeType': instance.$type,
     };
 
@@ -84,8 +84,8 @@ Map<String, dynamic> _$CoachVerificationToJson(_CoachVerification instance) =>
       'status': _$CoachVerificationStatusEnumMap[instance.status]!,
       'reviewedAt': instance.reviewedAt,
       'submittedAt': instance.submittedAt,
-      'coachCertificate': instance.coachCertificate,
-      'governmentIssuedId': instance.governmentIssuedId,
+      'coachCertificate': instance.coachCertificate?.toJson(),
+      'governmentIssuedId': instance.governmentIssuedId?.toJson(),
     };
 
 const _$CoachVerificationStatusEnumMap = {

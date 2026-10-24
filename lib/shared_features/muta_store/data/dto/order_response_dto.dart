@@ -171,8 +171,8 @@ class OrderItemDto {
     required this.quantity,
     required this.price,
     required this.id,
-    required Map<String, dynamic> productJson,
-  }) : _productJson = productJson;
+    required this._productJson,
+  });
 
   factory OrderItemDto.fromJson(Map<String, dynamic> json) {
     final productMap = Map<String, dynamic>.from(

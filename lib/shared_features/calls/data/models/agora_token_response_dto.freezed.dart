@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'agora_token_response_dto.dart';
@@ -9,13 +9,14 @@ part of 'agora_token_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$AgoraTokenResponseDto {
 
-@JsonKey(name: 'uid') String get token; String get channelName; int get agoraUid;
+ String get token; String get channelName; int get agoraUid;
 /// Create a copy of AgoraTokenResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +27,21 @@ $AgoraTokenResponseDtoCopyWith<AgoraTokenResponseDto> get copyWith => _$AgoraTok
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AgoraTokenResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.channelName, channelName) || other.channelName == channelName)&&(identical(other.agoraUid, agoraUid) || other.agoraUid == agoraUid));
+  final _this = this as AgoraTokenResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AgoraTokenResponseDto&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.channelName, _this.channelName) || other.channelName == _this.channelName)&&(identical(other.agoraUid, _this.agoraUid) || other.agoraUid == _this.agoraUid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,token,channelName,agoraUid);
+int get hashCode {
+  final _this = this as AgoraTokenResponseDto;
+  return Object.hash(runtimeType,_this.token,_this.channelName,_this.agoraUid);
+}
 
 @override
 String toString() {
-  return 'AgoraTokenResponseDto(token: $token, channelName: $channelName, agoraUid: $agoraUid)';
+  final _this = this as AgoraTokenResponseDto;
+  return 'AgoraTokenResponseDto(token: ${_this.token}, channelName: ${_this.channelName}, agoraUid: ${_this.agoraUid})';
 }
 
 
@@ -46,7 +52,7 @@ abstract mixin class $AgoraTokenResponseDtoCopyWith<$Res>  {
   factory $AgoraTokenResponseDtoCopyWith(AgoraTokenResponseDto value, $Res Function(AgoraTokenResponseDto) _then) = _$AgoraTokenResponseDtoCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'uid') String token, String channelName, int agoraUid
+ String token, String channelName, int agoraUid
 });
 
 
@@ -64,7 +70,7 @@ class _$AgoraTokenResponseDtoCopyWithImpl<$Res>
 /// Create a copy of AgoraTokenResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? token = null,Object? channelName = null,Object? agoraUid = null,}) {
-  return _then(_self.copyWith(
+  return _then(AgoraTokenResponseDto(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,channelName: null == channelName ? _self.channelName : channelName // ignore: cast_nullable_to_non_nullable
 as String,agoraUid: null == agoraUid ? _self.agoraUid : agoraUid // ignore: cast_nullable_to_non_nullable
@@ -153,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'uid')  String token,  String channelName,  int agoraUid)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token,  String channelName,  int agoraUid)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AgoraTokenResponseDto() when $default != null:
 return $default(_that.token,_that.channelName,_that.agoraUid);case _:
@@ -174,7 +180,7 @@ return $default(_that.token,_that.channelName,_that.agoraUid);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'uid')  String token,  String channelName,  int agoraUid)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token,  String channelName,  int agoraUid)  $default,) {final _that = this;
 switch (_that) {
 case _AgoraTokenResponseDto():
 return $default(_that.token,_that.channelName,_that.agoraUid);case _:
@@ -194,7 +200,7 @@ return $default(_that.token,_that.channelName,_that.agoraUid);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'uid')  String token,  String channelName,  int agoraUid)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token,  String channelName,  int agoraUid)?  $default,) {final _that = this;
 switch (_that) {
 case _AgoraTokenResponseDto() when $default != null:
 return $default(_that.token,_that.channelName,_that.agoraUid);case _:
@@ -209,10 +215,10 @@ return $default(_that.token,_that.channelName,_that.agoraUid);case _:
 @JsonSerializable(createToJson: false)
 
 class _AgoraTokenResponseDto implements AgoraTokenResponseDto {
-  const _AgoraTokenResponseDto({@JsonKey(name: 'uid') required this.token, required this.channelName, required this.agoraUid});
+  const _AgoraTokenResponseDto({required this.token, required this.channelName, required this.agoraUid});
   factory _AgoraTokenResponseDto.fromJson(Map<String, dynamic> json) => _$AgoraTokenResponseDtoFromJson(json);
 
-@override@JsonKey(name: 'uid') final  String token;
+@override final  String token;
 @override final  String channelName;
 @override final  int agoraUid;
 
@@ -226,16 +232,18 @@ _$AgoraTokenResponseDtoCopyWith<_AgoraTokenResponseDto> get copyWith => __$Agora
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AgoraTokenResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.channelName, channelName) || other.channelName == channelName)&&(identical(other.agoraUid, agoraUid) || other.agoraUid == agoraUid));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AgoraTokenResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.channelName, channelName) || other.channelName == channelName)&&(identical(other.agoraUid, agoraUid) || other.agoraUid == agoraUid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,token,channelName,agoraUid);
+int get hashCode {
+    return Object.hash(runtimeType,token,channelName,agoraUid);
+}
 
 @override
 String toString() {
-  return 'AgoraTokenResponseDto(token: $token, channelName: $channelName, agoraUid: $agoraUid)';
+    return 'AgoraTokenResponseDto(token: $token, channelName: $channelName, agoraUid: $agoraUid)';
 }
 
 
@@ -246,7 +254,7 @@ abstract mixin class _$AgoraTokenResponseDtoCopyWith<$Res> implements $AgoraToke
   factory _$AgoraTokenResponseDtoCopyWith(_AgoraTokenResponseDto value, $Res Function(_AgoraTokenResponseDto) _then) = __$AgoraTokenResponseDtoCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'uid') String token, String channelName, int agoraUid
+ String token, String channelName, int agoraUid
 });
 
 

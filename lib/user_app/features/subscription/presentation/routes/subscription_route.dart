@@ -38,14 +38,11 @@ const subscriptionRoute = TypedGoRoute<SubscriptionRoute>(
 
     TypedGoRoute<MutaFeaturesRoute>(path: 'muta-features'),
 
-    TypedGoRoute<ManageSubscriptionRoute>(path: 'manage-subscription'),
     TypedGoRoute<CouponCodesRoute>(path: 'coupon-codes'),
     TypedGoRoute<GiftSentRoute>(path: 'gift-sent'),
     TypedGoRoute<GiftReceivedRoute>(path: 'gift-received'),
     TypedGoRoute<SubscriptionHistoryRoute>(path: 'subscription-history'),
     TypedGoRoute<SelectCoachRoute>(path: 'select-coach', routes: []),
-    TypedGoRoute<CouponCodesRoute>(path: 'coupon-codes'),
-    TypedGoRoute<GiftSentRoute>(path: 'gift-sent'),
     TypedGoRoute<SubscriptionSuccessScreenRoute>(path: "subscription-success"),
 
     TypedGoRoute<SelectPlanRoute>(path: 'select-plan'),

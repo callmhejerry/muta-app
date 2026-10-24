@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'daily_workout_plan_entity.dart';
@@ -9,6 +9,7 @@ part of 'daily_workout_plan_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $DailyWorkoutPlanEntityCopyWith<DailyWorkoutPlanEntity> get copyWith => _$DailyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyWorkoutPlanEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.dateLabel, dateLabel) || other.dateLabel == dateLabel)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.exercises, exercises));
+  final _this = this as DailyWorkoutPlanEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyWorkoutPlanEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.dayNumber, _this.dayNumber) || other.dayNumber == _this.dayNumber)&&(identical(other.dayLabel, _this.dayLabel) || other.dayLabel == _this.dayLabel)&&(identical(other.dateLabel, _this.dateLabel) || other.dateLabel == _this.dateLabel)&&(identical(other.date, _this.date) || other.date == _this.date)&&const DeepCollectionEquality().equals(other.exercises, _this.exercises));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,dayNumber,dayLabel,dateLabel,date,const DeepCollectionEquality().hash(exercises));
+int get hashCode {
+  final _this = this as DailyWorkoutPlanEntity;
+  return Object.hash(runtimeType,_this.id,_this.dayNumber,_this.dayLabel,_this.dateLabel,_this.date,const DeepCollectionEquality().hash(_this.exercises));
+}
 
 @override
 String toString() {
-  return 'DailyWorkoutPlanEntity(id: $id, dayNumber: $dayNumber, dayLabel: $dayLabel, dateLabel: $dateLabel, date: $date, exercises: $exercises)';
+  final _this = this as DailyWorkoutPlanEntity;
+  return 'DailyWorkoutPlanEntity(id: ${_this.id}, dayNumber: ${_this.dayNumber}, dayLabel: ${_this.dayLabel}, dateLabel: ${_this.dateLabel}, date: ${_this.date}, exercises: ${_this.exercises})';
 }
 
 
@@ -63,7 +69,7 @@ class _$DailyWorkoutPlanEntityCopyWithImpl<$Res>
 /// Create a copy of DailyWorkoutPlanEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? dayNumber = null,Object? dayLabel = freezed,Object? dateLabel = freezed,Object? date = null,Object? exercises = null,}) {
-  return _then(_self.copyWith(
+  return _then(DailyWorkoutPlanEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
 as int,dayLabel: freezed == dayLabel ? _self.dayLabel : dayLabel // ignore: cast_nullable_to_non_nullable
@@ -211,7 +217,7 @@ return $default(_that.id,_that.dayNumber,_that.dayLabel,_that.dateLabel,_that.da
 
 
 class _DailyWorkoutPlanEntity extends DailyWorkoutPlanEntity {
-  const _DailyWorkoutPlanEntity({required this.id, required this.dayNumber, required this.dayLabel, required this.dateLabel, required this.date, required final  List<WorkoutExerciseEntity> exercises}): _exercises = exercises,super._();
+  const _DailyWorkoutPlanEntity({required this.id, required this.dayNumber, required this.dayLabel, required this.dateLabel, required this.date, required  List<WorkoutExerciseEntity> exercises}): _exercises = exercises,super._();
   
 
 @override final  String id;
@@ -237,16 +243,18 @@ _$DailyWorkoutPlanEntityCopyWith<_DailyWorkoutPlanEntity> get copyWith => __$Dai
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyWorkoutPlanEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.dateLabel, dateLabel) || other.dateLabel == dateLabel)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other._exercises, _exercises));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyWorkoutPlanEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.dateLabel, dateLabel) || other.dateLabel == dateLabel)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.exercises, _exercises));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,dayNumber,dayLabel,dateLabel,date,const DeepCollectionEquality().hash(_exercises));
+int get hashCode {
+    return Object.hash(runtimeType,id,dayNumber,dayLabel,dateLabel,date,const DeepCollectionEquality().hash(_exercises));
+}
 
 @override
 String toString() {
-  return 'DailyWorkoutPlanEntity(id: $id, dayNumber: $dayNumber, dayLabel: $dayLabel, dateLabel: $dateLabel, date: $date, exercises: $exercises)';
+    return 'DailyWorkoutPlanEntity(id: $id, dayNumber: $dayNumber, dayLabel: $dayLabel, dateLabel: $dateLabel, date: $date, exercises: $exercises)';
 }
 
 

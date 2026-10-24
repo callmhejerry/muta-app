@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'call_history_dto.dart';
@@ -9,6 +9,7 @@ part of 'call_history_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $CallHistoryDtoCopyWith<CallHistoryDto> get copyWith => _$CallHistoryDtoCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallHistoryDto&&(identical(other.id, id) || other.id == id)&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.caller, caller) || other.caller == caller)&&(identical(other.receiver, receiver) || other.receiver == receiver)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.isRead, isRead) || other.isRead == isRead));
+  final _this = this as CallHistoryDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallHistoryDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.callId, _this.callId) || other.callId == _this.callId)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.callStatus, _this.callStatus) || other.callStatus == _this.callStatus)&&(identical(other.caller, _this.caller) || other.caller == _this.caller)&&(identical(other.receiver, _this.receiver) || other.receiver == _this.receiver)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.startTime, _this.startTime) || other.startTime == _this.startTime)&&(identical(other.endTime, _this.endTime) || other.endTime == _this.endTime)&&(identical(other.callType, _this.callType) || other.callType == _this.callType)&&(identical(other.isRead, _this.isRead) || other.isRead == _this.isRead));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,callId,channelId,callStatus,caller,receiver,createdAt,updatedAt,startTime,endTime,callType,isRead);
+int get hashCode {
+  final _this = this as CallHistoryDto;
+  return Object.hash(runtimeType,_this.id,_this.callId,_this.channelId,_this.callStatus,_this.caller,_this.receiver,_this.createdAt,_this.updatedAt,_this.startTime,_this.endTime,_this.callType,_this.isRead);
+}
 
 @override
 String toString() {
-  return 'CallHistoryDto(id: $id, callId: $callId, channelId: $channelId, callStatus: $callStatus, caller: $caller, receiver: $receiver, createdAt: $createdAt, updatedAt: $updatedAt, startTime: $startTime, endTime: $endTime, callType: $callType, isRead: $isRead)';
+  final _this = this as CallHistoryDto;
+  return 'CallHistoryDto(id: ${_this.id}, callId: ${_this.callId}, channelId: ${_this.channelId}, callStatus: ${_this.callStatus}, caller: ${_this.caller}, receiver: ${_this.receiver}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, startTime: ${_this.startTime}, endTime: ${_this.endTime}, callType: ${_this.callType}, isRead: ${_this.isRead})';
 }
 
 
@@ -64,7 +70,7 @@ class _$CallHistoryDtoCopyWithImpl<$Res>
 /// Create a copy of CallHistoryDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? callId = null,Object? channelId = null,Object? callStatus = null,Object? caller = null,Object? receiver = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? startTime = freezed,Object? endTime = freezed,Object? callType = null,Object? isRead = null,}) {
-  return _then(_self.copyWith(
+  return _then(CallHistoryDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,callId: null == callId ? _self.callId : callId // ignore: cast_nullable_to_non_nullable
 as String,channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
@@ -262,16 +268,18 @@ _$CallHistoryDtoCopyWith<_CallHistoryDto> get copyWith => __$CallHistoryDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallHistoryDto&&(identical(other.id, id) || other.id == id)&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.caller, caller) || other.caller == caller)&&(identical(other.receiver, receiver) || other.receiver == receiver)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.isRead, isRead) || other.isRead == isRead));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallHistoryDto&&(identical(other.id, id) || other.id == id)&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.caller, caller) || other.caller == caller)&&(identical(other.receiver, receiver) || other.receiver == receiver)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.isRead, isRead) || other.isRead == isRead));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,callId,channelId,callStatus,caller,receiver,createdAt,updatedAt,startTime,endTime,callType,isRead);
+int get hashCode {
+    return Object.hash(runtimeType,id,callId,channelId,callStatus,caller,receiver,createdAt,updatedAt,startTime,endTime,callType,isRead);
+}
 
 @override
 String toString() {
-  return 'CallHistoryDto(id: $id, callId: $callId, channelId: $channelId, callStatus: $callStatus, caller: $caller, receiver: $receiver, createdAt: $createdAt, updatedAt: $updatedAt, startTime: $startTime, endTime: $endTime, callType: $callType, isRead: $isRead)';
+    return 'CallHistoryDto(id: $id, callId: $callId, channelId: $channelId, callStatus: $callStatus, caller: $caller, receiver: $receiver, createdAt: $createdAt, updatedAt: $updatedAt, startTime: $startTime, endTime: $endTime, callType: $callType, isRead: $isRead)';
 }
 
 
@@ -352,16 +360,21 @@ $CallUserDtoCopyWith<CallUserDto> get copyWith => _$CallUserDtoCopyWithImpl<Call
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallUserDto&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
+  final _this = this as CallUserDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallUserDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,imageUrl);
+int get hashCode {
+  final _this = this as CallUserDto;
+  return Object.hash(runtimeType,_this.id,_this.firstName,_this.lastName,_this.imageUrl);
+}
 
 @override
 String toString() {
-  return 'CallUserDto(id: $id, firstName: $firstName, lastName: $lastName, imageUrl: $imageUrl)';
+  final _this = this as CallUserDto;
+  return 'CallUserDto(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, imageUrl: ${_this.imageUrl})';
 }
 
 
@@ -390,7 +403,7 @@ class _$CallUserDtoCopyWithImpl<$Res>
 /// Create a copy of CallUserDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,Object? imageUrl = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CallUserDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
@@ -554,16 +567,18 @@ _$CallUserDtoCopyWith<_CallUserDto> get copyWith => __$CallUserDtoCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallUserDto&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallUserDto&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,imageUrl);
+int get hashCode {
+    return Object.hash(runtimeType,id,firstName,lastName,imageUrl);
+}
 
 @override
 String toString() {
-  return 'CallUserDto(id: $id, firstName: $firstName, lastName: $lastName, imageUrl: $imageUrl)';
+    return 'CallUserDto(id: $id, firstName: $firstName, lastName: $lastName, imageUrl: $imageUrl)';
 }
 
 

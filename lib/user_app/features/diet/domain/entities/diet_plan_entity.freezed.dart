@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'diet_plan_entity.dart';
@@ -9,6 +9,7 @@ part of 'diet_plan_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $DietPlanEntityCopyWith<DietPlanEntity> get copyWith => _$DietPlanEntityCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DietPlanEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.planTitle, planTitle) || other.planTitle == planTitle)&&(identical(other.planDescription, planDescription) || other.planDescription == planDescription)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.users, users) || other.users == users)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.category, category) || other.category == category)&&(identical(other.days, days) || other.days == days)&&const DeepCollectionEquality().equals(other.organizedMealPlans, organizedMealPlans));
+  final _this = this as DietPlanEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DietPlanEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.planTitle, _this.planTitle) || other.planTitle == _this.planTitle)&&(identical(other.planDescription, _this.planDescription) || other.planDescription == _this.planDescription)&&(identical(other.calories, _this.calories) || other.calories == _this.calories)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&(identical(other.users, _this.users) || other.users == _this.users)&&(identical(other.image, _this.image) || other.image == _this.image)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.days, _this.days) || other.days == _this.days)&&const DeepCollectionEquality().equals(other.organizedMealPlans, _this.organizedMealPlans));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,planTitle,planDescription,calories,rating,users,image,const DeepCollectionEquality().hash(tags),category,days,const DeepCollectionEquality().hash(organizedMealPlans));
+int get hashCode {
+  final _this = this as DietPlanEntity;
+  return Object.hash(runtimeType,_this.id,_this.planTitle,_this.planDescription,_this.calories,_this.rating,_this.users,_this.image,const DeepCollectionEquality().hash(_this.tags),_this.category,_this.days,const DeepCollectionEquality().hash(_this.organizedMealPlans));
+}
 
 @override
 String toString() {
-  return 'DietPlanEntity(id: $id, planTitle: $planTitle, planDescription: $planDescription, calories: $calories, rating: $rating, users: $users, image: $image, tags: $tags, category: $category, days: $days, organizedMealPlans: $organizedMealPlans)';
+  final _this = this as DietPlanEntity;
+  return 'DietPlanEntity(id: ${_this.id}, planTitle: ${_this.planTitle}, planDescription: ${_this.planDescription}, calories: ${_this.calories}, rating: ${_this.rating}, users: ${_this.users}, image: ${_this.image}, tags: ${_this.tags}, category: ${_this.category}, days: ${_this.days}, organizedMealPlans: ${_this.organizedMealPlans})';
 }
 
 
@@ -63,7 +69,7 @@ class _$DietPlanEntityCopyWithImpl<$Res>
 /// Create a copy of DietPlanEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? planTitle = null,Object? planDescription = null,Object? calories = null,Object? rating = null,Object? users = null,Object? image = freezed,Object? tags = null,Object? category = null,Object? days = null,Object? organizedMealPlans = null,}) {
-  return _then(_self.copyWith(
+  return _then(DietPlanEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,planTitle: null == planTitle ? _self.planTitle : planTitle // ignore: cast_nullable_to_non_nullable
 as String,planDescription: null == planDescription ? _self.planDescription : planDescription // ignore: cast_nullable_to_non_nullable
@@ -225,7 +231,7 @@ return $default(_that.id,_that.planTitle,_that.planDescription,_that.calories,_t
 
 
 class _DietPlanEntity extends DietPlanEntity {
-  const _DietPlanEntity({required this.id, required this.planTitle, required this.planDescription, required this.calories, required this.rating, required this.users, required this.image, required final  List<String> tags, required this.category, required this.days, required final  List<DailyMealBreakdownEntity> organizedMealPlans}): _tags = tags,_organizedMealPlans = organizedMealPlans,super._();
+  const _DietPlanEntity({required this.id, required this.planTitle, required this.planDescription, required this.calories, required this.rating, required this.users, required this.image, required  List<String> tags, required this.category, required this.days, required  List<DailyMealBreakdownEntity> organizedMealPlans}): _tags = tags,_organizedMealPlans = organizedMealPlans,super._();
   
 
 @override final  String id;
@@ -262,16 +268,18 @@ _$DietPlanEntityCopyWith<_DietPlanEntity> get copyWith => __$DietPlanEntityCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DietPlanEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.planTitle, planTitle) || other.planTitle == planTitle)&&(identical(other.planDescription, planDescription) || other.planDescription == planDescription)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.users, users) || other.users == users)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.category, category) || other.category == category)&&(identical(other.days, days) || other.days == days)&&const DeepCollectionEquality().equals(other._organizedMealPlans, _organizedMealPlans));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DietPlanEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.planTitle, planTitle) || other.planTitle == planTitle)&&(identical(other.planDescription, planDescription) || other.planDescription == planDescription)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.users, users) || other.users == users)&&(identical(other.image, image) || other.image == image)&&const DeepCollectionEquality().equals(other.tags, _tags)&&(identical(other.category, category) || other.category == category)&&(identical(other.days, days) || other.days == days)&&const DeepCollectionEquality().equals(other.organizedMealPlans, _organizedMealPlans));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,planTitle,planDescription,calories,rating,users,image,const DeepCollectionEquality().hash(_tags),category,days,const DeepCollectionEquality().hash(_organizedMealPlans));
+int get hashCode {
+    return Object.hash(runtimeType,id,planTitle,planDescription,calories,rating,users,image,const DeepCollectionEquality().hash(_tags),category,days,const DeepCollectionEquality().hash(_organizedMealPlans));
+}
 
 @override
 String toString() {
-  return 'DietPlanEntity(id: $id, planTitle: $planTitle, planDescription: $planDescription, calories: $calories, rating: $rating, users: $users, image: $image, tags: $tags, category: $category, days: $days, organizedMealPlans: $organizedMealPlans)';
+    return 'DietPlanEntity(id: $id, planTitle: $planTitle, planDescription: $planDescription, calories: $calories, rating: $rating, users: $users, image: $image, tags: $tags, category: $category, days: $days, organizedMealPlans: $organizedMealPlans)';
 }
 
 

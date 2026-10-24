@@ -53,15 +53,14 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
     currentIndex = widget.currentIndex;
     workoutExerciseEntity = widget.workoutExerciseEntity[currentIndex];
     youtubePlayerController = workoutExerciseEntity.ytLink != null
-        ? YoutubePlayerController(
-            initialVideoId:
-                YoutubePlayer.convertUrlToId(workoutExerciseEntity.ytLink!) ??
+        ? YoutubePlayerController.fromVideoId(
+            videoId:
+                YoutubePlayerController.convertUrlToId(
+                  workoutExerciseEntity.ytLink!,
+                ) ??
                 '',
-            flags: const YoutubePlayerFlags(
-              autoPlay: false,
-              mute: false,
-              isLive: false,
-            ),
+            params: YoutubePlayerParams(),
+            autoPlay: false,
           )
         : null;
   }
@@ -152,16 +151,6 @@ class _WorkoutDetailBottomSheetState extends State<WorkoutDetailBottomSheet> {
                                 Positioned.fill(
                                   child: YoutubePlayer(
                                     controller: youtubePlayerController!,
-                                    onReady: () {
-                                      // youtubePlayerController?.play();
-                                    },
-                                    showVideoProgressIndicator: true,
-                                    progressIndicatorColor:
-                                        AppColors.primaryColor,
-                                    bottomActions: [
-                                      CurrentPosition(),
-                                      ProgressBar(isExpanded: true),
-                                    ],
                                   ),
                                 ),
                                 if (state.activeSubscriptionPlanEntity == null)

@@ -5,6 +5,7 @@ import 'package:muta_app/shared_features/muta_store/bloc/checkout_bloc/checkout_
 import 'package:muta_app/shared_features/muta_store/data/datasource/orders/delivery_address_local_datasource.dart';
 import 'package:muta_app/shared_features/muta_store/data/dto/delivery_address_info.dart';
 import 'package:muta_app/shared_features/muta_store/data/respository/orders_repository.dart';
+
 // import 'package:paystack_flutter_sdk/paystack_flutter_sdk.dart';
 
 class CheckoutBloc extends Cubit<CheckoutBlocState> {
@@ -35,7 +36,7 @@ class CheckoutBloc extends Cubit<CheckoutBlocState> {
       final deliveryAddressInfo = await deliveryAddressLocalDatasource
           .getDeliveryAddress();
       emit(state.copyWith(deliveryAddressInfo: deliveryAddressInfo));
-    } catch (_, _) {}
+    } catch (_) {}
   }
 
   Future<void> placeOrder({

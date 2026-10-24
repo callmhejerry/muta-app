@@ -23,9 +23,8 @@ class ForumBloc extends Bloc<ForumEvent, ForumState> {
 
   bool hasSubscribed = false;
 
-  ForumBloc({required ForumRepository repository})
-    : _repository = repository,
-      super(ForumInitial(forumModel: null, groupedMessages: [])) {
+  ForumBloc({required this._repository})
+    : super(ForumInitial(forumModel: null, groupedMessages: [])) {
     on<ForumInitialLoad>(_getGroupInfo);
     on<ForumLoadOlderMessages>(_onLoadOlderMessages);
     on<ForumSendMessage>(_onSendMessage);

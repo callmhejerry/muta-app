@@ -60,7 +60,7 @@ class AnalysisRepository implements IAnalysisrepository {
   @override
   Future<List<String>> getWeightImprovementTips() async {
     try {
-      return analysisDatasource.getWeightImprovementTips();
+      return await analysisDatasource.getWeightImprovementTips();
     } catch (e) {
       return [];
     }

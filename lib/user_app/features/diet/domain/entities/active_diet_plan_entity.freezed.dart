@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'active_diet_plan_entity.dart';
@@ -9,6 +9,7 @@ part of 'active_diet_plan_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $ActiveDietPlanEntityCopyWith<ActiveDietPlanEntity> get copyWith => _$ActiveDiet
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActiveDietPlanEntity&&(identical(other.dietPlan, dietPlan) || other.dietPlan == dietPlan)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.mealPlans, mealPlans)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.totalRating, totalRating) || other.totalRating == totalRating));
+  final _this = this as ActiveDietPlanEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActiveDietPlanEntity&&(identical(other.dietPlan, _this.dietPlan) || other.dietPlan == _this.dietPlan)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.mealPlans, _this.mealPlans)&&(identical(other.daysCompleted, _this.daysCompleted) || other.daysCompleted == _this.daysCompleted)&&(identical(other.startTime, _this.startTime) || other.startTime == _this.startTime)&&(identical(other.endTime, _this.endTime) || other.endTime == _this.endTime)&&(identical(other.totalUsers, _this.totalUsers) || other.totalUsers == _this.totalUsers)&&(identical(other.totalRating, _this.totalRating) || other.totalRating == _this.totalRating));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dietPlan,status,const DeepCollectionEquality().hash(mealPlans),daysCompleted,startTime,endTime,totalUsers,totalRating);
+int get hashCode {
+  final _this = this as ActiveDietPlanEntity;
+  return Object.hash(runtimeType,_this.dietPlan,_this.status,const DeepCollectionEquality().hash(_this.mealPlans),_this.daysCompleted,_this.startTime,_this.endTime,_this.totalUsers,_this.totalRating);
+}
 
 @override
 String toString() {
-  return 'ActiveDietPlanEntity(dietPlan: $dietPlan, status: $status, mealPlans: $mealPlans, daysCompleted: $daysCompleted, startTime: $startTime, endTime: $endTime, totalUsers: $totalUsers, totalRating: $totalRating)';
+  final _this = this as ActiveDietPlanEntity;
+  return 'ActiveDietPlanEntity(dietPlan: ${_this.dietPlan}, status: ${_this.status}, mealPlans: ${_this.mealPlans}, daysCompleted: ${_this.daysCompleted}, startTime: ${_this.startTime}, endTime: ${_this.endTime}, totalUsers: ${_this.totalUsers}, totalRating: ${_this.totalRating})';
 }
 
 
@@ -63,7 +69,7 @@ class _$ActiveDietPlanEntityCopyWithImpl<$Res>
 /// Create a copy of ActiveDietPlanEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? dietPlan = null,Object? status = null,Object? mealPlans = null,Object? daysCompleted = null,Object? startTime = null,Object? endTime = null,Object? totalUsers = null,Object? totalRating = null,}) {
-  return _then(_self.copyWith(
+  return _then(ActiveDietPlanEntity(
 dietPlan: null == dietPlan ? _self.dietPlan : dietPlan // ignore: cast_nullable_to_non_nullable
 as DietPlanEntity,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,mealPlans: null == mealPlans ? _self.mealPlans : mealPlans // ignore: cast_nullable_to_non_nullable
@@ -222,7 +228,7 @@ return $default(_that.dietPlan,_that.status,_that.mealPlans,_that.daysCompleted,
 
 
 class _ActiveDietPlanEntity implements ActiveDietPlanEntity {
-  const _ActiveDietPlanEntity({required this.dietPlan, required this.status, required final  List<DailyMealBreakdownEntity> mealPlans, required this.daysCompleted, required this.startTime, required this.endTime, required this.totalUsers, required this.totalRating}): _mealPlans = mealPlans;
+  const _ActiveDietPlanEntity({required this.dietPlan, required this.status, required  List<DailyMealBreakdownEntity> mealPlans, required this.daysCompleted, required this.startTime, required this.endTime, required this.totalUsers, required this.totalRating}): _mealPlans = mealPlans;
   
 
 @override final  DietPlanEntity dietPlan;
@@ -250,16 +256,18 @@ _$ActiveDietPlanEntityCopyWith<_ActiveDietPlanEntity> get copyWith => __$ActiveD
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActiveDietPlanEntity&&(identical(other.dietPlan, dietPlan) || other.dietPlan == dietPlan)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._mealPlans, _mealPlans)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.totalRating, totalRating) || other.totalRating == totalRating));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActiveDietPlanEntity&&(identical(other.dietPlan, dietPlan) || other.dietPlan == dietPlan)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.mealPlans, _mealPlans)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.totalRating, totalRating) || other.totalRating == totalRating));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,dietPlan,status,const DeepCollectionEquality().hash(_mealPlans),daysCompleted,startTime,endTime,totalUsers,totalRating);
+int get hashCode {
+    return Object.hash(runtimeType,dietPlan,status,const DeepCollectionEquality().hash(_mealPlans),daysCompleted,startTime,endTime,totalUsers,totalRating);
+}
 
 @override
 String toString() {
-  return 'ActiveDietPlanEntity(dietPlan: $dietPlan, status: $status, mealPlans: $mealPlans, daysCompleted: $daysCompleted, startTime: $startTime, endTime: $endTime, totalUsers: $totalUsers, totalRating: $totalRating)';
+    return 'ActiveDietPlanEntity(dietPlan: $dietPlan, status: $status, mealPlans: $mealPlans, daysCompleted: $daysCompleted, startTime: $startTime, endTime: $endTime, totalUsers: $totalUsers, totalRating: $totalRating)';
 }
 
 

@@ -16,13 +16,6 @@ import 'package:muta_app/locator.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthRepositoryImpl implements IAuthRepository {
-  final GoogleSignIn googleSignIn = GoogleSignIn(
-    scopes: ['email'],
-    clientId:
-        "559789789701-gs2rmvbflrr810uaguquesedtvv311al.apps.googleusercontent.com",
-    serverClientId:
-        '559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com',
-  );
   final SignInWithApple appleSignIn = SignInWithApple();
   final AuthDatasource authDatasource;
   final AuthKeyManager authKeyManager;
@@ -88,30 +81,33 @@ class AuthRepositoryImpl implements IAuthRepository {
 
   @override
   Future<dynamic> signInWithGoogle() async {
-    final googleAccount = await googleSignIn.signIn();
-    if (googleAccount != null) {
-      final authentication = await googleAccount.authentication;
-      _log.i('idToken: ${authentication.idToken}');
-      _log.i('accessToken: ${authentication.accessToken}');
-      if (authentication.idToken != null) {
-        final response = await authDatasource.signInWithGoogle(
-          idToken: authentication.idToken!,
-          user: AppConfig.userType.name,
-        );
+    final GoogleSignIn googleSignIn = GoogleSignIn.instance
+      ..initialize(
+        serverClientId:
+            '559789789701-pktj8s8k99s02ivn27vallfaqld0qslu.apps.googleusercontent.com',
+      );
+    final googleAccount = await googleSignIn.authenticate();
+    final authentication = googleAccount.authentication;
+    _log.i('idToken: ${authentication.idToken}');
 
-        final token = response.token;
+    if (authentication.idToken != null) {
+      final response = await authDatasource.signInWithGoogle(
+        idToken: authentication.idToken!,
+        user: AppConfig.userType.name,
+      );
 
-        await authKeyManager.setAuthKey(token);
+      final token = response.token;
 
-        final user = response.user.toUserEntity();
-        final updatedUser = user.copyWith(signInMethod: SignInMethod.google);
-        await userRepository.saveUser(updatedUser);
+      await authKeyManager.setAuthKey(token);
 
-        _authStateController.add((AuthState.authenticated, token));
-        return response;
-      } else {
-        throw UnknownException("Couldn't get credentials from google");
-      }
+      final user = response.user.toUserEntity();
+      final updatedUser = user.copyWith(signInMethod: SignInMethod.google);
+      await userRepository.saveUser(updatedUser);
+
+      _authStateController.add((AuthState.authenticated, token));
+      return response;
+    } else {
+      throw UnknownException("Couldn't get credentials from google");
     }
   }
 
@@ -212,7 +208,7 @@ class AuthRepositoryImpl implements IAuthRepository {
     try {
       // await authDatasource.logout();
       await authKeyManager.clearAuthKey();
-      await googleSignIn.signOut();
+
       _authStateController.add((AuthState.unauthenticated, null));
       sl<WebSocketClient>().disconnect();
     } catch (e) {
@@ -225,7 +221,7 @@ class AuthRepositoryImpl implements IAuthRepository {
     try {
       await userRepository.deleteAccount();
       await authKeyManager.clearAuthKey();
-      await googleSignIn.signOut();
+
       _authStateController.add((AuthState.unauthenticated, null));
       sl<WebSocketClient>().disconnect();
     } catch (e) {

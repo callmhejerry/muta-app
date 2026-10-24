@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'engagement_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'engagement_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $EngagementResponseDtoCopyWith<EngagementResponseDto> get copyWith => _$Engageme
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EngagementResponseDto&&(identical(other.engagementsCountCalls, engagementsCountCalls) || other.engagementsCountCalls == engagementsCountCalls)&&(identical(other.engagementsCountChats, engagementsCountChats) || other.engagementsCountChats == engagementsCountChats)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.totalNewChats, totalNewChats) || other.totalNewChats == totalNewChats));
+  final _this = this as EngagementResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EngagementResponseDto&&(identical(other.engagementsCountCalls, _this.engagementsCountCalls) || other.engagementsCountCalls == _this.engagementsCountCalls)&&(identical(other.engagementsCountChats, _this.engagementsCountChats) || other.engagementsCountChats == _this.engagementsCountChats)&&(identical(other.unreadCount, _this.unreadCount) || other.unreadCount == _this.unreadCount)&&(identical(other.totalNewChats, _this.totalNewChats) || other.totalNewChats == _this.totalNewChats));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,engagementsCountCalls,engagementsCountChats,unreadCount,totalNewChats);
+int get hashCode {
+  final _this = this as EngagementResponseDto;
+  return Object.hash(runtimeType,_this.engagementsCountCalls,_this.engagementsCountChats,_this.unreadCount,_this.totalNewChats);
+}
 
 @override
 String toString() {
-  return 'EngagementResponseDto(engagementsCountCalls: $engagementsCountCalls, engagementsCountChats: $engagementsCountChats, unreadCount: $unreadCount, totalNewChats: $totalNewChats)';
+  final _this = this as EngagementResponseDto;
+  return 'EngagementResponseDto(engagementsCountCalls: ${_this.engagementsCountCalls}, engagementsCountChats: ${_this.engagementsCountChats}, unreadCount: ${_this.unreadCount}, totalNewChats: ${_this.totalNewChats})';
 }
 
 
@@ -64,7 +70,7 @@ class _$EngagementResponseDtoCopyWithImpl<$Res>
 /// Create a copy of EngagementResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? engagementsCountCalls = null,Object? engagementsCountChats = null,Object? unreadCount = null,Object? totalNewChats = null,}) {
-  return _then(_self.copyWith(
+  return _then(EngagementResponseDto(
 engagementsCountCalls: null == engagementsCountCalls ? _self.engagementsCountCalls : engagementsCountCalls // ignore: cast_nullable_to_non_nullable
 as int,engagementsCountChats: null == engagementsCountChats ? _self.engagementsCountChats : engagementsCountChats // ignore: cast_nullable_to_non_nullable
 as int,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
@@ -228,16 +234,18 @@ _$EngagementResponseDtoCopyWith<_EngagementResponseDto> get copyWith => __$Engag
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EngagementResponseDto&&(identical(other.engagementsCountCalls, engagementsCountCalls) || other.engagementsCountCalls == engagementsCountCalls)&&(identical(other.engagementsCountChats, engagementsCountChats) || other.engagementsCountChats == engagementsCountChats)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.totalNewChats, totalNewChats) || other.totalNewChats == totalNewChats));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EngagementResponseDto&&(identical(other.engagementsCountCalls, engagementsCountCalls) || other.engagementsCountCalls == engagementsCountCalls)&&(identical(other.engagementsCountChats, engagementsCountChats) || other.engagementsCountChats == engagementsCountChats)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.totalNewChats, totalNewChats) || other.totalNewChats == totalNewChats));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,engagementsCountCalls,engagementsCountChats,unreadCount,totalNewChats);
+int get hashCode {
+    return Object.hash(runtimeType,engagementsCountCalls,engagementsCountChats,unreadCount,totalNewChats);
+}
 
 @override
 String toString() {
-  return 'EngagementResponseDto(engagementsCountCalls: $engagementsCountCalls, engagementsCountChats: $engagementsCountChats, unreadCount: $unreadCount, totalNewChats: $totalNewChats)';
+    return 'EngagementResponseDto(engagementsCountCalls: $engagementsCountCalls, engagementsCountChats: $engagementsCountChats, unreadCount: $unreadCount, totalNewChats: $totalNewChats)';
 }
 
 

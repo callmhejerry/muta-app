@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'diet_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'diet_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $DietResponseDtoCopyWith<DietResponseDto> get copyWith => _$DietResponseDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DietResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.image, image) || other.image == image)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.tags, tags)&&const DeepCollectionEquality().equals(other.dailyMealBreakdown, dailyMealBreakdown)&&const DeepCollectionEquality().equals(other.totalRatings, totalRatings)&&const DeepCollectionEquality().equals(other.totalUsers, totalUsers)&&const DeepCollectionEquality().equals(other.v, v));
+  final _this = this as DietResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DietResponseDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.calories, _this.calories) || other.calories == _this.calories)&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.category, _this.category) || other.category == _this.category)&&const DeepCollectionEquality().equals(other.tags, _this.tags)&&const DeepCollectionEquality().equals(other.dailyMealBreakdown, _this.dailyMealBreakdown)&&const DeepCollectionEquality().equals(other.totalRatings, _this.totalRatings)&&const DeepCollectionEquality().equals(other.totalUsers, _this.totalUsers)&&const DeepCollectionEquality().equals(other.v, _this.v));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,image,calories,duration,category,const DeepCollectionEquality().hash(tags),const DeepCollectionEquality().hash(dailyMealBreakdown),const DeepCollectionEquality().hash(totalRatings),const DeepCollectionEquality().hash(totalUsers),const DeepCollectionEquality().hash(v));
+int get hashCode {
+  final _this = this as DietResponseDto;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.description,_this.image,_this.calories,_this.duration,_this.category,const DeepCollectionEquality().hash(_this.tags),const DeepCollectionEquality().hash(_this.dailyMealBreakdown),const DeepCollectionEquality().hash(_this.totalRatings),const DeepCollectionEquality().hash(_this.totalUsers),const DeepCollectionEquality().hash(_this.v));
+}
 
 @override
 String toString() {
-  return 'DietResponseDto(id: $id, title: $title, description: $description, image: $image, calories: $calories, duration: $duration, category: $category, tags: $tags, dailyMealBreakdown: $dailyMealBreakdown, totalRatings: $totalRatings, totalUsers: $totalUsers, v: $v)';
+  final _this = this as DietResponseDto;
+  return 'DietResponseDto(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, image: ${_this.image}, calories: ${_this.calories}, duration: ${_this.duration}, category: ${_this.category}, tags: ${_this.tags}, dailyMealBreakdown: ${_this.dailyMealBreakdown}, totalRatings: ${_this.totalRatings}, totalUsers: ${_this.totalUsers}, v: ${_this.v})';
 }
 
 
@@ -64,7 +70,7 @@ class _$DietResponseDtoCopyWithImpl<$Res>
 /// Create a copy of DietResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? image = freezed,Object? calories = null,Object? duration = null,Object? category = null,Object? tags = null,Object? dailyMealBreakdown = null,Object? totalRatings = freezed,Object? totalUsers = freezed,Object? v = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(DietResponseDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -239,7 +245,7 @@ return $default(_that.id,_that.title,_that.description,_that.image,_that.calorie
 @JsonSerializable(createToJson: false)
 
 class _DietResponseDto extends DietResponseDto {
-  const _DietResponseDto({@JsonKey(name: '_id', defaultValue: '') required this.id, @JsonKey(defaultValue: '') required this.title, @JsonKey(defaultValue: '') required this.description, required this.image, @JsonKey(defaultValue: 0) required this.calories, @JsonKey(name: 'durationInDays', defaultValue: 0) required this.duration, @JsonKey(fromJson: DietResponseDto._categoryFromJson) required this.category, @JsonKey(name: 'tags', defaultValue: []) required final  List<String> tags, @JsonKey(name: 'dietRounds', defaultValue: []) required final  List<DailyMealBreakdownDto> dailyMealBreakdown, @JsonKey(name: 'totalRatings', defaultValue: 0) required this.totalRatings, @JsonKey(name: 'numberOfUsers', defaultValue: 0) required this.totalUsers, @JsonKey(name: '__v') this.v}): _tags = tags,_dailyMealBreakdown = dailyMealBreakdown,super._();
+  const _DietResponseDto({@JsonKey(name: '_id', defaultValue: '') required this.id, @JsonKey(defaultValue: '') required this.title, @JsonKey(defaultValue: '') required this.description, required this.image, @JsonKey(defaultValue: 0) required this.calories, @JsonKey(name: 'durationInDays', defaultValue: 0) required this.duration, @JsonKey(fromJson: DietResponseDto._categoryFromJson) required this.category, @JsonKey(name: 'tags', defaultValue: []) required  List<String> tags, @JsonKey(name: 'dietRounds', defaultValue: []) required  List<DailyMealBreakdownDto> dailyMealBreakdown, @JsonKey(name: 'totalRatings', defaultValue: 0) required this.totalRatings, @JsonKey(name: 'numberOfUsers', defaultValue: 0) required this.totalUsers, @JsonKey(name: '__v') this.v}): _tags = tags,_dailyMealBreakdown = dailyMealBreakdown,super._();
   factory _DietResponseDto.fromJson(Map<String, dynamic> json) => _$DietResponseDtoFromJson(json);
 
 @override@JsonKey(name: '_id', defaultValue: '') final  String id;
@@ -277,16 +283,18 @@ _$DietResponseDtoCopyWith<_DietResponseDto> get copyWith => __$DietResponseDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DietResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.image, image) || other.image == image)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other._tags, _tags)&&const DeepCollectionEquality().equals(other._dailyMealBreakdown, _dailyMealBreakdown)&&const DeepCollectionEquality().equals(other.totalRatings, totalRatings)&&const DeepCollectionEquality().equals(other.totalUsers, totalUsers)&&const DeepCollectionEquality().equals(other.v, v));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DietResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.image, image) || other.image == image)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.tags, _tags)&&const DeepCollectionEquality().equals(other.dailyMealBreakdown, _dailyMealBreakdown)&&const DeepCollectionEquality().equals(other.totalRatings, totalRatings)&&const DeepCollectionEquality().equals(other.totalUsers, totalUsers)&&const DeepCollectionEquality().equals(other.v, v));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,image,calories,duration,category,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_dailyMealBreakdown),const DeepCollectionEquality().hash(totalRatings),const DeepCollectionEquality().hash(totalUsers),const DeepCollectionEquality().hash(v));
+int get hashCode {
+    return Object.hash(runtimeType,id,title,description,image,calories,duration,category,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_dailyMealBreakdown),const DeepCollectionEquality().hash(totalRatings),const DeepCollectionEquality().hash(totalUsers),const DeepCollectionEquality().hash(v));
+}
 
 @override
 String toString() {
-  return 'DietResponseDto(id: $id, title: $title, description: $description, image: $image, calories: $calories, duration: $duration, category: $category, tags: $tags, dailyMealBreakdown: $dailyMealBreakdown, totalRatings: $totalRatings, totalUsers: $totalUsers, v: $v)';
+    return 'DietResponseDto(id: $id, title: $title, description: $description, image: $image, calories: $calories, duration: $duration, category: $category, tags: $tags, dailyMealBreakdown: $dailyMealBreakdown, totalRatings: $totalRatings, totalUsers: $totalUsers, v: $v)';
 }
 
 
@@ -371,16 +379,21 @@ $ImageDtoCopyWith<ImageDto> get copyWith => _$ImageDtoCopyWithImpl<ImageDto>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageDto&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+  final _this = this as ImageDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageDto&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl)&&(identical(other.publicId, _this.publicId) || other.publicId == _this.publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+  final _this = this as ImageDto;
+  return Object.hash(runtimeType,_this.imageUrl,_this.publicId);
+}
 
 @override
 String toString() {
-  return 'ImageDto(imageUrl: $imageUrl, publicId: $publicId)';
+  final _this = this as ImageDto;
+  return 'ImageDto(imageUrl: ${_this.imageUrl}, publicId: ${_this.publicId})';
 }
 
 
@@ -409,7 +422,7 @@ class _$ImageDtoCopyWithImpl<$Res>
 /// Create a copy of ImageDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? imageUrl = null,Object? publicId = null,}) {
-  return _then(_self.copyWith(
+  return _then(ImageDto(
 imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String,publicId: null == publicId ? _self.publicId : publicId // ignore: cast_nullable_to_non_nullable
 as String,
@@ -569,16 +582,18 @@ _$ImageDtoCopyWith<_ImageDto> get copyWith => __$ImageDtoCopyWithImpl<_ImageDto>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageDto&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageDto&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.publicId, publicId) || other.publicId == publicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imageUrl,publicId);
+int get hashCode {
+    return Object.hash(runtimeType,imageUrl,publicId);
+}
 
 @override
 String toString() {
-  return 'ImageDto(imageUrl: $imageUrl, publicId: $publicId)';
+    return 'ImageDto(imageUrl: $imageUrl, publicId: $publicId)';
 }
 
 
@@ -632,16 +647,21 @@ $MealPlanResponseDtoCopyWith<MealPlanResponseDto> get copyWith => _$MealPlanResp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MealPlanResponseDto&&(identical(other.mealTitle, mealTitle) || other.mealTitle == mealTitle)&&(identical(other.mealType, mealType) || other.mealType == mealType)&&(identical(other.status, status) || other.status == status)&&(identical(other.crabs, crabs) || other.crabs == crabs)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.fats, fats) || other.fats == fats)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.recommendedTime, recommendedTime) || other.recommendedTime == recommendedTime)&&(identical(other.missedBy, missedBy) || other.missedBy == missedBy)&&(identical(other.id, id) || other.id == id));
+  final _this = this as MealPlanResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MealPlanResponseDto&&(identical(other.mealTitle, _this.mealTitle) || other.mealTitle == _this.mealTitle)&&(identical(other.mealType, _this.mealType) || other.mealType == _this.mealType)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.crabs, _this.crabs) || other.crabs == _this.crabs)&&(identical(other.protein, _this.protein) || other.protein == _this.protein)&&(identical(other.fats, _this.fats) || other.fats == _this.fats)&&(identical(other.calories, _this.calories) || other.calories == _this.calories)&&(identical(other.recommendedTime, _this.recommendedTime) || other.recommendedTime == _this.recommendedTime)&&(identical(other.missedBy, _this.missedBy) || other.missedBy == _this.missedBy)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,mealTitle,mealType,status,crabs,protein,fats,calories,recommendedTime,missedBy,id);
+int get hashCode {
+  final _this = this as MealPlanResponseDto;
+  return Object.hash(runtimeType,_this.mealTitle,_this.mealType,_this.status,_this.crabs,_this.protein,_this.fats,_this.calories,_this.recommendedTime,_this.missedBy,_this.id);
+}
 
 @override
 String toString() {
-  return 'MealPlanResponseDto(mealTitle: $mealTitle, mealType: $mealType, status: $status, crabs: $crabs, protein: $protein, fats: $fats, calories: $calories, recommendedTime: $recommendedTime, missedBy: $missedBy, id: $id)';
+  final _this = this as MealPlanResponseDto;
+  return 'MealPlanResponseDto(mealTitle: ${_this.mealTitle}, mealType: ${_this.mealType}, status: ${_this.status}, crabs: ${_this.crabs}, protein: ${_this.protein}, fats: ${_this.fats}, calories: ${_this.calories}, recommendedTime: ${_this.recommendedTime}, missedBy: ${_this.missedBy}, id: ${_this.id})';
 }
 
 
@@ -670,7 +690,7 @@ class _$MealPlanResponseDtoCopyWithImpl<$Res>
 /// Create a copy of MealPlanResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? mealTitle = null,Object? mealType = null,Object? status = null,Object? crabs = null,Object? protein = null,Object? fats = null,Object? calories = null,Object? recommendedTime = null,Object? missedBy = null,Object? id = null,}) {
-  return _then(_self.copyWith(
+  return _then(MealPlanResponseDto(
 mealTitle: null == mealTitle ? _self.mealTitle : mealTitle // ignore: cast_nullable_to_non_nullable
 as String,mealType: null == mealType ? _self.mealType : mealType // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -846,16 +866,18 @@ _$MealPlanResponseDtoCopyWith<_MealPlanResponseDto> get copyWith => __$MealPlanR
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MealPlanResponseDto&&(identical(other.mealTitle, mealTitle) || other.mealTitle == mealTitle)&&(identical(other.mealType, mealType) || other.mealType == mealType)&&(identical(other.status, status) || other.status == status)&&(identical(other.crabs, crabs) || other.crabs == crabs)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.fats, fats) || other.fats == fats)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.recommendedTime, recommendedTime) || other.recommendedTime == recommendedTime)&&(identical(other.missedBy, missedBy) || other.missedBy == missedBy)&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MealPlanResponseDto&&(identical(other.mealTitle, mealTitle) || other.mealTitle == mealTitle)&&(identical(other.mealType, mealType) || other.mealType == mealType)&&(identical(other.status, status) || other.status == status)&&(identical(other.crabs, crabs) || other.crabs == crabs)&&(identical(other.protein, protein) || other.protein == protein)&&(identical(other.fats, fats) || other.fats == fats)&&(identical(other.calories, calories) || other.calories == calories)&&(identical(other.recommendedTime, recommendedTime) || other.recommendedTime == recommendedTime)&&(identical(other.missedBy, missedBy) || other.missedBy == missedBy)&&(identical(other.id, id) || other.id == id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,mealTitle,mealType,status,crabs,protein,fats,calories,recommendedTime,missedBy,id);
+int get hashCode {
+    return Object.hash(runtimeType,mealTitle,mealType,status,crabs,protein,fats,calories,recommendedTime,missedBy,id);
+}
 
 @override
 String toString() {
-  return 'MealPlanResponseDto(mealTitle: $mealTitle, mealType: $mealType, status: $status, crabs: $crabs, protein: $protein, fats: $fats, calories: $calories, recommendedTime: $recommendedTime, missedBy: $missedBy, id: $id)';
+    return 'MealPlanResponseDto(mealTitle: $mealTitle, mealType: $mealType, status: $status, crabs: $crabs, protein: $protein, fats: $fats, calories: $calories, recommendedTime: $recommendedTime, missedBy: $missedBy, id: $id)';
 }
 
 
@@ -917,16 +939,21 @@ $DailyMealBreakdownDtoCopyWith<DailyMealBreakdownDto> get copyWith => _$DailyMea
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyMealBreakdownDto&&(identical(other.id, id) || other.id == id)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.meals, meals));
+  final _this = this as DailyMealBreakdownDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyMealBreakdownDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.dayLabel, _this.dayLabel) || other.dayLabel == _this.dayLabel)&&(identical(other.date, _this.date) || other.date == _this.date)&&const DeepCollectionEquality().equals(other.meals, _this.meals));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,dayLabel,date,const DeepCollectionEquality().hash(meals));
+int get hashCode {
+  final _this = this as DailyMealBreakdownDto;
+  return Object.hash(runtimeType,_this.id,_this.dayLabel,_this.date,const DeepCollectionEquality().hash(_this.meals));
+}
 
 @override
 String toString() {
-  return 'DailyMealBreakdownDto(id: $id, dayLabel: $dayLabel, date: $date, meals: $meals)';
+  final _this = this as DailyMealBreakdownDto;
+  return 'DailyMealBreakdownDto(id: ${_this.id}, dayLabel: ${_this.dayLabel}, date: ${_this.date}, meals: ${_this.meals})';
 }
 
 
@@ -955,7 +982,7 @@ class _$DailyMealBreakdownDtoCopyWithImpl<$Res>
 /// Create a copy of DailyMealBreakdownDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? dayLabel = null,Object? date = freezed,Object? meals = null,}) {
-  return _then(_self.copyWith(
+  return _then(DailyMealBreakdownDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,dayLabel: null == dayLabel ? _self.dayLabel : dayLabel // ignore: cast_nullable_to_non_nullable
 as String,date: freezed == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
@@ -1101,7 +1128,7 @@ return $default(_that.id,_that.dayLabel,_that.date,_that.meals);case _:
 @JsonSerializable(createToJson: false)
 
 class _DailyMealBreakdownDto extends DailyMealBreakdownDto {
-  const _DailyMealBreakdownDto({@JsonKey(name: '_id', defaultValue: '') required this.id, @JsonKey(defaultValue: '') required this.dayLabel, @JsonKey(name: 'dayDate') this.date, @JsonKey(defaultValue: []) required final  List<MealPlanResponseDto> meals}): _meals = meals,super._();
+  const _DailyMealBreakdownDto({@JsonKey(name: '_id', defaultValue: '') required this.id, @JsonKey(defaultValue: '') required this.dayLabel, @JsonKey(name: 'dayDate') this.date, @JsonKey(defaultValue: []) required  List<MealPlanResponseDto> meals}): _meals = meals,super._();
   factory _DailyMealBreakdownDto.fromJson(Map<String, dynamic> json) => _$DailyMealBreakdownDtoFromJson(json);
 
 @override@JsonKey(name: '_id', defaultValue: '') final  String id;
@@ -1125,16 +1152,18 @@ _$DailyMealBreakdownDtoCopyWith<_DailyMealBreakdownDto> get copyWith => __$Daily
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyMealBreakdownDto&&(identical(other.id, id) || other.id == id)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other._meals, _meals));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyMealBreakdownDto&&(identical(other.id, id) || other.id == id)&&(identical(other.dayLabel, dayLabel) || other.dayLabel == dayLabel)&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.meals, _meals));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,dayLabel,date,const DeepCollectionEquality().hash(_meals));
+int get hashCode {
+    return Object.hash(runtimeType,id,dayLabel,date,const DeepCollectionEquality().hash(_meals));
+}
 
 @override
 String toString() {
-  return 'DailyMealBreakdownDto(id: $id, dayLabel: $dayLabel, date: $date, meals: $meals)';
+    return 'DailyMealBreakdownDto(id: $id, dayLabel: $dayLabel, date: $date, meals: $meals)';
 }
 
 

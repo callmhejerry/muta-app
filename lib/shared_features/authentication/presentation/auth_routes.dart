@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:muta_app/shared_features/authentication/blocs/create_account_bloc/create_account_bloc.dart';
+import 'package:muta_app/shared_features/authentication/blocs/forgot_password_bloc/forgot_password_bloc.dart';
 import 'package:muta_app/shared_features/authentication/blocs/login_bloc/login_bloc.dart';
 import 'package:muta_app/shared_features/authentication/blocs/reset_password_bloc/reset_password_bloc.dart';
 import 'package:muta_app/shared_features/authentication/blocs/verification_bloc/verification_bloc.dart';
@@ -69,7 +70,12 @@ class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return ForgotPasswordScreen(email: email ?? '');
+    return BlocProvider(
+      create: (context) {
+        return ForgotPasswordBloc(usecase: sl());
+      },
+      child: ForgotPasswordScreen(email: email ?? ''),
+    );
   }
 }
 

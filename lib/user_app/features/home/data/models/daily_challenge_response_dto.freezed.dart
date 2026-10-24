@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'daily_challenge_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'daily_challenge_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $DailyChallengeResponseDtoCopyWith<DailyChallengeResponseDto> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyChallengeResponseDto&&(identical(other.dailyChallenge, dailyChallenge) || other.dailyChallenge == dailyChallenge)&&(identical(other.dailyStreak, dailyStreak) || other.dailyStreak == dailyStreak)&&(identical(other.weeklyStreak, weeklyStreak) || other.weeklyStreak == weeklyStreak));
+  final _this = this as DailyChallengeResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyChallengeResponseDto&&(identical(other.dailyChallenge, _this.dailyChallenge) || other.dailyChallenge == _this.dailyChallenge)&&(identical(other.dailyStreak, _this.dailyStreak) || other.dailyStreak == _this.dailyStreak)&&(identical(other.weeklyStreak, _this.weeklyStreak) || other.weeklyStreak == _this.weeklyStreak));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,dailyChallenge,dailyStreak,weeklyStreak);
+int get hashCode {
+  final _this = this as DailyChallengeResponseDto;
+  return Object.hash(runtimeType,_this.dailyChallenge,_this.dailyStreak,_this.weeklyStreak);
+}
 
 @override
 String toString() {
-  return 'DailyChallengeResponseDto(dailyChallenge: $dailyChallenge, dailyStreak: $dailyStreak, weeklyStreak: $weeklyStreak)';
+  final _this = this as DailyChallengeResponseDto;
+  return 'DailyChallengeResponseDto(dailyChallenge: ${_this.dailyChallenge}, dailyStreak: ${_this.dailyStreak}, weeklyStreak: ${_this.weeklyStreak})';
 }
 
 
@@ -64,7 +70,7 @@ class _$DailyChallengeResponseDtoCopyWithImpl<$Res>
 /// Create a copy of DailyChallengeResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? dailyChallenge = freezed,Object? dailyStreak = null,Object? weeklyStreak = null,}) {
-  return _then(_self.copyWith(
+  return _then(DailyChallengeResponseDto(
 dailyChallenge: freezed == dailyChallenge ? _self.dailyChallenge : dailyChallenge // ignore: cast_nullable_to_non_nullable
 as DailyChallengeDto?,dailyStreak: null == dailyStreak ? _self.dailyStreak : dailyStreak // ignore: cast_nullable_to_non_nullable
 as int,weeklyStreak: null == weeklyStreak ? _self.weeklyStreak : weeklyStreak // ignore: cast_nullable_to_non_nullable
@@ -238,16 +244,18 @@ _$DailyChallengeResponseDtoCopyWith<_DailyChallengeResponseDto> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyChallengeResponseDto&&(identical(other.dailyChallenge, dailyChallenge) || other.dailyChallenge == dailyChallenge)&&(identical(other.dailyStreak, dailyStreak) || other.dailyStreak == dailyStreak)&&(identical(other.weeklyStreak, weeklyStreak) || other.weeklyStreak == weeklyStreak));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyChallengeResponseDto&&(identical(other.dailyChallenge, dailyChallenge) || other.dailyChallenge == dailyChallenge)&&(identical(other.dailyStreak, dailyStreak) || other.dailyStreak == dailyStreak)&&(identical(other.weeklyStreak, weeklyStreak) || other.weeklyStreak == weeklyStreak));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,dailyChallenge,dailyStreak,weeklyStreak);
+int get hashCode {
+    return Object.hash(runtimeType,dailyChallenge,dailyStreak,weeklyStreak);
+}
 
 @override
 String toString() {
-  return 'DailyChallengeResponseDto(dailyChallenge: $dailyChallenge, dailyStreak: $dailyStreak, weeklyStreak: $weeklyStreak)';
+    return 'DailyChallengeResponseDto(dailyChallenge: $dailyChallenge, dailyStreak: $dailyStreak, weeklyStreak: $weeklyStreak)';
 }
 
 
@@ -314,16 +322,21 @@ $DailyChallengeDtoCopyWith<DailyChallengeDto> get copyWith => _$DailyChallengeDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyChallengeDto&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.durationUnit, durationUnit) || other.durationUnit == durationUnit)&&(identical(other.type, type) || other.type == type)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&const DeepCollectionEquality().equals(other.tasks, tasks)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.v, v) || other.v == v));
+  final _this = this as DailyChallengeDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyChallengeDto&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.goal, _this.goal) || other.goal == _this.goal)&&(identical(other.duration, _this.duration) || other.duration == _this.duration)&&(identical(other.durationUnit, _this.durationUnit) || other.durationUnit == _this.durationUnit)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&const DeepCollectionEquality().equals(other.tasks, _this.tasks)&&(identical(other.startDate, _this.startDate) || other.startDate == _this.startDate)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.v, _this.v) || other.v == _this.v));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,id,title,goal,duration,durationUnit,type,difficulty,const DeepCollectionEquality().hash(tasks),startDate,createdAt,updatedAt,v);
+int get hashCode {
+  final _this = this as DailyChallengeDto;
+  return Object.hash(runtimeType,_this.status,_this.id,_this.title,_this.goal,_this.duration,_this.durationUnit,_this.type,_this.difficulty,const DeepCollectionEquality().hash(_this.tasks),_this.startDate,_this.createdAt,_this.updatedAt,_this.v);
+}
 
 @override
 String toString() {
-  return 'DailyChallengeDto(status: $status, id: $id, title: $title, goal: $goal, duration: $duration, durationUnit: $durationUnit, type: $type, difficulty: $difficulty, tasks: $tasks, startDate: $startDate, createdAt: $createdAt, updatedAt: $updatedAt, v: $v)';
+  final _this = this as DailyChallengeDto;
+  return 'DailyChallengeDto(status: ${_this.status}, id: ${_this.id}, title: ${_this.title}, goal: ${_this.goal}, duration: ${_this.duration}, durationUnit: ${_this.durationUnit}, type: ${_this.type}, difficulty: ${_this.difficulty}, tasks: ${_this.tasks}, startDate: ${_this.startDate}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, v: ${_this.v})';
 }
 
 
@@ -352,7 +365,7 @@ class _$DailyChallengeDtoCopyWithImpl<$Res>
 /// Create a copy of DailyChallengeDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? id = null,Object? title = null,Object? goal = null,Object? duration = null,Object? durationUnit = null,Object? type = null,Object? difficulty = null,Object? tasks = null,Object? startDate = null,Object? createdAt = null,Object? updatedAt = null,Object? v = null,}) {
-  return _then(_self.copyWith(
+  return _then(DailyChallengeDto(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -507,7 +520,7 @@ return $default(_that.status,_that.id,_that.title,_that.goal,_that.duration,_tha
 @JsonSerializable(createToJson: false)
 
 class _DailyChallengeDto extends DailyChallengeDto {
-  const _DailyChallengeDto({required this.status, @JsonKey(name: '_id') required this.id, required this.title, required this.goal, required this.duration, required this.durationUnit, required this.type, required this.difficulty, required final  List<TaskDto> tasks, required this.startDate, required this.createdAt, required this.updatedAt, @JsonKey(name: '__v') required this.v}): _tasks = tasks,super._();
+  const _DailyChallengeDto({required this.status, @JsonKey(name: '_id') required this.id, required this.title, required this.goal, required this.duration, required this.durationUnit, required this.type, required this.difficulty, required  List<TaskDto> tasks, required this.startDate, required this.createdAt, required this.updatedAt, @JsonKey(name: '__v') required this.v}): _tasks = tasks,super._();
   factory _DailyChallengeDto.fromJson(Map<String, dynamic> json) => _$DailyChallengeDtoFromJson(json);
 
 @override final  String status;
@@ -540,16 +553,18 @@ _$DailyChallengeDtoCopyWith<_DailyChallengeDto> get copyWith => __$DailyChalleng
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyChallengeDto&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.durationUnit, durationUnit) || other.durationUnit == durationUnit)&&(identical(other.type, type) || other.type == type)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&const DeepCollectionEquality().equals(other._tasks, _tasks)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.v, v) || other.v == v));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyChallengeDto&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.durationUnit, durationUnit) || other.durationUnit == durationUnit)&&(identical(other.type, type) || other.type == type)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&const DeepCollectionEquality().equals(other.tasks, _tasks)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.v, v) || other.v == v));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,id,title,goal,duration,durationUnit,type,difficulty,const DeepCollectionEquality().hash(_tasks),startDate,createdAt,updatedAt,v);
+int get hashCode {
+    return Object.hash(runtimeType,status,id,title,goal,duration,durationUnit,type,difficulty,const DeepCollectionEquality().hash(_tasks),startDate,createdAt,updatedAt,v);
+}
 
 @override
 String toString() {
-  return 'DailyChallengeDto(status: $status, id: $id, title: $title, goal: $goal, duration: $duration, durationUnit: $durationUnit, type: $type, difficulty: $difficulty, tasks: $tasks, startDate: $startDate, createdAt: $createdAt, updatedAt: $updatedAt, v: $v)';
+    return 'DailyChallengeDto(status: $status, id: $id, title: $title, goal: $goal, duration: $duration, durationUnit: $durationUnit, type: $type, difficulty: $difficulty, tasks: $tasks, startDate: $startDate, createdAt: $createdAt, updatedAt: $updatedAt, v: $v)';
 }
 
 
@@ -614,16 +629,21 @@ $TaskDtoCopyWith<TaskDto> get copyWith => _$TaskDtoCopyWithImpl<TaskDto>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskDto&&(identical(other.buttonLabel, buttonLabel) || other.buttonLabel == buttonLabel)&&(identical(other.title, title) || other.title == title)&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id));
+  final _this = this as TaskDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TaskDto&&(identical(other.buttonLabel, _this.buttonLabel) || other.buttonLabel == _this.buttonLabel)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,buttonLabel,title,status,id);
+int get hashCode {
+  final _this = this as TaskDto;
+  return Object.hash(runtimeType,_this.buttonLabel,_this.title,_this.status,_this.id);
+}
 
 @override
 String toString() {
-  return 'TaskDto(buttonLabel: $buttonLabel, title: $title, status: $status, id: $id)';
+  final _this = this as TaskDto;
+  return 'TaskDto(buttonLabel: ${_this.buttonLabel}, title: ${_this.title}, status: ${_this.status}, id: ${_this.id})';
 }
 
 
@@ -652,7 +672,7 @@ class _$TaskDtoCopyWithImpl<$Res>
 /// Create a copy of TaskDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? buttonLabel = null,Object? title = null,Object? status = null,Object? id = null,}) {
-  return _then(_self.copyWith(
+  return _then(TaskDto(
 buttonLabel: null == buttonLabel ? _self.buttonLabel : buttonLabel // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -816,16 +836,18 @@ _$TaskDtoCopyWith<_TaskDto> get copyWith => __$TaskDtoCopyWithImpl<_TaskDto>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskDto&&(identical(other.buttonLabel, buttonLabel) || other.buttonLabel == buttonLabel)&&(identical(other.title, title) || other.title == title)&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskDto&&(identical(other.buttonLabel, buttonLabel) || other.buttonLabel == buttonLabel)&&(identical(other.title, title) || other.title == title)&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,buttonLabel,title,status,id);
+int get hashCode {
+    return Object.hash(runtimeType,buttonLabel,title,status,id);
+}
 
 @override
 String toString() {
-  return 'TaskDto(buttonLabel: $buttonLabel, title: $title, status: $status, id: $id)';
+    return 'TaskDto(buttonLabel: $buttonLabel, title: $title, status: $status, id: $id)';
 }
 
 

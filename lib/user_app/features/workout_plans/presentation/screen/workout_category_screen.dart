@@ -26,7 +26,7 @@ class WorkoutCategoryScreen extends StatefulWidget {
     required this.categoryId,
   });
 
-  static goTo(
+  static void goTo(
     BuildContext context, {
     required String categoryName,
     required String categoryId,

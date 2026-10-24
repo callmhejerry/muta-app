@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'call_history_entity.dart';
@@ -9,6 +9,7 @@ part of 'call_history_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CallHistoryEntityCopyWith<CallHistoryEntity> get copyWith => _$CallHistoryEntit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallHistoryEntity&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.caller, caller) || other.caller == caller)&&(identical(other.receiver, receiver) || other.receiver == receiver)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.hasRead, hasRead) || other.hasRead == hasRead));
+  final _this = this as CallHistoryEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallHistoryEntity&&(identical(other.callId, _this.callId) || other.callId == _this.callId)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.callStatus, _this.callStatus) || other.callStatus == _this.callStatus)&&(identical(other.caller, _this.caller) || other.caller == _this.caller)&&(identical(other.receiver, _this.receiver) || other.receiver == _this.receiver)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.startTime, _this.startTime) || other.startTime == _this.startTime)&&(identical(other.endTime, _this.endTime) || other.endTime == _this.endTime)&&(identical(other.callType, _this.callType) || other.callType == _this.callType)&&(identical(other.hasRead, _this.hasRead) || other.hasRead == _this.hasRead));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,callId,channelId,callStatus,caller,receiver,createdAt,updatedAt,startTime,endTime,callType,hasRead);
+int get hashCode {
+  final _this = this as CallHistoryEntity;
+  return Object.hash(runtimeType,_this.callId,_this.channelId,_this.callStatus,_this.caller,_this.receiver,_this.createdAt,_this.updatedAt,_this.startTime,_this.endTime,_this.callType,_this.hasRead);
+}
 
 @override
 String toString() {
-  return 'CallHistoryEntity(callId: $callId, channelId: $channelId, callStatus: $callStatus, caller: $caller, receiver: $receiver, createdAt: $createdAt, updatedAt: $updatedAt, startTime: $startTime, endTime: $endTime, callType: $callType, hasRead: $hasRead)';
+  final _this = this as CallHistoryEntity;
+  return 'CallHistoryEntity(callId: ${_this.callId}, channelId: ${_this.channelId}, callStatus: ${_this.callStatus}, caller: ${_this.caller}, receiver: ${_this.receiver}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, startTime: ${_this.startTime}, endTime: ${_this.endTime}, callType: ${_this.callType}, hasRead: ${_this.hasRead})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CallHistoryEntityCopyWithImpl<$Res>
 /// Create a copy of CallHistoryEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? callId = null,Object? channelId = null,Object? callStatus = null,Object? caller = null,Object? receiver = null,Object? createdAt = freezed,Object? updatedAt = freezed,Object? startTime = freezed,Object? endTime = freezed,Object? callType = null,Object? hasRead = null,}) {
-  return _then(_self.copyWith(
+  return _then(CallHistoryEntity(
 callId: null == callId ? _self.callId : callId // ignore: cast_nullable_to_non_nullable
 as String,channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
 as String,callStatus: null == callStatus ? _self.callStatus : callStatus // ignore: cast_nullable_to_non_nullable
@@ -265,16 +271,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallHistoryEntity&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.caller, caller) || other.caller == caller)&&(identical(other.receiver, receiver) || other.receiver == receiver)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.hasRead, hasRead) || other.hasRead == hasRead));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallHistoryEntity&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.caller, caller) || other.caller == caller)&&(identical(other.receiver, receiver) || other.receiver == receiver)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.startTime, startTime) || other.startTime == startTime)&&(identical(other.endTime, endTime) || other.endTime == endTime)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.hasRead, hasRead) || other.hasRead == hasRead));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,callId,channelId,callStatus,caller,receiver,createdAt,updatedAt,startTime,endTime,callType,hasRead);
+int get hashCode {
+    return Object.hash(runtimeType,callId,channelId,callStatus,caller,receiver,createdAt,updatedAt,startTime,endTime,callType,hasRead);
+}
 
 @override
 String toString() {
-  return 'CallHistoryEntity(callId: $callId, channelId: $channelId, callStatus: $callStatus, caller: $caller, receiver: $receiver, createdAt: $createdAt, updatedAt: $updatedAt, startTime: $startTime, endTime: $endTime, callType: $callType, hasRead: $hasRead)';
+    return 'CallHistoryEntity(callId: $callId, channelId: $channelId, callStatus: $callStatus, caller: $caller, receiver: $receiver, createdAt: $createdAt, updatedAt: $updatedAt, startTime: $startTime, endTime: $endTime, callType: $callType, hasRead: $hasRead)';
 }
 
 

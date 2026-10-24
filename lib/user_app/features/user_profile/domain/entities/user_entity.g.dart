@@ -44,11 +44,11 @@ Map<String, dynamic> _$UserEntityToJson(_UserEntity instance) =>
       'lastName': instance.lastName,
       'phoneNumber': instance.phoneNumber,
       'email': instance.email,
-      'image': instance.image,
+      'image': instance.image?.toJson(),
       'isVerified': instance.isVerified,
       'isRegistrationComplete': instance.isRegistrationComplete,
       'userType': _$UserTypeEnumMap[instance.userType]!,
-      'profileEntity': instance.profileEntity,
+      'profileEntity': instance.profileEntity.toJson(),
       'signInMethod': _$SignInMethodEnumMap[instance.signInMethod]!,
     };
 

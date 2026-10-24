@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'active_diet_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'active_diet_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $ActiveDietResponseDtoCopyWith<ActiveDietResponseDto> get copyWith => _$ActiveDi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActiveDietResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.dailyMealBreakdownDto, dailyMealBreakdownDto)&&(identical(other.dietPlanEntity, dietPlanEntity) || other.dietPlanEntity == dietPlanEntity)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.totalRating, totalRating) || other.totalRating == totalRating));
+  final _this = this as ActiveDietResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActiveDietResponseDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.dailyMealBreakdownDto, _this.dailyMealBreakdownDto)&&(identical(other.dietPlanEntity, _this.dietPlanEntity) || other.dietPlanEntity == _this.dietPlanEntity)&&(identical(other.startDate, _this.startDate) || other.startDate == _this.startDate)&&(identical(other.endDate, _this.endDate) || other.endDate == _this.endDate)&&(identical(other.daysCompleted, _this.daysCompleted) || other.daysCompleted == _this.daysCompleted)&&(identical(other.totalUsers, _this.totalUsers) || other.totalUsers == _this.totalUsers)&&(identical(other.totalRating, _this.totalRating) || other.totalRating == _this.totalRating));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,progress,status,const DeepCollectionEquality().hash(dailyMealBreakdownDto),dietPlanEntity,startDate,endDate,daysCompleted,totalUsers,totalRating);
+int get hashCode {
+  final _this = this as ActiveDietResponseDto;
+  return Object.hash(runtimeType,_this.id,_this.progress,_this.status,const DeepCollectionEquality().hash(_this.dailyMealBreakdownDto),_this.dietPlanEntity,_this.startDate,_this.endDate,_this.daysCompleted,_this.totalUsers,_this.totalRating);
+}
 
 @override
 String toString() {
-  return 'ActiveDietResponseDto(id: $id, progress: $progress, status: $status, dailyMealBreakdownDto: $dailyMealBreakdownDto, dietPlanEntity: $dietPlanEntity, startDate: $startDate, endDate: $endDate, daysCompleted: $daysCompleted, totalUsers: $totalUsers, totalRating: $totalRating)';
+  final _this = this as ActiveDietResponseDto;
+  return 'ActiveDietResponseDto(id: ${_this.id}, progress: ${_this.progress}, status: ${_this.status}, dailyMealBreakdownDto: ${_this.dailyMealBreakdownDto}, dietPlanEntity: ${_this.dietPlanEntity}, startDate: ${_this.startDate}, endDate: ${_this.endDate}, daysCompleted: ${_this.daysCompleted}, totalUsers: ${_this.totalUsers}, totalRating: ${_this.totalRating})';
 }
 
 
@@ -64,7 +70,7 @@ class _$ActiveDietResponseDtoCopyWithImpl<$Res>
 /// Create a copy of ActiveDietResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? progress = null,Object? status = null,Object? dailyMealBreakdownDto = null,Object? dietPlanEntity = null,Object? startDate = null,Object? endDate = null,Object? daysCompleted = null,Object? totalUsers = null,Object? totalRating = null,}) {
-  return _then(_self.copyWith(
+  return _then(ActiveDietResponseDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as int,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -225,7 +231,7 @@ return $default(_that.id,_that.progress,_that.status,_that.dailyMealBreakdownDto
 @JsonSerializable(createToJson: false)
 
 class _ActiveDietResponseDto extends ActiveDietResponseDto {
-  const _ActiveDietResponseDto({@JsonKey(name: '_id') required this.id, @JsonKey(defaultValue: 0) required this.progress, @JsonKey(defaultValue: '') required this.status, @JsonKey(name: 'dailyMealBreakdown', defaultValue: []) required final  List<DailyMealBreakdownDto> dailyMealBreakdownDto, @JsonKey(name: 'dietId') required this.dietPlanEntity, required this.startDate, required this.endDate, @JsonKey(defaultValue: 0) required this.daysCompleted, @JsonKey(name: 'usersOnDietCount', defaultValue: 0) required this.totalUsers, @JsonKey(name: 'numberOfRatings', defaultValue: 0) required this.totalRating}): _dailyMealBreakdownDto = dailyMealBreakdownDto,super._();
+  const _ActiveDietResponseDto({@JsonKey(name: '_id') required this.id, @JsonKey(defaultValue: 0) required this.progress, @JsonKey(defaultValue: '') required this.status, @JsonKey(name: 'dailyMealBreakdown', defaultValue: []) required  List<DailyMealBreakdownDto> dailyMealBreakdownDto, @JsonKey(name: 'dietId') required this.dietPlanEntity, required this.startDate, required this.endDate, @JsonKey(defaultValue: 0) required this.daysCompleted, @JsonKey(name: 'usersOnDietCount', defaultValue: 0) required this.totalUsers, @JsonKey(name: 'numberOfRatings', defaultValue: 0) required this.totalRating}): _dailyMealBreakdownDto = dailyMealBreakdownDto,super._();
   factory _ActiveDietResponseDto.fromJson(Map<String, dynamic> json) => _$ActiveDietResponseDtoFromJson(json);
 
 @override@JsonKey(name: '_id') final  String id;
@@ -255,16 +261,18 @@ _$ActiveDietResponseDtoCopyWith<_ActiveDietResponseDto> get copyWith => __$Activ
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActiveDietResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._dailyMealBreakdownDto, _dailyMealBreakdownDto)&&(identical(other.dietPlanEntity, dietPlanEntity) || other.dietPlanEntity == dietPlanEntity)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.totalRating, totalRating) || other.totalRating == totalRating));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActiveDietResponseDto&&(identical(other.id, id) || other.id == id)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.dailyMealBreakdownDto, _dailyMealBreakdownDto)&&(identical(other.dietPlanEntity, dietPlanEntity) || other.dietPlanEntity == dietPlanEntity)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.daysCompleted, daysCompleted) || other.daysCompleted == daysCompleted)&&(identical(other.totalUsers, totalUsers) || other.totalUsers == totalUsers)&&(identical(other.totalRating, totalRating) || other.totalRating == totalRating));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,progress,status,const DeepCollectionEquality().hash(_dailyMealBreakdownDto),dietPlanEntity,startDate,endDate,daysCompleted,totalUsers,totalRating);
+int get hashCode {
+    return Object.hash(runtimeType,id,progress,status,const DeepCollectionEquality().hash(_dailyMealBreakdownDto),dietPlanEntity,startDate,endDate,daysCompleted,totalUsers,totalRating);
+}
 
 @override
 String toString() {
-  return 'ActiveDietResponseDto(id: $id, progress: $progress, status: $status, dailyMealBreakdownDto: $dailyMealBreakdownDto, dietPlanEntity: $dietPlanEntity, startDate: $startDate, endDate: $endDate, daysCompleted: $daysCompleted, totalUsers: $totalUsers, totalRating: $totalRating)';
+    return 'ActiveDietResponseDto(id: $id, progress: $progress, status: $status, dailyMealBreakdownDto: $dailyMealBreakdownDto, dietPlanEntity: $dietPlanEntity, startDate: $startDate, endDate: $endDate, daysCompleted: $daysCompleted, totalUsers: $totalUsers, totalRating: $totalRating)';
 }
 
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:intl/intl.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/shared_features/notification/domain/entities/notification_entity.dart';
@@ -124,7 +125,9 @@ class NotificationCard extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            notificationEntity.time,
+                            DateFormat(
+                              "dd MMM, yyyy hh:mm a",
+                            ).format(notificationEntity.createdAt),
                             style: AppText.tinyText.copyWith(
                               color: Color(0xff4b5563),
                             ),

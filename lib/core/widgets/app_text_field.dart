@@ -57,7 +57,7 @@ class AppTextFieldState extends State<AppTextField> {
     super.dispose();
   }
 
-  _validateFieldAfterUnfocus() {
+  void _validateFieldAfterUnfocus() {
     if (!focusNode.hasFocus) {
       if (widget.validator != null) {
         final errorMessage = widget.validator!(widget.controller?.text);

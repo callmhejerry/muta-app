@@ -139,7 +139,7 @@ class CallDatasource {
     String? description,
   }) async {
     final data = {
-      if (description != null) 'description': description,
+      'description': ?description,
       'callDate': callDate,
       'startTime': startTime,
       'endTime': endTime,
@@ -193,10 +193,10 @@ class CallDatasource {
     String? description,
   }) async {
     final data = {
-      if (description != null) 'description': description,
-      if (callDate != null) 'callDate': callDate,
-      if (startTime != null) 'startTime': startTime,
-      if (endTime != null) 'endTime': endTime,
+      'description': ?description,
+      'callDate': ?callDate,
+      'startTime': ?startTime,
+      'endTime': ?endTime,
       'callType': switch (callType) {
         .audio => "audio",
         .video => "video",

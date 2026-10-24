@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'call_entity.dart';
@@ -9,6 +9,7 @@ part of 'call_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CallEntityCopyWith<CallEntity> get copyWith => _$CallEntityCopyWithImpl<CallEnt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallEntity&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.token, token) || other.token == token)&&(identical(other.agoraUid, agoraUid) || other.agoraUid == agoraUid)&&(identical(other.callInitiator, callInitiator) || other.callInitiator == callInitiator)&&(identical(other.callRecipient, callRecipient) || other.callRecipient == callRecipient)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus));
+  final _this = this as CallEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallEntity&&(identical(other.callId, _this.callId) || other.callId == _this.callId)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.agoraUid, _this.agoraUid) || other.agoraUid == _this.agoraUid)&&(identical(other.callInitiator, _this.callInitiator) || other.callInitiator == _this.callInitiator)&&(identical(other.callRecipient, _this.callRecipient) || other.callRecipient == _this.callRecipient)&&(identical(other.callType, _this.callType) || other.callType == _this.callType)&&(identical(other.callStatus, _this.callStatus) || other.callStatus == _this.callStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,callId,channelId,token,agoraUid,callInitiator,callRecipient,callType,callStatus);
+int get hashCode {
+  final _this = this as CallEntity;
+  return Object.hash(runtimeType,_this.callId,_this.channelId,_this.token,_this.agoraUid,_this.callInitiator,_this.callRecipient,_this.callType,_this.callStatus);
+}
 
 @override
 String toString() {
-  return 'CallEntity(callId: $callId, channelId: $channelId, token: $token, agoraUid: $agoraUid, callInitiator: $callInitiator, callRecipient: $callRecipient, callType: $callType, callStatus: $callStatus)';
+  final _this = this as CallEntity;
+  return 'CallEntity(callId: ${_this.callId}, channelId: ${_this.channelId}, token: ${_this.token}, agoraUid: ${_this.agoraUid}, callInitiator: ${_this.callInitiator}, callRecipient: ${_this.callRecipient}, callType: ${_this.callType}, callStatus: ${_this.callStatus})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CallEntityCopyWithImpl<$Res>
 /// Create a copy of CallEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? callId = null,Object? channelId = null,Object? token = freezed,Object? agoraUid = freezed,Object? callInitiator = null,Object? callRecipient = null,Object? callType = null,Object? callStatus = null,}) {
-  return _then(_self.copyWith(
+  return _then(CallEntity(
 callId: null == callId ? _self.callId : callId // ignore: cast_nullable_to_non_nullable
 as String,channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
 as String,token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
@@ -259,16 +265,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallEntity&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.token, token) || other.token == token)&&(identical(other.agoraUid, agoraUid) || other.agoraUid == agoraUid)&&(identical(other.callInitiator, callInitiator) || other.callInitiator == callInitiator)&&(identical(other.callRecipient, callRecipient) || other.callRecipient == callRecipient)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallEntity&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&(identical(other.token, token) || other.token == token)&&(identical(other.agoraUid, agoraUid) || other.agoraUid == agoraUid)&&(identical(other.callInitiator, callInitiator) || other.callInitiator == callInitiator)&&(identical(other.callRecipient, callRecipient) || other.callRecipient == callRecipient)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,callId,channelId,token,agoraUid,callInitiator,callRecipient,callType,callStatus);
+int get hashCode {
+    return Object.hash(runtimeType,callId,channelId,token,agoraUid,callInitiator,callRecipient,callType,callStatus);
+}
 
 @override
 String toString() {
-  return 'CallEntity(callId: $callId, channelId: $channelId, token: $token, agoraUid: $agoraUid, callInitiator: $callInitiator, callRecipient: $callRecipient, callType: $callType, callStatus: $callStatus)';
+    return 'CallEntity(callId: $callId, channelId: $channelId, token: $token, agoraUid: $agoraUid, callInitiator: $callInitiator, callRecipient: $callRecipient, callType: $callType, callStatus: $callStatus)';
 }
 
 

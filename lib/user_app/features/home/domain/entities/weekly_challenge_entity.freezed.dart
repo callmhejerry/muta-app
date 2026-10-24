@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'weekly_challenge_entity.dart';
@@ -9,6 +9,7 @@ part of 'weekly_challenge_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $WeeklyChallengeEntityCopyWith<WeeklyChallengeEntity> get copyWith => _$WeeklyCh
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeeklyChallengeEntity&&(identical(other.title, title) || other.title == title)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.id, id) || other.id == id)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.week, week) || other.week == week)&&(identical(other.startDay, startDay) || other.startDay == startDay)&&(identical(other.endDay, endDay) || other.endDay == endDay)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.durationInMinutes, durationInMinutes) || other.durationInMinutes == durationInMinutes)&&const DeepCollectionEquality().equals(other.tasks, tasks)&&(identical(other.challengeStatus, challengeStatus) || other.challengeStatus == challengeStatus));
+  final _this = this as WeeklyChallengeEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeeklyChallengeEntity&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.streak, _this.streak) || other.streak == _this.streak)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.difficulty, _this.difficulty) || other.difficulty == _this.difficulty)&&(identical(other.week, _this.week) || other.week == _this.week)&&(identical(other.startDay, _this.startDay) || other.startDay == _this.startDay)&&(identical(other.endDay, _this.endDay) || other.endDay == _this.endDay)&&(identical(other.goal, _this.goal) || other.goal == _this.goal)&&(identical(other.durationInMinutes, _this.durationInMinutes) || other.durationInMinutes == _this.durationInMinutes)&&const DeepCollectionEquality().equals(other.tasks, _this.tasks)&&(identical(other.challengeStatus, _this.challengeStatus) || other.challengeStatus == _this.challengeStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,streak,id,difficulty,week,startDay,endDay,goal,durationInMinutes,const DeepCollectionEquality().hash(tasks),challengeStatus);
+int get hashCode {
+  final _this = this as WeeklyChallengeEntity;
+  return Object.hash(runtimeType,_this.title,_this.streak,_this.id,_this.difficulty,_this.week,_this.startDay,_this.endDay,_this.goal,_this.durationInMinutes,const DeepCollectionEquality().hash(_this.tasks),_this.challengeStatus);
+}
 
 @override
 String toString() {
-  return 'WeeklyChallengeEntity(title: $title, streak: $streak, id: $id, difficulty: $difficulty, week: $week, startDay: $startDay, endDay: $endDay, goal: $goal, durationInMinutes: $durationInMinutes, tasks: $tasks, challengeStatus: $challengeStatus)';
+  final _this = this as WeeklyChallengeEntity;
+  return 'WeeklyChallengeEntity(title: ${_this.title}, streak: ${_this.streak}, id: ${_this.id}, difficulty: ${_this.difficulty}, week: ${_this.week}, startDay: ${_this.startDay}, endDay: ${_this.endDay}, goal: ${_this.goal}, durationInMinutes: ${_this.durationInMinutes}, tasks: ${_this.tasks}, challengeStatus: ${_this.challengeStatus})';
 }
 
 
@@ -66,7 +72,7 @@ class _$WeeklyChallengeEntityCopyWithImpl<$Res>
 /// Create a copy of WeeklyChallengeEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? streak = null,Object? id = null,Object? difficulty = null,Object? week = null,Object? startDay = null,Object? endDay = null,Object? goal = null,Object? durationInMinutes = null,Object? tasks = null,Object? challengeStatus = null,}) {
-  return _then(_self.copyWith(
+  return _then(WeeklyChallengeEntity(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,streak: null == streak ? _self.streak : streak // ignore: cast_nullable_to_non_nullable
 as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -219,7 +225,7 @@ return $default(_that.title,_that.streak,_that.id,_that.difficulty,_that.week,_t
 @JsonSerializable()
 
 class _WeeklyChallengeEntity extends WeeklyChallengeEntity {
-  const _WeeklyChallengeEntity({required this.title, required this.streak, required this.id, required this.difficulty, required this.week, required this.startDay, required this.endDay, required this.goal, required this.durationInMinutes, required final  List<ChallengeTaskEntity> tasks, required this.challengeStatus}): _tasks = tasks,super._();
+  const _WeeklyChallengeEntity({required this.title, required this.streak, required this.id, required this.difficulty, required this.week, required this.startDay, required this.endDay, required this.goal, required this.durationInMinutes, required  List<ChallengeTaskEntity> tasks, required this.challengeStatus}): _tasks = tasks,super._();
   factory _WeeklyChallengeEntity.fromJson(Map<String, dynamic> json) => _$WeeklyChallengeEntityFromJson(json);
 
 @override final  String title;
@@ -253,16 +259,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeeklyChallengeEntity&&(identical(other.title, title) || other.title == title)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.id, id) || other.id == id)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.week, week) || other.week == week)&&(identical(other.startDay, startDay) || other.startDay == startDay)&&(identical(other.endDay, endDay) || other.endDay == endDay)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.durationInMinutes, durationInMinutes) || other.durationInMinutes == durationInMinutes)&&const DeepCollectionEquality().equals(other._tasks, _tasks)&&(identical(other.challengeStatus, challengeStatus) || other.challengeStatus == challengeStatus));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeeklyChallengeEntity&&(identical(other.title, title) || other.title == title)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.id, id) || other.id == id)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.week, week) || other.week == week)&&(identical(other.startDay, startDay) || other.startDay == startDay)&&(identical(other.endDay, endDay) || other.endDay == endDay)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.durationInMinutes, durationInMinutes) || other.durationInMinutes == durationInMinutes)&&const DeepCollectionEquality().equals(other.tasks, _tasks)&&(identical(other.challengeStatus, challengeStatus) || other.challengeStatus == challengeStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,title,streak,id,difficulty,week,startDay,endDay,goal,durationInMinutes,const DeepCollectionEquality().hash(_tasks),challengeStatus);
+int get hashCode {
+    return Object.hash(runtimeType,title,streak,id,difficulty,week,startDay,endDay,goal,durationInMinutes,const DeepCollectionEquality().hash(_tasks),challengeStatus);
+}
 
 @override
 String toString() {
-  return 'WeeklyChallengeEntity(title: $title, streak: $streak, id: $id, difficulty: $difficulty, week: $week, startDay: $startDay, endDay: $endDay, goal: $goal, durationInMinutes: $durationInMinutes, tasks: $tasks, challengeStatus: $challengeStatus)';
+    return 'WeeklyChallengeEntity(title: $title, streak: $streak, id: $id, difficulty: $difficulty, week: $week, startDay: $startDay, endDay: $endDay, goal: $goal, durationInMinutes: $durationInMinutes, tasks: $tasks, challengeStatus: $challengeStatus)';
 }
 
 

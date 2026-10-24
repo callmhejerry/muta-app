@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'auth_bloc_state.dart';
@@ -9,6 +9,7 @@ part of 'auth_bloc_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $AuthBlocStateCopyWith<AuthBlocState> get copyWith => _$AuthBlocStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthBlocState&&(identical(other.authState, authState) || other.authState == authState)&&(identical(other.token, token) || other.token == token)&&(identical(other.deepLink, deepLink) || other.deepLink == deepLink)&&(identical(other.hasProcessedDeepLink, hasProcessedDeepLink) || other.hasProcessedDeepLink == hasProcessedDeepLink));
+  final _this = this as AuthBlocState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthBlocState&&(identical(other.authState, _this.authState) || other.authState == _this.authState)&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.deepLink, _this.deepLink) || other.deepLink == _this.deepLink)&&(identical(other.hasProcessedDeepLink, _this.hasProcessedDeepLink) || other.hasProcessedDeepLink == _this.hasProcessedDeepLink));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,authState,token,deepLink,hasProcessedDeepLink);
+int get hashCode {
+  final _this = this as AuthBlocState;
+  return Object.hash(runtimeType,_this.authState,_this.token,_this.deepLink,_this.hasProcessedDeepLink);
+}
 
 @override
 String toString() {
-  return 'AuthBlocState(authState: $authState, token: $token, deepLink: $deepLink, hasProcessedDeepLink: $hasProcessedDeepLink)';
+  final _this = this as AuthBlocState;
+  return 'AuthBlocState(authState: ${_this.authState}, token: ${_this.token}, deepLink: ${_this.deepLink}, hasProcessedDeepLink: ${_this.hasProcessedDeepLink})';
 }
 
 
@@ -63,7 +69,7 @@ class _$AuthBlocStateCopyWithImpl<$Res>
 /// Create a copy of AuthBlocState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? authState = null,Object? token = freezed,Object? deepLink = freezed,Object? hasProcessedDeepLink = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuthBlocState(
 authState: null == authState ? _self.authState : authState // ignore: cast_nullable_to_non_nullable
 as AuthState,token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String?,deepLink: freezed == deepLink ? _self.deepLink : deepLink // ignore: cast_nullable_to_non_nullable
@@ -227,16 +233,18 @@ _$AuthBlocStateCopyWith<_AuthBlocState> get copyWith => __$AuthBlocStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthBlocState&&(identical(other.authState, authState) || other.authState == authState)&&(identical(other.token, token) || other.token == token)&&(identical(other.deepLink, deepLink) || other.deepLink == deepLink)&&(identical(other.hasProcessedDeepLink, hasProcessedDeepLink) || other.hasProcessedDeepLink == hasProcessedDeepLink));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthBlocState&&(identical(other.authState, authState) || other.authState == authState)&&(identical(other.token, token) || other.token == token)&&(identical(other.deepLink, deepLink) || other.deepLink == deepLink)&&(identical(other.hasProcessedDeepLink, hasProcessedDeepLink) || other.hasProcessedDeepLink == hasProcessedDeepLink));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,authState,token,deepLink,hasProcessedDeepLink);
+int get hashCode {
+    return Object.hash(runtimeType,authState,token,deepLink,hasProcessedDeepLink);
+}
 
 @override
 String toString() {
-  return 'AuthBlocState(authState: $authState, token: $token, deepLink: $deepLink, hasProcessedDeepLink: $hasProcessedDeepLink)';
+    return 'AuthBlocState(authState: $authState, token: $token, deepLink: $deepLink, hasProcessedDeepLink: $hasProcessedDeepLink)';
 }
 
 

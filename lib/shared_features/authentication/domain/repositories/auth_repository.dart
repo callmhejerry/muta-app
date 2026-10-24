@@ -6,12 +6,12 @@ abstract class IAuthRepository {
   Future<String?> loadAuthKey();
   Future<String?> loadRefreshKey();
   Future<void> setAuthKey(String authKey);
-  
+
   Future<String?> getUser();
 
   Future<dynamic> signInWithApple();
   Future<dynamic> signInWithGoogle();
-  
+
   Future<void> loginWithEmailAndPassword({
     required String email,
     required String password,
@@ -23,17 +23,11 @@ abstract class IAuthRepository {
     required String phoneNumber,
   });
 
-  Future<void> verifyOtp({
-    required String email,
-    required String otp,
-  });
+  Future<void> verifyOtp({required String email, required String otp});
 
   Future<void> sendPasswordResetEmail({required String email});
 
-  Future<void> resetPassword({
-    required String email,
-    required String password,
-  });
+  Future<void> resetPassword({required String email, required String password});
 
   Future<void> verifyResetPassword({
     required String email,

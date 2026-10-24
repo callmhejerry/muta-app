@@ -20,7 +20,7 @@ Map<String, dynamic> _$ChallengeTaskEntityToJson(
   'buttonTitle': instance.buttonTitle,
   'title': instance.title,
   'id': instance.id,
-  'status': instance.status,
+  'status': instance.status.toJson(),
 };
 
 const _$ChallengeTaskEntityStatusEnumMap = {
@@ -58,8 +58,8 @@ Map<String, dynamic> _$DailyChallengeEntityToJson(
   'goal': instance.goal,
   'durationInMinutes': instance.durationInMinutes,
   'difficulty': instance.difficulty,
-  'tasks': instance.tasks,
-  'challengeStatus': instance.challengeStatus,
+  'tasks': instance.tasks.map((e) => e.toJson()).toList(),
+  'challengeStatus': instance.challengeStatus.toJson(),
   'id': instance.id,
 };
 

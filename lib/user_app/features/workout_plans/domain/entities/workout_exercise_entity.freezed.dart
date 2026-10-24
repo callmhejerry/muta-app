@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'workout_exercise_entity.dart';
@@ -9,6 +9,7 @@ part of 'workout_exercise_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $WorkoutExerciseEntityCopyWith<WorkoutExerciseEntity> get copyWith => _$WorkoutE
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutExerciseEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.animation, animation) || other.animation == animation)&&(identical(other.ytLink, ytLink) || other.ytLink == ytLink)&&(identical(other.durationInSecs, durationInSecs) || other.durationInSecs == durationInSecs)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.instruction, instruction) || other.instruction == instruction)&&const DeepCollectionEquality().equals(other.focusArea, focusArea)&&const DeepCollectionEquality().equals(other.mistakesToAvoid, mistakesToAvoid)&&const DeepCollectionEquality().equals(other.breathingTips, breathingTips)&&(identical(other.status, status) || other.status == status)&&(identical(other.restBetweenSet, restBetweenSet) || other.restBetweenSet == restBetweenSet)&&(identical(other.set, set) || other.set == set)&&(identical(other.image, image) || other.image == image)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
+  final _this = this as WorkoutExerciseEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WorkoutExerciseEntity&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.animation, _this.animation) || other.animation == _this.animation)&&(identical(other.ytLink, _this.ytLink) || other.ytLink == _this.ytLink)&&(identical(other.durationInSecs, _this.durationInSecs) || other.durationInSecs == _this.durationInSecs)&&(identical(other.reps, _this.reps) || other.reps == _this.reps)&&(identical(other.instruction, _this.instruction) || other.instruction == _this.instruction)&&const DeepCollectionEquality().equals(other.focusArea, _this.focusArea)&&const DeepCollectionEquality().equals(other.mistakesToAvoid, _this.mistakesToAvoid)&&const DeepCollectionEquality().equals(other.breathingTips, _this.breathingTips)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.restBetweenSet, _this.restBetweenSet) || other.restBetweenSet == _this.restBetweenSet)&&(identical(other.set, _this.set) || other.set == _this.set)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.isCompleted, _this.isCompleted) || other.isCompleted == _this.isCompleted));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,type,animation,ytLink,durationInSecs,reps,instruction,const DeepCollectionEquality().hash(focusArea),const DeepCollectionEquality().hash(mistakesToAvoid),const DeepCollectionEquality().hash(breathingTips),status,restBetweenSet,set,image,isCompleted);
+int get hashCode {
+  final _this = this as WorkoutExerciseEntity;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.type,_this.animation,_this.ytLink,_this.durationInSecs,_this.reps,_this.instruction,const DeepCollectionEquality().hash(_this.focusArea),const DeepCollectionEquality().hash(_this.mistakesToAvoid),const DeepCollectionEquality().hash(_this.breathingTips),_this.status,_this.restBetweenSet,_this.set,_this.image,_this.isCompleted);
+}
 
 @override
 String toString() {
-  return 'WorkoutExerciseEntity(id: $id, name: $name, type: $type, animation: $animation, ytLink: $ytLink, durationInSecs: $durationInSecs, reps: $reps, instruction: $instruction, focusArea: $focusArea, mistakesToAvoid: $mistakesToAvoid, breathingTips: $breathingTips, status: $status, restBetweenSet: $restBetweenSet, set: $set, image: $image, isCompleted: $isCompleted)';
+  final _this = this as WorkoutExerciseEntity;
+  return 'WorkoutExerciseEntity(id: ${_this.id}, name: ${_this.name}, type: ${_this.type}, animation: ${_this.animation}, ytLink: ${_this.ytLink}, durationInSecs: ${_this.durationInSecs}, reps: ${_this.reps}, instruction: ${_this.instruction}, focusArea: ${_this.focusArea}, mistakesToAvoid: ${_this.mistakesToAvoid}, breathingTips: ${_this.breathingTips}, status: ${_this.status}, restBetweenSet: ${_this.restBetweenSet}, set: ${_this.set}, image: ${_this.image}, isCompleted: ${_this.isCompleted})';
 }
 
 
@@ -63,7 +69,7 @@ class _$WorkoutExerciseEntityCopyWithImpl<$Res>
 /// Create a copy of WorkoutExerciseEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? type = null,Object? animation = freezed,Object? ytLink = freezed,Object? durationInSecs = freezed,Object? reps = freezed,Object? instruction = null,Object? focusArea = null,Object? mistakesToAvoid = null,Object? breathingTips = null,Object? status = null,Object? restBetweenSet = freezed,Object? set = freezed,Object? image = freezed,Object? isCompleted = null,}) {
-  return _then(_self.copyWith(
+  return _then(WorkoutExerciseEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -221,7 +227,7 @@ return $default(_that.id,_that.name,_that.type,_that.animation,_that.ytLink,_tha
 
 
 class _WorkoutExerciseEntity implements WorkoutExerciseEntity {
-  const _WorkoutExerciseEntity({required this.id, required this.name, required this.type, this.animation, this.ytLink, this.durationInSecs, this.reps, required this.instruction, required final  List<WorkoutExerciseFocusArea> focusArea, required final  List<String> mistakesToAvoid, required final  List<String> breathingTips, required this.status, this.restBetweenSet, this.set, this.image, required this.isCompleted}): _focusArea = focusArea,_mistakesToAvoid = mistakesToAvoid,_breathingTips = breathingTips;
+  const _WorkoutExerciseEntity({required this.id, required this.name, required this.type, this.animation, this.ytLink, this.durationInSecs, this.reps, required this.instruction, required  List<WorkoutExerciseFocusArea> focusArea, required  List<String> mistakesToAvoid, required  List<String> breathingTips, required this.status, this.restBetweenSet, this.set, this.image, required this.isCompleted}): _focusArea = focusArea,_mistakesToAvoid = mistakesToAvoid,_breathingTips = breathingTips;
   
 
 @override final  String id;
@@ -269,16 +275,18 @@ _$WorkoutExerciseEntityCopyWith<_WorkoutExerciseEntity> get copyWith => __$Worko
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutExerciseEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.animation, animation) || other.animation == animation)&&(identical(other.ytLink, ytLink) || other.ytLink == ytLink)&&(identical(other.durationInSecs, durationInSecs) || other.durationInSecs == durationInSecs)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.instruction, instruction) || other.instruction == instruction)&&const DeepCollectionEquality().equals(other._focusArea, _focusArea)&&const DeepCollectionEquality().equals(other._mistakesToAvoid, _mistakesToAvoid)&&const DeepCollectionEquality().equals(other._breathingTips, _breathingTips)&&(identical(other.status, status) || other.status == status)&&(identical(other.restBetweenSet, restBetweenSet) || other.restBetweenSet == restBetweenSet)&&(identical(other.set, set) || other.set == set)&&(identical(other.image, image) || other.image == image)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WorkoutExerciseEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.type, type) || other.type == type)&&(identical(other.animation, animation) || other.animation == animation)&&(identical(other.ytLink, ytLink) || other.ytLink == ytLink)&&(identical(other.durationInSecs, durationInSecs) || other.durationInSecs == durationInSecs)&&(identical(other.reps, reps) || other.reps == reps)&&(identical(other.instruction, instruction) || other.instruction == instruction)&&const DeepCollectionEquality().equals(other.focusArea, _focusArea)&&const DeepCollectionEquality().equals(other.mistakesToAvoid, _mistakesToAvoid)&&const DeepCollectionEquality().equals(other.breathingTips, _breathingTips)&&(identical(other.status, status) || other.status == status)&&(identical(other.restBetweenSet, restBetweenSet) || other.restBetweenSet == restBetweenSet)&&(identical(other.set, set) || other.set == set)&&(identical(other.image, image) || other.image == image)&&(identical(other.isCompleted, isCompleted) || other.isCompleted == isCompleted));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,name,type,animation,ytLink,durationInSecs,reps,instruction,const DeepCollectionEquality().hash(_focusArea),const DeepCollectionEquality().hash(_mistakesToAvoid),const DeepCollectionEquality().hash(_breathingTips),status,restBetweenSet,set,image,isCompleted);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,type,animation,ytLink,durationInSecs,reps,instruction,const DeepCollectionEquality().hash(_focusArea),const DeepCollectionEquality().hash(_mistakesToAvoid),const DeepCollectionEquality().hash(_breathingTips),status,restBetweenSet,set,image,isCompleted);
+}
 
 @override
 String toString() {
-  return 'WorkoutExerciseEntity(id: $id, name: $name, type: $type, animation: $animation, ytLink: $ytLink, durationInSecs: $durationInSecs, reps: $reps, instruction: $instruction, focusArea: $focusArea, mistakesToAvoid: $mistakesToAvoid, breathingTips: $breathingTips, status: $status, restBetweenSet: $restBetweenSet, set: $set, image: $image, isCompleted: $isCompleted)';
+    return 'WorkoutExerciseEntity(id: $id, name: $name, type: $type, animation: $animation, ytLink: $ytLink, durationInSecs: $durationInSecs, reps: $reps, instruction: $instruction, focusArea: $focusArea, mistakesToAvoid: $mistakesToAvoid, breathingTips: $breathingTips, status: $status, restBetweenSet: $restBetweenSet, set: $set, image: $image, isCompleted: $isCompleted)';
 }
 
 

@@ -74,7 +74,7 @@ class ProductDatasource {
     required num rating,
     String? review,
   }) async {
-    final data = {'rating': rating, if (review != null) 'comment': review};
+    final data = {'rating': rating, 'comment': ?review};
 
     final respsonse = await appClient.post(
       path: ProductEndpoint.rateProduct(productId),

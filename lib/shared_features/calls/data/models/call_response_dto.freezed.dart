@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'call_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'call_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $CallResponseDtoCopyWith<CallResponseDto> get copyWith => _$CallResponseDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&const DeepCollectionEquality().equals(other.agoraUid, agoraUid)&&const DeepCollectionEquality().equals(other.caller, caller)&&const DeepCollectionEquality().equals(other.receiver, receiver)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.jwtToken, jwtToken) || other.jwtToken == jwtToken));
+  final _this = this as CallResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallResponseDto&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.callId, _this.callId) || other.callId == _this.callId)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&const DeepCollectionEquality().equals(other.agoraUid, _this.agoraUid)&&const DeepCollectionEquality().equals(other.caller, _this.caller)&&const DeepCollectionEquality().equals(other.receiver, _this.receiver)&&(identical(other.callType, _this.callType) || other.callType == _this.callType)&&(identical(other.callStatus, _this.callStatus) || other.callStatus == _this.callStatus)&&(identical(other.jwtToken, _this.jwtToken) || other.jwtToken == _this.jwtToken));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,token,callId,channelId,const DeepCollectionEquality().hash(agoraUid),const DeepCollectionEquality().hash(caller),const DeepCollectionEquality().hash(receiver),callType,callStatus,jwtToken);
+int get hashCode {
+  final _this = this as CallResponseDto;
+  return Object.hash(runtimeType,_this.token,_this.callId,_this.channelId,const DeepCollectionEquality().hash(_this.agoraUid),const DeepCollectionEquality().hash(_this.caller),const DeepCollectionEquality().hash(_this.receiver),_this.callType,_this.callStatus,_this.jwtToken);
+}
 
 @override
 String toString() {
-  return 'CallResponseDto(token: $token, callId: $callId, channelId: $channelId, agoraUid: $agoraUid, caller: $caller, receiver: $receiver, callType: $callType, callStatus: $callStatus, jwtToken: $jwtToken)';
+  final _this = this as CallResponseDto;
+  return 'CallResponseDto(token: ${_this.token}, callId: ${_this.callId}, channelId: ${_this.channelId}, agoraUid: ${_this.agoraUid}, caller: ${_this.caller}, receiver: ${_this.receiver}, callType: ${_this.callType}, callStatus: ${_this.callStatus}, jwtToken: ${_this.jwtToken})';
 }
 
 
@@ -63,7 +69,7 @@ class _$CallResponseDtoCopyWithImpl<$Res>
 /// Create a copy of CallResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? token = freezed,Object? callId = null,Object? channelId = null,Object? agoraUid = freezed,Object? caller = freezed,Object? receiver = freezed,Object? callType = null,Object? callStatus = null,Object? jwtToken = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CallResponseDto(
 token: freezed == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String?,callId: null == callId ? _self.callId : callId // ignore: cast_nullable_to_non_nullable
 as String,channelId: null == channelId ? _self.channelId : channelId // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ _$CallResponseDtoCopyWith<_CallResponseDto> get copyWith => __$CallResponseDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&const DeepCollectionEquality().equals(other.agoraUid, agoraUid)&&const DeepCollectionEquality().equals(other.caller, caller)&&const DeepCollectionEquality().equals(other.receiver, receiver)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.jwtToken, jwtToken) || other.jwtToken == jwtToken));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.callId, callId) || other.callId == callId)&&(identical(other.channelId, channelId) || other.channelId == channelId)&&const DeepCollectionEquality().equals(other.agoraUid, agoraUid)&&const DeepCollectionEquality().equals(other.caller, caller)&&const DeepCollectionEquality().equals(other.receiver, receiver)&&(identical(other.callType, callType) || other.callType == callType)&&(identical(other.callStatus, callStatus) || other.callStatus == callStatus)&&(identical(other.jwtToken, jwtToken) || other.jwtToken == jwtToken));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,token,callId,channelId,const DeepCollectionEquality().hash(agoraUid),const DeepCollectionEquality().hash(caller),const DeepCollectionEquality().hash(receiver),callType,callStatus,jwtToken);
+int get hashCode {
+    return Object.hash(runtimeType,token,callId,channelId,const DeepCollectionEquality().hash(agoraUid),const DeepCollectionEquality().hash(caller),const DeepCollectionEquality().hash(receiver),callType,callStatus,jwtToken);
+}
 
 @override
 String toString() {
-  return 'CallResponseDto(token: $token, callId: $callId, channelId: $channelId, agoraUid: $agoraUid, caller: $caller, receiver: $receiver, callType: $callType, callStatus: $callStatus, jwtToken: $jwtToken)';
+    return 'CallResponseDto(token: $token, callId: $callId, channelId: $channelId, agoraUid: $agoraUid, caller: $caller, receiver: $receiver, callType: $callType, callStatus: $callStatus, jwtToken: $jwtToken)';
 }
 
 
@@ -306,16 +314,21 @@ $CallParticipantDtoCopyWith<CallParticipantDto> get copyWith => _$CallParticipan
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallParticipantDto&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.image, image));
+  final _this = this as CallParticipantDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CallParticipantDto&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.image, _this.image));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,name,const DeepCollectionEquality().hash(image));
+int get hashCode {
+  final _this = this as CallParticipantDto;
+  return Object.hash(runtimeType,_this.userId,_this.name,const DeepCollectionEquality().hash(_this.image));
+}
 
 @override
 String toString() {
-  return 'CallParticipantDto(userId: $userId, name: $name, image: $image)';
+  final _this = this as CallParticipantDto;
+  return 'CallParticipantDto(userId: ${_this.userId}, name: ${_this.name}, image: ${_this.image})';
 }
 
 
@@ -344,7 +357,7 @@ class _$CallParticipantDtoCopyWithImpl<$Res>
 /// Create a copy of CallParticipantDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? name = null,Object? image = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CallParticipantDto(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
@@ -506,16 +519,18 @@ _$CallParticipantDtoCopyWith<_CallParticipantDto> get copyWith => __$CallPartici
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallParticipantDto&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.image, image));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CallParticipantDto&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.image, image));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,name,const DeepCollectionEquality().hash(image));
+int get hashCode {
+    return Object.hash(runtimeType,userId,name,const DeepCollectionEquality().hash(image));
+}
 
 @override
 String toString() {
-  return 'CallParticipantDto(userId: $userId, name: $name, image: $image)';
+    return 'CallParticipantDto(userId: $userId, name: $name, image: $image)';
 }
 
 

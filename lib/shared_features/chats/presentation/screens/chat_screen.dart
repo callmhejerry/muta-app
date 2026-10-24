@@ -186,7 +186,7 @@ class _ChatMessagesLoadingSkeleton extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       itemCount: 6,
-      separatorBuilder: (_, __) => const Gap(12),
+      separatorBuilder: (_, _) => const Gap(12),
       itemBuilder: (context, index) {
         final isSender = index.isEven;
         final widthFactor =

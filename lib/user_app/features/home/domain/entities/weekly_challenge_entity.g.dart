@@ -39,8 +39,8 @@ Map<String, dynamic> _$WeeklyChallengeEntityToJson(
   'endDay': instance.endDay.toIso8601String(),
   'goal': instance.goal,
   'durationInMinutes': instance.durationInMinutes,
-  'tasks': instance.tasks,
-  'challengeStatus': instance.challengeStatus,
+  'tasks': instance.tasks.map((e) => e.toJson()).toList(),
+  'challengeStatus': instance.challengeStatus.toJson(),
 };
 
 const _$ChallengeStatusEnumMap = {

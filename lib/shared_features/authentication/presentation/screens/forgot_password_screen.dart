@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +8,7 @@ import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
 import 'package:muta_app/core/router/router.dart';
+import 'package:muta_app/shared_features/authentication/blocs/forgot_password_bloc/forgot_password_bloc.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key, this.email = ''});
@@ -67,23 +69,37 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                     ),
                     Gap(30),
-                    AppPrimaryButton(
-                      onTap: () {
-                        if (_emailController.text.trim().isEmpty) {
-                          return;
+                    BlocConsumer<ForgotPasswordBloc, ForgotPasswordBlocState>(
+                      listener: (context, state) {
+                        if (state.status == .success) {
+                          VerifyResetPasswordRoute(
+                            email: _emailController.text,
+                          ).replace(context);
                         }
-                        VerifyResetPasswordRoute(
-                          email: _emailController.text,
-                        ).replace(context);
                       },
-                      child: Text(
-                        'Continue',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.brandWhite,
-                          fontSize: 18,
-                        ),
-                      ),
+                      builder: (context, state) {
+                        return AppPrimaryButton(
+                          showLoading: state.status == .loading,
+                          onTap: () {
+                            if (_emailController.text.trim().isEmpty) {
+                              return;
+                            }
+                            context
+                                .read<ForgotPasswordBloc>()
+                                .sendPasswordResetEmail(
+                                  email: _emailController.text.trim(),
+                                );
+                          },
+                          child: Text(
+                            'Continue',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.brandWhite,
+                              fontSize: 18,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                     Gap(70),
                     TextButton(

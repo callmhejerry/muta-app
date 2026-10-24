@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'login_response_dto.dart';
@@ -9,6 +9,7 @@ part of 'login_response_dto.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -26,16 +27,21 @@ $LoginResponseDtoCopyWith<LoginResponseDto> get copyWith => _$LoginResponseDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
+  final _this = this as LoginResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginResponseDto&&(identical(other.token, _this.token) || other.token == _this.token)&&(identical(other.user, _this.user) || other.user == _this.user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,token,user);
+int get hashCode {
+  final _this = this as LoginResponseDto;
+  return Object.hash(runtimeType,_this.token,_this.user);
+}
 
 @override
 String toString() {
-  return 'LoginResponseDto(token: $token, user: $user)';
+  final _this = this as LoginResponseDto;
+  return 'LoginResponseDto(token: ${_this.token}, user: ${_this.user})';
 }
 
 
@@ -64,7 +70,7 @@ class _$LoginResponseDtoCopyWithImpl<$Res>
 /// Create a copy of LoginResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? token = null,Object? user = null,}) {
-  return _then(_self.copyWith(
+  return _then(LoginResponseDto(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as UserResponseDto,
@@ -233,16 +239,18 @@ _$LoginResponseDtoCopyWith<_LoginResponseDto> get copyWith => __$LoginResponseDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginResponseDto&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,token,user);
+int get hashCode {
+    return Object.hash(runtimeType,token,user);
+}
 
 @override
 String toString() {
-  return 'LoginResponseDto(token: $token, user: $user)';
+    return 'LoginResponseDto(token: $token, user: $user)';
 }
 
 

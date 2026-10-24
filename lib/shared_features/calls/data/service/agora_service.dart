@@ -78,10 +78,8 @@ class AgoraService {
       options: ChannelMediaOptions(
         autoSubscribeVideo: true,
         autoSubscribeAudio: true,
-        publishCustomAudioTrack: true,
         publishCameraTrack: true,
         publishMicrophoneTrack: true,
-        channelProfile: ChannelProfileType.channelProfileCommunication,
         clientRoleType: ClientRoleType.clientRoleBroadcaster,
       ),
     );

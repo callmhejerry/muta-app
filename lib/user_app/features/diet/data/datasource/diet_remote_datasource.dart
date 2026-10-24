@@ -138,7 +138,7 @@ class DietRemoteDatasource {
     final data = {
       'dietId': dietId,
       'rating': rating,
-      if (review != null) 'review': review,
+      'review': ?review,
     };
 
     final response = await appClient.post(
