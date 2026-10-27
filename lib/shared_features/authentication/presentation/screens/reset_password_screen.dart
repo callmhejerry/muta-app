@@ -155,59 +155,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
                                     isDismissible: false,
                                     useSafeArea: true,
                                     enableDrag: false,
-
                                     builder: (context) {
-                                      return BottomSheet(
-                                        onClosing: () {},
-                                        enableDrag: false,
-                                        builder: (context) {
-                                          return Container(
-                                            padding: EdgeInsets.symmetric(
-                                              horizontal: 20,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius: BorderRadius.only(
-                                                topLeft: Radius.circular(45),
-                                                topRight: Radius.circular(45),
-                                              ),
-                                            ),
-                                            child: Column(
-                                              children: [
-                                                Gap(50),
-                                                Text(
-                                                  'Brand new padlock and key 🎉',
-                                                  style: AppText.bodyLarge,
-                                                ),
-                                                Gap(12),
-                                                Text(
-                                                  'Congrats! Your new password has been\nsuccessfully set.',
-                                                  textAlign: TextAlign.center,
-                                                  style: AppText.smallText,
-                                                ),
-                                                Gap(39),
-                                                Image.asset(
-                                                  'assets/images/reset_password.png',
-                                                  height: 162,
-                                                  width: 216,
-                                                ),
-                                                Gap(20),
-                                                AppPrimaryButton(
-                                                  child: Text(
-                                                    'Go to Login',
-                                                    style: AppText.buttonText,
-                                                  ),
-                                                  onTap: () {
-                                                    const LoginRoute().go(
-                                                      context,
-                                                    );
-                                                  },
-                                                ),
-                                              ],
-                                            ),
-                                          );
-                                        },
-                                      );
+                                      return PasswordResetSuccessBottomSheet();
                                     },
                                   );
                                 },
@@ -247,6 +196,58 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen>
           ),
         ),
       ),
+    );
+  }
+}
+
+class PasswordResetSuccessBottomSheet extends StatelessWidget {
+  const PasswordResetSuccessBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BottomSheet(
+      onClosing: () {},
+      enableDrag: false,
+      builder: (context) {
+        return Container(
+          padding: EdgeInsets.symmetric(horizontal: 20),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(45),
+              topRight: Radius.circular(45),
+            ),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                Gap(50),
+                Text('Brand new padlock and key 🎉', style: AppText.bodyLarge),
+                Gap(12),
+                Text(
+                  'Congrats! Your new password has been\nsuccessfully set.',
+                  textAlign: TextAlign.center,
+                  style: AppText.smallText,
+                ),
+                Gap(39),
+                Image.asset(
+                  'assets/images/reset_password.png',
+                  height: 162,
+                  width: 216,
+                ),
+                Gap(20),
+                AppPrimaryButton(
+                  child: Text('Go to Login', style: AppText.buttonText),
+                  onTap: () {
+                    const LoginRoute().go(context);
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
