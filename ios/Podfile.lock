@@ -1,99 +1,16 @@
 PODS:
-  - agora_rtc_engine (6.3.2):
-    - AgoraIrisRTC_iOS (= 4.3.2-build.1)
-    - AgoraRtcEngine_iOS (= 4.3.2)
-    - Flutter
-  - AgoraIrisRTC_iOS (4.3.2-build.1)
-  - AgoraRtcEngine_iOS (4.3.2):
-    - AgoraRtcEngine_iOS/AIAEC (= 4.3.2)
-    - AgoraRtcEngine_iOS/AINS (= 4.3.2)
-    - AgoraRtcEngine_iOS/AudioBeauty (= 4.3.2)
-    - AgoraRtcEngine_iOS/ClearVision (= 4.3.2)
-    - AgoraRtcEngine_iOS/ContentInspect (= 4.3.2)
-    - AgoraRtcEngine_iOS/FaceCapture (= 4.3.2)
-    - AgoraRtcEngine_iOS/FaceDetection (= 4.3.2)
-    - AgoraRtcEngine_iOS/LipSync (= 4.3.2)
-    - AgoraRtcEngine_iOS/ReplayKit (= 4.3.2)
-    - AgoraRtcEngine_iOS/RtcBasic (= 4.3.2)
-    - AgoraRtcEngine_iOS/SpatialAudio (= 4.3.2)
-    - AgoraRtcEngine_iOS/VideoAv1CodecDec (= 4.3.2)
-    - AgoraRtcEngine_iOS/VideoAv1CodecEnc (= 4.3.2)
-    - AgoraRtcEngine_iOS/VideoCodecDec (= 4.3.2)
-    - AgoraRtcEngine_iOS/VideoCodecEnc (= 4.3.2)
-    - AgoraRtcEngine_iOS/VirtualBackground (= 4.3.2)
-    - AgoraRtcEngine_iOS/VQA (= 4.3.2)
-  - AgoraRtcEngine_iOS/AIAEC (4.3.2)
-  - AgoraRtcEngine_iOS/AINS (4.3.2)
-  - AgoraRtcEngine_iOS/AudioBeauty (4.3.2)
-  - AgoraRtcEngine_iOS/ClearVision (4.3.2)
-  - AgoraRtcEngine_iOS/ContentInspect (4.3.2)
-  - AgoraRtcEngine_iOS/FaceCapture (4.3.2)
-  - AgoraRtcEngine_iOS/FaceDetection (4.3.2)
-  - AgoraRtcEngine_iOS/LipSync (4.3.2)
-  - AgoraRtcEngine_iOS/ReplayKit (4.3.2)
-  - AgoraRtcEngine_iOS/RtcBasic (4.3.2)
-  - AgoraRtcEngine_iOS/SpatialAudio (4.3.2)
-  - AgoraRtcEngine_iOS/VideoAv1CodecDec (4.3.2)
-  - AgoraRtcEngine_iOS/VideoAv1CodecEnc (4.3.2)
-  - AgoraRtcEngine_iOS/VideoCodecDec (4.3.2)
-  - AgoraRtcEngine_iOS/VideoCodecEnc (4.3.2)
-  - AgoraRtcEngine_iOS/VirtualBackground (4.3.2)
-  - AgoraRtcEngine_iOS/VQA (4.3.2)
   - Flutter (1.0.0)
-  - flutter_inappwebview_ios (0.0.1):
-    - Flutter
-    - flutter_inappwebview_ios/Core (= 0.0.1)
-    - OrderedSet (~> 6.0.3)
-  - flutter_inappwebview_ios/Core (0.0.1):
-    - Flutter
-    - OrderedSet (~> 6.0.3)
-  - iris_method_channel (0.0.1):
-    - Flutter
-  - OrderedSet (6.0.3)
-  - saver_gallery (0.0.1):
-    - Flutter
-  - sign_in_with_apple (0.0.1):
-    - Flutter
 
 DEPENDENCIES:
-  - agora_rtc_engine (from `.symlinks/plugins/agora_rtc_engine/ios`)
   - Flutter (from `Flutter`)
-  - flutter_inappwebview_ios (from `.symlinks/plugins/flutter_inappwebview_ios/ios`)
-  - iris_method_channel (from `.symlinks/plugins/iris_method_channel/ios`)
-  - saver_gallery (from `.symlinks/plugins/saver_gallery/ios`)
-  - sign_in_with_apple (from `.symlinks/plugins/sign_in_with_apple/ios`)
-
-SPEC REPOS:
-  trunk:
-    - AgoraIrisRTC_iOS
-    - AgoraRtcEngine_iOS
-    - OrderedSet
 
 EXTERNAL SOURCES:
-  agora_rtc_engine:
-    :path: ".symlinks/plugins/agora_rtc_engine/ios"
   Flutter:
     :path: Flutter
-  flutter_inappwebview_ios:
-    :path: ".symlinks/plugins/flutter_inappwebview_ios/ios"
-  iris_method_channel:
-    :path: ".symlinks/plugins/iris_method_channel/ios"
-  saver_gallery:
-    :path: ".symlinks/plugins/saver_gallery/ios"
-  sign_in_with_apple:
-    :path: ".symlinks/plugins/sign_in_with_apple/ios"
 
 SPEC CHECKSUMS:
-  agora_rtc_engine: d9fb22143ddb09a917b610b7e41f96166a6e0ea2
-  AgoraIrisRTC_iOS: 3cb15344a503a1a35ab6d60481732a8beeda98fe
-  AgoraRtcEngine_iOS: eaa97751fcfe1b50d9b067e0df92752a6a5f899f
-  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  flutter_inappwebview_ios: b89ba3482b96fb25e00c967aae065701b66e9b99
-  iris_method_channel: b9db2053dac3dc84e256c8792eff6f11323a53bd
-  OrderedSet: e539b66b644ff081c73a262d24ad552a69be3a94
-  saver_gallery: c5ace923bbca25bcb925ad9be8847f9dfdd2f36b
-  sign_in_with_apple: c5dcc141574c8c54d5ac99dd2163c0c72ad22418
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
 
-PODFILE CHECKSUM: b3dee3c6e7572c6393e09122600425358f577d64
+PODFILE CHECKSUM: 6892066e3db146077819fa866b5648c8d83f9ab2
 
 COCOAPODS: 1.17.0
