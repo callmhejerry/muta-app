@@ -212,12 +212,14 @@ class SelectPlanRoute extends GoRouteData with $SelectPlanRoute {
     required this.email,
     this.phoneNumber,
     this.recipientName,
+    required this.giftMessage,
     this.isGift = false,
   });
 
   final String email;
   final String? phoneNumber;
   final String? recipientName;
+  final String? giftMessage;
   final bool isGift;
 
   @override
@@ -228,6 +230,7 @@ class SelectPlanRoute extends GoRouteData with $SelectPlanRoute {
         email: email,
         isGift: isGift,
         phoneNumber: phoneNumber,
+        giftMessage: giftMessage,
         recipientName: recipientName,
       ),
     );

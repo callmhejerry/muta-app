@@ -149,6 +149,7 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
 
                     SelectPlanRoute(
                       email: emailController.text,
+                      giftMessage: customMessageController.text,
                       isGift: true,
                       recipientName: firstNameController.text,
                       phoneNumber: phoneController.text,

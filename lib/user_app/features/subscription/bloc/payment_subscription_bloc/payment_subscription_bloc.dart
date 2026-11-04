@@ -112,6 +112,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
     required String phoneNumber,
     required String name,
     required BuildContext context,
+    required String? giftMessage,
   }) async {
     if (state.selectedSubcriptionEntity == null) return;
     if (state.selectedSubscriptionPlan == null) return;
@@ -123,6 +124,7 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
       final giver = sl.get<IUserRepository>().user!.email;
 
       final response = await subscriptionRepository.giftUser(
+        giftMessage: giftMessage,
         duration: state.selectedSubcriptionEntity!.durationType,
         subscriptionCategory: state.selectedSubcriptionEntity!,
         giverEmail: giver,

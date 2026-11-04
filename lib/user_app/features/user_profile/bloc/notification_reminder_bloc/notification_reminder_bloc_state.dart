@@ -63,7 +63,7 @@ class SleepReminderNotificationEntity with ChangeNotifier {
   }
 
   SleepReminderNotificationEntity.empty()
-    : allowNotification = true,
+    : allowNotification = false,
       allowedTime = TimeOfDay(hour: 9, minute: 0);
 
   void toggleNotification(bool value) {
@@ -117,7 +117,7 @@ class WaterReminderNotificationEntity extends ChangeNotifier {
   }
 
   WaterReminderNotificationEntity.empty()
-    : allowNotification = true,
+    : allowNotification = false,
       allowedTimes = [
         TimeOfDay(hour: 9, minute: 0),
         TimeOfDay(hour: 15, minute: 0),

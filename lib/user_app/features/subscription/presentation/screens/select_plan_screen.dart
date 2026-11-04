@@ -18,10 +18,12 @@ class SelectPlanScreen extends StatefulWidget {
   final String email;
   final String? phoneNumber;
   final String? recipientName;
+  final String? giftMessage;
   final bool isGift;
 
   const SelectPlanScreen({
     super.key,
+    required this.giftMessage,
     required this.email,
     required this.isGift,
     required this.phoneNumber,
@@ -147,6 +149,7 @@ class _SelectPlanScreenState extends State<SelectPlanScreen> {
                                         .read<PaymentSubscriptionBloc>()
                                         .gift(
                                           context: context,
+                                          giftMessage: widget.giftMessage,
                                           email: widget.email,
                                           name: widget.recipientName!,
                                           phoneNumber: widget.phoneNumber!,

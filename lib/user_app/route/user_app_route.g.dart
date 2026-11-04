@@ -1487,6 +1487,7 @@ mixin $SelectPlanRoute on GoRouteData {
     email: state.uri.queryParameters['email']!,
     phoneNumber: state.uri.queryParameters['phone-number'],
     recipientName: state.uri.queryParameters['recipient-name'],
+    giftMessage: state.uri.queryParameters['gift-message'],
     isGift:
         _$convertMapValue(
           'is-gift',
@@ -1505,6 +1506,7 @@ mixin $SelectPlanRoute on GoRouteData {
       'email': _self.email,
       if (_self.phoneNumber != null) 'phone-number': _self.phoneNumber,
       if (_self.recipientName != null) 'recipient-name': _self.recipientName,
+      if (_self.giftMessage != null) 'gift-message': _self.giftMessage,
       if (_self.isGift != false) 'is-gift': _self.isGift.toString(),
     },
   );

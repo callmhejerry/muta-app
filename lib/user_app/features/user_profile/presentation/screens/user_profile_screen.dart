@@ -247,6 +247,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       },
                     ),
                     Divider(color: Color(0xffEDEDED), height: 0),
+
                     StreamBuilder(
                       initialData: sl<IUserRepository>().user,
                       stream: sl<IUserRepository>().userStream,
@@ -276,6 +277,17 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                         return SizedBox();
                       },
                     ),
+
+                    if (AppConfig.userType == .user) ...[
+                      ProfileTile(
+                        icon: SvgPicture.asset('assets/svgs/money.svg'),
+                        title: 'Manage Subscription',
+                        onTap: () {
+                          const ManageSubscriptionRoute().push(context);
+                        },
+                      ),
+                      Divider(color: Color(0xffEDEDED), height: 0),
+                    ],
 
                     ProfileTile(
                       icon: SvgPicture.asset('assets/svgs/support.svg'),

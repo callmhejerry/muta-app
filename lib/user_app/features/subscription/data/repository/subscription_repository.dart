@@ -44,6 +44,7 @@ class SubscriptionRepository implements ISubscriptionRepository {
     required String recipientName,
     required String planId,
     required SubscriptionCategoryDurationType duration,
+    required String? giftMessage,
   }) async {
     final response = await subscriptionDatasource.subcribe(
       coachId: null,
@@ -55,6 +56,7 @@ class SubscriptionRepository implements ISubscriptionRepository {
       categoryId: subscriptionCategory.id,
       planId: planId,
       duration: duration.name,
+      giftMessage: giftMessage,
       paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
       isGift: true,
     );
@@ -81,6 +83,7 @@ class SubscriptionRepository implements ISubscriptionRepository {
       recipientName: null,
       recipientPhoneNumber: null,
       isGift: false,
+      giftMessage: null,
       paystackSubscribtionCode: subscriptionCategory.paystackSubscriptionCode,
     );
   }

@@ -34,6 +34,7 @@ class SubscriptionDatasource with FormValidationMixin {
     required String duration,
     required String paystackSubscribtionCode,
     required String? recipientName,
+    required String? giftMessage,
   }) async {
     final data = {
       'email': email,
@@ -47,6 +48,7 @@ class SubscriptionDatasource with FormValidationMixin {
       'phoneNumber': ?recipientPhoneNumber,
       'paystackSubscriptionCode': paystackSubscribtionCode,
       'recipientName': ?recipientName,
+      "giftMessage": ?giftMessage,
     };
     final response = await appClient.post(
       path: SubscriptionEndpoint.initializePayment,

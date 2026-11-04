@@ -19,6 +19,7 @@ abstract interface class ISubscriptionRepository {
     required String recipientName,
     required String planId,
     required SubscriptionCategoryDurationType duration,
+    required String? giftMessage,
   });
 
   Future<void> redeemSubscription({
