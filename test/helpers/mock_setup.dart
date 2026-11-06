@@ -77,12 +77,7 @@ void setupDefaultMocks() {
 
   final subRepo = testSl<ISubscriptionRepository>();
   when(() => subRepo.getCouponBalance()).thenAnswer(
-    (_) async => CouponBalanceResponseDTO(
-      userId: "1",
-      balance: 5000,
-      createdAt: null,
-      updatedAt: null,
-    ),
+    (_) async => CouponBalanceResponseDTO(userId: "1", balance: 5000),
   );
 
   final authRepo = testSl<IAuthRepository>();

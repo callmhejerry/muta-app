@@ -7,47 +7,71 @@ import 'package:muta_app/user_app/features/workout_plans/domain/entities/workout
 part 'workoutplan_response_dto.freezed.dart';
 part 'workoutplan_response_dto.g.dart';
 
-@Freezed(toJson: false)
-abstract class WorkoutplanResponseDto with _$WorkoutplanResponseDto {
-  const WorkoutplanResponseDto._();
+class WorkoutplanResponseDto {
+  final String id;
+  final String title;
+  final String description;
+  final String? level;
+  final int duration;
+  final String? image;
+  final int roundsCount;
+  final int totalRatings;
+  final int totalUsers;
+  final int calories;
+  final String status;
+  final List<WorkoutPlanProgramDto> planRounds;
 
-  const factory WorkoutplanResponseDto({
-    @JsonKey(name: '_id', readValue: WorkoutplanResponseDto._readId)
-    required String id,
-    required String title,
-    required String description,
-    required String? level,
-    @JsonKey(
-      name: 'durationInDays',
-      readValue: WorkoutplanResponseDto._readDuration,
-    )
-    required int duration,
-    @JsonKey(readValue: WorkoutplanResponseDto._readImage)
-    required String? image,
-    @JsonKey(name: 'roundsCount', defaultValue: 0) required int roundsCount,
-    @JsonKey(name: 'totalRatings', defaultValue: 0) required int totalRatings,
-    @JsonKey(
-      name: 'numberOfUsers',
-      readValue: WorkoutplanResponseDto._readUsers,
-    )
-    required int totalUsers,
-    @JsonKey(name: 'calories', defaultValue: 0) required int calories,
-    required String status,
-    @JsonKey(name: 'planRounds')
-    required List<WorkoutPlanProgramDto> planRounds,
-  }) = _WorkoutplanResponseDto;
+  WorkoutplanResponseDto({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.level,
+    required this.duration,
+    required this.image,
+    required this.roundsCount,
+    required this.totalRatings,
+    required this.totalUsers,
+    required this.calories,
+    required this.status,
+    required this.planRounds,
+  });
 
-  static dynamic _readId(Map json, String key) =>
-      json['_id'] ?? json['workoutPlanId'] ?? '';
-  static dynamic _readDuration(Map json, String key) =>
-      json['durationInDays'] ?? json['duration'] ?? 0;
-  static dynamic _readImage(Map json, String key) =>
-      json['image'] != null ? json['image']['imageUrl'] : null;
-  static dynamic _readUsers(Map json, String key) =>
-      json['numberOfUsers'] ?? json['userCount'] ?? 0;
+  factory WorkoutplanResponseDto.fromJson(Map<String, dynamic> json) {
+    return WorkoutplanResponseDto(
+      id: json['_id'] ?? json["workoutPlanId"],
+      title: json['title'] ?? json["workoutPlanId"]["title"],
+      description: json['description'] ?? json["workoutPlanId"]["description"],
+      level: json['level'] ?? json['workoutPlanId']['level'],
+      duration: json['duration'] ?? json['workoutPlanId']['durationInDays'],
+      image: WorkoutplanResponseDto._getImage(json),
+      roundsCount:
+          json['roundsCount'] ??
+          (json['planRounds'] != null
+              ? (json['planRounds'] as List).length
+              : 0),
+      totalRatings:
+          json['totalRatings'] ?? json['workoutPlanId']['totalRatings'],
+      totalUsers:
+          json['userCount'] ??
+          json['numberOfUsers'] ??
+          json['workoutPlanId']['numberOfUsers'] ??
+          0,
+      calories: json['calories'] ?? json["workoutPlanId"]["calories"],
+      status: json['status'] ?? json['workoutPlanId']['status'],
+      planRounds: WorkoutPlanProgramDto.toList(json['planRounds']),
+    );
+  }
 
-  factory WorkoutplanResponseDto.fromJson(Map<String, dynamic> json) =>
-      _$WorkoutplanResponseDtoFromJson(json);
+  static String? _getImage(Map<String, dynamic> json) {
+    if (json['image'] != null) {
+      return json['image']['imageUrl'];
+    }
+    if (json['workoutPlanId'] != null || json["workoutPlanId"] is Map) {
+      return json['workoutPlanId']['image']['imageUrl'];
+    }
+
+    return null;
+  }
 
   static List<WorkoutplanResponseDto> toList(List workouts) {
     return workouts

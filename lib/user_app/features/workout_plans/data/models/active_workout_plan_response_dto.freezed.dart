@@ -56,7 +56,7 @@ $Res call({
 });
 
 
-$WorkoutplanResponseDtoCopyWith<$Res> get workoutPlan;
+
 
 }
 /// @nodoc
@@ -82,16 +82,7 @@ as DateTime,startAt: null == startAt ? _self.startAt : startAt // ignore: cast_n
 as DateTime,
   ));
 }
-/// Create a copy of ActiveWorkoutPlanResponseDto
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$WorkoutplanResponseDtoCopyWith<$Res> get workoutPlan {
-  
-  return $WorkoutplanResponseDtoCopyWith<$Res>(_self.workoutPlan, (value) {
-    return _then(_self.copyWith(workoutPlan: value));
-  });
-}
+
 }
 
 
@@ -283,7 +274,7 @@ $Res call({
 });
 
 
-@override $WorkoutplanResponseDtoCopyWith<$Res> get workoutPlan;
+
 
 }
 /// @nodoc
@@ -310,16 +301,7 @@ as DateTime,
   ));
 }
 
-/// Create a copy of ActiveWorkoutPlanResponseDto
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$WorkoutplanResponseDtoCopyWith<$Res> get workoutPlan {
-  
-  return $WorkoutplanResponseDtoCopyWith<$Res>(_self.workoutPlan, (value) {
-    return _then(_self.copyWith(workoutPlan: value));
-  });
-}
+
 }
 
 // dart format on

@@ -6,28 +6,6 @@ part of 'workoutplan_response_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_WorkoutplanResponseDto _$WorkoutplanResponseDtoFromJson(
-  Map<String, dynamic> json,
-) => _WorkoutplanResponseDto(
-  id: WorkoutplanResponseDto._readId(json, '_id') as String,
-  title: json['title'] as String,
-  description: json['description'] as String,
-  level: json['level'] as String?,
-  duration:
-      (WorkoutplanResponseDto._readDuration(json, 'durationInDays') as num)
-          .toInt(),
-  image: WorkoutplanResponseDto._readImage(json, 'image') as String?,
-  roundsCount: (json['roundsCount'] as num?)?.toInt() ?? 0,
-  totalRatings: (json['totalRatings'] as num?)?.toInt() ?? 0,
-  totalUsers: (WorkoutplanResponseDto._readUsers(json, 'numberOfUsers') as num)
-      .toInt(),
-  calories: (json['calories'] as num?)?.toInt() ?? 0,
-  status: json['status'] as String,
-  planRounds: (json['planRounds'] as List<dynamic>)
-      .map((e) => WorkoutPlanProgramDto.fromJson(e as Map<String, dynamic>))
-      .toList(),
-);
-
 _WorkoutPlanProgramDto _$WorkoutPlanProgramDtoFromJson(
   Map<String, dynamic> json,
 ) => _WorkoutPlanProgramDto(
