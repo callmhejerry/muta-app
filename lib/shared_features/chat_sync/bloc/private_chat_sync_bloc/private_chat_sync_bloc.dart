@@ -120,7 +120,9 @@ class PrivateChatSyncBloc
   ) {
     final privateChat = state.privateChats[event.message.chatId];
     privateChat?.insert(index: 0, message: event.message);
-    privateChat?.updateUnreadMessageCount(1);
+    privateChat?.updateUnreadMessageCount(
+      privateChat.unreadMessageCount ?? 0 + 1,
+    );
   }
 
   Future<void> _syncPrivateChat(

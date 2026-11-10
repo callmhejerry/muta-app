@@ -74,11 +74,16 @@ class ChatListTileEntity extends ChangeNotifier {
   }
 
   void updateUnreadMessageCount(int count) {
-    if (unreadMessageCount == null) {
-      unreadMessageCount = count == 0 ? null : count;
+    if (count > 0) {
+      unreadMessageCount = count;
     } else {
-      unreadMessageCount = count == 0 ? null : unreadMessageCount! + count;
+      unreadMessageCount = null;
     }
+    // if (unreadMessageCount == null) {
+    //   unreadMessageCount = count == 0 ? null : count;
+    // } else {
+    //   unreadMessageCount = count == 0 ? null : unreadMessageCount! + count;
+    // }
 
     notifyListeners();
   }

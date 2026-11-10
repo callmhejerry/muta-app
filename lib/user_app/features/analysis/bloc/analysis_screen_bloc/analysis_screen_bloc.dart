@@ -22,8 +22,8 @@ class AnalysisScreenBloc extends Cubit<AnalysisScreenBlocState> {
     await Future.wait([
       loadBMIData(userId: userId),
       loadSleepData(userId: userId),
-      loadCompletedPlans(),
-      loadWaterIntake(),
+      loadCompletedPlans(userId: userId),
+      loadWaterIntake(userId: userId),
     ]);
 
     if ((state.bmiData.status == StateStatus.error &&
