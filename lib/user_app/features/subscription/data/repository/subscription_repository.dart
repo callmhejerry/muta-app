@@ -114,10 +114,12 @@ class SubscriptionRepository implements ISubscriptionRepository {
   Future<void> redeemSubscription({
     required String redeemCode,
     required String coachId,
+    bool confirmQueue = false,
   }) {
     return subscriptionDatasource.redeemSubscription(
       redeemCode: redeemCode,
       coachId: coachId,
+      confirmQueue: confirmQueue,
     );
   }
 

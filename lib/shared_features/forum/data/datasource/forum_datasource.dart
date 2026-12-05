@@ -16,6 +16,10 @@ import 'package:muta_app/shared_features/forum/entity/forum_search_result_entity
 class ForumDatasource {
   final AppClient appClient;
   final WebSocketClient webSocketClient = WebSocketClient.I;
+
+  /// Ids of messages flagged or deleted by an admin (#26/#27).
+  Stream<String> get messageRemovedStream =>
+      webSocketClient.messageRemovedStream;
   ForumDatasource({required this.appClient});
 
   Stream<LikeResponseModel> get likeMessageStream => webSocketClient.messageLike
@@ -61,6 +65,10 @@ class ForumDatasource {
       'type': 'text',
       'message': data,
     });
+  }
+
+  Future<void> deleteMessage({required String messageId}) async {
+    await appClient.delete(path: ForumEndpoint.deleteMessage(messageId));
   }
 
   Future<bool> likeMessage({required String messageId}) async {

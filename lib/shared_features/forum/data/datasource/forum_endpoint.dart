@@ -10,4 +10,6 @@ abstract class ForumEndpoint {
   static String likeUnlike(String messageId) =>
       '/chat/like-unlike-message/$messageId';
   static String getUnreadMessages = '/chat/get-unread-messages';
+  static String deleteMessage(String messageId) =>
+      '/chat/delete-message/$messageId';
 }

@@ -48,8 +48,28 @@ class OrderDatasource {
     return OrderResponseDto.toList(response['data']['message']);
   }
 
-  Future<dynamic> cancelOrder({required String orderId}) async {
-    return await appClient.patch(path: OrdersEndpoint.cancelOrder(orderId));
+  Future<dynamic> cancelOrder({required String orderId, String? reason}) async {
+    // The API route is PUT; PATCH returned 501 on the current server (#32).
+    return await appClient.put(
+      path: OrdersEndpoint.cancelOrder(orderId),
+      data: {'reason': ?reason},
+    );
+  }
+
+  /// #23 — rate a delivered order (1–5) with an optional comment.
+  Future<dynamic> rateOrder({
+    required String orderId,
+    required int rating,
+    String? comment,
+  }) async {
+    return await appClient.post(
+      path: OrdersEndpoint.rateOrder(orderId),
+      data: {
+        'rating': rating,
+        if (comment != null && comment.trim().isNotEmpty)
+          'comment': comment.trim(),
+      },
+    );
   }
 
   Future<OrderPriceResponseDto> getCurrentOrderPrice() async {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/theme/app_text.dart';
 import '../../../../../core/utils/int_extention.dart';
@@ -10,6 +11,15 @@ class CouponBalanceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => _CouponBalanceVisibilityCubit(),
+      child: BlocBuilder<_CouponBalanceVisibilityCubit, bool>(
+        builder: (context, isVisible) => _buildCard(context, isVisible),
+      ),
+    );
+  }
+
+  Widget _buildCard(BuildContext context, bool isVisible) {
     return Container(
       padding: .symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -48,15 +58,27 @@ class CouponBalanceWidget extends StatelessWidget {
                     "Coupon Balance",
                     style: AppText.smallText.copyWith(color: Color(0xff808080)),
                   ),
-                  Icon(
-                    Icons.visibility_outlined,
-                    size: 16,
+                  IconButton(
+                    tooltip: isVisible
+                        ? 'Hide coupon balance'
+                        : 'Show coupon balance',
+                    onPressed: context
+                        .read<_CouponBalanceVisibilityCubit>()
+                        .toggle,
+                    icon: Icon(
+                      isVisible
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                    ),
+                    iconSize: 16,
                     color: Color(0xff808080),
+                    visualDensity: VisualDensity.compact,
                   ),
                 ],
               ),
               Text(
-                balance.formatToNaira(),
+                isVisible ? balance.formatToNaira() : '••••',
+                semanticsLabel: isVisible ? null : 'Coupon balance hidden',
                 style: AppText.h3.copyWith(
                   fontWeight: FontWeight.w600,
                   fontSize: 24,
@@ -69,4 +91,10 @@ class CouponBalanceWidget extends StatelessWidget {
       ),
     );
   }
+}
+
+class _CouponBalanceVisibilityCubit extends Cubit<bool> {
+  _CouponBalanceVisibilityCubit() : super(true);
+
+  void toggle() => emit(!state);
 }

@@ -221,14 +221,14 @@ class _WeightTrendChartState extends State<WeightTrendChart> {
         Expanded(
           child: _buildLegendItem(
             const Color(0xFF1A237E),
-            "Current weight ${currentWeight != null ? "– ${currentWeight.toStringAsFixed(1)} kg" : "- nill"}",
+            "Current weight ${currentWeight != null ? "– ${currentWeight.toStringAsFixed(1)} kg" : "–"}",
           ),
         ),
 
         Expanded(
           child: _buildLegendItem(
             const Color(0xFFC5CAE9),
-            "Previous weight ${previousWeight != null ? "– ${previousWeight.toStringAsFixed(1)} kg" : "- nill"}",
+            "Previous weight ${previousWeight != null ? "– ${previousWeight.toStringAsFixed(1)} kg" : "–"}",
           ),
         ),
       ],

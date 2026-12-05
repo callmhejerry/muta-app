@@ -11,6 +11,12 @@ import 'package:muta_app/shared_features/muta_store/presentation/routes/coach_mu
 import 'package:muta_app/shared_features/muta_store/presentation/widgets/cancel_order_dialog.dart';
 import 'package:provider/provider.dart';
 
+import 'package:muta_app/core/theme/app_colors.dart';
+import 'package:muta_app/core/widgets/rate_bottom_sheet.dart';
+import 'package:muta_app/locator.dart';
+import 'package:muta_app/shared_features/muta_store/data/respository/orders_repository.dart';
+import 'package:muta_app/shared_features/muta_store/presentation/widgets/thank_you_for_rating_bottom_sheet.dart';
+
 import '../../entities/order_entity.dart';
 import '../../entities/order_status.dart';
 import '../routes/muta_store_routes.dart';
@@ -121,7 +127,7 @@ class OrderDetailScreen extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Row(children: [Text(orderEntity.status.name)]),
+                        Row(children: [Text(orderEntity.status.label)]),
                       ],
                     ),
                     Divider(height: 40, color: Color(0xffD9D9D9)),
@@ -246,7 +252,14 @@ class OrderDetailScreen extends StatelessWidget {
                 Gap(22),
               ],
 
-              if (orderEntity.status == OrderStatus.pending)
+              // #23: customers rate delivered orders; admins see it on the
+              // admin Reviews page
+              if (orderEntity.status == OrderStatus.delivered) ...[
+                _RateOrderButton(order: orderEntity),
+                Gap(17),
+              ],
+
+              if (orderEntity.status.canCancel)
                 AppSecondaryButton(
                   onTap: () {
                     showDialog(
@@ -256,10 +269,16 @@ class OrderDetailScreen extends StatelessWidget {
                           no: () {
                             context.pop();
                           },
-                          yes: () {
+                          yes: () async {
                             final orderBloc = context.read<OrderBloc>();
-                            orderBloc.cancelOrder(orderId: orderEntity.id);
+                            final router = GoRouter.of(context);
                             context.pop();
+                            final cancelled = await orderBloc.cancelOrder(
+                              orderId: orderEntity.id,
+                            );
+                            // leave the details page so the refreshed list
+                            // shows the cancelled status
+                            if (cancelled && router.canPop()) router.pop();
                           },
                         );
                       },
@@ -274,10 +293,69 @@ class OrderDetailScreen extends StatelessWidget {
                   ),
                 ),
 
-              if (orderEntity.status == OrderStatus.pending) Gap(17),
+              if (orderEntity.status.canCancel) Gap(17),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _RateOrderButton extends StatefulWidget {
+  final OrderEntity order;
+  const _RateOrderButton({required this.order});
+
+  @override
+  State<_RateOrderButton> createState() => _RateOrderButtonState();
+}
+
+class _RateOrderButtonState extends State<_RateOrderButton> {
+  late int? _rating = widget.order.myRating;
+
+  Future<void> _rate() async {
+    await showModalBottomSheet(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.60,
+      ),
+      builder: (sheetContext) {
+        return RateBottomSheet(
+          type: "order",
+          onSubmit: ({required double rating, String? review}) async {
+            await sl<OrdersRepository>().rateOrder(
+              orderId: widget.order.id,
+              rating: rating.round().clamp(1, 5),
+              comment: review,
+            );
+            if (mounted) setState(() => _rating = rating.round().clamp(1, 5));
+            if (sheetContext.mounted) Navigator.of(sheetContext).pop();
+            if (mounted) {
+              context.read<OrderBloc>().getOrders(showError: false);
+              showModalBottomSheet(
+                context: context,
+                builder: (_) => ThankYouForRatingBottomSheet(),
+              );
+            }
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rated = _rating != null;
+    return AppSecondaryButton(
+      onTap: _rate,
+      color: AppColors.accent,
+      child: Text(
+        rated
+            ? "You rated this order ${"★" * _rating!} · Change"
+            : "Rate this order",
+        style: AppText.secButtonText.copyWith(color: AppColors.accent),
       ),
     );
   }

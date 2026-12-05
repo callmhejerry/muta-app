@@ -24,6 +24,7 @@ abstract class AppException implements Exception {
       case DioExceptionType.badResponse:
         if (error.response != null) {
           String errorMessage = "An error occured";
+          Map<String, dynamic>? errorData;
 
           if (error.response?.data is Map) {
             final response = error.response!.data as Map<String, dynamic>;
@@ -32,7 +33,8 @@ abstract class AppException implements Exception {
             } else if (response.containsKey('data')) {
               final data = response['data'];
               if (data is Map && data.containsKey('error')) {
-                errorMessage = data['error'];
+                errorMessage = data['error'].toString();
+                errorData = Map<String, dynamic>.from(data);
               }
             }
           } else if (error.response?.data is String) {
@@ -46,7 +48,11 @@ abstract class AppException implements Exception {
               statusCode: statusCode,
             );
           }
-          return BadResponseException(errorMessage, statusCode: statusCode);
+          return BadResponseException(
+            errorMessage,
+            statusCode: statusCode,
+            data: errorData,
+          );
         }
         return UnknownException('Unknown error occurred: ${error.toString()}');
       case DioExceptionType.cancel:
@@ -85,5 +91,11 @@ class UnknownException extends AppException {
 }
 
 class BadResponseException extends AppException {
-  BadResponseException(super.message, {super.statusCode});
+  /// The `data` object of a failed API response, e.g. `{error, code, ...}`.
+  final Map<String, dynamic>? data;
+
+  /// Machine readable error code sent by the API (e.g. ACTIVE_SUBSCRIPTION_EXISTS).
+  String? get code => data?['code']?.toString();
+
+  BadResponseException(super.message, {super.statusCode, this.data});
 }

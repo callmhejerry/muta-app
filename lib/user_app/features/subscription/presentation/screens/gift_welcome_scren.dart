@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
+import 'package:muta_app/core/widgets/responsive_app_frame.dart';
 
 class GiftWelcomeScreen extends StatelessWidget {
   const GiftWelcomeScreen({super.key});
@@ -23,54 +24,56 @@ class GiftWelcomeScreen extends StatelessWidget {
           ),
           Positioned.fill(
             child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: Column(
-                  children: [
-                    Gap(89),
-                    Column(
-                      children: [
-                        SvgPicture.asset('assets/logo/app_logo.svg'),
-                        SvgPicture.asset('assets/logo/app_logo_white.svg'),
-                      ],
-                    ),
-                    Spacer(),
-                    Padding(
-                      padding: .symmetric(horizontal: 5),
-                      child: Column(
-                        spacing: 19,
+              child: /* #33 */ ScrollableFill(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Column(
+                    children: [
+                      Gap(89),
+                      Column(
                         children: [
-                          Text(
-                            "Care for the ones you love",
-                            style: TextStyle(
-                              color: Color(0xffF9FFFC),
-                              fontSize: 19,
-                              height: 1.5,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          Text(
-                            "MutaFit lets you surprise your friends and family with thoughtful fitness and wellness gifts—helping them stay active, healthy, and motivated together.",
-                            textAlign: .center,
-                            style: TextStyle(
-                              height: 1.5,
-                              color: Color(0xffF9FFFC),
-                              fontSize: 16,
-                              fontWeight: .w600,
-                            ),
-                          ),
+                          SvgPicture.asset('assets/logo/app_logo.svg'),
+                          SvgPicture.asset('assets/logo/app_logo_white.svg'),
                         ],
                       ),
-                    ),
-                    Gap(70),
-                    AppPrimaryButton(
-                      onTap: () {
-                        context.pop();
-                      },
-                      child: Text("Continue", style: AppText.buttonText),
-                    ),
-                    Gap(19),
-                  ],
+                      Spacer(),
+                      Padding(
+                        padding: .symmetric(horizontal: 5),
+                        child: Column(
+                          spacing: 19,
+                          children: [
+                            Text(
+                              "Care for the ones you love",
+                              style: TextStyle(
+                                color: Color(0xffF9FFFC),
+                                fontSize: 19,
+                                height: 1.5,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            Text(
+                              "MutaFit lets you surprise your friends and family with thoughtful fitness and wellness gifts—helping them stay active, healthy, and motivated together.",
+                              textAlign: .center,
+                              style: TextStyle(
+                                height: 1.5,
+                                color: Color(0xffF9FFFC),
+                                fontSize: 16,
+                                fontWeight: .w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Gap(70),
+                      AppPrimaryButton(
+                        onTap: () {
+                          context.pop();
+                        },
+                        child: Text("Continue", style: AppText.buttonText),
+                      ),
+                      Gap(19),
+                    ],
+                  ),
                 ),
               ),
             ),

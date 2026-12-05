@@ -21,8 +21,7 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../../user_app/features/subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../../../../user_app/features/subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
-import '../../../chats/presentation/routes/coach_chat_routes.dart';
-import '../../../chats/presentation/routes/user_chat_routes.dart';
+import '../../../../user_app/features/my_coaches/presentation/my_coaches_screen.dart';
 
 class ForumScreen extends StatefulWidget {
   static const coachPath = '/coach-forum';
@@ -141,11 +140,9 @@ class _ForumScreenState extends State<ForumScreen> {
               builder: (context, state) {
                 if (state.activeSubscriptionPlanEntity != null) {
                   return InkWell(
-                    onTap: () {
-                      (AppConfig.userType == UserType.user
-                          ? const UserChatListRoute().push(context)
-                          : const CoachChatListRoute().push(context));
-                    },
+                    // #10: opens the user's coaches (with direct chat)
+                    // instead of the generic chat list
+                    onTap: () => openMyCoaches(context),
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10,
@@ -159,7 +156,7 @@ class _ForumScreenState extends State<ForumScreen> {
                         spacing: 6,
                         children: [
                           Text(
-                            "Talk to a Coach",
+                            "My Coaches",
                             style: AppText.tinyText.copyWith(
                               color: Colors.black,
                               fontWeight: .w600,

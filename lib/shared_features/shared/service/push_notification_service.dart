@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:muta_app/core/constants.dart';
 import 'package:muta_app/core/utils/app_logger.dart';
 import 'package:muta_app/shared_features/calls/data/datasource/call_local_storage.dart';
@@ -112,17 +113,47 @@ class PushNotificationService {
 
   PushNotificationService({required this.userRepository});
 
+  static const _permissionAskedKey = 'notification_permission_asked';
+  static bool _initialized = false;
+
+  /// Asks for notification permission at most once per install (#8).
+  /// If the user chose "Don't allow" we never show the system prompt again;
+  /// they can enable notifications later from the phone settings.
+  Future<void> ensureNotificationPermission() async {
+    final prefs = await SharedPreferences.getInstance();
+    final settings = await messaging.getNotificationSettings();
+    if (settings.authorizationStatus == AuthorizationStatus.authorized ||
+        settings.authorizationStatus == AuthorizationStatus.provisional) {
+      return;
+    }
+    if (prefs.getBool(_permissionAskedKey) == true) return;
+    if (settings.authorizationStatus == AuthorizationStatus.denied &&
+        Platform.isIOS) {
+      // iOS only reports denied after the user answered the prompt
+      await prefs.setBool(_permissionAskedKey, true);
+      return;
+    }
+    await prefs.setBool(_permissionAskedKey, true);
+    await messaging.requestPermission(
+      alert: true,
+      announcement: false,
+      badge: true,
+      carPlay: false,
+      criticalAlert: false,
+      provisional: false,
+      sound: true,
+    );
+  }
+
   Future<void> initialize() async {
+    // Called on every "authenticated" auth event; set up listeners only once.
+    if (_initialized) {
+      getDeviceToken();
+      return;
+    }
+    _initialized = true;
     try {
-      await messaging.requestPermission(
-        alert: true,
-        announcement: false,
-        badge: true,
-        carPlay: false,
-        criticalAlert: false,
-        provisional: false,
-        sound: true,
-      );
+      await ensureNotificationPermission();
 
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
         handleForegroundMessages(message);

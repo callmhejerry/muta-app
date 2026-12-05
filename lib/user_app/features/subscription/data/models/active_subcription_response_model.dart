@@ -17,6 +17,8 @@ class ActiveSubcriptionResponseModel {
   final bool isGift;
   final DateTime currentPeriodEnd;
   final DateTime? nextPaymentDate;
+  final bool cancelAtPeriodEnd;
+  final DateTime? scheduledGiftStart;
 
   ActiveSubcriptionResponseModel({
     required this.id,
@@ -33,6 +35,8 @@ class ActiveSubcriptionResponseModel {
     required this.isGift,
     required this.currentPeriodEnd,
     required this.nextPaymentDate,
+    this.cancelAtPeriodEnd = false,
+    this.scheduledGiftStart,
   });
 
   factory ActiveSubcriptionResponseModel.fromJson(Map<String, dynamic> json) {
@@ -42,7 +46,10 @@ class ActiveSubcriptionResponseModel {
       plan: Plan.fromJson(json['planId']),
       categoryId: Category.fromJson(json['categoryId']),
       currentPeriodEnd:
-          DateTime.tryParse(json['currentPeriodEnd'] ?? '') ?? DateTime.now(),
+          DateTime.tryParse(
+            json['accessUntil'] ?? json['currentPeriodEnd'] ?? '',
+          ) ??
+          DateTime.now(),
       status: json['status'],
       nextPaymentDate: json['nextPaymentDate'] != null
           ? DateTime.parse(json['nextPaymentDate'])
@@ -54,6 +61,10 @@ class ActiveSubcriptionResponseModel {
       createdAt: DateTime.parse(json['createdAt']),
       updatedAt: DateTime.parse(json['updatedAt']),
       isGift: json['isGift'] ?? false,
+      cancelAtPeriodEnd: json['cancelAtPeriodEnd'] == true,
+      scheduledGiftStart: json['scheduledGift'] is Map
+          ? DateTime.tryParse(json['scheduledGift']['startDate'] ?? '')
+          : null,
     );
   }
 
@@ -79,6 +90,9 @@ class ActiveSubcriptionResponseModel {
       endDate: currentPeriodEnd,
       category: categoryId.toCategoryEntity(),
       subscriptionPlanEntity: plan.toEntity(),
+      cancelAtPeriodEnd: cancelAtPeriodEnd,
+      isGift: isGift,
+      scheduledGiftStart: scheduledGiftStart,
       status: switch (status) {
         "active" => SubcriptionStatus.active,
         "attention" => SubcriptionStatus.atttention,

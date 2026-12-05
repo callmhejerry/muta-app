@@ -83,6 +83,38 @@ class ForumMessageWidget extends StatelessWidget {
     required this.onLike,
   });
 
+  Future<void> _confirmDelete(BuildContext context) async {
+    final bloc = context.read<ForumSyncBloc>();
+    final confirmed = await showModalBottomSheet<bool>(
+      context: context,
+      useSafeArea: true,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.delete_outline, color: Colors.red),
+              title: const Text(
+                'Delete message',
+                style: TextStyle(color: Colors.red),
+              ),
+              subtitle: const Text('It will be removed for everyone'),
+              onTap: () => Navigator.of(sheetContext).pop(true),
+            ),
+            ListTile(
+              leading: const Icon(Icons.close),
+              title: const Text('Cancel'),
+              onTap: () => Navigator.of(sheetContext).pop(false),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (confirmed == true) {
+      bloc.add(ForumSyncBlocEventDeleteOwnMessage(message: message));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -90,6 +122,12 @@ class ForumMessageWidget extends StatelessWidget {
       builder: (context, _) {
         return InkWell(
           onDoubleTap: onLike,
+          // long-press your own message to delete it
+          onLongPress:
+              message.author.id == sl<IUserRepository>().user?.id &&
+                  message.messageStatus == ForumMessageEntityStatus.sent
+              ? () => _confirmDelete(context)
+              : null,
           onTap: () {
             if (message.messageStatus == ForumMessageEntityStatus.failed) {
               context.read<ForumSyncBloc>().add(

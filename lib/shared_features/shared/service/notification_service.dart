@@ -50,7 +50,10 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin
         >();
 
-    await androidNotificationPlugin?.requestNotificationsPermission();
+    // #8: the notification permission is no longer requested here. It used
+    // to be requested both here and by Firebase Messaging, so a user who
+    // tapped "Don't allow" was immediately asked again. The single request
+    // now lives in PushNotificationService.ensureNotificationPermission().
     await androidNotificationPlugin?.requestExactAlarmsPermission();
     await androidNotificationPlugin?.createNotificationChannel(
       androidNotificationChannel,

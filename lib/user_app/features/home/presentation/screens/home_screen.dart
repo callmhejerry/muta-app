@@ -26,16 +26,38 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../../shared_features/notification/presentation/routes/user_notification_route.dart';
 import '../../../user_profile/presentation/user_profile_route/user_profile_route.dart';
 import '../../../workout_plans/presentation/routes/workout_route.dart';
+import '../../blocs/quick_insights_cubit/quick_insights_cubit.dart';
+import '../../data/repositories/quick_insights_repository.dart';
 import '../widgets/coupon_balance_widget.dart';
+import '../widgets/quick_insights_section.dart';
+import '../widgets/steps_card.dart';
+import '../../../my_coaches/presentation/my_coaches_screen.dart';
+import '../../../subscription/bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
+import '../../../subscription/bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      lazy: false,
+      create: (_) =>
+          QuickInsightsCubit(() => QuickInsightsRepository(sl()).load())
+            ..load(),
+      child: const _HomeView(),
+    );
+  }
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeView extends StatefulWidget {
+  const _HomeView();
+
+  @override
+  State<_HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<_HomeView> {
   late final HomeBloc bloc;
   @override
   void initState() {
@@ -121,6 +143,52 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
 
+                      // #10: Premium users get a direct "My Coaches" button
+                      BlocBuilder<
+                        ManageSubcriptionBloc,
+                        ManageSubscriptionBlocState
+                      >(
+                        builder: (context, subState) {
+                          if (subState.activeSubscriptionPlanEntity == null) {
+                            return const SizedBox.shrink();
+                          }
+                          return Padding(
+                            padding: const EdgeInsets.only(left: 12),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(50),
+                              onTap: () => openMyCoaches(context),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryColor10,
+                                  borderRadius: BorderRadius.circular(50),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.sports_gymnastics,
+                                      size: 16,
+                                      color: AppColors.primaryColor,
+                                    ),
+                                    const Gap(4),
+                                    Text(
+                                      'Coach',
+                                      style: AppText.tinyText.copyWith(
+                                        color: AppColors.primaryColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                       Gap(20),
                       InkWell(
                         onTap: () {
@@ -177,8 +245,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
 
                   return RefreshIndicator(
-                    onRefresh: () {
-                      return bloc.loadHomeScreen();
+                    onRefresh: () async {
+                      await Future.wait([
+                        context.read<QuickInsightsCubit>().load(),
+                        bloc.loadHomeScreen(),
+                      ]);
                     },
                     child: ListView(
                       children: [
@@ -197,6 +268,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           Gap(21),
                         ],
 
+                        // #34: step count lives in the Daily Nuggets slot
+                        const StepsCard(),
                         if (state.healthNugget != null)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 20.0),
@@ -319,6 +392,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                   bmiData: state.bmiData,
                                   sleepLogs: state.sleepLogs,
                                 ),
+                              ),
+                              Gap(12),
+                              // #7: what to do next, based on the stats
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20.0,
+                                ),
+                                child: const QuickInsightsSection(),
                               ),
                               Gap(20),
                             ],

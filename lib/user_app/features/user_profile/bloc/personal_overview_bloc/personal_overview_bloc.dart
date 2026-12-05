@@ -68,9 +68,19 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
     if (state.stateStatus == StateStatus.loading) return;
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      final nameSplit = name?.split(RegExp(r"\s+"));
-      final firstName = nameSplit?[0];
-      final lasName = nameSplit?[1];
+      // A single-word name used to throw a RangeError here, so saving
+      // (including specialties, #1) silently failed.
+      final nameSplit = name
+          ?.trim()
+          .split(RegExp(r"\s+"))
+          .where((part) => part.isNotEmpty)
+          .toList();
+      final firstName = (nameSplit?.isNotEmpty ?? false)
+          ? nameSplit!.first
+          : null;
+      final lasName = (nameSplit != null && nameSplit.length > 1)
+          ? nameSplit.sublist(1).join(' ')
+          : null;
 
       await userRepository.updateCoachProfile(
         firstName: firstName,
@@ -106,9 +116,19 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
     if (state.stateStatus == StateStatus.loading) return;
     try {
       emit(state.copyWith(stateStatus: StateStatus.loading));
-      final nameSplit = name?.split(RegExp(r"\s+"));
-      final firstName = nameSplit?[0];
-      final lasName = nameSplit?[1];
+      // A single-word name used to throw a RangeError here, so saving
+      // (including specialties, #1) silently failed.
+      final nameSplit = name
+          ?.trim()
+          .split(RegExp(r"\s+"))
+          .where((part) => part.isNotEmpty)
+          .toList();
+      final firstName = (nameSplit?.isNotEmpty ?? false)
+          ? nameSplit!.first
+          : null;
+      final lasName = (nameSplit != null && nameSplit.length > 1)
+          ? nameSplit.sublist(1).join(' ')
+          : null;
 
       await userRepository.updateUserProfile(
         firstName: firstName,

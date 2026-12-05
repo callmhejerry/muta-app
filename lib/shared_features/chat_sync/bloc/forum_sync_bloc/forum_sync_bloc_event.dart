@@ -43,6 +43,18 @@ class ForumSyncBlocEventFetchOlderMessage extends ForumSyncBlocEvent {}
 
 class ForumSyncBlocEventMarkMessageAsRead extends ForumSyncBlocEvent {}
 
+/// A message was flagged or deleted (by an admin, or deleted by its author).
+class ForumSyncBlocEventRemoveMessage extends ForumSyncBlocEvent {
+  final String messageId;
+  ForumSyncBlocEventRemoveMessage({required this.messageId});
+}
+
+/// The current user deletes one of their own messages.
+class ForumSyncBlocEventDeleteOwnMessage extends ForumSyncBlocEvent {
+  final ForumMessageEntity message;
+  ForumSyncBlocEventDeleteOwnMessage({required this.message});
+}
+
 class ForumSyncBlocEventIsInChatView extends ForumSyncBlocEvent {
   final bool isInChatView;
 

@@ -15,7 +15,11 @@ class OrderEntity {
   final int quantity;
   final double deliveryFee;
 
+  /// The customer's rating for this delivered order (null = not rated yet).
+  final int? myRating;
+
   OrderEntity({
+    this.myRating,
     required this.id,
     required this.dateOrdered,
     required this.paymentReference,

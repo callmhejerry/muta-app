@@ -13,6 +13,7 @@ import 'package:muta_app/locator.dart';
 import 'package:muta_app/core/router/router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:toastification/toastification.dart';
+import 'package:muta_app/core/widgets/responsive_app_frame.dart';
 
 class MutaApp extends StatefulWidget {
   final ISentrySpan? startupTransaction;
@@ -72,6 +73,9 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
         theme: AppTheme.defaultTheme,
         title: 'MutaFit',
         debugShowCheckedModeBanner: false,
+        // #33: consistent layout on phones, tablets and foldables
+        builder: (context, child) =>
+            ResponsiveAppFrame(child: child ?? const SizedBox.shrink()),
       ),
     );
   }

@@ -57,6 +57,7 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
       emit(
         state.copyWith(
           activeSubscriptionPlanEntity: response,
+          clearActiveSubscription: response == null,
           stateStatus: StateStatus.success,
         ),
       );
@@ -77,14 +78,18 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
     try {
       emit(state.copyWith(cancelSubscriptionStatus: StateStatus.loading));
       await subscriptionRepository.cancelSubscription(reason: reason);
+      // Refresh: the subscription stays active until the end of the paid
+      // period but is now flagged cancelAtPeriodEnd (#6).
       final response = await subscriptionRepository.getActiveSubscription();
       if (!isClosed) {
         emit(
           state.copyWith(
             cancelSubscriptionStatus: StateStatus.success,
             activeSubscriptionPlanEntity: response,
+            clearActiveSubscription: response == null,
           ),
         );
+        getSubscriptionStats();
       }
     } catch (e, stackTrace) {
       if (isClosed) return;

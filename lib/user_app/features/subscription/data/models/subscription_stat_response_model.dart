@@ -221,14 +221,14 @@ class Used {
   final String id;
   final String code;
   final String planId;
-  final String giftedByUserId;
-  final String usedByUserId;
+  final GiftUser giftedByUserId;
+  final GiftUser usedByUserId;
   final String recipientEmail;
   final String recipientName;
   final String expiresAt;
   final bool used;
   final String reference;
-  final String subscriptionCode;
+  final String? subscriptionCode;
   final num amount;
   final String createdAt;
   final String updatedAt;
@@ -259,12 +259,12 @@ class Used {
       recipientName: json['recipientName'],
       createdAt: json['createdAt'],
       expiresAt: json['expiresAt'],
-      giftedByUserId: json['giftedByUserId'],
+      giftedByUserId: GiftUser.fromJson(json['giftedByUserId']),
       id: json['_id'],
       reference: json['reference'],
       subscriptionCode: json['subscriptionCode'],
       updatedAt: json['updatedAt'],
-      usedByUserId: json['usedByUserId'],
+      usedByUserId: GiftUser.fromJson(json['usedByUserId']),
       used: json['used'],
     );
   }

@@ -230,7 +230,11 @@ class _CoachPersonalOverviewScreenState
                         ),
                         InkWell(
                           onTap: () async {
-                            personalOverviewBloc.toggleEditMode();
+                            // #1: open edit mode (don't toggle it off if it
+                            // is already on, which hid the Save button)
+                            if (!personalOverviewBloc.state.inEditMode) {
+                              personalOverviewBloc.toggleEditMode();
+                            }
                             final selectedSpecialty =
                                 await showModalBottomSheet<List<String>?>(
                                   context: context,
@@ -250,11 +254,9 @@ class _CoachPersonalOverviewScreenState
                                   ),
                                   builder: (context) {
                                     return SpecialtyBottomSheet(
-                                      initialSpecialty:
-                                          (state.userEntity?.profileEntity
-                                                  as CoachProfileEntity?)
-                                              ?.specialty ??
-                                          [],
+                                      initialSpecialty: List<String>.from(
+                                        specialty,
+                                      ),
                                     );
                                   },
                                 );

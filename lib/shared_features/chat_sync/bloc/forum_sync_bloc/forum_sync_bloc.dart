@@ -23,6 +23,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
   late StreamSubscription reconnectSubscription;
   StreamSubscription? incomingMessageSubscription;
   StreamSubscription? likeMessageSubcription;
+  StreamSubscription? removedMessageSubscription;
 
   List<ForumMessageEntity> _allMessages = [];
 
@@ -49,6 +50,13 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     on<ForumSyncBlocEventFetchOlderMessage>(_fetchOlderMessage);
     on<ForumSyncBlocEventMarkMessageAsRead>(_markMessageAsRead);
     on<ForumSyncBlocEventIsInChatView>(_isInChatView);
+    on<ForumSyncBlocEventRemoveMessage>(_removeMessage);
+    on<ForumSyncBlocEventDeleteOwnMessage>(_deleteOwnMessage);
+
+    // #26/#27: messages flagged/deleted by an admin disappear immediately
+    removedMessageSubscription = forumRepository.messageRemovedStream.listen(
+      (messageId) => add(ForumSyncBlocEventRemoveMessage(messageId: messageId)),
+    );
 
     reconnectSubscription = webSocketClient.websocketConnectionStateStream
         .listen((connectionState) {
@@ -61,6 +69,41 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
             }
           }
         });
+  }
+
+  void _removeMessage(
+    ForumSyncBlocEventRemoveMessage event,
+    Emitter<ForumSyncBlocState> emit,
+  ) {
+    _allMessages.removeWhere((m) => m.id == event.messageId);
+    final groups = state.groupedMessages
+        .map(
+          (g) => GroupedMessages(
+            date: g.date,
+            messages: g.messages.where((m) => m.id != event.messageId).toList(),
+            isNew: g.isNew,
+          ),
+        )
+        .where((g) => g.messages.isNotEmpty)
+        .toList();
+    emit(state.copyWith(groupedMessages: groups));
+  }
+
+  Future<void> _deleteOwnMessage(
+    ForumSyncBlocEventDeleteOwnMessage event,
+    Emitter<ForumSyncBlocState> emit,
+  ) async {
+    try {
+      await forumRepository.deleteMessage(messageId: event.message.id);
+      add(ForumSyncBlocEventRemoveMessage(messageId: event.message.id));
+    } catch (e, s) {
+      showErrorMessage(
+        e.toString(),
+        title: "Could not delete message",
+        error: e,
+        stackTrace: s,
+      );
+    }
   }
 
   void _isInChatView(
@@ -498,6 +541,7 @@ class ForumSyncBloc extends Bloc<ForumSyncBlocEvent, ForumSyncBlocState> {
     reconnectSubscription.cancel();
     incomingMessageSubscription?.cancel();
     likeMessageSubcription?.cancel();
+    removedMessageSubscription?.cancel();
     return super.close();
   }
 }

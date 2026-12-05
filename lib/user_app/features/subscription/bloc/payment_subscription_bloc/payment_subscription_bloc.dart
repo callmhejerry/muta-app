@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:muta_app/core/enums/state_status.dart';
+import 'package:muta_app/client/api_exceptions.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/shared_features/paystack/paystack_webview.dart';
 import 'package:muta_app/user_app/features/subscription/entities/subscription_plan_entity.dart';
@@ -52,10 +53,55 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
         coachId: coachId,
       );
       emit(state.copyWith(stateStatus: .success));
+    } on BadResponseException catch (e, s) {
+      // #13: the recipient already has Premium. Explain what will happen
+      // (extend / start after current plan) and redeem once they agree.
+      if (e.code == 'ACTIVE_SUBSCRIPTION_EXISTS') {
+        final confirmed = await _confirmQueueGift(e.message);
+        if (confirmed == true) {
+          try {
+            await subscriptionRepository.redeemSubscription(
+              redeemCode: couponCode,
+              coachId: coachId,
+              confirmQueue: true,
+            );
+            emit(state.copyWith(stateStatus: .success));
+            return;
+          } catch (e2, s2) {
+            showErrorMessage(e2.toString(), stackTrace: s2, error: e2);
+          }
+        }
+        emit(state.copyWith(stateStatus: .error));
+        return;
+      }
+      showErrorMessage(e.toString(), stackTrace: s, error: e);
+      emit(state.copyWith(stateStatus: .error));
     } catch (e, s) {
       showErrorMessage(e.toString(), stackTrace: s, error: e);
       emit(state.copyWith(stateStatus: .error));
     }
+  }
+
+  Future<bool?> _confirmQueueGift(String message) async {
+    final context = AppRouter.rootNavigatorKey.currentContext;
+    if (context == null) return false;
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('You already have Premium'),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Not now'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Redeem gift'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> subcribe({required BuildContext context}) async {
@@ -146,6 +192,8 @@ class PaymentSubscriptionBloc extends Cubit<PaymentSubscriptionState> {
             authorizationUrl: response.authorizationUrl!,
           );
         }
+      } else {
+        showSuccessMessage("You have successfully gifted $name");
       }
 
       emit(

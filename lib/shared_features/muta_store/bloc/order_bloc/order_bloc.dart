@@ -84,10 +84,13 @@ class OrderBloc extends Cubit<OrderBlocState> {
     emit(state.copyWith(orderItems: orders));
   }
 
-  Future<void> cancelOrder({required String orderId}) async {
+  Future<bool> cancelOrder({required String orderId}) async {
     try {
       await repository.cancelOrder(orderId: orderId);
       showSuccessMessage("Order cancelled");
+      // refresh so the order shows as Cancelled
+      getOrders(showError: false);
+      return true;
     } catch (e, stackTrace) {
       showErrorMessage(
         e.toString(),
@@ -95,6 +98,7 @@ class OrderBloc extends Cubit<OrderBlocState> {
         error: e,
         stackTrace: stackTrace,
       );
+      return false;
     }
   }
 }

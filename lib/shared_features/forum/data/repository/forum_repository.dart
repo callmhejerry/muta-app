@@ -42,6 +42,12 @@ abstract class ForumRepository {
   Stream<ForumMessageEntity> newMessagesStream(String roomId);
   Stream<ForumMessageEntity> get messageUpdatesStream;
   Stream<LikeResponseModel> get likeMessageStream;
+
+  /// Ids of messages that must disappear (flagged or deleted).
+  Stream<String> get messageRemovedStream;
+
+  /// Delete one of your own messages.
+  Future<void> deleteMessage({required String messageId});
 }
 
 class ForumRepositoryImpl implements ForumRepository {
@@ -154,6 +160,14 @@ class ForumRepositoryImpl implements ForumRepository {
   @override
   Stream<LikeResponseModel> get likeMessageStream =>
       forumDatasource.likeMessageStream;
+
+  @override
+  Stream<String> get messageRemovedStream =>
+      forumDatasource.messageRemovedStream;
+
+  @override
+  Future<void> deleteMessage({required String messageId}) =>
+      forumDatasource.deleteMessage(messageId: messageId);
 
   @override
   Future<List<ForumMessageEntity>> getUnreadMessages({

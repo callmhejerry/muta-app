@@ -186,6 +186,10 @@ class WebSocketClient {
   final StreamController<CallUpdate> _callStatusUpdate =
       StreamController.broadcast();
 
+  /// Emits the message id when an admin flags or deletes a forum message.
+  final StreamController<String> _messageRemovedController =
+      StreamController.broadcast();
+
   final StreamController<WebsocketConnectionState>
   _webSocketConnectedStateStreamController = StreamController.broadcast();
 
@@ -198,6 +202,7 @@ class WebSocketClient {
   Stream<dynamic> get nudgeReceivedStream => _nudgeReceivedController.stream;
   Stream<dynamic> get messageLike => _messageLikeController.stream;
   Stream<CallUpdate> get callUpdateStatus => _callStatusUpdate.stream;
+  Stream<String> get messageRemovedStream => _messageRemovedController.stream;
   Stream<WebsocketConnectionState> get websocketConnectionStateStream =>
       _webSocketConnectedStateStreamController.stream;
 
@@ -230,6 +235,19 @@ class WebSocketClient {
     _socket?.on('isTyping', _userTypingController.add);
     _socket?.on("messageLiked", (data) {
       _messageLikeController.add(data);
+    });
+    // #26/#27: flagged messages are hidden from users, deleted ones removed
+    _socket?.on("messageFlagged", (data) {
+      if (data is Map &&
+          data['isFlagged'] == true &&
+          data['messageId'] != null) {
+        _messageRemovedController.add(data['messageId'].toString());
+      }
+    });
+    _socket?.on("messageDeleted", (data) {
+      if (data is Map && data['messageId'] != null) {
+        _messageRemovedController.add(data['messageId'].toString());
+      }
     });
   }
 }

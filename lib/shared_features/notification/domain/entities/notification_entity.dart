@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum NotificationType { streak, weight, challenge, system }
+enum NotificationType { streak, weight, gift, coach, challenge, system }
 
 class NotificationEntity extends ChangeNotifier {
   final String id;

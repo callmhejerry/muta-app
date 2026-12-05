@@ -95,10 +95,12 @@ class AccountSettingScreen extends StatelessWidget {
 
                   InkWell(
                     onTap: () {
+                      // #5: this used to open the logout dialog
                       showDialog(
                         context: context,
+                        barrierDismissible: false,
                         builder: (contex) {
-                          return LogoutDialog();
+                          return const DeleteAccountDialog();
                         },
                       );
                     },

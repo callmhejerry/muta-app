@@ -198,6 +198,15 @@ RouteBase get $coachAppRoute => ShellRouteData.$route(
           path: '/coach/forum',
           hasOverriddenOnExit: false,
           factory: $CoachForumRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'view-user',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey:
+                  CoachForumViewUserProfileRoute.$parentNavigatorKey,
+              factory: $CoachForumViewUserProfileRoute._fromState,
+            ),
+          ],
         ),
         GoRouteData.$route(
           path: '/coach-call-history',
@@ -916,6 +925,32 @@ mixin $CoachForumRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CoachForumViewUserProfileRoute on GoRouteData {
+  static CoachForumViewUserProfileRoute _fromState(GoRouterState state) =>
+      CoachForumViewUserProfileRoute($extra: state.extra as UserEntity);
+
+  CoachForumViewUserProfileRoute get _self =>
+      this as CoachForumViewUserProfileRoute;
+
+  @override
+  String get location => GoRouteData.$location('/coach/forum/view-user');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 mixin $CoachCallHistoryRoute on GoRouteData {

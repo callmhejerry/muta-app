@@ -14,6 +14,9 @@ import 'package:muta_app/shared_features/muta_store/bloc/cart_bloc/cart_bloc_eve
 import 'package:muta_app/shared_features/muta_store/bloc/checkout_bloc/checkout_bloc.dart';
 import 'package:muta_app/shared_features/muta_store/bloc/checkout_bloc/checkout_bloc_state.dart';
 import 'package:muta_app/shared_features/paystack/paystack_webview.dart';
+import 'package:muta_app/locator.dart';
+import 'package:muta_app/shared_features/muta_store/data/dto/order_price_response_dto.dart';
+import 'package:muta_app/shared_features/muta_store/data/respository/orders_repository.dart';
 import '../routes/coach_muta_store_route.dart';
 import '../routes/muta_store_routes.dart';
 
@@ -89,6 +92,19 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
 
   GlobalKey<FormState> formKey = GlobalKey();
 
+  /// Itemised price from the server so every charge is labelled (#31)
+  OrderPriceResponseDto? _price;
+
+  Future<void> _loadPriceBreakdown() async {
+    if (widget.orderId != null) return; // existing order: amounts are fixed
+    try {
+      final price = await sl<OrdersRepository>().getCurrentOrderPrice();
+      if (mounted) setState(() => _price = price);
+    } catch (_) {
+      // fall back to the amounts passed in
+    }
+  }
+
   CheckoutBloc get checkoutBloc => context.read<CheckoutBloc>();
 
   @override
@@ -100,6 +116,7 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
     _deliveryAddressController = TextEditingController();
     _deliveryNoteController = TextEditingController();
     _states = _nigeriaStatesAndCities.keys.toList()..sort();
+    _loadPriceBreakdown();
     _fullNameController.addListener(_onFormChanged);
     _phoneNumberController.addListener(_onFormChanged);
     _deliveryAddressController.addListener(_onFormChanged);
@@ -114,6 +131,23 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
         selectedCity = deliveryInfo.region;
       }
     });
+  }
+
+  List<OrderPriceLine> _priceLines() {
+    final price = _price;
+    if (price != null && price.breakdown.isNotEmpty) return price.breakdown;
+    return [
+      OrderPriceLine(
+        key: 'subtotal',
+        label: "Items subtotal",
+        amount: widget.amount - widget.deliveryFee,
+      ),
+      OrderPriceLine(
+        key: 'delivery',
+        label: "Delivery fee",
+        amount: widget.deliveryFee,
+      ),
+    ];
   }
 
   @override
@@ -210,40 +244,31 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                         ),
                       ),
                       Divider(height: 0, color: Color(0xffE5E7EB)),
-                      Row(
-                        children: [
-                          Text(
-                            "Item's total (${widget.totalItems})",
-                            style: AppText.bodyBase,
-                          ),
-                          Gap(20),
-                          Spacer(),
-                          Text(
-                            (widget.amount - widget.deliveryFee)
-                                .formatToNaira(),
-                            style: AppText.smallText.copyWith(
-                              fontWeight: FontWeight.w600,
-                              fontFamilyFallback: [
-                                'Inter',
-                                'Roboto',
-                                'AlbertSans',
-                              ],
+                      ..._priceLines().map(
+                        (line) => Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                line.key == 'subtotal'
+                                    ? "Item's total (${widget.totalItems})"
+                                    : line.label,
+                                style: AppText.bodyBase,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Text("Delivery fees", style: AppText.bodyBase),
-                          Gap(20),
-                          Spacer(),
-                          Text(
-                            widget.deliveryFee.formatToNaira(),
-                            style: AppText.smallText.copyWith(
-                              fontWeight: FontWeight.w600,
+                            Gap(20),
+                            Text(
+                              line.amount.formatToNaira(),
+                              style: AppText.smallText.copyWith(
+                                fontWeight: FontWeight.w600,
+                                fontFamilyFallback: [
+                                  'Inter',
+                                  'Roboto',
+                                  'AlbertSans',
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       Divider(height: 0, color: Color(0xffE5E7EB)),
                       Row(
@@ -257,7 +282,8 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                             ),
                           ),
                           Text(
-                            (widget.amount).formatToNaira(),
+                            (_price?.totalAmount ?? widget.amount)
+                                .formatToNaira(),
                             style: TextStyle(
                               fontFamilyFallback: [
                                 'Inter',

@@ -95,7 +95,7 @@ class OrderItemCardWidget extends StatelessWidget {
                             spacing: 5,
                             children: [
                               Text(
-                                "Status: ${orderItem.status.name}",
+                                "Status: ${orderItem.status.label}",
                                 style: AppText.tinyText.copyWith(
                                   color: AppColors.neutrals,
                                 ),
@@ -137,7 +137,10 @@ class OrderItemCardWidget extends StatelessWidget {
                                 child: Padding(
                                   padding: const EdgeInsets.all(4.0),
                                   child: Text(
-                                    useRateOrder ? 'Rate order' : 'View order',
+                                    // this rates the product, not the order
+                                    useRateOrder
+                                        ? 'Rate product'
+                                        : 'View order',
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,

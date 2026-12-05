@@ -5,7 +5,6 @@ import '../../../../../shared_features/forum/presentation/routes/user_forum_rout
 import '../../../diet/presentation/routes/diet_route.dart';
 import '../../../../../shared_features/muta_store/presentation/routes/muta_store_routes.dart';
 import '../../../subscription/presentation/routes/subscription_route.dart';
-import '../../../subscription/presentation/screens/gift_welcome_scren.dart';
 import '../../../workout_plans/presentation/routes/workout_route.dart';
 
 import '../../presentation/route/home_route.dart';
@@ -31,15 +30,9 @@ class UserBottomNavigationBloc extends Cubit<int> {
         const MutaStoreRoute().go(context);
         break;
       case 5:
+        // #15: the intro page is now shown only to first-time gifters, by
+        // GiftSubscriptionScreen itself, instead of every time.
         const GiftSubscriptionRoute().go(context);
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) {
-              return GiftWelcomeScreen();
-            },
-          ),
-        );
         break;
       default:
     }

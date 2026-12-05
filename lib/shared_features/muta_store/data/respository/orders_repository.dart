@@ -40,6 +40,18 @@ class OrdersRepository {
     return resposne;
   }
 
+  Future<void> rateOrder({
+    required String orderId,
+    required int rating,
+    String? comment,
+  }) async {
+    await datasource.rateOrder(
+      orderId: orderId,
+      rating: rating,
+      comment: comment,
+    );
+  }
+
   Future<OrderPriceResponseDto> getCurrentOrderPrice() {
     return datasource.getCurrentOrderPrice();
   }

@@ -17,6 +17,7 @@ class OrderResponseDto {
   final String? paymentReference;
   final int version;
   final double? deliveryPrice;
+  final int? reviewRating;
 
   OrderResponseDto({
     required this.shippingAddress,
@@ -33,12 +34,16 @@ class OrderResponseDto {
     this.paymentDate,
     this.paymentReference,
     this.version = 0,
+    this.reviewRating,
   });
 
   factory OrderResponseDto.fromJson(Map<String, dynamic> json) {
     final rawItems = (json['items'] as List<dynamic>? ?? const []);
     return OrderResponseDto(
       deliveryPrice: _parseSafeDouble(json['deliveryPrice']),
+      reviewRating: (json['review'] is Map)
+          ? (json['review']['rating'] as num?)?.toInt()
+          : null,
       shippingAddress: ShippingAddressResponseDto.fromJson(
         Map<String, dynamic>.from(
           (json['shippingAddress'] as Map<String, dynamic>? ?? const {}),
@@ -54,7 +59,8 @@ class OrderResponseDto {
           )
           .map(OrderItemDto.fromJson)
           .toList(),
-      totalAmount: (json['totalAmount']),
+      // the API can send whole numbers (int); `final double` used to throw
+      totalAmount: (json['totalAmount'] as num? ?? 0).toDouble(),
       paymentStatus: json['paymentStatus']?.toString() ?? '',
       paymentMethod: json['paymentMethod']?.toString() ?? '',
       orderStatus: json['orderStatus']?.toString() ?? '',
@@ -112,6 +118,7 @@ class OrderResponseDto {
       paymentDate: paymentDate ?? createdAt,
       items: orderItems,
       status: _mapOrderStatus(orderStatus),
+      myRating: reviewRating,
     );
   }
 
@@ -150,7 +157,10 @@ class OrderResponseDto {
       case 'processing':
         return OrderStatus.processing;
       case 'sent':
+      case 'shipped':
         return OrderStatus.sent;
+      case 'cancelled':
+        return OrderStatus.cancelled;
       case 'delivered':
         return OrderStatus.delivered;
       default:

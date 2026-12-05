@@ -24,6 +24,8 @@ xmlns:tools="http://schemas.android.com/tools"
 
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- #34 step counter -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO" />

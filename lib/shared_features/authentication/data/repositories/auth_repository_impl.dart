@@ -219,13 +219,15 @@ class AuthRepositoryImpl implements IAuthRepository {
   @override
   Future<void> deleteAccount() async {
     try {
+      // Throws if the server could not delete the account, so the UI can
+      // show the error instead of silently doing nothing (#5).
       await userRepository.deleteAccount();
-      await authKeyManager.clearAuthKey();
-
-      _authStateController.add((AuthState.unauthenticated, null));
-      sl<WebSocketClient>().disconnect();
     } catch (e) {
-      _log.e("Logout failed: $e");
+      _log.e("Delete account failed: $e");
+      rethrow;
     }
+    await authKeyManager.clearAuthKey();
+    _authStateController.add((AuthState.unauthenticated, null));
+    sl<WebSocketClient>().disconnect();
   }
 }

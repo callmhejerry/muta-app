@@ -7,6 +7,7 @@ import 'package:muta_app/user_app/features/subscription/data/models/payment_init
 import '../models/active_subcription_response_model.dart';
 import '../models/coupon_balance_response_dto.dart';
 import '../models/coupon_list_response_model.dart';
+import '../models/gift_overview_model.dart';
 import '../models/subscription_response_model.dart';
 import '../models/subscription_stat_response_model.dart';
 import '../models/verify_gift_dto.dart' show VerifyGiftDto;
@@ -18,6 +19,7 @@ class SubscriptionDatasource with FormValidationMixin {
   Future<dynamic> cancelSubscription({required String reason}) async {
     final response = await appClient.put(
       path: SubscriptionEndpoint.cancelSubscriptionPlan,
+      data: {'reason': reason},
     );
     return response;
   }
@@ -93,8 +95,13 @@ class SubscriptionDatasource with FormValidationMixin {
   Future<dynamic> redeemSubscription({
     required String redeemCode,
     required String coachId,
+    bool confirmQueue = false,
   }) async {
-    final data = {'couponCode': redeemCode, "coachId": coachId};
+    final data = {
+      'couponCode': redeemCode.trim().toUpperCase(),
+      "coachId": coachId,
+      if (confirmQueue) 'confirmQueue': true,
+    };
     final response = await appClient.post(
       path: SubscriptionEndpoint.redeemPlan,
       data: data,
@@ -134,6 +141,15 @@ class SubscriptionDatasource with FormValidationMixin {
       path: SubscriptionEndpoint.getCouponBalance,
     );
     return CouponBalanceResponseDTO.fromJson(response["data"]["message"]);
+  }
+
+  Future<GiftOverviewModel> getGiftOverview() async {
+    final response = await appClient.get(
+      path: SubscriptionEndpoint.giftOverview,
+    );
+    return GiftOverviewModel.fromJson(
+      Map<String, dynamic>.from(response['data']['message']),
+    );
   }
 
   Future<SubscriptionStatResponseModel> getSubscriptionStat() async {

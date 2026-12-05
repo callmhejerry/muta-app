@@ -33,7 +33,8 @@ class _SpecialtyBottomSheetState extends State<SpecialtyBottomSheet> {
   @override
   void initState() {
     super.initState();
-    selectedSpecialty = widget.initialSpecialty;
+    // copy: mutating the caller's list changed the profile before saving
+    selectedSpecialty = List<String>.from(widget.initialSpecialty);
   }
 
   @override

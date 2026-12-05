@@ -11,6 +11,7 @@ import 'package:muta_app/core/widgets/app_button.dart';
 import '../../bloc/manage_subcription_bloc/manage_subcription_bloc.dart';
 import '../../bloc/manage_subcription_bloc/manage_subscription_bloc_state.dart';
 import '../../entities/active_subscriptoin_plan_entity.dart';
+import '../../entities/subscription_category_entity.dart';
 import '../routes/subscription_route.dart';
 import '../widgets/show_cancel_subscription_modal.dart';
 
@@ -239,6 +240,15 @@ class _ManageSubscriptionNewScreenState
                         ),
                       ),
                     ),
+                    // #14: explain coupons vs gifts in the app itself
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () => _showGiftsAndCouponsHelp(context),
+                        icon: Icon(Icons.info_outline, size: 18),
+                        label: Text("How gifts & coupons work"),
+                      ),
+                    ),
                   ],
                   .error => [
                     Center(
@@ -332,13 +342,20 @@ class _PremiumSubscriptionCard extends StatelessWidget {
                         height: 16,
                         width: 16,
                         decoration: BoxDecoration(
-                          color: Color(0xff00C49A),
+                          color: activeSubscription.isCancelled
+                              ? Color(0xffF59E0B)
+                              : Color(0xff00C49A),
                           shape: .circle,
-                          border: .all(color: Color(0xffB3EDE1), width: 4),
+                          border: .all(
+                            color: activeSubscription.isCancelled
+                                ? Color(0xffFDE68A)
+                                : Color(0xffB3EDE1),
+                            width: 4,
+                          ),
                         ),
                       ),
                       Text(
-                        "Active",
+                        activeSubscription.isCancelled ? "Cancelled" : "Active",
                         style: AppText.smallText.copyWith(fontWeight: .bold),
                       ),
                     ],
@@ -358,15 +375,32 @@ class _PremiumSubscriptionCard extends StatelessWidget {
                   spacing: 5,
                   children: [
                     Icon(Icons.star_rounded, color: AppColors.accent),
-                    Text("Monthly Membership", style: AppText.smallText),
+                    Text(
+                      activeSubscription.category.durationType ==
+                              SubscriptionCategoryDurationType.annual
+                          ? "Yearly Membership"
+                          : "Monthly Membership",
+                      style: AppText.smallText,
+                    ),
                   ],
                 ),
               ),
               Gap(16),
               Text(
-                "Expires on ${DateFormat("MMMM dd, yyyy").format(activeSubscription.endDate)}",
+                activeSubscription.isCancelled
+                    ? "Auto-renewal is off. You keep Premium until ${DateFormat("MMMM dd, yyyy").format(activeSubscription.endDate)}."
+                    : activeSubscription.isGift
+                    ? "Gifted Premium · ends on ${DateFormat("MMMM dd, yyyy").format(activeSubscription.endDate)}"
+                    : "Renews on ${DateFormat("MMMM dd, yyyy").format(activeSubscription.endDate)}",
                 style: AppText.bodyBase.copyWith(color: Color(0xff4B5563)),
               ),
+              if (activeSubscription.scheduledGiftStart != null) ...[
+                Gap(8),
+                Text(
+                  "🎁 A gifted subscription starts on ${DateFormat("MMMM dd, yyyy").format(activeSubscription.scheduledGiftStart!)}",
+                  style: AppText.smallText.copyWith(color: AppColors.accent),
+                ),
+              ],
             ],
           ),
           Gap(20),
@@ -416,19 +450,64 @@ class _PremiumSubscriptionCard extends StatelessWidget {
                     )
                     .toList(),
           ),
-          Gap(20),
-          AppSecondaryButton(
-            onTap: () async {
-              await showCancelSubscriptionModal(context: context);
-            },
-            color: AppColors.accent,
-            child: Text(
-              "Cancel Subscription",
-              style: AppText.buttonText.copyWith(color: AppColors.accent),
+          // Gifted plans don't renew, and cancelled ones can't be cancelled again
+          if (!activeSubscription.isCancelled &&
+              !activeSubscription.isGift) ...[
+            Gap(20),
+            AppSecondaryButton(
+              onTap: () async {
+                await showCancelSubscriptionModal(context: context);
+              },
+              color: AppColors.accent,
+              child: Text(
+                "Cancel Subscription",
+                style: AppText.buttonText.copyWith(color: AppColors.accent),
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
   }
+}
+
+void _showGiftsAndCouponsHelp(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    useSafeArea: true,
+    isScrollControlled: true,
+    builder: (context) => SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(24, 24, 24, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("Gifts & coupons", style: AppText.bodyLarge),
+          Gap(16),
+          for (final line in const [
+            "Gift a subscription from the Gift Fit tab. You pay, and your friend receives a gift code by email and SMS.",
+            "The person who RECEIVES the gift activates it: Gift Fit › Redeem, then enter the code. If they are already Premium, the gift is added after their current plan.",
+            "A gift code is also called a coupon. “Coupons Used” are gift codes you have redeemed.",
+            "“Gifts Sent” and “Gifts Received” list every gift and whether it has been used.",
+            "Gift codes must be redeemed within 3 months. If a gift you sent is not redeemed in time, its value is added to your coupon balance and taken off your next gift automatically.",
+          ])
+            Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.check_circle_outline,
+                    size: 18,
+                    color: AppColors.accent,
+                  ),
+                  Gap(8),
+                  Expanded(child: Text(line, style: AppText.smallText)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }

@@ -34,6 +34,7 @@ class ManageSubscriptionBlocState {
     dynamic error,
     String? errorMessage,
     String? subscriptionStatsErrorMessage,
+    bool clearActiveSubscription = false,
   }) {
     return ManageSubscriptionBlocState(
       subscriptionStatsErrorMessage: subscriptionStatsErrorMessage,
@@ -46,8 +47,9 @@ class ManageSubscriptionBlocState {
       stateStatus: stateStatus ?? this.stateStatus,
       cancelSubscriptionStatus:
           cancelSubscriptionStatus ?? this.cancelSubscriptionStatus,
-      activeSubscriptionPlanEntity:
-          activeSubscriptionPlanEntity ?? this.activeSubscriptionPlanEntity,
+      activeSubscriptionPlanEntity: clearActiveSubscription
+          ? null
+          : activeSubscriptionPlanEntity ?? this.activeSubscriptionPlanEntity,
     );
   }
 }

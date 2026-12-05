@@ -22,9 +22,12 @@ abstract interface class ISubscriptionRepository {
     required String? giftMessage,
   });
 
+  /// [confirmQueue]: the user already has Premium and agreed that the gift
+  /// is added after/on top of it (#13).
   Future<void> redeemSubscription({
     required String redeemCode,
     required String coachId,
+    bool confirmQueue = false,
   });
   Future<ActiveSubscriptoinPlanEntity?> getActiveSubscription();
   Future<bool> cancelSubscription({required String reason});
