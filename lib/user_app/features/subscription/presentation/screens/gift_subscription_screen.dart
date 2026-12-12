@@ -231,7 +231,7 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
                 style: AppText.smallText,
               ),
               controller: firstNameController,
-              hintText: 'Enter email',
+              hintText: 'Enter first name or nick name',
               prefixIcon: Icon(Icons.person_outline, size: 14),
             ),
             Gap(20),
@@ -242,6 +242,7 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
                 style: AppText.smallText,
               ),
               controller: emailController,
+              validator: validateEmail,
               hintText: 'Enter email',
               prefixIcon: SvgPicture.asset(
                 'assets/svgs/mail.svg',
@@ -253,6 +254,8 @@ class _GiftSubscriptionScreenState extends State<GiftSubscriptionScreen>
               title: Text("Recipient’s phone number", style: AppText.smallText),
               controller: phoneController,
               hintText: 'Enter phone number',
+              autovalidateMode: .onUserInteraction,
+              validator: validateNigerianPhoneNumber,
               prefixIcon: SvgPicture.asset(
                 'assets/svgs/call.svg',
                 fit: BoxFit.scaleDown,

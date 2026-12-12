@@ -26,7 +26,7 @@ class CancelOrderDialog extends StatelessWidget {
             children: [
               Expanded(
                 child: InkWell(
-                  onTap: yes,
+                  onTap: no, // was `yes`
                   child: Container(
                     height: 45,
                     alignment: Alignment.center,

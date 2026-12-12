@@ -228,7 +228,8 @@ class OrderDetailScreen extends StatelessWidget {
               ),
 
               Gap(22),
-              if (orderEntity.paymentStatus == 'pending') ...[
+              if (orderEntity.paymentStatus == 'pending' &&
+                  orderEntity.status == .pending) ...[
                 AppPrimaryButton(
                   child: Text("Make payment", style: AppText.buttonText),
                   onTap: () {
@@ -262,23 +263,26 @@ class OrderDetailScreen extends StatelessWidget {
               if (orderEntity.status.canCancel)
                 AppSecondaryButton(
                   onTap: () {
+                    final orderBloc = context.read<OrderBloc>();
+                    // This page is pushed with Navigator (not go_router), and
+                    // go_router's context.pop() here could throw before the
+                    // cancel request was sent. Use the plain Navigator.
+                    final pageNavigator = Navigator.of(context);
                     showDialog(
                       context: context,
-                      builder: (context) {
+                      builder: (dialogContext) {
                         return CancelOrderDialog(
-                          no: () {
-                            context.pop();
-                          },
+                          no: () => Navigator.of(dialogContext).pop(),
                           yes: () async {
-                            final orderBloc = context.read<OrderBloc>();
-                            final router = GoRouter.of(context);
-                            context.pop();
+                            Navigator.of(dialogContext).pop();
                             final cancelled = await orderBloc.cancelOrder(
                               orderId: orderEntity.id,
                             );
                             // leave the details page so the refreshed list
                             // shows the cancelled status
-                            if (cancelled && router.canPop()) router.pop();
+                            if (cancelled && pageNavigator.mounted) {
+                              pageNavigator.maybePop();
+                            }
                           },
                         );
                       },

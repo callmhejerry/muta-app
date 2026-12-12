@@ -53,15 +53,19 @@ class Participant {
 
   factory Participant.fromJson(Map<String, dynamic> json) {
     return Participant(
-      email: json['email'],
+      email: json['email'] ?? '',
       firstName: json['firstName'] ?? '',
       id: json['_id'],
-      image: json['image']['imageUrl'],
+      // null-safe: a participant without an image crashed the forum
+      image: json['image'] is Map ? json['image']['imageUrl'] : null,
       lastName: json['lastName'] ?? '',
     );
   }
 
   static List<Participant> fromList(List participants) {
-    return participants.map((p) => Participant.fromJson(p)).toList();
+    return participants
+        .whereType<Map>()
+        .map((p) => Participant.fromJson(Map<String, dynamic>.from(p)))
+        .toList();
   }
 }

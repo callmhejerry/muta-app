@@ -36,7 +36,7 @@ class _MutaAppState extends State<MutaApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     switch (state) {
       case AppLifecycleState.resumed:
-        // getDailyAndWeeklyChallenge();
+        getDailyAndWeeklyChallenge();
         sl.get<WebSocketClient>().reconnect();
         CallNotificationService.handleCallOpenApp();
         break;

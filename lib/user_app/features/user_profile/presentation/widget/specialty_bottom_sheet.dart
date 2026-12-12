@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/core/utils/goal_options.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -14,27 +15,14 @@ class SpecialtyBottomSheet extends StatefulWidget {
 }
 
 class _SpecialtyBottomSheetState extends State<SpecialtyBottomSheet> {
-  final List<String> purposes = [
-    'Weight gain',
-    'Weight loss',
-    'Improve physical health',
-    'Improve physique',
-    'Reducing stress',
-    'Improving mood',
-    'Sleep tracking',
-    'Progress tracking',
-    'Workout consistency',
-    'Nutrition planning',
-    'Increasing motivation',
-    'Accountability',
-  ];
+  late final List<String> purposes = goalOptionsWith(widget.initialSpecialty);
   late List<String> selectedSpecialty = [];
 
   @override
   void initState() {
     super.initState();
     // copy: mutating the caller's list changed the profile before saving
-    selectedSpecialty = List<String>.from(widget.initialSpecialty);
+    selectedSpecialty = normalizeGoals(widget.initialSpecialty);
   }
 
   @override

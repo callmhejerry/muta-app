@@ -6,6 +6,7 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/utils/app_config.dart';
+import 'package:muta_app/core/utils/form_validation_mixin.dart';
 import 'package:muta_app/core/utils/int_extention.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 import 'package:muta_app/core/widgets/app_text_field.dart';
@@ -80,7 +81,8 @@ class SelectPaymentScreen extends StatefulWidget {
   State<SelectPaymentScreen> createState() => _SelectPaymentScreenState();
 }
 
-class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
+class _SelectPaymentScreenState extends State<SelectPaymentScreen>
+    with FormValidationMixin {
   late final TextEditingController _fullNameController;
   late final TextEditingController _phoneNumberController;
   late final TextEditingController _deliveryAddressController;
@@ -169,7 +171,7 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
   bool get _isPlaceOrderEnabled {
     final fullNameValid = _fullNameController.text.trim().isNotEmpty;
     final phoneNumber = _phoneNumberController.text.trim();
-    final phoneValid = phoneNumber.isNotEmpty && phoneNumber.length >= 10;
+    final phoneValid = validateNigerianPhoneNumber(phoneNumber) == null;
     final addressValid = _deliveryAddressController.text.trim().isNotEmpty;
     final stateValid = selectedState != null && selectedState!.isNotEmpty;
     final cityValid = selectedCity != null && selectedCity!.isNotEmpty;
@@ -192,15 +194,20 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                   appBarName: 'Pay with paystack',
                   authorizationUrl: state.paymentInfo!.authorizationUrl,
                   onComplete: (isSuccess) {
+                    // Cancelled: stay on this page (it used to show
+                    // "payment confirmed" even when the user cancelled).
+                    if (!isSuccess) return;
                     switch (AppConfig.userType) {
                       case .coach:
                         CoachPaymentConfirmedRoute(
-                          amount: (widget.amount + 1000).toString(),
+                          amount: (_price?.totalAmount ?? widget.amount)
+                              .toString(),
                         ).replace(context);
                         break;
                       default:
                         PaymentConfirmedRoute(
-                          amount: (widget.amount + 1000).toString(),
+                          amount: (_price?.totalAmount ?? widget.amount)
+                              .toString(),
                         ).replace(context);
                     }
                   },
@@ -327,6 +334,8 @@ class _SelectPaymentScreenState extends State<SelectPaymentScreen> {
                         AppTextField(
                           hintText: "Phone Number",
                           controller: _phoneNumberController,
+                          validator: validateNigerianPhoneNumber,
+                          autovalidateMode: .always,
                         ),
                         Gap(14),
                         AppTextField(

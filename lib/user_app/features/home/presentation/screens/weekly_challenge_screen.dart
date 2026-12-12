@@ -357,7 +357,8 @@ class _WeeklyChallengeScreenState extends State<WeeklyChallengeScreen> {
                         return Dialog(
                           child: CompletedChallengeNoticeDialog(
                             challengeType: ChallengeType.weekly,
-                            onAccept: () {
+                            onAccept: (dialogContext) {
+                              dialogContext.pop();
                               const HomeRoute().go(context);
                             },
                           ),

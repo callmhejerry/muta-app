@@ -30,7 +30,7 @@ class OrderBloc extends Cubit<OrderBlocState> {
         state.copyWith(
           stateStatus: orders.isEmpty ? StateStatus.empty : StateStatus.success,
           orderItems: orders,
-          hasMore: orders.isNotEmpty,
+          hasMore: false,
         ),
       );
     } catch (e, stackTrace) {

@@ -48,12 +48,25 @@ class ManageSubcriptionBloc extends Cubit<ManageSubscriptionBlocState> {
     }
   }
 
+  /// Whose subscription is in [state]. This cubit lives for the whole app,
+  /// so after logging out and into another account the previous account's
+  /// Premium stayed visible (an expired user "got premium features"),
+  /// especially when the new request failed.
+  String? _loadedForUserId;
+
   Future<void> getSubscriptionStatus() async {
     if (state.stateStatus == StateStatus.loading) return;
+    final userId = userRepository.user?.id;
     try {
-      emit(state.copyWith(stateStatus: StateStatus.loading));
+      emit(
+        state.copyWith(
+          stateStatus: StateStatus.loading,
+          clearActiveSubscription: userId != _loadedForUserId,
+        ),
+      );
       final response = await subscriptionRepository.getActiveSubscription();
       if (isClosed) return;
+      _loadedForUserId = userId;
       emit(
         state.copyWith(
           activeSubscriptionPlanEntity: response,

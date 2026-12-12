@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/core/utils/goal_options.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -14,27 +15,17 @@ class FocusGoalsBottomSheet extends StatefulWidget {
 }
 
 class _FocusGoalsBottomSheetState extends State<FocusGoalsBottomSheet> {
-  final List<String> purposes = [
-    'Weight gain',
-    'Weight loss',
-    'Improve physical health',
-    'Improve physique',
-    'Reducing stress',
-    'Improving mood',
-    'Sleep tracking',
-    'Postpartum recovery',
-    'Progress tracking',
-    'Workout consistency',
-    'Nutrition planning',
-    'Increasing motivation',
-    'Accountability',
-  ];
+  late final List<String> purposes = goalOptionsWith(
+    widget.initialFitnessGoals,
+  );
   late List<String> selectedFitnessGoals = [];
 
   @override
   void initState() {
     super.initState();
-    selectedFitnessGoals = widget.initialFitnessGoals;
+    // A growable copy: the profile's list is unmodifiable, so `add` threw and
+    // tapping a goal did nothing ("can't add my goals after onboarding").
+    selectedFitnessGoals = normalizeGoals(widget.initialFitnessGoals);
   }
 
   @override

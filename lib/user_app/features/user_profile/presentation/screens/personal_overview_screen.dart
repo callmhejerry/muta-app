@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:muta_app/core/utils/goal_options.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
@@ -49,7 +50,9 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen>
         .toString();
     height = (user?.profileEntity as UserProfileEntity).height?['value']
         .toString();
-    fitnessGoals = (user?.profileEntity as UserProfileEntity).fitnessGoal;
+    fitnessGoals = normalizeGoals(
+      (user?.profileEntity as UserProfileEntity).fitnessGoal,
+    );
   }
 
   @override
@@ -263,7 +266,10 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen>
                           ),
                           InkWell(
                             onTap: () async {
-                              personalOverviewBloc.toggleEditMode();
+                              // Was toggleEditMode(): opening the sheet a
+                              // second time switched edit mode OFF and hid
+                              // the Save button, so goals were never saved.
+                              personalOverviewBloc.enterEditMode();
                               final selectedFitnessGoals =
                                   await showModalBottomSheet<List<String>?>(
                                     context: context,
@@ -286,11 +292,8 @@ class _PersonalOverviewScreenState extends State<PersonalOverviewScreen>
                                     ),
                                     builder: (context) {
                                       return FocusGoalsBottomSheet(
-                                        initialFitnessGoals:
-                                            (state.userEntity?.profileEntity
-                                                    as UserProfileEntity?)
-                                                ?.fitnessGoal ??
-                                            [],
+                                        // what's on screen, incl. unsaved picks
+                                        initialFitnessGoals: fitnessGoals,
                                       );
                                     },
                                   );

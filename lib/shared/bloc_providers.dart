@@ -109,9 +109,11 @@ final List<SingleChildWidget> userBlocProviders = [
     ),
   ),
   BlocProvider(
+    lazy: false,
     create: (context) => WeeklyChallengeBloc(challengeRepository: sl()),
   ),
   BlocProvider(
+    lazy: false,
     create: (context) => DailyChallengeBloc(challengeRepository: sl()),
   ),
   BlocProvider(create: (context) => RecommendDietBloc(dietRepository: sl())),

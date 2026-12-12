@@ -10,6 +10,35 @@ import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_
 import 'package:muta_app/user_app/features/home/domain/entities/daily_challenge.dart';
 
 class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
+  final IChallengeRepository challengeRepository;
+  late final StreamSubscription<DailyChallengeEntity> _streamSubscription;
+  DailyChallengeBloc({required this.challengeRepository})
+    : super(
+        DailyChallengeBlocState(
+          challengeStatus: null,
+          tasks: null,
+          startChallengeStatus: StateStatus.initial,
+          challengeResultStatus: .initial,
+          stateStatus: StateStatus.initial,
+          dailyChallengeEntity: null,
+        ),
+      ) {
+    _streamSubscription = challengeRepository.dailyChallengeUpdated.listen((
+      dailyChallenge,
+    ) {
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          dailyChallengeEntity: dailyChallenge,
+          challengeStatus: dailyChallenge.challengeStatus,
+          stateStatus: StateStatus.success,
+          tasks: dailyChallenge.tasks,
+        ),
+      );
+      getChallengeResult(challengeId: dailyChallenge.id);
+    });
+  }
+
   void _updateTaskStatus(String taskId, ChallengeTaskEntityStatus newStatus) {
     if (state.tasks == null) return;
     final updatedTasks = state.tasks!.map((task) {
@@ -28,23 +57,12 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
     );
   }
 
-  final IChallengeRepository challengeRepository;
-  DailyChallengeBloc({required this.challengeRepository})
-    : super(
-        DailyChallengeBlocState(
-          challengeStatus: null,
-          tasks: null,
-          startChallengeStatus: StateStatus.initial,
-          stateStatus: StateStatus.initial,
-          dailyChallengeEntity: null,
-        ),
-      );
-
   Future<void> getChallengeResult({required String challengeId}) async {
-    if (state.stateStatus == StateStatus.loading) return;
+    if (state.challengeResultStatus == StateStatus.loading) return;
     if (state.dailyChallengeEntity == null) return;
+
     try {
-      emit(state.copyWith(stateStatus: StateStatus.loading));
+      emit(state.copyWith(challengeResultStatus: StateStatus.loading));
       final result = await challengeRepository.getChallengeResult(
         challengeId: challengeId,
       );
@@ -62,7 +80,7 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
           .toList();
       emit(
         state.copyWith(
-          stateStatus: StateStatus.success,
+          challengeResultStatus: .success,
           tasks: tasks,
           challengeStatus: result.status == 'completed'
               ? ChallengeStatus.completed
@@ -74,8 +92,8 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
         ),
       );
       checkIfAllTaskIsCompleted(() {}, updateStreak: false);
-    } catch (_) {
-      emit(state.copyWith(stateStatus: StateStatus.initial));
+    } catch (e) {
+      emit(state.copyWith(challengeResultStatus: .error));
     }
   }
 
@@ -100,7 +118,7 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
           dailyChallengeEntity: dailyChallengeFromBackend,
           challengeStatus: dailyChallengeFromBackend?.challengeStatus,
           stateStatus: StateStatus.success,
-          tasks: state.tasks,
+          tasks: dailyChallengeFromBackend?.tasks,
         ),
       );
     } catch (e, stackTrace) {
@@ -212,5 +230,11 @@ class DailyChallengeBloc extends Cubit<DailyChallengeBlocState> {
         ),
       );
     }
+  }
+
+  @override
+  Future<void> close() {
+    _streamSubscription.cancel();
+    return super.close();
   }
 }

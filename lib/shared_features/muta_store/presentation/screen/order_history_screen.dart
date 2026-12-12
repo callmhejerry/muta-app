@@ -131,12 +131,15 @@ class _CartScreenState extends State<OrderHistoryScreen> {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: Column(
+                        mainAxisAlignment: .center,
                         children: [
                           Text(
                             state.errorMessage ?? "Opps something went wrong",
                           ),
                           FilledButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              orderBloc.getOrders();
+                            },
                             child: Text('Try again'),
                           ),
                         ],

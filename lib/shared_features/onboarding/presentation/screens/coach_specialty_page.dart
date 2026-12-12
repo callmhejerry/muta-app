@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:muta_app/core/utils/goal_options.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:muta_app/core/theme/app_colors.dart';
@@ -16,20 +17,7 @@ class CoachSpecialtyPage extends StatefulWidget {
 class _FitnessGoalPageState extends State<CoachSpecialtyPage> {
   OnboardingBloc get onboardingBloc => context.read<OnboardingBloc>();
 
-  final List<String> _purposes = [
-    'Weight gain',
-    'Weight loss',
-    'Improve physical health',
-    'Improve physique',
-    'Reducing stress',
-    'Improving mood',
-    'Sleep tracking',
-    'Post partum recovery',
-    'Workout consistency',
-    'Nutrition planning',
-    'Increasing motivation',
-    'Accountability',
-  ];
+  final List<String> _purposes = kGoalOptions;
 
   late final List<String> _selectedPurposes;
 

@@ -1,4 +1,7 @@
 import 'package:bloc/bloc.dart';
+import 'package:muta_app/client/app_client.dart';
+import 'package:muta_app/locator.dart';
+import 'package:muta_app/user_app/features/user_profile/data/datasources/user_endpoint.dart';
 import 'package:flutter/material.dart';
 import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/shared_features/shared/service/notification_service.dart';
@@ -82,6 +85,14 @@ class NotificationReminderBloc extends Cubit<NotificationReminderBlocState> {
       await notificationReminderLocalDatasource.savePushNotificationSetting(
         value,
       );
+      // Also tell the server, which stops sending non-call pushes while
+      // this is off (the system shows those even when the app is closed).
+      try {
+        await sl<AppClient>().put(
+          path: UserEndpoint.updateUser,
+          data: {'pushNotificationsEnabled': value},
+        );
+      } catch (_) {}
     } catch (e) {
       emit(state.copyWith(allowPushNotification: !value));
     }

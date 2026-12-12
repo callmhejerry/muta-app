@@ -4,10 +4,10 @@ import 'package:muta_app/core/enums/challenge_type.dart';
 import 'package:muta_app/core/theme/app_text.dart';
 import 'package:muta_app/core/widgets/app_button.dart';
 
-import '../route/home_route.dart';
+
 
 class CompletedChallengeNoticeDialog extends StatelessWidget {
-  final VoidCallback? onAccept;
+  final void Function(BuildContext context)? onAccept;
   final ChallengeType challengeType;
   const CompletedChallengeNoticeDialog({
     super.key,
@@ -47,9 +47,8 @@ class CompletedChallengeNoticeDialog extends StatelessWidget {
             child: Text('Back to home', style: AppText.buttonText),
             onTap: () {
               if (onAccept != null) {
-                onAccept!();
+                onAccept!(context);
               }
-              const HomeRoute().go(context);
             },
           ),
         ],

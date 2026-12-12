@@ -31,24 +31,27 @@ class GiftReceived {
 
   factory GiftReceived.fromJson(Map<String, dynamic> json) {
     return GiftReceived(
-      coachId: json['coachId'],
-      code: json['code'],
-      createdAt: json['createdAt'],
-      expiresAt: json['expiresAt'],
+      coachId: json['coachId']?.toString(),
+      code: json['code']?.toString() ?? '',
+      createdAt: json['createdAt']?.toString() ?? '',
+      expiresAt: json['expiresAt']?.toString() ?? '',
       giftedByUserId: GiftUser.fromJson(json['giftedByUserId']),
-      id: json['_id'],
-      phoneNumber: json['phoneNumber'],
-      planId: json['planId'],
-      recipientEmail: json['recipientEmail'],
-      reference: json['reference'],
-      subscriptionCode: json['subscriptionCode'],
-      updatedAt: json['updatedAt'],
-      used: json['used'],
+      id: json['_id']?.toString() ?? '',
+      phoneNumber: json['phoneNumber']?.toString() ?? '',
+      planId: json['planId']?.toString() ?? '',
+      recipientEmail: json['recipientEmail']?.toString() ?? '',
+      reference: json['reference']?.toString() ?? '',
+      subscriptionCode: json['subscriptionCode']?.toString(),
+      updatedAt: json['updatedAt']?.toString() ?? '',
+      used: json['used'] == true,
     );
   }
 
   static List<GiftReceived> fromList(List<dynamic> json) {
-    return json.map((j) => GiftReceived.fromJson(j)).toList();
+    return json
+        .whereType<Map>()
+        .map((j) => GiftReceived.fromJson(Map<String, dynamic>.from(j)))
+        .toList();
   }
 }
 
@@ -62,8 +65,12 @@ class SubscriptionStatResponseModel {
 
   factory SubscriptionStatResponseModel.fromJson(Map<String, dynamic> json) {
     return SubscriptionStatResponseModel(
-      coupons: Coupons.fromJson(json['coupons']),
-      subscription: Subscription.fromJson(json['subscription']),
+      coupons: Coupons.fromJson(
+        Map<String, dynamic>.from(json['coupons'] ?? {}),
+      ),
+      subscription: Subscription.fromJson(
+        Map<String, dynamic>.from(json['subscription'] ?? {}),
+      ),
     );
   }
 }
@@ -87,12 +94,12 @@ class Coupons {
 
   factory Coupons.fromJson(Map<String, dynamic> json) {
     return Coupons(
-      giftReceived: GiftReceived.fromList(json['giftsReceived']),
-      giftReceivedCount: json['giftsReceivedCount'],
-      giftSentCount: json['giftsSentCount'],
-      giftsSent: GiftSent.fromList(json['giftsSent']),
-      used: Used.fromList(json['used']),
-      usedCount: json['usedCount'],
+      giftReceived: GiftReceived.fromList(json['giftsReceived'] ?? []),
+      giftReceivedCount: (json['giftsReceivedCount'] as num?)?.toInt() ?? 0,
+      giftSentCount: (json['giftsSentCount'] as num?)?.toInt() ?? 0,
+      giftsSent: GiftSent.fromList(json['giftsSent'] ?? []),
+      used: Used.fromList(json['used'] ?? []),
+      usedCount: (json['usedCount'] as num?)?.toInt() ?? 0,
     );
   }
 }
@@ -115,10 +122,10 @@ class Subscription {
   factory Subscription.fromJson(Map<String, dynamic> json) {
     return Subscription(
       current: json['current'],
-      daysLeft: json['daysLeft'],
-      history: SubscriptionHistory.fromList(json['history']),
-      historyCount: json['historyCount'],
-      active: json['active'],
+      daysLeft: (json['daysLeft'] as num?)?.toInt() ?? 0,
+      history: SubscriptionHistory.fromList(json['history'] ?? []),
+      historyCount: (json['historyCount'] as num?)?.toInt() ?? 0,
+      active: json['active'] == true,
     );
   }
 }
@@ -150,20 +157,23 @@ class SubscriptionHistory {
 
   factory SubscriptionHistory.fromJson(Map<String, dynamic> json) {
     return SubscriptionHistory(
-      createdAt: json['createdAt'],
-      currentPeriodEnd: json['currentPeriodEnd'],
-      id: json['_id'],
-      isGift: json['isGift'],
-      amount: json['amount'],
+      createdAt: json['createdAt']?.toString() ?? '',
+      currentPeriodEnd: json['currentPeriodEnd']?.toString() ?? '',
+      id: json['_id']?.toString() ?? '',
+      isGift: json['isGift'] == true,
+      amount: (json['amount'] as num?) ?? 0,
       // planCode: json['planCode'],
-      startDate: json['startDate'],
-      status: json['status'],
-      updatedAt: json['updatedAt'],
-      userId: json['user'],
+      startDate: json['startDate']?.toString() ?? '',
+      status: json['status']?.toString() ?? '',
+      updatedAt: json['updatedAt']?.toString() ?? '',
+      userId: json['user']?.toString() ?? '',
     );
   }
   static List<SubscriptionHistory> fromList(List<dynamic> list) {
-    return list.map((l) => SubscriptionHistory.fromJson(l)).toList();
+    return list
+        .whereType<Map>()
+        .map((l) => SubscriptionHistory.fromJson(Map<String, dynamic>.from(l)))
+        .toList();
   }
 }
 
@@ -198,22 +208,25 @@ class GiftSent {
 
   factory GiftSent.fromJson(Map<String, dynamic> json) {
     return GiftSent(
-      amount: json['amount'],
-      code: json['code'],
-      createdAt: json['createdAt'],
-      expiresAt: json['expiresAt'],
+      amount: (json['amount'] as num?) ?? 0,
+      code: json['code']?.toString() ?? '',
+      createdAt: json['createdAt']?.toString() ?? '',
+      expiresAt: json['expiresAt']?.toString() ?? '',
       giftedByUserId: GiftUser.fromJson(json['giftedByUserId']),
-      id: json['_id'],
-      phoneNumber: json['phoneNumber'],
-      planId: json['planId'],
-      recipientEmail: json['recipientEmail'],
-      recipientName: json['recipientName'],
-      updatedAt: json['updatedAt'],
-      used: json['used'],
+      id: json['_id']?.toString() ?? '',
+      phoneNumber: json['phoneNumber']?.toString() ?? '',
+      planId: json['planId']?.toString() ?? '',
+      recipientEmail: json['recipientEmail']?.toString() ?? '',
+      recipientName: json['recipientName']?.toString() ?? '',
+      updatedAt: json['updatedAt']?.toString() ?? '',
+      used: json['used'] == true,
     );
   }
   static List<GiftSent> fromList(List<dynamic> list) {
-    return list.map((l) => GiftSent.fromJson(l)).toList();
+    return list
+        .whereType<Map>()
+        .map((l) => GiftSent.fromJson(Map<String, dynamic>.from(l)))
+        .toList();
   }
 }
 
@@ -252,24 +265,27 @@ class Used {
 
   factory Used.fromJson(Map<String, dynamic> json) {
     return Used(
-      amount: json['amount'],
-      code: json['code'],
-      planId: json['planId'],
-      recipientEmail: json['recipientEmail'],
-      recipientName: json['recipientName'],
-      createdAt: json['createdAt'],
-      expiresAt: json['expiresAt'],
+      amount: (json['amount'] as num?) ?? 0,
+      code: json['code']?.toString() ?? '',
+      planId: json['planId']?.toString() ?? '',
+      recipientEmail: json['recipientEmail']?.toString() ?? '',
+      recipientName: json['recipientName']?.toString() ?? '',
+      createdAt: json['createdAt']?.toString() ?? '',
+      expiresAt: json['expiresAt']?.toString() ?? '',
       giftedByUserId: GiftUser.fromJson(json['giftedByUserId']),
-      id: json['_id'],
-      reference: json['reference'],
-      subscriptionCode: json['subscriptionCode'],
-      updatedAt: json['updatedAt'],
+      id: json['_id']?.toString() ?? '',
+      reference: json['reference']?.toString() ?? '',
+      subscriptionCode: json['subscriptionCode']?.toString(),
+      updatedAt: json['updatedAt']?.toString() ?? '',
       usedByUserId: GiftUser.fromJson(json['usedByUserId']),
-      used: json['used'],
+      used: json['used'] == true,
     );
   }
   static List<Used> fromList(List<dynamic> list) {
-    return list.map((l) => Used.fromJson(l)).toList();
+    return list
+        .whereType<Map>()
+        .map((l) => Used.fromJson(Map<String, dynamic>.from(l)))
+        .toList();
   }
 }
 
@@ -286,12 +302,18 @@ class GiftUser {
     required this.lastName,
   });
 
-  factory GiftUser.fromJson(Map<String, dynamic> json) {
+  /// Accepts null / an id string: the person may have deleted their account
+  /// (this used to crash the whole Manage Subscription page).
+  factory GiftUser.fromJson(dynamic raw) {
+    final json = raw is Map
+        ? Map<String, dynamic>.from(raw)
+        : <String, dynamic>{};
     return GiftUser(
-      email: json['email'],
-      firstName: json['firstName'],
-      id: json['_id'],
-      lastName: json['lastName'],
+      email: json['email']?.toString() ?? '',
+      firstName:
+          json['firstName']?.toString() ?? (raw == null ? 'Deleted user' : ''),
+      id: json['_id']?.toString() ?? '',
+      lastName: json['lastName']?.toString() ?? '',
     );
   }
 }

@@ -41,25 +41,33 @@ class ActiveSubcriptionResponseModel {
 
   factory ActiveSubcriptionResponseModel.fromJson(Map<String, dynamic> json) {
     return ActiveSubcriptionResponseModel(
-      id: json['_id'],
-      user: json['user'],
-      plan: Plan.fromJson(json['planId']),
-      categoryId: Category.fromJson(json['categoryId']),
+      id: json['_id']?.toString() ?? '',
+      user: json['user']?.toString() ?? '',
+      plan: Plan.fromJson(
+        json['planId'] is Map ? Map<String, dynamic>.from(json['planId']) : {},
+      ),
+      categoryId: Category.fromJson(
+        json['categoryId'] is Map
+            ? Map<String, dynamic>.from(json['categoryId'])
+            : {},
+      ),
       currentPeriodEnd:
           DateTime.tryParse(
             json['accessUntil'] ?? json['currentPeriodEnd'] ?? '',
           ) ??
           DateTime.now(),
-      status: json['status'],
+      status: json['status']?.toString() ?? 'active',
       nextPaymentDate: json['nextPaymentDate'] != null
-          ? DateTime.parse(json['nextPaymentDate'])
+          ? DateTime.tryParse(json['nextPaymentDate'].toString())
           : null,
-      startDate: DateTime.parse(json['startDate']),
+      startDate:
+          DateTime.tryParse(json['startDate']?.toString() ?? '') ??
+          DateTime.now(),
       paystackSubscriptionId: json['paystackSubscriptionId'],
       subscriptionCode: json['subscriptionCode'],
       paystackAuthorizationToken: json['paystackAuthorizationToken'],
-      createdAt: DateTime.parse(json['createdAt']),
-      updatedAt: DateTime.parse(json['updatedAt']),
+      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? ''),
+      updatedAt: DateTime.tryParse(json['updatedAt']?.toString() ?? ''),
       isGift: json['isGift'] ?? false,
       cancelAtPeriodEnd: json['cancelAtPeriodEnd'] == true,
       scheduledGiftStart: json['scheduledGift'] is Map
@@ -97,7 +105,8 @@ class ActiveSubcriptionResponseModel {
         "active" => SubcriptionStatus.active,
         "attention" => SubcriptionStatus.atttention,
         "cancelled" => SubcriptionStatus.cancelled,
-        _ => SubcriptionStatus.cancelled,
+        // the API only returns subscriptions that currently give access
+        _ => SubcriptionStatus.active,
       },
     );
   }
@@ -122,14 +131,15 @@ class Plan {
 
   factory Plan.fromJson(Map<String, dynamic> json) {
     return Plan(
-      id: json['_id'],
-      name: json['name'],
-      description: json['description'],
-      categories: (json['categories'] as List)
-          .map((e) => Category.fromJson(e))
+      id: json['_id']?.toString() ?? '',
+      name: json['name']?.toString() ?? 'Premium',
+      description: json['description']?.toString() ?? '',
+      categories: ((json['categories'] as List?) ?? [])
+          .whereType<Map>()
+          .map((e) => Category.fromJson(Map<String, dynamic>.from(e)))
           .toList(),
-      isActive: json['isActive'],
-      features: List<String>.from(json['features']),
+      isActive: json['isActive'] != false,
+      features: List<String>.from(json['features'] ?? const []),
     );
   }
 
@@ -171,10 +181,10 @@ class Category {
 
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
-      id: json['_id'],
-      duration: json['duration'],
-      price: json['price'],
-      paystackSubscriptionId: json['paystackSubscriptionId'],
+      id: json['_id']?.toString() ?? '',
+      duration: json['duration']?.toString() ?? 'monthly',
+      price: (json['price'] as num?)?.toInt() ?? 0,
+      paystackSubscriptionId: json['paystackSubscriptionId']?.toString() ?? '',
     );
   }
 

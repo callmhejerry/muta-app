@@ -6,6 +6,7 @@ import 'package:muta_app/core/enums/state_status.dart';
 import 'package:muta_app/core/utils/show_toast.dart';
 import 'package:muta_app/user_app/features/home/blocs/daily_challenge_bloc/daily_challenge_state.dart';
 import 'package:muta_app/user_app/features/home/blocs/weekly_challenge_bloc/weekly_challenge_bloc_state.dart';
+import 'package:muta_app/user_app/features/home/domain/entities/weekly_challenge_entity.dart';
 import 'package:muta_app/user_app/features/home/domain/repositories/i_challenge_repository.dart';
 
 import 'package:muta_app/user_app/features/home/domain/entities/daily_challenge.dart';
@@ -30,6 +31,7 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
   }
 
   final IChallengeRepository challengeRepository;
+  late final StreamSubscription<WeeklyChallengeEntity> _streamSubscription;
   WeeklyChallengeBloc({required this.challengeRepository})
     : super(
         WeeklyChallengeBlocState(
@@ -39,7 +41,21 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
           stateStatus: StateStatus.initial,
           weeklyChallengeEntity: null,
         ),
+      ) {
+    _streamSubscription = challengeRepository.weeklyChallengeUpdated.listen((
+      weeklyChallenge,
+    ) {
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          weeklyChallengeEntity: weeklyChallenge,
+          challengeStatus: weeklyChallenge.challengeStatus,
+          stateStatus: StateStatus.success,
+          tasks: state.tasks,
+        ),
       );
+    });
+  }
 
   Future<void> getChallengeResult({required String challengeId}) async {
     if (state.stateStatus == StateStatus.loading) return;
@@ -190,5 +206,11 @@ class WeeklyChallengeBloc extends Cubit<WeeklyChallengeBlocState> {
         ),
       ),
     );
+  }
+
+  @override
+  Future<void> close() async {
+    await _streamSubscription.cancel();
+    await super.close();
   }
 }

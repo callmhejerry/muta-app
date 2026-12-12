@@ -80,10 +80,9 @@ void handleBackgroundMessageForCalls(RemoteMessage message) async {
     await Future.delayed(Duration(seconds: 30), () {});
   } else {
     if (message.notification != null) {
-      final title = message.notification!.title ?? '';
-      final body = message.notification!.body ?? '';
-      NotificationService.showNotification(title: title, body: body);
-
+      // Messages with a `notification` payload are ALREADY shown by the
+      // system while the app is in the background. Showing them again here
+      // made every notification appear twice (tester #8).
       if (payload['notificationType'] == 'scheduledCall') {
         try {
           final scheduledCall = ScheduledCallDto.fromJson(payload);
@@ -186,8 +185,22 @@ class PushNotificationService {
     }
   }
 
+  /// The "Allow Push Notifications" switch (Profile › Notifications) was
+  /// saved but never used, so turning it off changed nothing.
+  static Future<bool> pushNotificationsAllowed() async {
+    try {
+      return await SharedPreferencesAsync().getBool('push_notification_key') ??
+          true;
+    } catch (_) {
+      return true;
+    }
+  }
+
   Future<void> handleForegroundMessages(RemoteMessage message) async {
     try {
+      final type = message.data['notificationType'];
+      final isCall = type == 'call' || type == 'scheduledCall';
+      if (!isCall && !await pushNotificationsAllowed()) return;
       if (message.data.isNotEmpty) {
         AppLogger.d(message.data);
         final notification = jsonDecode(message.data['notification']);

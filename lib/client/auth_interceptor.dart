@@ -28,6 +28,13 @@ class AuthInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
+    // An admin suspended or deactivated this account: sign out with the
+    // server's message instead of failing every screen.
+    final blockedMessage = _accountBlockedMessage(err);
+    if (blockedMessage != null) {
+      _clearSession(title: 'Account unavailable', message: blockedMessage);
+      return handler.next(err);
+    }
     if (_shouldRefresh(err)) {
       final originalRequest = err.requestOptions;
 
@@ -76,6 +83,20 @@ class AuthInterceptor extends Interceptor {
     return handler.next(err);
   }
 
+  String? _accountBlockedMessage(DioException err) {
+    if (err.response?.statusCode != 403) return null;
+    final body = err.response?.data;
+    final data = body is Map ? body['data'] : null;
+    if (data is! Map) return null;
+    final code = data['code'];
+    if (code != 'ACCOUNT_SUSPENDED' && code != 'ACCOUNT_DEACTIVATED') {
+      return null;
+    }
+    // Sign-in attempts show the message on the login screen instead.
+    if (err.requestOptions.path.contains('/auth/')) return null;
+    return data['error']?.toString() ?? 'Your account is not available.';
+  }
+
   bool _shouldRefresh(DioException err) {
     return err.response?.statusCode == 401 &&
         err.requestOptions.path != '/auth/refresh'; // Avoid infinite loop
@@ -111,13 +132,11 @@ class AuthInterceptor extends Interceptor {
     );
   }
 
-  void _clearSession() {
-    showErrorMessage(
-      'Please log in again',
-      title: 'Session Expired',
-      error: '',
-      stackTrace: null,
-    );
+  void _clearSession({
+    String title = 'Session Expired',
+    String message = 'Please log in again',
+  }) {
+    showErrorMessage(message, title: title, error: '', stackTrace: null);
     authKeyManager.clearAuthKey(); // or only delete tokens
     const WelcomeRoute().go(
       AppRouter.router.routerDelegate.navigatorKey.currentContext!,

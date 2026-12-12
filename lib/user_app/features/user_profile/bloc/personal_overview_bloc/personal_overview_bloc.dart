@@ -53,6 +53,10 @@ class PersonalOverviewBloc extends Cubit<PersonalOverviewBlocState> {
     }
   }
 
+  void enterEditMode() {
+    if (!state.inEditMode) emit(state.copyWith(inEditMode: true));
+  }
+
   void toggleEditMode() {
     final inEditMode = state.inEditMode;
     emit(state.copyWith(inEditMode: !inEditMode));

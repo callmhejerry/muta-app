@@ -18,6 +18,7 @@ class AppTextField extends StatefulWidget {
     this.maxlines,
     this.minlines,
     this.obsureText = false,
+    this.autovalidateMode,
   });
 
   final String? Function(String? input)? validator;
@@ -32,6 +33,7 @@ class AppTextField extends StatefulWidget {
   final int? maxLength;
   final TextEditingController? controller;
   final bool obsureText;
+  final AutovalidateMode? autovalidateMode;
 
   @override
   State<AppTextField> createState() => AppTextFieldState();
@@ -123,10 +125,12 @@ class AppTextFieldState extends State<AppTextField> {
                   controller: widget.controller,
                   keyboardType: widget.keyboardType,
                   cursorHeight: 16,
+
                   onTapOutside: (event) {
                     FocusManager.instance.primaryFocus?.unfocus();
                   },
-                  autovalidateMode: AutovalidateMode.onUnfocus,
+                  autovalidateMode:
+                      widget.autovalidateMode ?? AutovalidateMode.onUnfocus,
                   focusNode: focusNode,
                   style: AppText.bodyBase,
                   decoration: InputDecoration(

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 
 import 'package:muta_app/client/app_client.dart';
@@ -25,12 +26,22 @@ class ForumDatasource {
   Stream<LikeResponseModel> get likeMessageStream => webSocketClient.messageLike
       .map((data) => LikeResponseModel.fromJson(data));
 
+  /// A malformed event is skipped instead of raising a stream error.
   Stream<ForumMessageEntity> receiveGroupMessageStream(String id) =>
-      webSocketClient.receiveMessageStream.where((m) => m['roomId'] == id).map((
-        data,
-      ) {
-        return ForumMessageEntity.fromJson(data['message']);
-      });
+      webSocketClient.receiveMessageStream
+          .where((m) => m['roomId'] == id)
+          .expand<ForumMessageEntity>((data) {
+            try {
+              return [
+                ForumMessageEntity.fromJson(
+                  Map<String, dynamic>.from(data['message']),
+                ),
+              ];
+            } catch (e) {
+              debugPrint('Skipping forum event: $e');
+              return const [];
+            }
+          });
 
   Stream<UserJoinedModel> get userJoinedStream => webSocketClient
       .userJoinedStream

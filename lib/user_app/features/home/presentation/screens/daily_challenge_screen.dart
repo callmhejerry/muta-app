@@ -33,14 +33,13 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
 
   DailyChallengeBloc get dailyChallengeBloc =>
       context.read<DailyChallengeBloc>();
-  late final ValueNotifier<int> timeCounter;
+  ValueNotifier<int>? timeCounter;
 
   @override
   void initState() {
     super.initState();
-    final durationInMinutes =
-        dailyChallengeBloc.state.dailyChallengeEntity!.durationInMinutes;
-    timeCounter = ValueNotifier(durationInMinutes * 60);
+    getDailyChallenge(dailyChallengeBloc.state);
+    setTimeCounter(dailyChallengeBloc.state);
   }
 
   @override
@@ -49,240 +48,274 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
     super.dispose();
   }
 
+  void getDailyChallenge(DailyChallengeBlocState state) {
+    if (state.dailyChallengeEntity == null && state.stateStatus != .success) {
+      dailyChallengeBloc.getDailyChallenge();
+    }
+  }
+
+  void setTimeCounter(DailyChallengeBlocState state) {
+    if (timeCounter == null && state.dailyChallengeEntity != null) {
+      final durationInMinutes =
+          dailyChallengeBloc.state.dailyChallengeEntity!.durationInMinutes;
+      timeCounter = ValueNotifier(durationInMinutes * 60);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {},
       child: Scaffold(
-        body: BlocBuilder<DailyChallengeBloc, DailyChallengeBlocState>(
+        body: BlocConsumer<DailyChallengeBloc, DailyChallengeBlocState>(
+          listener: (context, state) {
+            setTimeCounter(state);
+          },
           builder: (context, state) {
             final dailyChallenge = state.dailyChallengeEntity!;
-            if (state.stateStatus == StateStatus.loading) {
-              return Center(
+
+            return switch (state.stateStatus) {
+              .initial => SizedBox(),
+              .empty || .loading || .error => Center(
                 child: SpinKitFadingCircle(
                   size: 30,
                   color: AppColors.primaryColor,
                 ),
-              );
-            }
-            return Stack(
-              children: [
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  height: 192,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [Color(0xffB4F5C7), Colors.white],
-                      ),
-                      border: Border.all(color: Color(0xffAEF6C3)),
-                      borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(24),
-                        bottomRight: Radius.circular(24),
+              ),
+              _ => Stack(
+                children: [
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    height: 192,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xffB4F5C7), Colors.white],
+                        ),
+                        border: Border.all(color: Color(0xffAEF6C3)),
+                        borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(24),
+                          bottomRight: Radius.circular(24),
+                        ),
                       ),
                     ),
                   ),
-                ),
 
-                Positioned.fill(
-                  child: SafeArea(
-                    child: SingleChildScrollView(
-                      padding: EdgeInsets.symmetric(horizontal: 20),
-                      child: Column(
-                        children: [
-                          Visibility.maintain(visible: false, child: AppBar()),
-                          Gap(14),
-                          DailyChallengeBigCard(
-                            dailyChallengeEntity: dailyChallenge,
-                          ),
-                          Gap(22),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  height: 2,
-                                  color: Color(0xffB3F4C6),
-                                ),
-                              ),
-                              Gap(21),
-                              switch (state.challengeStatus) {
-                                ChallengeStatus.started =>
-                                  ValueListenableBuilder<int>(
-                                    valueListenable: timeCounter,
-                                    builder: (context, seconds, _) {
-                                      final minutes = (seconds ~/ 60)
-                                          .toString()
-                                          .padLeft(2, '0');
-                                      final remainingSeconds = (seconds % 60)
-                                          .toString()
-                                          .padLeft(2, '0');
-                                      return Text(
-                                        'Time remaining $minutes:$remainingSeconds',
-                                        style: AppText.bodyLarge.copyWith(
-                                          color: Color(0xff4B5563),
-                                        ), // Customize as needed
-                                      );
-                                    },
-                                  ),
-                                ChallengeStatus.ended => Text(
-                                  'Time exhausted',
-                                  style: AppText.bodyLarge.copyWith(
-                                    color: Color(0xff4B5563),
-                                  ),
-                                ),
-                                _ => Text(
-                                  dailyChallenge.title,
-                                  style: AppText.bodyLarge.copyWith(
-                                    color: Color(0xff4B5563),
-                                  ),
-                                ),
-                              },
-                              Gap(21),
-                              Expanded(
-                                child: Container(
-                                  height: 2,
-                                  color: Color(0xffB3F4C6),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Gap(22),
-                          buildCard(
-                            content: dailyChallenge.goal,
-                            title: 'Goal',
-                          ),
-                          Gap(16),
-                          if (state.challengeStatus ==
-                                  ChallengeStatus.started ||
-                              state.challengeStatus == ChallengeStatus.ended)
-                            buildTasks(state.tasks!),
-
-                          if (state.challengeStatus ==
-                                  ChallengeStatus.notStarted ||
-                              state.challengeStatus ==
-                                  ChallengeStatus.completed) ...[
-                            buildCard(
-                              content:
-                                  '${dailyChallenge.durationInMinutes} minutes',
-                              title: 'Duration',
+                  Positioned.fill(
+                    child: SafeArea(
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+                        child: Column(
+                          children: [
+                            Visibility.maintain(
+                              visible: false,
+                              child: AppBar(),
                             ),
-                            Gap(16),
-                            buildCard(
-                              content: dailyChallenge.difficulty,
-                              title: 'Difficulty',
+                            Gap(14),
+                            DailyChallengeBigCard(
+                              dailyChallengeEntity: dailyChallenge,
                             ),
-                          ],
-                          Gap(36),
-                          if (state.challengeStatus ==
-                                  ChallengeStatus.completed ||
-                              state.challengeStatus ==
-                                  ChallengeStatus.notStarted)
-                            BlocListener<
-                              DailyChallengeBloc,
-                              DailyChallengeBlocState
-                            >(
-                              listenWhen: (prev, current) {
-                                return prev.startChallengeStatus !=
-                                    current.startChallengeStatus;
-                              },
-                              listener: (context, state) {
-                                if (state.startChallengeStatus ==
-                                    StateStatus.success) {
-                                  timer = Timer.periodic(Duration(seconds: 1), (
-                                    t,
-                                  ) {
-                                    if (t.tick ==
-                                        dailyChallenge.durationInMinutes * 60) {
-                                      dailyChallengeBloc.endChallege();
-                                      timer?.cancel();
-                                      showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return Dialog(
-                                            child: FailedChallengeNoticeDialog(
-                                              challengeType:
-                                                  ChallengeType.daily,
-                                              onAccept: () {
-                                                const HomeRoute().go(context);
-                                              },
-                                            ),
+                            Gap(22),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Container(
+                                    height: 2,
+                                    color: Color(0xffB3F4C6),
+                                  ),
+                                ),
+                                Gap(21),
+                                if (state.challengeStatus != null &&
+                                    timeCounter != null)
+                                  switch (state.challengeStatus) {
+                                    ChallengeStatus.started =>
+                                      ValueListenableBuilder<int>(
+                                        valueListenable: timeCounter!,
+                                        builder: (context, seconds, _) {
+                                          final minutes = (seconds ~/ 60)
+                                              .toString()
+                                              .padLeft(2, '0');
+                                          final remainingSeconds =
+                                              (seconds % 60).toString().padLeft(
+                                                2,
+                                                '0',
+                                              );
+                                          return Text(
+                                            'Time remaining $minutes:$remainingSeconds',
+                                            style: AppText.bodyLarge.copyWith(
+                                              color: Color(0xff4B5563),
+                                            ), // Customize as needed
                                           );
                                         },
-                                      );
-                                    } else {
-                                      timeCounter.value =
-                                          (dailyChallenge.durationInMinutes *
-                                              60) -
-                                          t.tick;
-                                    }
-                                  });
-                                }
-                              },
-                              child: AppPrimaryButton(
-                                showLoading:
-                                    state.startChallengeStatus ==
-                                    StateStatus.loading,
-                                isDisabled:
-                                    state.challengeStatus ==
-                                    ChallengeStatus.completed,
-                                child: Text(
-                                  'Start challenge',
-                                  style: AppText.buttonText,
+                                      ),
+                                    ChallengeStatus.ended => Text(
+                                      'Time exhausted',
+                                      style: AppText.bodyLarge.copyWith(
+                                        color: Color(0xff4B5563),
+                                      ),
+                                    ),
+                                    _ => Text(
+                                      dailyChallenge.title,
+                                      style: AppText.bodyLarge.copyWith(
+                                        color: Color(0xff4B5563),
+                                      ),
+                                    ),
+                                  },
+                                Gap(21),
+                                Expanded(
+                                  child: Container(
+                                    height: 2,
+                                    color: Color(0xffB3F4C6),
+                                  ),
                                 ),
-                                onTap: () {
-                                  if (state.challengeStatus ==
-                                      ChallengeStatus.notStarted) {
-                                    dailyChallengeBloc.startChallenge();
+                              ],
+                            ),
+                            Gap(22),
+                            buildCard(
+                              content: dailyChallenge.goal,
+                              title: 'Goal',
+                            ),
+                            Gap(16),
+                            if (state.challengeStatus ==
+                                    ChallengeStatus.started ||
+                                state.challengeStatus == ChallengeStatus.ended)
+                              buildTasks(state.tasks!),
+
+                            if (state.challengeStatus ==
+                                    ChallengeStatus.notStarted ||
+                                state.challengeStatus ==
+                                    ChallengeStatus.completed) ...[
+                              buildCard(
+                                content:
+                                    '${dailyChallenge.durationInMinutes} minutes',
+                                title: 'Duration',
+                              ),
+                              Gap(16),
+                              buildCard(
+                                content: dailyChallenge.difficulty,
+                                title: 'Difficulty',
+                              ),
+                            ],
+                            Gap(36),
+                            if ((state.challengeStatus ==
+                                        ChallengeStatus.completed ||
+                                    state.challengeStatus ==
+                                        ChallengeStatus.notStarted) &&
+                                state.dailyChallengeEntity != null)
+                              BlocListener<
+                                DailyChallengeBloc,
+                                DailyChallengeBlocState
+                              >(
+                                listenWhen: (prev, current) {
+                                  return prev.startChallengeStatus !=
+                                      current.startChallengeStatus;
+                                },
+                                listener: (context, state) {
+                                  if (state.startChallengeStatus ==
+                                      StateStatus.success) {
+                                    timer = Timer.periodic(
+                                      Duration(seconds: 1),
+                                      (t) {
+                                        if (t.tick ==
+                                            dailyChallenge.durationInMinutes *
+                                                60) {
+                                          dailyChallengeBloc.endChallege();
+                                          timer?.cancel();
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) {
+                                              return Dialog(
+                                                child:
+                                                    FailedChallengeNoticeDialog(
+                                                      challengeType:
+                                                          ChallengeType.daily,
+                                                      onAccept: () {
+                                                        const HomeRoute().go(
+                                                          context,
+                                                        );
+                                                      },
+                                                    ),
+                                              );
+                                            },
+                                          );
+                                        } else {
+                                          timeCounter?.value =
+                                              (dailyChallenge
+                                                      .durationInMinutes *
+                                                  60) -
+                                              t.tick;
+                                        }
+                                      },
+                                    );
                                   }
                                 },
+                                child: AppPrimaryButton(
+                                  showLoading:
+                                      state.startChallengeStatus ==
+                                      StateStatus.loading,
+                                  isDisabled:
+                                      state.challengeStatus ==
+                                      ChallengeStatus.completed,
+                                  child: Text(switch (state.challengeStatus) {
+                                    .completed => "Completed",
+                                    _ => 'Start challenge',
+                                  }, style: AppText.buttonText),
+                                  onTap: () {
+                                    if (state.challengeStatus ==
+                                        ChallengeStatus.notStarted) {
+                                      dailyChallengeBloc.startChallenge();
+                                    }
+                                  },
+                                ),
                               ),
-                            ),
-                          Gap(16),
+                            Gap(16),
 
-                          //  if (state.challengeStatus == ChallengeStatus.started)
-                        ],
+                            //  if (state.challengeStatus == ChallengeStatus.started)
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                Positioned(
-                  right: 0,
-                  left: 0,
-                  child: AppBar(
-                    elevation: 0,
-                    backgroundColor: Colors.transparent,
-                    leading: IconButton(
-                      onPressed: () {
-                        if (state.challengeStatus == ChallengeStatus.started) {
-                          showDialog(
-                            context: context,
-                            builder: (context) {
-                              return Dialog(
-                                child: ExitChallengeNoticeDialog(
-                                  onAccept: () {
-                                    dailyChallengeBloc.reset();
-                                    const HomeRoute().go(context);
-                                  },
-                                ),
-                              );
-                            },
-                          );
-                        } else {
-                          context.pop();
-                        }
+                  Positioned(
+                    right: 0,
+                    left: 0,
+                    child: AppBar(
+                      elevation: 0,
+                      backgroundColor: Colors.transparent,
+                      leading: IconButton(
+                        onPressed: () {
+                          if (state.challengeStatus ==
+                              ChallengeStatus.started) {
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return Dialog(
+                                  child: ExitChallengeNoticeDialog(
+                                    onAccept: () {
+                                      dailyChallengeBloc.reset();
+                                      const HomeRoute().go(context);
+                                    },
+                                  ),
+                                );
+                              },
+                            );
+                          } else {
+                            context.pop();
+                          }
 
-                        // context.pop();
-                      },
-                      icon: Icon(Icons.arrow_back, color: Color(0xff024215)),
+                          // context.pop();
+                        },
+                        icon: Icon(Icons.arrow_back, color: Color(0xff024215)),
+                      ),
                     ),
                   ),
-                ),
-              ],
-            );
+                ],
+              ),
+            };
           },
         ),
       ),
@@ -316,7 +349,8 @@ class _DailyChallengeScreenState extends State<DailyChallengeScreen> {
                         return Dialog(
                           child: CompletedChallengeNoticeDialog(
                             challengeType: ChallengeType.daily,
-                            onAccept: () {
+                            onAccept: (dialogContext) {
+                              dialogContext.pop();
                               const HomeRoute().go(context);
                             },
                           ),

@@ -20,7 +20,7 @@ abstract class ChallengeResultDto with _$ChallengeResultDto {
       _$ChallengeResultDtoFromJson(json);
 
   static ChallengeResultDto fromCustomJson(Map<String, dynamic> json) {
-    final challenge = json['challenge'];
+    final challenge = json['challengeAction'];
     return ChallengeResultDto(
       status: challenge['status'],
       streak: challenge['streak'],

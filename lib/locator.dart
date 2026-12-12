@@ -203,6 +203,7 @@ void registerRepositories() {
       localChallengeDatasource: sl(),
       remoteChallengeDatasource: sl(),
     ),
+    dispose: (param) => param.close(),
   );
 
   sl.registerLazySingleton<IHealthNuggetRepository>(

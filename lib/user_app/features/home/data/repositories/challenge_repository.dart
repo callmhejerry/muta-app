@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:muta_app/user_app/features/home/data/data_source/challenge_datasource/challenge_remote_datasource.dart';
 import 'package:muta_app/user_app/features/home/data/data_source/challenge_datasource/local_challenge_datasource.dart';
 import 'package:muta_app/user_app/features/home/data/models/challenge_result_dto.dart';
@@ -13,6 +15,12 @@ class ChallengeRepository implements IChallengeRepository {
     required this.localChallengeDatasource,
     required this.remoteChallengeDatasource,
   });
+
+  final StreamController<DailyChallengeEntity> _dailyChallengeStreamController =
+      StreamController.broadcast();
+
+  final StreamController<WeeklyChallengeEntity>
+  _weeklyChallengeStreamController = StreamController.broadcast();
 
   @override
   Future<void> joinChallenge({required String challengeId}) async {
@@ -36,6 +44,7 @@ class ChallengeRepository implements IChallengeRepository {
 
     final weeklyChallenge = challenge?.toEntity();
     if (weeklyChallenge != null) {
+      _weeklyChallengeStreamController.add(weeklyChallenge);
       await saveWeeklyChallengeToLocalStorage(weeklyChallenge: weeklyChallenge);
     }
 
@@ -60,6 +69,7 @@ class ChallengeRepository implements IChallengeRepository {
 
     final dailyChallenge = challenge?.toEntity();
     if (dailyChallenge != null) {
+      _dailyChallengeStreamController.add(dailyChallenge);
       await saveDailyChallengeToLocalStorage(dailyChallenge: dailyChallenge);
     }
 
@@ -93,4 +103,18 @@ class ChallengeRepository implements IChallengeRepository {
   Future<DailyChallengeEntity?> getDailyChallengeFromLocalStorage() async {
     return await localChallengeDatasource.getDailyChallenge();
   }
+
+  @override
+  FutureOr<dynamic> close() async {
+    await _dailyChallengeStreamController.close();
+    await _weeklyChallengeStreamController.close();
+  }
+
+  @override
+  Stream<DailyChallengeEntity> get dailyChallengeUpdated =>
+      _dailyChallengeStreamController.stream;
+
+  @override
+  Stream<WeeklyChallengeEntity> get weeklyChallengeUpdated =>
+      _weeklyChallengeStreamController.stream;
 }

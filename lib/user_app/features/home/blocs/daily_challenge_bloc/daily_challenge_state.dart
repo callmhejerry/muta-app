@@ -23,6 +23,7 @@ enum ChallengeStatus {
 class DailyChallengeBlocState {
   final DailyChallengeEntity? dailyChallengeEntity;
   final StateStatus stateStatus;
+  final StateStatus challengeResultStatus;
   final ChallengeStatus? challengeStatus;
   final List<ChallengeTaskEntity>? tasks;
   final StateStatus startChallengeStatus;
@@ -30,6 +31,7 @@ class DailyChallengeBlocState {
   DailyChallengeBlocState({
     required this.challengeStatus,
     required this.tasks,
+    required this.challengeResultStatus,
     required this.startChallengeStatus,
     required this.stateStatus,
     required this.dailyChallengeEntity,
@@ -42,8 +44,11 @@ class DailyChallengeBlocState {
     List<ChallengeTaskEntity>? tasks,
     StateStatus? stateStatus,
     StateStatus? startChallengeStatus,
+    StateStatus? challengeResultStatus,
   }) {
     return DailyChallengeBlocState(
+      challengeResultStatus:
+          challengeResultStatus ?? this.challengeResultStatus,
       challengeStatus: challengeStatus ?? this.challengeStatus,
       tasks: tasks ?? this.tasks,
       startChallengeStatus: startChallengeStatus ?? this.startChallengeStatus,

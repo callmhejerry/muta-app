@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:muta_app/shared_features/forum/entity/forum_message_entity.dart';
 
 import '../../../../user_app/features/user_profile/data/models/user_response_dto.dart';
@@ -29,7 +30,16 @@ class ForumMessageModel {
 
   factory ForumMessageModel.fromJson(Map<String, dynamic> json) {
     final UserResponseDto? sender = switch (json['senderId']) {
-      Map<String, dynamic> value => UserResponseDto.fromJson(value),
+      // Defaults: some endpoints only send name/email/image for the author,
+      // and the strict parser threw, so the forum failed to load.
+      Map<String, dynamic> value => UserResponseDto.fromJson({
+        'status': 'active',
+        'email': '',
+        'isRegistrationComplete': true,
+        'isVerified': true,
+        'userType': 'user',
+        ...value,
+      }),
       _ => null,
     };
 
@@ -59,8 +69,18 @@ class ForumMessageModel {
     );
   }
 
+  /// Skips a message that can't be parsed (e.g. its author deleted their
+  /// account) instead of failing the whole forum.
   static List<ForumMessageModel> fromList(List messages) {
-    return messages.map((m) => ForumMessageModel.fromJson(m)).toList();
+    final result = <ForumMessageModel>[];
+    for (final m in messages) {
+      try {
+        result.add(ForumMessageModel.fromJson(Map<String, dynamic>.from(m)));
+      } catch (e) {
+        debugPrint('Skipping forum message: $e');
+      }
+    }
+    return result;
   }
 
   ForumMessageEntity toEntity() {
